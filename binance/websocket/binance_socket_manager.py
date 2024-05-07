@@ -98,7 +98,7 @@ class BinanceSocketManager(threading.Thread):
     def _handle_heartbeat(self, op_code, frame):
         if op_code == ABNF.OPCODE_PING:
             self._callback(self.on_ping, frame.data)
-            self.ws.pong("")
+            self.ws.pong(frame.data)
             self.logger.debug("Received Ping; PONG frame sent back")
         elif op_code == ABNF.OPCODE_PONG:
             self.logger.debug("Received PONG frame")
