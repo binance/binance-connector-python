@@ -3077,6 +3077,11 @@ class TestMountHttpsAgent(unittest.TestCase):
 
         self.assertEqual(len({id(adapter) for adapter in adapters}), 1)
 
+    def test_send_request_subscriptable(self):
+        """Test that send_request supports generic type subscripting at runtime (e.g. send_request[T])."""
+        self.assertIs(send_request[dict], send_request)
+        self.assertIs(send_request["T"], send_request)
+
 
 if __name__ == "__main__":
     unittest.main()

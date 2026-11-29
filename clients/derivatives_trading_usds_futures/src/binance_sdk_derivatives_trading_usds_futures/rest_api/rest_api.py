@@ -217,7 +217,7 @@ class DerivativesTradingUsdsFuturesRestAPI:
         Returns:
             ApiResponse[T]: The API response, where T is the expected response type.
         """
-        return send_request[T](
+        return send_request(
             self._session,
             self.configuration,
             method,
@@ -245,7 +245,7 @@ class DerivativesTradingUsdsFuturesRestAPI:
         Returns:
             ApiResponse[T]: The API response, where T is the expected response type.
         """
-        return send_request[T](
+        return send_request(
             self._session,
             self.configuration,
             method,

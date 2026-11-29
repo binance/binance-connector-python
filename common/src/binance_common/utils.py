@@ -720,6 +720,25 @@ def send_request(
     raise Exception(f"Request failed after {retries} retries.")
 
 
+class _SubscriptableCallable:
+    """Wraps a callable so it can be subscripted at runtime (e.g. `send_request[T](...)`)."""
+
+    def __init__(self, fn):
+        self._fn = fn
+        import functools
+
+        functools.update_wrapper(self, fn)
+
+    def __call__(self, *args, **kwargs):
+        return self._fn(*args, **kwargs)
+
+    def __getitem__(self, item):
+        return self
+
+
+send_request = _SubscriptableCallable(send_request)
+
+
 def parse_rate_limit_headers(headers: Dict[str, str]) -> List[RateLimit]:
     """Parses rate limit headers from the response headers.
 
