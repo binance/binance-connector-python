@@ -29,47 +29,85 @@ class CancelMarginAccountAllOpenOrdersOnASymbolResponseInnerOrderReportsInner(
     """  # noqa: E501
 
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["BTCUSDT"]},
     )
     orig_client_order_id: Optional[StrictStr] = Field(
-        default=None, description="Orig Client Order ID.", alias="origClientOrderId"
+        default=None,
+        description="Orig Client Order ID.",
+        alias="origClientOrderId",
+        json_schema_extra={"examples": ["CwOOIPHSmYywx6jZX77TdL"]},
     )
     order_id: Optional[StrictInt] = Field(
         default=None,
         description="Normal orderID after trigger if appliable, only have when the strategy is triggered",
         alias="orderId",
+        json_schema_extra={"examples": [20]},
     )
     order_list_id: Optional[StrictInt] = Field(
-        default=None, description="Order List ID.", alias="orderListId"
+        default=None,
+        description="Order List ID.",
+        alias="orderListId",
+        json_schema_extra={"examples": [1929]},
     )
     client_order_id: Optional[StrictStr] = Field(
-        default=None, description="Client Order ID.", alias="clientOrderId"
+        default=None,
+        description="Client Order ID.",
+        alias="clientOrderId",
+        json_schema_extra={"examples": ["pXLV6Hz6mprAcVYpVMTGgx"]},
     )
-    price: Optional[StrictStr] = Field(default=None, description="Price.")
+    price: Optional[StrictStr] = Field(
+        default=None, description="Price.", json_schema_extra={"examples": ["0.668611"]}
+    )
     orig_qty: Optional[StrictStr] = Field(
-        default=None, description="Orig Qty.", alias="origQty"
+        default=None,
+        description="Orig Qty.",
+        alias="origQty",
+        json_schema_extra={"examples": ["0.690354"]},
     )
     executed_qty: Optional[StrictStr] = Field(
-        default=None, description="Executed Qty.", alias="executedQty"
+        default=None,
+        description="Executed Qty.",
+        alias="executedQty",
+        json_schema_extra={"examples": ["0.000000"]},
     )
     cummulative_quote_qty: Optional[StrictStr] = Field(
-        default=None, description="Cummulative Quote Qty.", alias="cummulativeQuoteQty"
+        default=None,
+        description="Cummulative Quote Qty.",
+        alias="cummulativeQuoteQty",
+        json_schema_extra={"examples": ["0.000000"]},
     )
-    status: Optional[StrictStr] = Field(default=None, description="Status.")
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="Status.",
+        json_schema_extra={"examples": ["CANCELED"]},
+    )
     time_in_force: Optional[StrictStr] = Field(
-        default=None, description="Time In Force.", alias="timeInForce"
+        default=None,
+        description="Time In Force.",
+        alias="timeInForce",
+        json_schema_extra={"examples": ["GTC"]},
     )
     type: Optional[StrictStr] = Field(
-        default=None, description="Normal order type after trigger if appliable"
+        default=None,
+        description="Normal order type after trigger if appliable",
+        json_schema_extra={"examples": ["STOP_LOSS_LIMIT"]},
     )
-    side: Optional[StrictStr] = Field(default=None, description="Side.")
+    side: Optional[StrictStr] = Field(
+        default=None, description="Side.", json_schema_extra={"examples": ["BUY"]}
+    )
     stop_price: Optional[StrictStr] = Field(
         default=None,
         description="please ignore when order type is TRAILING_STOP_MARKET",
         alias="stopPrice",
+        json_schema_extra={"examples": ["0.378131"]},
     )
     iceberg_qty: Optional[StrictStr] = Field(
-        default=None, description="Iceberg Qty.", alias="icebergQty"
+        default=None,
+        description="Iceberg Qty.",
+        alias="icebergQty",
+        json_schema_extra={"examples": ["0.017083"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

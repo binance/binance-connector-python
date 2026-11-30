@@ -30,7 +30,9 @@ class CmPositionAdlQuantileEstimationResponseInner(BaseModel):
     """  # noqa: E501
 
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["BTCUSD_201225"]},
     )
     adl_quantile: Optional[CmPositionAdlQuantileEstimationResponseInnerAdlQuantile] = (
         Field(default=None, alias="adlQuantile")

@@ -21,6 +21,9 @@ from binance_common.utils import normalize_query_values, is_one_of_model, snake_
 
 from binance_sdk_derivatives_trading_portfolio_margin.rest_api.api import TradeApi
 from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    CancelAllCmAlgoOpenOrdersResponse,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
     CancelAllCmOpenConditionalOrdersResponse,
 )
 from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
@@ -31,6 +34,9 @@ from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
 )
 from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
     CancelAllUmOpenOrdersResponse,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    CancelCmAlgoOrderResponse,
 )
 from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
     CancelCmConditionalOrderResponse,
@@ -87,6 +93,9 @@ from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
     ModifyUmOrderResponse,
 )
 from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    NewCmAlgoOrderResponse,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
     NewCmConditionalOrderResponse,
 )
 from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
@@ -108,6 +117,9 @@ from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
     QueryAllCmOrdersResponse,
 )
 from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    QueryAllCurrentCmOpenAlgoOrdersResponse,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
     QueryAllCurrentCmOpenConditionalOrdersResponse,
 )
 from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
@@ -126,6 +138,9 @@ from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
     QueryAllUmOrdersResponse,
 )
 from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    QueryCmAlgoOrderHistoryResponse,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
     QueryCmConditionalOrderHistoryResponse,
 )
 from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
@@ -133,6 +148,9 @@ from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
 )
 from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
     QueryCmOrderResponse,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    QueryCurrentCmOpenAlgoOrderResponse,
 )
 from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
     QueryCurrentCmOpenConditionalOrderResponse,
@@ -211,6 +229,43 @@ from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
 )
 from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
     ModifyUmOrderPriceMatchEnum,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    NewCmAlgoOrderAlgoTypeEnum,
+)
+
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    NewCmAlgoOrderSideEnum,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    NewCmAlgoOrderTypeEnum,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    NewCmAlgoOrderPositionSideEnum,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    NewCmAlgoOrderTimeInForceEnum,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    NewCmAlgoOrderWorkingTypeEnum,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    NewCmAlgoOrderPriceMatchEnum,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    NewCmAlgoOrderClosePositionEnum,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    NewCmAlgoOrderPriceProtectEnum,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    NewCmAlgoOrderReduceOnlyEnum,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    NewCmAlgoOrderNewOrderRespTypeEnum,
+)
+from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
+    NewCmAlgoOrderSelfTradePreventionModeEnum,
 )
 from binance_sdk_derivatives_trading_portfolio_margin.rest_api.models import (
     NewCmConditionalOrderSideEnum,
@@ -369,6 +424,133 @@ class TestTradeApi:
         mock_response.headers = headers
 
         self.mock_session.request.return_value = mock_response
+
+    @patch("binance_common.utils.get_signature")
+    def test_cancel_all_cm_algo_open_orders_success(self, mock_get_signature):
+        """Test cancel_all_cm_algo_open_orders() successfully with required parameters only."""
+
+        params = {
+            "symbol": "BTCUSD_PERP",
+        }
+
+        expected_response = {
+            "code": 200,
+            "msg": "The operation of cancel all open order is done.",
+        }
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.cancel_all_cm_algo_open_orders(**params)
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+        parsed_params = parse_qs(request_kwargs["params"])
+        camel_case_params = {snake_to_camel(k): v for k, v in params.items()}
+        normalized = normalize_query_values(parsed_params, camel_case_params)
+
+        self.mock_session.request.assert_called_once()
+        mock_get_signature.assert_called_once()
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/papi/v1/cm/algo/allOpenOrders" in request_kwargs["url"]
+        assert request_kwargs["method"] == "DELETE"
+        assert normalized["symbol"] == "BTCUSD_PERP"
+
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(CancelAllCmAlgoOpenOrdersResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif (
+            is_oneof
+            or is_list
+            or hasattr(CancelAllCmAlgoOpenOrdersResponse, "from_dict")
+        ):
+            expected = CancelAllCmAlgoOpenOrdersResponse.from_dict(expected_response)
+        else:
+            expected = CancelAllCmAlgoOpenOrdersResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    @patch("binance_common.utils.get_signature")
+    def test_cancel_all_cm_algo_open_orders_success_with_optional_params(
+        self, mock_get_signature
+    ):
+        """Test cancel_all_cm_algo_open_orders() successfully with optional parameters."""
+
+        params = {"symbol": "BTCUSD_PERP", "recv_window": 5000}
+
+        expected_response = {
+            "code": 200,
+            "msg": "The operation of cancel all open order is done.",
+        }
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.cancel_all_cm_algo_open_orders(**params)
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/papi/v1/cm/algo/allOpenOrders" in request_kwargs["url"]
+        assert request_kwargs["method"] == "DELETE"
+
+        self.mock_session.request.assert_called_once()
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(CancelAllCmAlgoOpenOrdersResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif (
+            is_oneof
+            or is_list
+            or hasattr(CancelAllCmAlgoOpenOrdersResponse, "from_dict")
+        ):
+            expected = CancelAllCmAlgoOpenOrdersResponse.from_dict(expected_response)
+        else:
+            expected = CancelAllCmAlgoOpenOrdersResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    def test_cancel_all_cm_algo_open_orders_missing_required_param_symbol(self):
+        """Test that cancel_all_cm_algo_open_orders() raises RequiredError when 'symbol' is missing."""
+        params = {
+            "symbol": "BTCUSD_PERP",
+        }
+        params["symbol"] = None
+
+        with pytest.raises(RequiredError, match="Missing required parameter 'symbol'"):
+            self.client.cancel_all_cm_algo_open_orders(**params)
+
+    def test_cancel_all_cm_algo_open_orders_server_error(self):
+        """Test that cancel_all_cm_algo_open_orders() raises an error when the server returns an error."""
+
+        params = {
+            "symbol": "BTCUSD_PERP",
+        }
+
+        mock_error = Exception("ResponseError")
+        self.client.cancel_all_cm_algo_open_orders = MagicMock(side_effect=mock_error)
+
+        with pytest.raises(Exception, match="ResponseError"):
+            self.client.cancel_all_cm_algo_open_orders(**params)
 
     @patch("binance_common.utils.get_signature")
     def test_cancel_all_cm_open_conditional_orders_success(self, mock_get_signature):
@@ -867,6 +1049,101 @@ class TestTradeApi:
 
         with pytest.raises(Exception, match="ResponseError"):
             self.client.cancel_all_um_open_orders(**params)
+
+    @patch("binance_common.utils.get_signature")
+    def test_cancel_cm_algo_order_success(self, mock_get_signature):
+        """Test cancel_cm_algo_order() successfully with required parameters only."""
+
+        expected_response = {"complete": True}
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.cancel_cm_algo_order()
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+
+        self.mock_session.request.assert_called_once()
+        mock_get_signature.assert_called_once()
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/papi/v1/cm/algo/order" in request_kwargs["url"]
+        assert request_kwargs["method"] == "DELETE"
+
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(CancelCmAlgoOrderResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif is_oneof or is_list or hasattr(CancelCmAlgoOrderResponse, "from_dict"):
+            expected = CancelCmAlgoOrderResponse.from_dict(expected_response)
+        else:
+            expected = CancelCmAlgoOrderResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    @patch("binance_common.utils.get_signature")
+    def test_cancel_cm_algo_order_success_with_optional_params(
+        self, mock_get_signature
+    ):
+        """Test cancel_cm_algo_order() successfully with optional parameters."""
+
+        params = {
+            "algo_id": 2146760,
+            "client_algo_id": "6B2I9XVcJpCjqPAJ4YoFX7",
+            "recv_window": 5000,
+        }
+
+        expected_response = {"complete": True}
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.cancel_cm_algo_order(**params)
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/papi/v1/cm/algo/order" in request_kwargs["url"]
+        assert request_kwargs["method"] == "DELETE"
+
+        self.mock_session.request.assert_called_once()
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(CancelCmAlgoOrderResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif is_oneof or is_list or hasattr(CancelCmAlgoOrderResponse, "from_dict"):
+            expected = CancelCmAlgoOrderResponse.from_dict(expected_response)
+        else:
+            expected = CancelCmAlgoOrderResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    def test_cancel_cm_algo_order_server_error(self):
+        """Test that cancel_cm_algo_order() raises an error when the server returns an error."""
+
+        mock_error = Exception("ResponseError")
+        self.client.cancel_cm_algo_order = MagicMock(side_effect=mock_error)
+
+        with pytest.raises(Exception, match="ResponseError"):
+            self.client.cancel_cm_algo_order()
 
     @patch("binance_common.utils.get_signature")
     def test_cancel_cm_conditional_order_success(self, mock_get_signature):
@@ -3703,6 +3980,243 @@ class TestTradeApi:
             self.client.modify_um_order(**params)
 
     @patch("binance_common.utils.get_signature")
+    def test_new_cm_algo_order_success(self, mock_get_signature):
+        """Test new_cm_algo_order() successfully with required parameters only."""
+
+        params = {
+            "algo_type": NewCmAlgoOrderAlgoTypeEnum["CONDITIONAL"].value,
+            "symbol": "BTCUSD_PERP",
+            "side": NewCmAlgoOrderSideEnum["BUY"].value,
+            "type": NewCmAlgoOrderTypeEnum["STOP"].value,
+        }
+
+        expected_response = {
+            "algoId": 2146760,
+            "clientAlgoId": "6B2I9XVcJpCjqPAJ4YoFX7",
+            "algoType": "CONDITIONAL",
+            "orderType": "TAKE_PROFIT",
+            "symbol": "BTCUSD_PERP",
+            "side": "SELL",
+            "positionSide": "BOTH",
+            "timeInForce": "GTC",
+            "quantity": "1",
+            "algoStatus": "NEW",
+            "triggerPrice": "750.000",
+            "price": "750.000",
+            "selfTradePreventionMode": "EXPIRE_MAKER",
+            "workingType": "CONTRACT_PRICE",
+            "priceMatch": "NONE",
+            "closePosition": False,
+            "priceProtect": False,
+            "reduceOnly": False,
+            "activatePrice": "",
+            "callbackRate": "",
+            "createTime": 1750485492076,
+            "updateTime": 1750485492076,
+            "triggerTime": 0,
+            "goodTillDate": 0,
+        }
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.new_cm_algo_order(**params)
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+        parsed_params = parse_qs(request_kwargs["params"])
+        camel_case_params = {snake_to_camel(k): v for k, v in params.items()}
+        normalized = normalize_query_values(parsed_params, camel_case_params)
+
+        self.mock_session.request.assert_called_once()
+        mock_get_signature.assert_called_once()
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/papi/v1/cm/algo/order" in request_kwargs["url"]
+        assert request_kwargs["method"] == "POST"
+        assert normalized["algoType"] == NewCmAlgoOrderAlgoTypeEnum["CONDITIONAL"].value
+        assert normalized["symbol"] == "BTCUSD_PERP"
+        assert normalized["side"] == NewCmAlgoOrderSideEnum["BUY"].value
+        assert normalized["type"] == NewCmAlgoOrderTypeEnum["STOP"].value
+
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(NewCmAlgoOrderResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif is_oneof or is_list or hasattr(NewCmAlgoOrderResponse, "from_dict"):
+            expected = NewCmAlgoOrderResponse.from_dict(expected_response)
+        else:
+            expected = NewCmAlgoOrderResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    @patch("binance_common.utils.get_signature")
+    def test_new_cm_algo_order_success_with_optional_params(self, mock_get_signature):
+        """Test new_cm_algo_order() successfully with optional parameters."""
+
+        params = {
+            "algo_type": NewCmAlgoOrderAlgoTypeEnum["CONDITIONAL"].value,
+            "symbol": "BTCUSD_PERP",
+            "side": NewCmAlgoOrderSideEnum["BUY"].value,
+            "type": NewCmAlgoOrderTypeEnum["STOP"].value,
+            "position_side": NewCmAlgoOrderPositionSideEnum["BOTH"].value,
+            "time_in_force": NewCmAlgoOrderTimeInForceEnum["IOC"].value,
+            "quantity": 1,
+            "price": 750.000,
+            "trigger_price": 750.000,
+            "working_type": NewCmAlgoOrderWorkingTypeEnum["MARK_PRICE"].value,
+            "price_match": NewCmAlgoOrderPriceMatchEnum["OPPONENT"].value,
+            "close_position": NewCmAlgoOrderClosePositionEnum["TRUE"].value,
+            "price_protect": NewCmAlgoOrderPriceProtectEnum["TRUE"].value,
+            "reduce_only": NewCmAlgoOrderReduceOnlyEnum["TRUE"].value,
+            "activate_price": 700,
+            "callback_rate": 1,
+            "client_algo_id": "6B2I9XVcJpCjqPAJ4YoFX7",
+            "new_order_resp_type": NewCmAlgoOrderNewOrderRespTypeEnum["ACK"].value,
+            "self_trade_prevention_mode": NewCmAlgoOrderSelfTradePreventionModeEnum[
+                "NONE"
+            ].value,
+            "recv_window": 5000,
+        }
+
+        expected_response = {
+            "algoId": 2146760,
+            "clientAlgoId": "6B2I9XVcJpCjqPAJ4YoFX7",
+            "algoType": "CONDITIONAL",
+            "orderType": "TAKE_PROFIT",
+            "symbol": "BTCUSD_PERP",
+            "side": "SELL",
+            "positionSide": "BOTH",
+            "timeInForce": "GTC",
+            "quantity": "1",
+            "algoStatus": "NEW",
+            "triggerPrice": "750.000",
+            "price": "750.000",
+            "selfTradePreventionMode": "EXPIRE_MAKER",
+            "workingType": "CONTRACT_PRICE",
+            "priceMatch": "NONE",
+            "closePosition": False,
+            "priceProtect": False,
+            "reduceOnly": False,
+            "activatePrice": "",
+            "callbackRate": "",
+            "createTime": 1750485492076,
+            "updateTime": 1750485492076,
+            "triggerTime": 0,
+            "goodTillDate": 0,
+        }
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.new_cm_algo_order(**params)
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/papi/v1/cm/algo/order" in request_kwargs["url"]
+        assert request_kwargs["method"] == "POST"
+
+        self.mock_session.request.assert_called_once()
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(NewCmAlgoOrderResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif is_oneof or is_list or hasattr(NewCmAlgoOrderResponse, "from_dict"):
+            expected = NewCmAlgoOrderResponse.from_dict(expected_response)
+        else:
+            expected = NewCmAlgoOrderResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    def test_new_cm_algo_order_missing_required_param_algo_type(self):
+        """Test that new_cm_algo_order() raises RequiredError when 'algo_type' is missing."""
+        params = {
+            "algo_type": NewCmAlgoOrderAlgoTypeEnum["CONDITIONAL"].value,
+            "symbol": "BTCUSD_PERP",
+            "side": NewCmAlgoOrderSideEnum["BUY"].value,
+            "type": NewCmAlgoOrderTypeEnum["STOP"].value,
+        }
+        params["algo_type"] = None
+
+        with pytest.raises(
+            RequiredError, match="Missing required parameter 'algo_type'"
+        ):
+            self.client.new_cm_algo_order(**params)
+
+    def test_new_cm_algo_order_missing_required_param_symbol(self):
+        """Test that new_cm_algo_order() raises RequiredError when 'symbol' is missing."""
+        params = {
+            "algo_type": NewCmAlgoOrderAlgoTypeEnum["CONDITIONAL"].value,
+            "symbol": "BTCUSD_PERP",
+            "side": NewCmAlgoOrderSideEnum["BUY"].value,
+            "type": NewCmAlgoOrderTypeEnum["STOP"].value,
+        }
+        params["symbol"] = None
+
+        with pytest.raises(RequiredError, match="Missing required parameter 'symbol'"):
+            self.client.new_cm_algo_order(**params)
+
+    def test_new_cm_algo_order_missing_required_param_side(self):
+        """Test that new_cm_algo_order() raises RequiredError when 'side' is missing."""
+        params = {
+            "algo_type": NewCmAlgoOrderAlgoTypeEnum["CONDITIONAL"].value,
+            "symbol": "BTCUSD_PERP",
+            "side": NewCmAlgoOrderSideEnum["BUY"].value,
+            "type": NewCmAlgoOrderTypeEnum["STOP"].value,
+        }
+        params["side"] = None
+
+        with pytest.raises(RequiredError, match="Missing required parameter 'side'"):
+            self.client.new_cm_algo_order(**params)
+
+    def test_new_cm_algo_order_missing_required_param_type(self):
+        """Test that new_cm_algo_order() raises RequiredError when 'type' is missing."""
+        params = {
+            "algo_type": NewCmAlgoOrderAlgoTypeEnum["CONDITIONAL"].value,
+            "symbol": "BTCUSD_PERP",
+            "side": NewCmAlgoOrderSideEnum["BUY"].value,
+            "type": NewCmAlgoOrderTypeEnum["STOP"].value,
+        }
+        params["type"] = None
+
+        with pytest.raises(RequiredError, match="Missing required parameter 'type'"):
+            self.client.new_cm_algo_order(**params)
+
+    def test_new_cm_algo_order_server_error(self):
+        """Test that new_cm_algo_order() raises an error when the server returns an error."""
+
+        params = {
+            "algo_type": NewCmAlgoOrderAlgoTypeEnum["CONDITIONAL"].value,
+            "symbol": "BTCUSD_PERP",
+            "side": NewCmAlgoOrderSideEnum["BUY"].value,
+            "type": NewCmAlgoOrderTypeEnum["STOP"].value,
+        }
+
+        mock_error = Exception("ResponseError")
+        self.client.new_cm_algo_order = MagicMock(side_effect=mock_error)
+
+        with pytest.raises(Exception, match="ResponseError"):
+            self.client.new_cm_algo_order(**params)
+
+    @patch("binance_common.utils.get_signature")
     def test_new_cm_conditional_order_success(self, mock_get_signature):
         """Test new_cm_conditional_order() successfully with required parameters only."""
 
@@ -5031,6 +5545,166 @@ class TestTradeApi:
             self.client.query_all_cm_orders()
 
     @patch("binance_common.utils.get_signature")
+    def test_query_all_current_cm_open_algo_orders_success(self, mock_get_signature):
+        """Test query_all_current_cm_open_algo_orders() successfully with required parameters only."""
+
+        expected_response = [
+            {
+                "algoId": 2146760,
+                "clientAlgoId": "6B2I9XVcJpCjqPAJ4YoFX7",
+                "algoType": "CONDITIONAL",
+                "orderType": "TAKE_PROFIT",
+                "symbol": "BTCUSD_PERP",
+                "side": "SELL",
+                "positionSide": "BOTH",
+                "timeInForce": "GTC",
+                "quantity": "1",
+                "algoStatus": "NEW",
+                "triggerPrice": "750.000",
+                "price": "750.000",
+                "selfTradePreventionMode": "EXPIRE_MAKER",
+                "workingType": "CONTRACT_PRICE",
+                "priceMatch": "NONE",
+                "closePosition": False,
+                "priceProtect": False,
+                "reduceOnly": False,
+                "createTime": 1750485492076,
+                "updateTime": 1750485492076,
+                "triggerTime": 0,
+                "goodTillDate": 0,
+            }
+        ]
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.query_all_current_cm_open_algo_orders()
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+
+        self.mock_session.request.assert_called_once()
+        mock_get_signature.assert_called_once()
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/papi/v1/cm/algo/openAlgoOrders" in request_kwargs["url"]
+        assert request_kwargs["method"] == "GET"
+
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(QueryAllCurrentCmOpenAlgoOrdersResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif (
+            is_oneof
+            or is_list
+            or hasattr(QueryAllCurrentCmOpenAlgoOrdersResponse, "from_dict")
+        ):
+            expected = QueryAllCurrentCmOpenAlgoOrdersResponse.from_dict(
+                expected_response
+            )
+        else:
+            expected = QueryAllCurrentCmOpenAlgoOrdersResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    @patch("binance_common.utils.get_signature")
+    def test_query_all_current_cm_open_algo_orders_success_with_optional_params(
+        self, mock_get_signature
+    ):
+        """Test query_all_current_cm_open_algo_orders() successfully with optional parameters."""
+
+        params = {
+            "algo_type": "CONDITIONAL",
+            "symbol": "BTCUSD_PERP",
+            "algo_id": 2146760,
+            "recv_window": 5000,
+        }
+
+        expected_response = [
+            {
+                "algoId": 2146760,
+                "clientAlgoId": "6B2I9XVcJpCjqPAJ4YoFX7",
+                "algoType": "CONDITIONAL",
+                "orderType": "TAKE_PROFIT",
+                "symbol": "BTCUSD_PERP",
+                "side": "SELL",
+                "positionSide": "BOTH",
+                "timeInForce": "GTC",
+                "quantity": "1",
+                "algoStatus": "NEW",
+                "triggerPrice": "750.000",
+                "price": "750.000",
+                "selfTradePreventionMode": "EXPIRE_MAKER",
+                "workingType": "CONTRACT_PRICE",
+                "priceMatch": "NONE",
+                "closePosition": False,
+                "priceProtect": False,
+                "reduceOnly": False,
+                "createTime": 1750485492076,
+                "updateTime": 1750485492076,
+                "triggerTime": 0,
+                "goodTillDate": 0,
+            }
+        ]
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.query_all_current_cm_open_algo_orders(**params)
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/papi/v1/cm/algo/openAlgoOrders" in request_kwargs["url"]
+        assert request_kwargs["method"] == "GET"
+
+        self.mock_session.request.assert_called_once()
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(QueryAllCurrentCmOpenAlgoOrdersResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif (
+            is_oneof
+            or is_list
+            or hasattr(QueryAllCurrentCmOpenAlgoOrdersResponse, "from_dict")
+        ):
+            expected = QueryAllCurrentCmOpenAlgoOrdersResponse.from_dict(
+                expected_response
+            )
+        else:
+            expected = QueryAllCurrentCmOpenAlgoOrdersResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    def test_query_all_current_cm_open_algo_orders_server_error(self):
+        """Test that query_all_current_cm_open_algo_orders() raises an error when the server returns an error."""
+
+        mock_error = Exception("ResponseError")
+        self.client.query_all_current_cm_open_algo_orders = MagicMock(
+            side_effect=mock_error
+        )
+
+        with pytest.raises(Exception, match="ResponseError"):
+            self.client.query_all_current_cm_open_algo_orders()
+
+    @patch("binance_common.utils.get_signature")
     def test_query_all_current_cm_open_conditional_orders_success(
         self, mock_get_signature
     ):
@@ -5964,6 +6638,184 @@ class TestTradeApi:
             self.client.query_all_um_orders(**params)
 
     @patch("binance_common.utils.get_signature")
+    def test_query_cm_algo_order_history_success(self, mock_get_signature):
+        """Test query_cm_algo_order_history() successfully with required parameters only."""
+
+        params = {
+            "symbol": "BTCUSD_PERP",
+        }
+
+        expected_response = [
+            {
+                "algoId": 2146760,
+                "clientAlgoId": "6B2I9XVcJpCjqPAJ4YoFX7",
+                "algoType": "CONDITIONAL",
+                "orderType": "TAKE_PROFIT",
+                "symbol": "BTCUSD_PERP",
+                "side": "SELL",
+                "positionSide": "BOTH",
+                "timeInForce": "GTC",
+                "quantity": "1",
+                "algoStatus": "CANCELED",
+                "actualOrderId": "",
+                "actualPrice": "0.00000",
+                "triggerPrice": "750.000",
+                "price": "750.000",
+                "selfTradePreventionMode": "EXPIRE_MAKER",
+                "workingType": "CONTRACT_PRICE",
+                "priceMatch": "NONE",
+                "closePosition": False,
+                "priceProtect": False,
+                "reduceOnly": False,
+                "createTime": 1750485492076,
+                "updateTime": 1750514545091,
+                "triggerTime": 0,
+                "goodTillDate": 0,
+            }
+        ]
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.query_cm_algo_order_history(**params)
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+        parsed_params = parse_qs(request_kwargs["params"])
+        camel_case_params = {snake_to_camel(k): v for k, v in params.items()}
+        normalized = normalize_query_values(parsed_params, camel_case_params)
+
+        self.mock_session.request.assert_called_once()
+        mock_get_signature.assert_called_once()
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/papi/v1/cm/algo/allAlgoOrders" in request_kwargs["url"]
+        assert request_kwargs["method"] == "GET"
+        assert normalized["symbol"] == "BTCUSD_PERP"
+
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(QueryCmAlgoOrderHistoryResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif (
+            is_oneof or is_list or hasattr(QueryCmAlgoOrderHistoryResponse, "from_dict")
+        ):
+            expected = QueryCmAlgoOrderHistoryResponse.from_dict(expected_response)
+        else:
+            expected = QueryCmAlgoOrderHistoryResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    @patch("binance_common.utils.get_signature")
+    def test_query_cm_algo_order_history_success_with_optional_params(
+        self, mock_get_signature
+    ):
+        """Test query_cm_algo_order_history() successfully with optional parameters."""
+
+        params = {
+            "symbol": "BTCUSD_PERP",
+            "algo_id": 2146760,
+            "start_time": 1770130294138,
+            "end_time": 1770736694138,
+            "limit": 500,
+            "recv_window": 5000,
+        }
+
+        expected_response = [
+            {
+                "algoId": 2146760,
+                "clientAlgoId": "6B2I9XVcJpCjqPAJ4YoFX7",
+                "algoType": "CONDITIONAL",
+                "orderType": "TAKE_PROFIT",
+                "symbol": "BTCUSD_PERP",
+                "side": "SELL",
+                "positionSide": "BOTH",
+                "timeInForce": "GTC",
+                "quantity": "1",
+                "algoStatus": "CANCELED",
+                "actualOrderId": "",
+                "actualPrice": "0.00000",
+                "triggerPrice": "750.000",
+                "price": "750.000",
+                "selfTradePreventionMode": "EXPIRE_MAKER",
+                "workingType": "CONTRACT_PRICE",
+                "priceMatch": "NONE",
+                "closePosition": False,
+                "priceProtect": False,
+                "reduceOnly": False,
+                "createTime": 1750485492076,
+                "updateTime": 1750514545091,
+                "triggerTime": 0,
+                "goodTillDate": 0,
+            }
+        ]
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.query_cm_algo_order_history(**params)
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/papi/v1/cm/algo/allAlgoOrders" in request_kwargs["url"]
+        assert request_kwargs["method"] == "GET"
+
+        self.mock_session.request.assert_called_once()
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(QueryCmAlgoOrderHistoryResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif (
+            is_oneof or is_list or hasattr(QueryCmAlgoOrderHistoryResponse, "from_dict")
+        ):
+            expected = QueryCmAlgoOrderHistoryResponse.from_dict(expected_response)
+        else:
+            expected = QueryCmAlgoOrderHistoryResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    def test_query_cm_algo_order_history_missing_required_param_symbol(self):
+        """Test that query_cm_algo_order_history() raises RequiredError when 'symbol' is missing."""
+        params = {
+            "symbol": "BTCUSD_PERP",
+        }
+        params["symbol"] = None
+
+        with pytest.raises(RequiredError, match="Missing required parameter 'symbol'"):
+            self.client.query_cm_algo_order_history(**params)
+
+    def test_query_cm_algo_order_history_server_error(self):
+        """Test that query_cm_algo_order_history() raises an error when the server returns an error."""
+
+        params = {
+            "symbol": "BTCUSD_PERP",
+        }
+
+        mock_error = Exception("ResponseError")
+        self.client.query_cm_algo_order_history = MagicMock(side_effect=mock_error)
+
+        with pytest.raises(Exception, match="ResponseError"):
+            self.client.query_cm_algo_order_history(**params)
+
+    @patch("binance_common.utils.get_signature")
     def test_query_cm_conditional_order_history_success(self, mock_get_signature):
         """Test query_cm_conditional_order_history() successfully with required parameters only."""
 
@@ -6455,6 +7307,159 @@ class TestTradeApi:
 
         with pytest.raises(Exception, match="ResponseError"):
             self.client.query_cm_order(**params)
+
+    @patch("binance_common.utils.get_signature")
+    def test_query_current_cm_open_algo_order_success(self, mock_get_signature):
+        """Test query_current_cm_open_algo_order() successfully with required parameters only."""
+
+        expected_response = {
+            "algoId": 2146760,
+            "clientAlgoId": "6B2I9XVcJpCjqPAJ4YoFX7",
+            "algoType": "CONDITIONAL",
+            "orderType": "TAKE_PROFIT",
+            "symbol": "BTCUSD_PERP",
+            "side": "SELL",
+            "positionSide": "BOTH",
+            "timeInForce": "GTC",
+            "quantity": "1",
+            "algoStatus": "CANCELED",
+            "actualOrderId": "",
+            "actualPrice": "0.00000",
+            "triggerPrice": "750.000",
+            "price": "750.000",
+            "selfTradePreventionMode": "EXPIRE_MAKER",
+            "workingType": "CONTRACT_PRICE",
+            "priceMatch": "NONE",
+            "closePosition": False,
+            "priceProtect": False,
+            "reduceOnly": False,
+            "createTime": 1750485492076,
+            "updateTime": 1750514545091,
+            "triggerTime": 0,
+            "goodTillDate": 0,
+        }
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.query_current_cm_open_algo_order()
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+
+        self.mock_session.request.assert_called_once()
+        mock_get_signature.assert_called_once()
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/papi/v1/cm/algo/algoOrder" in request_kwargs["url"]
+        assert request_kwargs["method"] == "GET"
+
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(QueryCurrentCmOpenAlgoOrderResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif (
+            is_oneof
+            or is_list
+            or hasattr(QueryCurrentCmOpenAlgoOrderResponse, "from_dict")
+        ):
+            expected = QueryCurrentCmOpenAlgoOrderResponse.from_dict(expected_response)
+        else:
+            expected = QueryCurrentCmOpenAlgoOrderResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    @patch("binance_common.utils.get_signature")
+    def test_query_current_cm_open_algo_order_success_with_optional_params(
+        self, mock_get_signature
+    ):
+        """Test query_current_cm_open_algo_order() successfully with optional parameters."""
+
+        params = {
+            "algo_id": 2146760,
+            "client_algo_id": "6B2I9XVcJpCjqPAJ4YoFX7",
+            "recv_window": 5000,
+        }
+
+        expected_response = {
+            "algoId": 2146760,
+            "clientAlgoId": "6B2I9XVcJpCjqPAJ4YoFX7",
+            "algoType": "CONDITIONAL",
+            "orderType": "TAKE_PROFIT",
+            "symbol": "BTCUSD_PERP",
+            "side": "SELL",
+            "positionSide": "BOTH",
+            "timeInForce": "GTC",
+            "quantity": "1",
+            "algoStatus": "CANCELED",
+            "actualOrderId": "",
+            "actualPrice": "0.00000",
+            "triggerPrice": "750.000",
+            "price": "750.000",
+            "selfTradePreventionMode": "EXPIRE_MAKER",
+            "workingType": "CONTRACT_PRICE",
+            "priceMatch": "NONE",
+            "closePosition": False,
+            "priceProtect": False,
+            "reduceOnly": False,
+            "createTime": 1750485492076,
+            "updateTime": 1750514545091,
+            "triggerTime": 0,
+            "goodTillDate": 0,
+        }
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.query_current_cm_open_algo_order(**params)
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/papi/v1/cm/algo/algoOrder" in request_kwargs["url"]
+        assert request_kwargs["method"] == "GET"
+
+        self.mock_session.request.assert_called_once()
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(QueryCurrentCmOpenAlgoOrderResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif (
+            is_oneof
+            or is_list
+            or hasattr(QueryCurrentCmOpenAlgoOrderResponse, "from_dict")
+        ):
+            expected = QueryCurrentCmOpenAlgoOrderResponse.from_dict(expected_response)
+        else:
+            expected = QueryCurrentCmOpenAlgoOrderResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    def test_query_current_cm_open_algo_order_server_error(self):
+        """Test that query_current_cm_open_algo_order() raises an error when the server returns an error."""
+
+        mock_error = Exception("ResponseError")
+        self.client.query_current_cm_open_algo_order = MagicMock(side_effect=mock_error)
+
+        with pytest.raises(Exception, match="ResponseError"):
+            self.client.query_current_cm_open_algo_order()
 
     @patch("binance_common.utils.get_signature")
     def test_query_current_cm_open_conditional_order_success(self, mock_get_signature):

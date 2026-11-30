@@ -30,47 +30,61 @@ class AccountInformationResponse(BaseModel):
         default=None,
         description="Portfolio margin account maintenance margin rate",
         alias="uniMMR",
+        json_schema_extra={"examples": ["5167.92171923"]},
     )
     account_equity: Optional[StrictStr] = Field(
-        default=None, description="Account equity, in USD value", alias="accountEquity"
+        default=None,
+        description="Account equity, in USD value",
+        alias="accountEquity",
+        json_schema_extra={"examples": ["73.47428058"]},
     )
     actual_equity: Optional[StrictStr] = Field(
         default=None,
         description="Account equity without collateral rate, in USD value",
         alias="actualEquity",
+        json_schema_extra={"examples": ["122607.35137903"]},
     )
     account_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="Account Initial Margin.",
         alias="accountInitialMargin",
+        json_schema_extra={"examples": ["23.72469206"]},
     )
     account_maint_margin: Optional[StrictStr] = Field(
         default=None,
         description="Portfolio margin account maintenance margin, unit：USD",
         alias="accountMaintMargin",
+        json_schema_extra={"examples": ["23.72469206"]},
     )
     account_status: Optional[StrictStr] = Field(
         default=None,
         description='Portfolio margin account status:"NORMAL", "MARGIN_CALL", "SUPPLY_MARGIN", "REDUCE_ONLY", "ACTIVE_LIQUIDATION", "FORCE_LIQUIDATION", "BANKRUPTED"',
         alias="accountStatus",
+        json_schema_extra={"examples": ["NORMAL"]},
     )
     virtual_max_withdraw_amount: Optional[StrictStr] = Field(
         default=None,
         description="Portfolio margin maximum amount for transfer out in USD",
         alias="virtualMaxWithdrawAmount",
+        json_schema_extra={"examples": ["1627523.32459208"]},
     )
     total_available_balance: Optional[StrictStr] = Field(
         default=None,
         description="Total Available Balance.",
         alias="totalAvailableBalance",
+        json_schema_extra={"examples": [""]},
     )
     total_margin_open_loss: Optional[StrictStr] = Field(
         default=None,
         description="in USD margin open order",
         alias="totalMarginOpenLoss",
+        json_schema_extra={"examples": [""]},
     )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="last update time", alias="updateTime"
+        default=None,
+        description="last update time",
+        alias="updateTime",
+        json_schema_extra={"examples": [1657707212154]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

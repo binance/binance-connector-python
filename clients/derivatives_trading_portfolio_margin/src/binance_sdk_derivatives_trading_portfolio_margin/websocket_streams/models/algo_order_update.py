@@ -30,12 +30,21 @@ class AlgoOrderUpdate(BaseModel):
     """  # noqa: E501
 
     T: Optional[StrictInt] = Field(
-        default=None, description="Transaction Time", alias="T"
+        default=None,
+        description="Transaction Time",
+        alias="T",
+        json_schema_extra={"examples": [1750515742297]},
     )
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1750515742303]},
+    )
     fs: Optional[StrictStr] = Field(
         default=None,
         description="Futures segment, `UM` for USDS-M Futures, `CM` for Coin-M Futures",
+        json_schema_extra={"examples": ["UM"]},
     )
     ao: Optional[AlgoOrderUpdateAo] = None
     additional_properties: Dict[str, Any] = {}

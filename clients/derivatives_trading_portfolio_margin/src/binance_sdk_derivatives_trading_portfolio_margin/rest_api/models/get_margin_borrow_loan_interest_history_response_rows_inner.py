@@ -26,21 +26,47 @@ class GetMarginBorrowLoanInterestHistoryResponseRowsInner(BaseModel):
     GetMarginBorrowLoanInterestHistoryResponseRowsInner
     """  # noqa: E501
 
-    tx_id: Optional[StrictInt] = Field(default=None, description="Tx ID.", alias="txId")
+    tx_id: Optional[StrictInt] = Field(
+        default=None,
+        description="Tx ID.",
+        alias="txId",
+        json_schema_extra={"examples": [1352286576452864800]},
+    )
     interest_accured_time: Optional[StrictInt] = Field(
-        default=None, description="Interest Accured Time.", alias="interestAccuredTime"
+        default=None,
+        description="Interest Accured Time.",
+        alias="interestAccuredTime",
+        json_schema_extra={"examples": [1672160400000]},
     )
-    asset: Optional[StrictStr] = Field(default=None, description="asset name")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset name", json_schema_extra={"examples": ["USDT"]}
+    )
     raw_asset: Optional[StrictStr] = Field(
-        default=None, description="Raw Asset.", alias="rawAsset"
+        default=None,
+        description="Raw Asset.",
+        alias="rawAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
-    principal: Optional[StrictStr] = Field(default=None, description="Principal repaid")
-    interest: Optional[StrictStr] = Field(default=None, description="Interest repaid")
+    principal: Optional[StrictStr] = Field(
+        default=None,
+        description="Principal repaid",
+        json_schema_extra={"examples": ["45.3313"]},
+    )
+    interest: Optional[StrictStr] = Field(
+        default=None,
+        description="Interest repaid",
+        json_schema_extra={"examples": ["0.00024995"]},
+    )
     interest_rate: Optional[StrictStr] = Field(
-        default=None, description="daily interest rate", alias="interestRate"
+        default=None,
+        description="daily interest rate",
+        alias="interestRate",
+        json_schema_extra={"examples": ["0.00013233"]},
     )
     type: Optional[StrictStr] = Field(
-        default=None, description="Normal order type after trigger if appliable"
+        default=None,
+        description="Normal order type after trigger if appliable",
+        json_schema_extra={"examples": ["ON_BORROW"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

@@ -26,8 +26,12 @@ class ChangeCmPositionModeResponse(BaseModel):
     ChangeCmPositionModeResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = Field(default=None, description="Code.")
-    msg: Optional[StrictStr] = Field(default=None, description="Msg.")
+    code: Optional[StrictInt] = Field(
+        default=None, description="Code.", json_schema_extra={"examples": [200]}
+    )
+    msg: Optional[StrictStr] = Field(
+        default=None, description="Msg.", json_schema_extra={"examples": ["success"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg"]
 

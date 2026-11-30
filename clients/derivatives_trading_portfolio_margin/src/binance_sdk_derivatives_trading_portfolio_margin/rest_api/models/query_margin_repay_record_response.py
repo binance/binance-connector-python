@@ -30,9 +30,27 @@ class QueryMarginRepayRecordResponse(BaseModel):
     """  # noqa: E501
 
     rows: Optional[List[QueryMarginRepayRecordResponseRowsInner]] = Field(
-        default=None, description="Rows."
+        default=None,
+        description="Rows.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "amount": "14.00000000",
+                        "asset": "BNB",
+                        "interest": "0.01866667",
+                        "principal": "13.98133333",
+                        "status": "CONFIRMED",
+                        "timestamp": 1563438204000,
+                        "txId": 2970933056,
+                    }
+                ]
+            ]
+        },
     )
-    total: Optional[StrictInt] = Field(default=None, description="Total.")
+    total: Optional[StrictInt] = Field(
+        default=None, description="Total.", json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

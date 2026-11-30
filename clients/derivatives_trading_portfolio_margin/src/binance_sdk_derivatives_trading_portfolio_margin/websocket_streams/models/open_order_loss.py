@@ -26,9 +26,16 @@ class OpenOrderLoss(BaseModel):
     OpenOrderLoss
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1678710578788]},
+    )
     o: Optional[StrictStr] = Field(
-        default=None, description="Aggregated account-level open order loss, in USD"
+        default=None,
+        description="Aggregated account-level open order loss, in USD",
+        json_schema_extra={"examples": ["-310.00000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["E", "o"]

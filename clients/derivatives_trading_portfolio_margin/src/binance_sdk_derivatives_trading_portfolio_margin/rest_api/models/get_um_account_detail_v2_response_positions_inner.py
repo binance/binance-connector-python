@@ -26,28 +26,52 @@ class GetUmAccountDetailV2ResponsePositionsInner(BaseModel):
     GetUmAccountDetailV2ResponsePositionsInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol name")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol name",
+        json_schema_extra={"examples": ["BTCUSDT"]},
+    )
     initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="total initial margin required with current mark price",
         alias="initialMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     maint_margin: Optional[StrictStr] = Field(
-        default=None, description="maintenance margin required", alias="maintMargin"
+        default=None,
+        description="maintenance margin required",
+        alias="maintMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     unrealized_profit: Optional[StrictStr] = Field(
-        default=None, description="unrealized profit", alias="unrealizedProfit"
+        default=None,
+        description="unrealized profit",
+        alias="unrealizedProfit",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     position_side: Optional[StrictStr] = Field(
-        default=None, description="position side", alias="positionSide"
+        default=None,
+        description="position side",
+        alias="positionSide",
+        json_schema_extra={"examples": ["BOTH"]},
     )
     position_amt: Optional[StrictStr] = Field(
-        default=None, description="position amount", alias="positionAmt"
+        default=None,
+        description="position amount",
+        alias="positionAmt",
+        json_schema_extra={"examples": ["0"]},
     )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="last update time", alias="updateTime"
+        default=None,
+        description="last update time",
+        alias="updateTime",
+        json_schema_extra={"examples": [0]},
     )
-    notional: Optional[StrictStr] = Field(default=None, description="Notional.")
+    notional: Optional[StrictStr] = Field(
+        default=None,
+        description="Notional.",
+        json_schema_extra={"examples": ["86.98650000"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "symbol",

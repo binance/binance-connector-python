@@ -137,6 +137,79 @@ class ModifyUmOrderPriceMatchEnum(Enum):
     QUEUE_20 = "QUEUE_20"
 
 
+class NewCmAlgoOrderAlgoTypeEnum(Enum):
+    CONDITIONAL = "CONDITIONAL"
+
+
+class NewCmAlgoOrderSideEnum(Enum):
+    BUY = "BUY"
+    SELL = "SELL"
+
+
+class NewCmAlgoOrderTypeEnum(Enum):
+    STOP = "STOP"
+    TAKE_PROFIT = "TAKE_PROFIT"
+    STOP_MARKET = "STOP_MARKET"
+    TAKE_PROFIT_MARKET = "TAKE_PROFIT_MARKET"
+    TRAILING_STOP_MARKET = "TRAILING_STOP_MARKET"
+
+
+class NewCmAlgoOrderPositionSideEnum(Enum):
+    BOTH = "BOTH"
+    LONG = "LONG"
+    SHORT = "SHORT"
+
+
+class NewCmAlgoOrderTimeInForceEnum(Enum):
+    IOC = "IOC"
+    GTC = "GTC"
+    FOK = "FOK"
+    GTX = "GTX"
+
+
+class NewCmAlgoOrderWorkingTypeEnum(Enum):
+    MARK_PRICE = "MARK_PRICE"
+    CONTRACT_PRICE = "CONTRACT_PRICE"
+
+
+class NewCmAlgoOrderPriceMatchEnum(Enum):
+    OPPONENT = "OPPONENT"
+    OPPONENT_5 = "OPPONENT_5"
+    OPPONENT_10 = "OPPONENT_10"
+    OPPONENT_20 = "OPPONENT_20"
+    QUEUE = "QUEUE"
+    QUEUE_5 = "QUEUE_5"
+    QUEUE_10 = "QUEUE_10"
+    QUEUE_20 = "QUEUE_20"
+
+
+class NewCmAlgoOrderClosePositionEnum(Enum):
+    TRUE = "true"
+    FALSE = "false"
+
+
+class NewCmAlgoOrderPriceProtectEnum(Enum):
+    TRUE = "true"
+    FALSE = "false"
+
+
+class NewCmAlgoOrderReduceOnlyEnum(Enum):
+    TRUE = "true"
+    FALSE = "false"
+
+
+class NewCmAlgoOrderNewOrderRespTypeEnum(Enum):
+    ACK = "ACK"
+    RESULT = "RESULT"
+
+
+class NewCmAlgoOrderSelfTradePreventionModeEnum(Enum):
+    NONE = "NONE"
+    EXPIRE_TAKER = "EXPIRE_TAKER"
+    EXPIRE_MAKER = "EXPIRE_MAKER"
+    EXPIRE_BOTH = "EXPIRE_BOTH"
+
+
 class NewCmConditionalOrderSideEnum(Enum):
     BUY = "BUY"
     SELL = "SELL"

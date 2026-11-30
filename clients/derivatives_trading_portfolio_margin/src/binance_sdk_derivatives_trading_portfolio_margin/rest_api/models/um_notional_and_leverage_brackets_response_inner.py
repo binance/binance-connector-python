@@ -30,14 +30,36 @@ class UmNotionalAndLeverageBracketsResponseInner(BaseModel):
     """  # noqa: E501
 
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["ETHUSDT"]},
     )
     notional_coef: Optional[StrictStr] = Field(
-        default=None, description="Notional Coef.", alias="notionalCoef"
+        default=None,
+        description="Notional Coef.",
+        alias="notionalCoef",
+        json_schema_extra={"examples": ["4.0"]},
     )
     brackets: Optional[
         List[UmNotionalAndLeverageBracketsResponseInnerBracketsInner]
-    ] = Field(default=None, description="Brackets.")
+    ] = Field(
+        default=None,
+        description="Brackets.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "bracket": 1,
+                        "initialLeverage": 75,
+                        "notionalCap": 10000,
+                        "notionalFloor": 0,
+                        "maintMarginRatio": 0.0065,
+                        "cum": 0,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "notionalCoef", "brackets"]
 

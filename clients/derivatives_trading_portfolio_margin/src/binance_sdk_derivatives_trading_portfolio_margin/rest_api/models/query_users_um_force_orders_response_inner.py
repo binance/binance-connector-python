@@ -30,48 +30,91 @@ class QueryUsersUmForceOrdersResponseInner(BaseModel):
         default=None,
         description="Normal orderID after trigger if appliable, only have when the strategy is triggered",
         alias="orderId",
+        json_schema_extra={"examples": [6071832819]},
     )
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["BTCUSDT"]},
     )
-    status: Optional[StrictStr] = Field(default=None, description="Status.")
+    status: Optional[StrictStr] = Field(
+        default=None, description="Status.", json_schema_extra={"examples": ["FILLED"]}
+    )
     client_order_id: Optional[StrictStr] = Field(
-        default=None, description="Client Order ID.", alias="clientOrderId"
+        default=None,
+        description="Client Order ID.",
+        alias="clientOrderId",
+        json_schema_extra={"examples": ["autoclose-1596107620040000020"]},
     )
-    price: Optional[StrictStr] = Field(default=None, description="Price.")
+    price: Optional[StrictStr] = Field(
+        default=None, description="Price.", json_schema_extra={"examples": ["10871.09"]}
+    )
     avg_price: Optional[StrictStr] = Field(
-        default=None, description="Avg Price.", alias="avgPrice"
+        default=None,
+        description="Avg Price.",
+        alias="avgPrice",
+        json_schema_extra={"examples": ["10913.21000"]},
     )
     orig_qty: Optional[StrictStr] = Field(
-        default=None, description="Orig Qty.", alias="origQty"
+        default=None,
+        description="Orig Qty.",
+        alias="origQty",
+        json_schema_extra={"examples": ["0.001"]},
     )
     executed_qty: Optional[StrictStr] = Field(
-        default=None, description="Executed Qty.", alias="executedQty"
+        default=None,
+        description="Executed Qty.",
+        alias="executedQty",
+        json_schema_extra={"examples": ["0.001"]},
     )
     cum_quote: Optional[StrictStr] = Field(
-        default=None, description="Cum Quote.", alias="cumQuote"
+        default=None,
+        description="Cum Quote.",
+        alias="cumQuote",
+        json_schema_extra={"examples": ["10.91321"]},
     )
     time_in_force: Optional[StrictStr] = Field(
-        default=None, description="Time In Force.", alias="timeInForce"
+        default=None,
+        description="Time In Force.",
+        alias="timeInForce",
+        json_schema_extra={"examples": ["IOC"]},
     )
     type: Optional[StrictStr] = Field(
-        default=None, description="Normal order type after trigger if appliable"
+        default=None,
+        description="Normal order type after trigger if appliable",
+        json_schema_extra={"examples": ["LIMIT"]},
     )
     reduce_only: Optional[StrictBool] = Field(
-        default=None, description="Reduce Only.", alias="reduceOnly"
+        default=None,
+        description="Reduce Only.",
+        alias="reduceOnly",
+        json_schema_extra={"examples": [False]},
     )
-    side: Optional[StrictStr] = Field(default=None, description="Side.")
+    side: Optional[StrictStr] = Field(
+        default=None, description="Side.", json_schema_extra={"examples": ["SELL"]}
+    )
     position_side: Optional[StrictStr] = Field(
         default=None,
         description="BOTH means that it is the position of One-way Mode",
         alias="positionSide",
+        json_schema_extra={"examples": ["BOTH"]},
     )
     orig_type: Optional[StrictStr] = Field(
-        default=None, description="Orig Type.", alias="origType"
+        default=None,
+        description="Orig Type.",
+        alias="origType",
+        json_schema_extra={"examples": ["LIMIT"]},
     )
-    time: Optional[StrictInt] = Field(default=None, description="Event time.")
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time.",
+        json_schema_extra={"examples": [1596107620044]},
+    )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="last update time", alias="updateTime"
+        default=None,
+        description="last update time",
+        alias="updateTime",
+        json_schema_extra={"examples": [1596107620087]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

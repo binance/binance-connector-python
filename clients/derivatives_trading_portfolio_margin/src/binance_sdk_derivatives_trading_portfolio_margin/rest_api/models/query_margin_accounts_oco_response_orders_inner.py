@@ -27,15 +27,21 @@ class QueryMarginAccountsOcoResponseOrdersInner(BaseModel):
     """  # noqa: E501
 
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["LTCBTC"]},
     )
     order_id: Optional[StrictInt] = Field(
         default=None,
         description="Normal orderID after trigger if appliable, only have when the strategy is triggered",
         alias="orderId",
+        json_schema_extra={"examples": [4]},
     )
     client_order_id: Optional[StrictStr] = Field(
-        default=None, description="Client Order ID.", alias="clientOrderId"
+        default=None,
+        description="Client Order ID.",
+        alias="clientOrderId",
+        json_schema_extra={"examples": ["qD1gy3kc3Gx0rihm9Y3xwS"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "orderId", "clientOrderId"]

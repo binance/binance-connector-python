@@ -26,44 +26,80 @@ class AccountBalanceResponse1Inner(BaseModel):
     AccountBalanceResponse1Inner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset name")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset name", json_schema_extra={"examples": ["USDT"]}
+    )
     total_wallet_balance: Optional[StrictStr] = Field(
-        default=None, description="Total Wallet Balance.", alias="totalWalletBalance"
+        default=None,
+        description="Total Wallet Balance.",
+        alias="totalWalletBalance",
+        json_schema_extra={"examples": ["126.72469206"]},
     )
     cross_margin_asset: Optional[StrictStr] = Field(
         default=None,
         description="Cross Margin Asset. Equal to crossMarginFree + crossMarginLocked.",
         alias="crossMarginAsset",
+        json_schema_extra={"examples": ["103.00000000"]},
     )
     cross_margin_borrowed: Optional[StrictStr] = Field(
-        default=None, description="Cross Margin Borrowed.", alias="crossMarginBorrowed"
+        default=None,
+        description="Cross Margin Borrowed.",
+        alias="crossMarginBorrowed",
+        json_schema_extra={"examples": ["10.00000000"]},
     )
     cross_margin_free: Optional[StrictStr] = Field(
-        default=None, description="Cross Margin Free.", alias="crossMarginFree"
+        default=None,
+        description="Cross Margin Free.",
+        alias="crossMarginFree",
+        json_schema_extra={"examples": ["100.00000000"]},
     )
     cross_margin_interest: Optional[StrictStr] = Field(
-        default=None, description="Cross Margin Interest.", alias="crossMarginInterest"
+        default=None,
+        description="Cross Margin Interest.",
+        alias="crossMarginInterest",
+        json_schema_extra={"examples": ["0.72469206"]},
     )
     cross_margin_locked: Optional[StrictStr] = Field(
-        default=None, description="Cross Margin Locked.", alias="crossMarginLocked"
+        default=None,
+        description="Cross Margin Locked.",
+        alias="crossMarginLocked",
+        json_schema_extra={"examples": ["3.00000000"]},
     )
     um_wallet_balance: Optional[StrictStr] = Field(
-        default=None, description="Um Wallet Balance.", alias="umWalletBalance"
+        default=None,
+        description="Um Wallet Balance.",
+        alias="umWalletBalance",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     um_unrealized_pnl: Optional[StrictStr] = Field(
-        default=None, description="Um Unrealized PNL.", alias="umUnrealizedPNL"
+        default=None,
+        description="Um Unrealized PNL.",
+        alias="umUnrealizedPNL",
+        json_schema_extra={"examples": ["23.72469206"]},
     )
     cm_wallet_balance: Optional[StrictStr] = Field(
-        default=None, description="Cm Wallet Balance.", alias="cmWalletBalance"
+        default=None,
+        description="Cm Wallet Balance.",
+        alias="cmWalletBalance",
+        json_schema_extra={"examples": ["23.72469206"]},
     )
     cm_unrealized_pnl: Optional[StrictStr] = Field(
-        default=None, description="Cm Unrealized PNL.", alias="cmUnrealizedPNL"
+        default=None,
+        description="Cm Unrealized PNL.",
+        alias="cmUnrealizedPNL",
+        json_schema_extra={"examples": [""]},
     )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="last update time", alias="updateTime"
+        default=None,
+        description="last update time",
+        alias="updateTime",
+        json_schema_extra={"examples": [1617939110373]},
     )
     negative_balance: Optional[StrictStr] = Field(
-        default=None, description="negative balance amount", alias="negativeBalance"
+        default=None,
+        description="negative balance amount",
+        alias="negativeBalance",
+        json_schema_extra={"examples": ["0"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

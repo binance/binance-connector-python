@@ -26,54 +26,128 @@ class AlgoOrderUpdateAo(BaseModel):
     Algo order info
     """  # noqa: E501
 
-    caid: Optional[StrictStr] = Field(default=None, description="Client Algo Id")
-    aid: Optional[StrictInt] = Field(default=None, description="Algo Id")
-    at: Optional[StrictStr] = Field(default=None, description="Algo Type")
-    o: Optional[StrictStr] = Field(default=None, description="Order Type")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    S: Optional[StrictStr] = Field(default=None, description="Side", alias="S")
-    ps: Optional[StrictStr] = Field(default=None, description="Position Side")
-    f: Optional[StrictStr] = Field(default=None, description="Time in Force")
-    q: Optional[StrictStr] = Field(default=None, description="Quantity")
+    caid: Optional[StrictStr] = Field(
+        default=None,
+        description="Client Algo Id",
+        json_schema_extra={"examples": ["Q5xaq5EGKgXXa0fD7fs0Ip"]},
+    )
+    aid: Optional[StrictInt] = Field(
+        default=None, description="Algo Id", json_schema_extra={"examples": [2148719]}
+    )
+    at: Optional[StrictStr] = Field(
+        default=None,
+        description="Algo Type",
+        json_schema_extra={"examples": ["CONDITIONAL"]},
+    )
+    o: Optional[StrictStr] = Field(
+        default=None,
+        description="Order Type",
+        json_schema_extra={"examples": ["TAKE_PROFIT"]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["BNBUSDT"]}
+    )
+    S: Optional[StrictStr] = Field(
+        default=None,
+        description="Side",
+        alias="S",
+        json_schema_extra={"examples": ["SELL"]},
+    )
+    ps: Optional[StrictStr] = Field(
+        default=None,
+        description="Position Side",
+        json_schema_extra={"examples": ["BOTH"]},
+    )
+    f: Optional[StrictStr] = Field(
+        default=None,
+        description="Time in Force",
+        json_schema_extra={"examples": ["GTC"]},
+    )
+    q: Optional[StrictStr] = Field(
+        default=None, description="Quantity", json_schema_extra={"examples": ["0.01"]}
+    )
     X: Optional[StrictStr] = Field(
         default=None,
         description="Algo Status: NEW, CANCELED, TRIGGERING, TRIGGERED, FINISHED, REJECTED, EXPIRED",
         alias="X",
+        json_schema_extra={"examples": ["CANCELED"]},
     )
     ai: Optional[StrictStr] = Field(
-        default=None, description="Actual order ID in matching engine"
+        default=None,
+        description="Actual order ID in matching engine",
+        json_schema_extra={"examples": [""]},
     )
     ap: Optional[StrictStr] = Field(
-        default=None, description="Avg fill price in matching engine"
+        default=None,
+        description="Avg fill price in matching engine",
+        json_schema_extra={"examples": ["0.00000"]},
     )
     aq: Optional[StrictStr] = Field(
-        default=None, description="Executed quantity in matching engine"
+        default=None,
+        description="Executed quantity in matching engine",
+        json_schema_extra={"examples": ["0.00000"]},
     )
     act: Optional[StrictStr] = Field(
-        default=None, description="Actual order type in matching engine"
+        default=None,
+        description="Actual order type in matching engine",
+        json_schema_extra={"examples": ["0"]},
     )
-    tp: Optional[StrictStr] = Field(default=None, description="Trigger Price")
-    p: Optional[StrictStr] = Field(default=None, description="Order Price")
+    tp: Optional[StrictStr] = Field(
+        default=None,
+        description="Trigger Price",
+        json_schema_extra={"examples": ["750"]},
+    )
+    p: Optional[StrictStr] = Field(
+        default=None, description="Order Price", json_schema_extra={"examples": ["750"]}
+    )
     V: Optional[StrictStr] = Field(
-        default=None, description="Self Trade Prevention Mode", alias="V"
+        default=None,
+        description="Self Trade Prevention Mode",
+        alias="V",
+        json_schema_extra={"examples": ["EXPIRE_MAKER"]},
     )
-    wt: Optional[StrictStr] = Field(default=None, description="Working Type")
-    pm: Optional[StrictStr] = Field(default=None, description="Price Match")
-    cp: Optional[StrictBool] = Field(default=None, description="If Close-All")
+    wt: Optional[StrictStr] = Field(
+        default=None,
+        description="Working Type",
+        json_schema_extra={"examples": ["CONTRACT_PRICE"]},
+    )
+    pm: Optional[StrictStr] = Field(
+        default=None,
+        description="Price Match",
+        json_schema_extra={"examples": ["NONE"]},
+    )
+    cp: Optional[StrictBool] = Field(
+        default=None,
+        description="If Close-All",
+        json_schema_extra={"examples": [False]},
+    )
     pP: Optional[StrictBool] = Field(
-        default=None, description="If price protection is on", alias="pP"
+        default=None,
+        description="If price protection is on",
+        alias="pP",
+        json_schema_extra={"examples": [False]},
     )
     R: Optional[StrictBool] = Field(
-        default=None, description="Is reduce only", alias="R"
+        default=None,
+        description="Is reduce only",
+        alias="R",
+        json_schema_extra={"examples": [False]},
     )
-    tt: Optional[StrictInt] = Field(default=None, description="Trigger Time")
-    gtd: Optional[StrictInt] = Field(default=None, description="Good Till Date")
+    tt: Optional[StrictInt] = Field(
+        default=None, description="Trigger Time", json_schema_extra={"examples": [0]}
+    )
+    gtd: Optional[StrictInt] = Field(
+        default=None, description="Good Till Date", json_schema_extra={"examples": [0]}
+    )
     rm: Optional[StrictStr] = Field(
-        default=None, description="Algo order failed reason"
+        default=None,
+        description="Algo order failed reason",
+        json_schema_extra={"examples": [""]},
     )
     ia: Optional[StrictBool] = Field(
         default=None,
         description="Is activated or not, only meaningful for trailing order",
+        json_schema_extra={"examples": [False]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

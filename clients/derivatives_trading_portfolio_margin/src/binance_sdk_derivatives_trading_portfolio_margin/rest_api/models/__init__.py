@@ -22,6 +22,9 @@ from .account_information_response import (
     AccountInformationResponse as AccountInformationResponse,
 )
 from .bnb_transfer_response import BnbTransferResponse as BnbTransferResponse
+from .cancel_all_cm_algo_open_orders_response import (
+    CancelAllCmAlgoOpenOrdersResponse as CancelAllCmAlgoOpenOrdersResponse,
+)
 from .cancel_all_cm_open_conditional_orders_response import (
     CancelAllCmOpenConditionalOrdersResponse as CancelAllCmOpenConditionalOrdersResponse,
 )
@@ -33,6 +36,9 @@ from .cancel_all_um_algo_open_orders_response import (
 )
 from .cancel_all_um_open_orders_response import (
     CancelAllUmOpenOrdersResponse as CancelAllUmOpenOrdersResponse,
+)
+from .cancel_cm_algo_order_response import (
+    CancelCmAlgoOrderResponse as CancelCmAlgoOrderResponse,
 )
 from .cancel_cm_conditional_order_response import (
     CancelCmConditionalOrderResponse as CancelCmConditionalOrderResponse,
@@ -239,6 +245,7 @@ from .margin_max_borrow_response import (
 )
 from .modify_cm_order_response import ModifyCmOrderResponse as ModifyCmOrderResponse
 from .modify_um_order_response import ModifyUmOrderResponse as ModifyUmOrderResponse
+from .new_cm_algo_order_response import NewCmAlgoOrderResponse as NewCmAlgoOrderResponse
 from .new_cm_conditional_order_response import (
     NewCmConditionalOrderResponse as NewCmConditionalOrderResponse,
 )
@@ -273,6 +280,12 @@ from .query_all_cm_orders_response import (
 from .query_all_cm_orders_response_inner import (
     QueryAllCmOrdersResponseInner as QueryAllCmOrdersResponseInner,
 )
+from .query_all_current_cm_open_algo_orders_response import (
+    QueryAllCurrentCmOpenAlgoOrdersResponse as QueryAllCurrentCmOpenAlgoOrdersResponse,
+)
+from .query_all_current_cm_open_algo_orders_response_inner import (
+    QueryAllCurrentCmOpenAlgoOrdersResponseInner as QueryAllCurrentCmOpenAlgoOrdersResponseInner,
+)
 from .query_all_current_cm_open_conditional_orders_response import (
     QueryAllCurrentCmOpenConditionalOrdersResponse as QueryAllCurrentCmOpenConditionalOrdersResponse,
 )
@@ -303,6 +316,12 @@ from .query_all_margin_account_orders_response_inner import (
 from .query_all_um_orders_response import (
     QueryAllUmOrdersResponse as QueryAllUmOrdersResponse,
 )
+from .query_cm_algo_order_history_response import (
+    QueryCmAlgoOrderHistoryResponse as QueryCmAlgoOrderHistoryResponse,
+)
+from .query_cm_algo_order_history_response_inner import (
+    QueryCmAlgoOrderHistoryResponseInner as QueryCmAlgoOrderHistoryResponseInner,
+)
 from .query_cm_conditional_order_history_response import (
     QueryCmConditionalOrderHistoryResponse as QueryCmConditionalOrderHistoryResponse,
 )
@@ -327,6 +346,9 @@ from .query_cm_position_information_response import (
 )
 from .query_cm_position_information_response_inner import (
     QueryCmPositionInformationResponseInner as QueryCmPositionInformationResponseInner,
+)
+from .query_current_cm_open_algo_order_response import (
+    QueryCurrentCmOpenAlgoOrderResponse as QueryCurrentCmOpenAlgoOrderResponse,
 )
 from .query_current_cm_open_conditional_order_response import (
     QueryCurrentCmOpenConditionalOrderResponse as QueryCurrentCmOpenConditionalOrderResponse,
@@ -526,6 +548,22 @@ from .enums import ModifyCmOrderSideEnum as ModifyCmOrderSideEnum
 from .enums import ModifyCmOrderPriceMatchEnum as ModifyCmOrderPriceMatchEnum
 from .enums import ModifyUmOrderSideEnum as ModifyUmOrderSideEnum
 from .enums import ModifyUmOrderPriceMatchEnum as ModifyUmOrderPriceMatchEnum
+from .enums import NewCmAlgoOrderAlgoTypeEnum as NewCmAlgoOrderAlgoTypeEnum
+from .enums import NewCmAlgoOrderSideEnum as NewCmAlgoOrderSideEnum
+from .enums import NewCmAlgoOrderTypeEnum as NewCmAlgoOrderTypeEnum
+from .enums import NewCmAlgoOrderPositionSideEnum as NewCmAlgoOrderPositionSideEnum
+from .enums import NewCmAlgoOrderTimeInForceEnum as NewCmAlgoOrderTimeInForceEnum
+from .enums import NewCmAlgoOrderWorkingTypeEnum as NewCmAlgoOrderWorkingTypeEnum
+from .enums import NewCmAlgoOrderPriceMatchEnum as NewCmAlgoOrderPriceMatchEnum
+from .enums import NewCmAlgoOrderClosePositionEnum as NewCmAlgoOrderClosePositionEnum
+from .enums import NewCmAlgoOrderPriceProtectEnum as NewCmAlgoOrderPriceProtectEnum
+from .enums import NewCmAlgoOrderReduceOnlyEnum as NewCmAlgoOrderReduceOnlyEnum
+from .enums import (
+    NewCmAlgoOrderNewOrderRespTypeEnum as NewCmAlgoOrderNewOrderRespTypeEnum,
+)
+from .enums import (
+    NewCmAlgoOrderSelfTradePreventionModeEnum as NewCmAlgoOrderSelfTradePreventionModeEnum,
+)
 from .enums import NewCmConditionalOrderSideEnum as NewCmConditionalOrderSideEnum
 from .enums import (
     NewCmConditionalOrderStrategyTypeEnum as NewCmConditionalOrderStrategyTypeEnum,

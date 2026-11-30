@@ -26,15 +26,39 @@ class AccountUpdateAPInner(BaseModel):
     AccountUpdateAPInner
     """  # noqa: E501
 
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    pa: Optional[StrictStr] = Field(default=None, description="Position Amount")
-    ep: Optional[StrictStr] = Field(default=None, description="Entry Price")
-    cr: Optional[StrictStr] = Field(
-        default=None, description="(Pre-fee) Accumulated Realized"
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["BTCUSDT"]}
     )
-    up: Optional[StrictStr] = Field(default=None, description="Unrealized PnL")
-    ps: Optional[StrictStr] = Field(default=None, description="Position Side")
-    bep: Optional[StrictStr] = Field(default=None, description="Breakeven Price")
+    pa: Optional[StrictStr] = Field(
+        default=None,
+        description="Position Amount",
+        json_schema_extra={"examples": ["0"]},
+    )
+    ep: Optional[StrictStr] = Field(
+        default=None,
+        description="Entry Price",
+        json_schema_extra={"examples": ["0.00000"]},
+    )
+    cr: Optional[StrictStr] = Field(
+        default=None,
+        description="(Pre-fee) Accumulated Realized",
+        json_schema_extra={"examples": ["200"]},
+    )
+    up: Optional[StrictStr] = Field(
+        default=None,
+        description="Unrealized PnL",
+        json_schema_extra={"examples": ["0"]},
+    )
+    ps: Optional[StrictStr] = Field(
+        default=None,
+        description="Position Side",
+        json_schema_extra={"examples": ["BOTH"]},
+    )
+    bep: Optional[StrictStr] = Field(
+        default=None,
+        description="Breakeven Price",
+        json_schema_extra={"examples": ["0.00000"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["s", "pa", "ep", "cr", "up", "ps", "bep"]
 

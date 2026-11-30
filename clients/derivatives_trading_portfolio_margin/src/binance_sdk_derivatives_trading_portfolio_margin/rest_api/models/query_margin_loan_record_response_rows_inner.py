@@ -26,13 +26,29 @@ class QueryMarginLoanRecordResponseRowsInner(BaseModel):
     QueryMarginLoanRecordResponseRowsInner
     """  # noqa: E501
 
-    tx_id: Optional[StrictInt] = Field(default=None, description="Tx ID.", alias="txId")
-    asset: Optional[StrictStr] = Field(default=None, description="asset name")
-    principal: Optional[StrictStr] = Field(default=None, description="Principal repaid")
-    timestamp: Optional[StrictInt] = Field(default=None, description="Timestamp.")
+    tx_id: Optional[StrictInt] = Field(
+        default=None,
+        description="Tx ID.",
+        alias="txId",
+        json_schema_extra={"examples": [12807067523]},
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset name", json_schema_extra={"examples": ["BNB"]}
+    )
+    principal: Optional[StrictStr] = Field(
+        default=None,
+        description="Principal repaid",
+        json_schema_extra={"examples": ["0.84624403"]},
+    )
+    timestamp: Optional[StrictInt] = Field(
+        default=None,
+        description="Timestamp.",
+        json_schema_extra={"examples": [1555056425000]},
+    )
     status: Optional[StrictStr] = Field(
         default=None,
         description="one of PENDING (pending execution), CONFIRMED (successfully loaned), FAILED (execution failed, nothing happened to your account);",
+        json_schema_extra={"examples": ["CONFIRMED"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

@@ -29,6 +29,7 @@ class QueryMarginMaxWithdrawResponse(BaseModel):
     amount: Optional[StrictStr] = Field(
         default=None,
         description="account's currently max withdrawable amount with sufficient system availability",
+        json_schema_extra={"examples": ["60"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["amount"]

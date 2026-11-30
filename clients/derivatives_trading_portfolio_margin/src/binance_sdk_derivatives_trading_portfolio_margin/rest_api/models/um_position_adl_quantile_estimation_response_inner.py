@@ -30,7 +30,9 @@ class UmPositionAdlQuantileEstimationResponseInner(BaseModel):
     """  # noqa: E501
 
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["ETHUSDT"]},
     )
     adl_quantile: Optional[UmPositionAdlQuantileEstimationResponseInnerAdlQuantile] = (
         Field(default=None, alias="adlQuantile")

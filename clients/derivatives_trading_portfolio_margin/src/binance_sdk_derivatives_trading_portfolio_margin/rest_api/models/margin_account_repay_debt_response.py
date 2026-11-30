@@ -26,15 +26,29 @@ class MarginAccountRepayDebtResponse(BaseModel):
     MarginAccountRepayDebtResponse
     """  # noqa: E501
 
-    amount: Optional[StrictStr] = Field(default=None, description="Amount repaid")
-    asset: Optional[StrictStr] = Field(default=None, description="asset name")
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Amount repaid",
+        json_schema_extra={"examples": ["0.10000000"]},
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset name", json_schema_extra={"examples": ["BNB"]}
+    )
     specify_repay_assets: Optional[List[StrictStr]] = Field(
-        default=None, description="Specify Repay Assets.", alias="specifyRepayAssets"
+        default=None,
+        description="Specify Repay Assets.",
+        alias="specifyRepayAssets",
+        json_schema_extra={"examples": [["USDT"]]},
     )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="last update time", alias="updateTime"
+        default=None,
+        description="last update time",
+        alias="updateTime",
+        json_schema_extra={"examples": [1636371437000]},
     )
-    success: Optional[StrictBool] = Field(default=None, description="Success.")
+    success: Optional[StrictBool] = Field(
+        default=None, description="Success.", json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "amount",

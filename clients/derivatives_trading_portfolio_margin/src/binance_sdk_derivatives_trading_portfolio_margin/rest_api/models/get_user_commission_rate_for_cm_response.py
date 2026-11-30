@@ -27,13 +27,21 @@ class GetUserCommissionRateForCmResponse(BaseModel):
     """  # noqa: E501
 
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["BTCUSD_PERP"]},
     )
     maker_commission_rate: Optional[StrictStr] = Field(
-        default=None, description="0.015%", alias="makerCommissionRate"
+        default=None,
+        description="0.015%",
+        alias="makerCommissionRate",
+        json_schema_extra={"examples": ["0.00015"]},
     )
     taker_commission_rate: Optional[StrictStr] = Field(
-        default=None, description="0.040%", alias="takerCommissionRate"
+        default=None,
+        description="0.040%",
+        alias="takerCommissionRate",
+        json_schema_extra={"examples": ["0.00040"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

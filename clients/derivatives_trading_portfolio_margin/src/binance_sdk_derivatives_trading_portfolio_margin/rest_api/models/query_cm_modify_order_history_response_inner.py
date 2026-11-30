@@ -30,22 +30,35 @@ class QueryCmModifyOrderHistoryResponseInner(BaseModel):
     """  # noqa: E501
 
     amendment_id: Optional[StrictInt] = Field(
-        default=None, description="Order modification ID", alias="amendmentId"
+        default=None,
+        description="Order modification ID",
+        alias="amendmentId",
+        json_schema_extra={"examples": [5363]},
     )
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["BTCUSD_PERP"]},
     )
-    pair: Optional[StrictStr] = Field(default=None, description="Pair.")
+    pair: Optional[StrictStr] = Field(
+        default=None, description="Pair.", json_schema_extra={"examples": ["BTCUSD"]}
+    )
     order_id: Optional[StrictInt] = Field(
         default=None,
         description="Normal orderID after trigger if appliable, only have when the strategy is triggered",
         alias="orderId",
+        json_schema_extra={"examples": [20072994037]},
     )
     client_order_id: Optional[StrictStr] = Field(
-        default=None, description="Client Order ID.", alias="clientOrderId"
+        default=None,
+        description="Client Order ID.",
+        alias="clientOrderId",
+        json_schema_extra={"examples": ["LJ9R4QZDihCaS8UAOOLpgW"]},
     )
     time: Optional[StrictInt] = Field(
-        default=None, description="Order modification time"
+        default=None,
+        description="Order modification time",
+        json_schema_extra={"examples": [1629184560899]},
     )
     amendment: Optional[QueryCmModifyOrderHistoryResponseInnerAmendment] = None
     additional_properties: Dict[str, Any] = {}

@@ -26,8 +26,16 @@ class CancelAllCmOpenConditionalOrdersResponse(BaseModel):
     CancelAllCmOpenConditionalOrdersResponse
     """  # noqa: E501
 
-    code: Optional[StrictStr] = Field(default=None, description="Code.")
-    msg: Optional[StrictStr] = Field(default=None, description="Msg.")
+    code: Optional[StrictStr] = Field(
+        default=None, description="Code.", json_schema_extra={"examples": ["200"]}
+    )
+    msg: Optional[StrictStr] = Field(
+        default=None,
+        description="Msg.",
+        json_schema_extra={
+            "examples": ["The operation of cancel all conditional open order is done."]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg"]
 

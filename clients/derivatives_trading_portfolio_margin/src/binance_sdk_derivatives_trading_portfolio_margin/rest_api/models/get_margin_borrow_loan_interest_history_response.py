@@ -30,9 +30,28 @@ class GetMarginBorrowLoanInterestHistoryResponse(BaseModel):
     """  # noqa: E501
 
     rows: Optional[List[GetMarginBorrowLoanInterestHistoryResponseRowsInner]] = Field(
-        default=None, description="Rows."
+        default=None,
+        description="Rows.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "txId": 1352286576452864800,
+                        "interestAccuredTime": 1672160400000,
+                        "asset": "USDT",
+                        "rawAsset": "USDT",
+                        "principal": "45.3313",
+                        "interest": "0.00024995",
+                        "interestRate": "0.00013233",
+                        "type": "ON_BORROW",
+                    }
+                ]
+            ]
+        },
     )
-    total: Optional[StrictInt] = Field(default=None, description="Total.")
+    total: Optional[StrictInt] = Field(
+        default=None, description="Total.", json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

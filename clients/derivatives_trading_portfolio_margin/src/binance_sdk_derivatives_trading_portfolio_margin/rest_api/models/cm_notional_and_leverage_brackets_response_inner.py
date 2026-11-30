@@ -30,11 +30,30 @@ class CmNotionalAndLeverageBracketsResponseInner(BaseModel):
     """  # noqa: E501
 
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["BTCUSD_PERP"]},
     )
     brackets: Optional[
         List[CmNotionalAndLeverageBracketsResponseInnerBracketsInner]
-    ] = Field(default=None, description="Brackets.")
+    ] = Field(
+        default=None,
+        description="Brackets.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "bracket": 1,
+                        "initialLeverage": 125,
+                        "qtyCap": 50,
+                        "qtyFloor": 0,
+                        "maintMarginRatio": 0.004,
+                        "cum": 0,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "brackets"]
 

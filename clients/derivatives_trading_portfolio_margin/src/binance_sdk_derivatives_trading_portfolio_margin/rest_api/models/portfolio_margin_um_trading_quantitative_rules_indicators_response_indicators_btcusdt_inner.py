@@ -37,17 +37,28 @@ class PortfolioMarginUmTradingQuantitativeRulesIndicatorsResponseIndicatorsBTCUS
     """  # noqa: E501
 
     is_locked: Optional[StrictBool] = Field(
-        default=None, description="Is Locked.", alias="isLocked"
+        default=None,
+        description="Is Locked.",
+        alias="isLocked",
+        json_schema_extra={"examples": [True]},
     )
     planned_recover_time: Optional[StrictInt] = Field(
-        default=None, description="Planned Recover Time.", alias="plannedRecoverTime"
+        default=None,
+        description="Planned Recover Time.",
+        alias="plannedRecoverTime",
+        json_schema_extra={"examples": [1545741270000]},
     )
-    indicator: Optional[StrictStr] = Field(default=None, description="Indicator.")
+    indicator: Optional[StrictStr] = Field(
+        default=None, description="Indicator.", json_schema_extra={"examples": ["UFR"]}
+    )
     value: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="Value."
+        default=None, description="Value.", json_schema_extra={"examples": [0.05]}
     )
     trigger_value: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="Trigger Value.", alias="triggerValue"
+        default=None,
+        description="Trigger Value.",
+        alias="triggerValue",
+        json_schema_extra={"examples": [0.995]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

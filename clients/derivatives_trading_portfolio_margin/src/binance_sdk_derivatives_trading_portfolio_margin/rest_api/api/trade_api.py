@@ -16,10 +16,12 @@ from binance_common.models import ApiResponse
 from binance_common.signature import Signers
 from binance_common.utils import send_request
 
+from ..models import CancelAllCmAlgoOpenOrdersResponse
 from ..models import CancelAllCmOpenConditionalOrdersResponse
 from ..models import CancelAllCmOpenOrdersResponse
 from ..models import CancelAllUmAlgoOpenOrdersResponse
 from ..models import CancelAllUmOpenOrdersResponse
+from ..models import CancelCmAlgoOrderResponse
 from ..models import CancelCmConditionalOrderResponse
 from ..models import CancelCmOrderResponse
 from ..models import CancelMarginAccountAllOpenOrdersOnASymbolResponse
@@ -38,6 +40,7 @@ from ..models import MarginAccountRepayDebtResponse
 from ..models import MarginAccountTradeListResponse
 from ..models import ModifyCmOrderResponse
 from ..models import ModifyUmOrderResponse
+from ..models import NewCmAlgoOrderResponse
 from ..models import NewCmConditionalOrderResponse
 from ..models import NewCmOrderResponse
 from ..models import NewMarginOrderResponse
@@ -45,15 +48,18 @@ from ..models import NewUmAlgoOrderResponse
 from ..models import NewUmOrderResponse
 from ..models import QueryAllCmConditionalOrdersResponse
 from ..models import QueryAllCmOrdersResponse
+from ..models import QueryAllCurrentCmOpenAlgoOrdersResponse
 from ..models import QueryAllCurrentCmOpenConditionalOrdersResponse
 from ..models import QueryAllCurrentCmOpenOrdersResponse
 from ..models import QueryAllCurrentUmOpenAlgoOrdersResponse
 from ..models import QueryAllCurrentUmOpenOrdersResponse
 from ..models import QueryAllMarginAccountOrdersResponse
 from ..models import QueryAllUmOrdersResponse
+from ..models import QueryCmAlgoOrderHistoryResponse
 from ..models import QueryCmConditionalOrderHistoryResponse
 from ..models import QueryCmModifyOrderHistoryResponse
 from ..models import QueryCmOrderResponse
+from ..models import QueryCurrentCmOpenAlgoOrderResponse
 from ..models import QueryCurrentCmOpenConditionalOrderResponse
 from ..models import QueryCurrentCmOpenOrderResponse
 from ..models import QueryCurrentMarginOpenOrderResponse
@@ -80,6 +86,18 @@ from ..models import ModifyCmOrderSideEnum
 from ..models import ModifyCmOrderPriceMatchEnum
 from ..models import ModifyUmOrderSideEnum
 from ..models import ModifyUmOrderPriceMatchEnum
+from ..models import NewCmAlgoOrderAlgoTypeEnum
+from ..models import NewCmAlgoOrderSideEnum
+from ..models import NewCmAlgoOrderTypeEnum
+from ..models import NewCmAlgoOrderPositionSideEnum
+from ..models import NewCmAlgoOrderTimeInForceEnum
+from ..models import NewCmAlgoOrderWorkingTypeEnum
+from ..models import NewCmAlgoOrderPriceMatchEnum
+from ..models import NewCmAlgoOrderClosePositionEnum
+from ..models import NewCmAlgoOrderPriceProtectEnum
+from ..models import NewCmAlgoOrderReduceOnlyEnum
+from ..models import NewCmAlgoOrderNewOrderRespTypeEnum
+from ..models import NewCmAlgoOrderSelfTradePreventionModeEnum
 from ..models import NewCmConditionalOrderSideEnum
 from ..models import NewCmConditionalOrderStrategyTypeEnum
 from ..models import NewCmConditionalOrderPositionSideEnum
@@ -136,6 +154,55 @@ class TradeApi:
         self._configuration = configuration
         self._session = session
         self._signer = signer
+
+    def cancel_all_cm_algo_open_orders(
+        self,
+        symbol: Union[str, None],
+        recv_window: Optional[int] = None,
+    ) -> ApiResponse[CancelAllCmAlgoOpenOrdersResponse]:
+        """
+                Cancel All CM Algo Open Orders (TRADE)
+                DELETE /papi/v1/cm/algo/allOpenOrders
+                https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#cancel-all-cm-algo-open-orders
+
+                Cancel All CM Algo Open Orders
+
+        Weight(IP): 1
+
+        Security Type: TRADE
+
+                Args:
+                    symbol (Union[str, None]): Symbol
+                    recv_window (Optional[int] = None):
+
+                Returns:
+                    ApiResponse[CancelAllCmAlgoOpenOrdersResponse]
+
+                Raises:
+                    RequiredError: If a required parameter is missing.
+
+        """
+
+        if symbol is None:
+            raise RequiredError(
+                field="symbol", error_message="Missing required parameter 'symbol'"
+            )
+
+        request_body = {}
+        payload = {"symbol": symbol, "recv_window": recv_window}
+
+        return send_request(
+            self._session,
+            self._configuration,
+            method="DELETE",
+            path="/papi/v1/cm/algo/allOpenOrders",
+            payload=payload,
+            body=request_body,
+            time_unit=self._configuration.time_unit,
+            response_model=CancelAllCmAlgoOpenOrdersResponse,
+            is_signed=True,
+            signer=self._signer,
+        )
 
     def cancel_all_cm_open_conditional_orders(
         self,
@@ -329,6 +396,59 @@ class TradeApi:
             body=request_body,
             time_unit=self._configuration.time_unit,
             response_model=CancelAllUmOpenOrdersResponse,
+            is_signed=True,
+            signer=self._signer,
+        )
+
+    def cancel_cm_algo_order(
+        self,
+        algo_id: Optional[int] = None,
+        client_algo_id: Optional[str] = None,
+        recv_window: Optional[int] = None,
+    ) -> ApiResponse[CancelCmAlgoOrderResponse]:
+        """
+                Cancel CM Algo Order (TRADE)
+                DELETE /papi/v1/cm/algo/order
+                https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#cancel-cm-algo-order
+
+                Cancel an active CM algo order
+
+        Weight(IP): 1
+
+        Security Type: TRADE
+
+        Notes:
+        - Either `algoId` or `clientAlgoId` must be sent.
+
+                Args:
+                    algo_id (Optional[int] = None): Algo order ID
+                    client_algo_id (Optional[str] = None): Client algo order ID
+                    recv_window (Optional[int] = None):
+
+                Returns:
+                    ApiResponse[CancelCmAlgoOrderResponse]
+
+                Raises:
+                    RequiredError: If a required parameter is missing.
+
+        """
+
+        request_body = {}
+        payload = {
+            "algo_id": algo_id,
+            "client_algo_id": client_algo_id,
+            "recv_window": recv_window,
+        }
+
+        return send_request(
+            self._session,
+            self._configuration,
+            method="DELETE",
+            path="/papi/v1/cm/algo/order",
+            payload=payload,
+            body=request_body,
+            time_unit=self._configuration.time_unit,
+            response_model=CancelCmAlgoOrderResponse,
             is_signed=True,
             signer=self._signer,
         )
@@ -1505,6 +1625,137 @@ class TradeApi:
             signer=self._signer,
         )
 
+    def new_cm_algo_order(
+        self,
+        algo_type: Union[NewCmAlgoOrderAlgoTypeEnum, None],
+        symbol: Union[str, None],
+        side: Union[NewCmAlgoOrderSideEnum, None],
+        type: Union[NewCmAlgoOrderTypeEnum, None],
+        position_side: Optional[NewCmAlgoOrderPositionSideEnum] = None,
+        time_in_force: Optional[NewCmAlgoOrderTimeInForceEnum] = None,
+        quantity: Optional[float] = None,
+        price: Optional[float] = None,
+        trigger_price: Optional[float] = None,
+        working_type: Optional[NewCmAlgoOrderWorkingTypeEnum] = None,
+        price_match: Optional[NewCmAlgoOrderPriceMatchEnum] = None,
+        close_position: Optional[NewCmAlgoOrderClosePositionEnum] = None,
+        price_protect: Optional[NewCmAlgoOrderPriceProtectEnum] = None,
+        reduce_only: Optional[NewCmAlgoOrderReduceOnlyEnum] = None,
+        activate_price: Optional[float] = None,
+        callback_rate: Optional[float] = None,
+        client_algo_id: Optional[str] = None,
+        new_order_resp_type: Optional[NewCmAlgoOrderNewOrderRespTypeEnum] = None,
+        self_trade_prevention_mode: Optional[
+            NewCmAlgoOrderSelfTradePreventionModeEnum
+        ] = None,
+        recv_window: Optional[int] = None,
+    ) -> ApiResponse[NewCmAlgoOrderResponse]:
+        """
+                New CM Algo Order (TRADE)
+                POST /papi/v1/cm/algo/order
+                https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#new-cm-algo-order
+
+                Place new CM conditional order
+
+        Weight(IP): 1
+
+        Security Type: TRADE
+
+        Notes:
+        - Algo order with type `STOP`, parameter `timeInForce` can be sent (default `GTC`).
+        - Algo order with type `TAKE_PROFIT`, parameter `timeInForce` can be sent (default `GTC`).
+        - Condition orders will be triggered when price reaches the `triggerPrice`.
+        - `STOP`, `STOP_MARKET`: BUY: latest price >= `triggerPrice`; SELL: latest price <= `triggerPrice`.
+        - `TAKE_PROFIT`, `TAKE_PROFIT_MARKET`: BUY: latest price <= `triggerPrice`; SELL: latest price >= `triggerPrice`.
+        - `TRAILING_STOP_MARKET`: BUY: lowest price after order placed <= `activatePrice`, and latest price >= lowest price * (1 + `callbackRate`); SELL: highest price after order placed >= `activatePrice`, and latest price <= highest price * (1 - `callbackRate`).
+        - `STOP_MARKET`, `TAKE_PROFIT_MARKET` with `closePosition`=`true`: follow the same rules for conditional orders; if triggered, close all current long position (if `SELL`) or current short position (if `BUY`); cannot be used with `quantity` parameter; cannot be used with `reduceOnly` parameter; in Hedge Mode, cannot be used with `BUY` orders in `LONG` position side, and cannot be used with `SELL` orders in `SHORT` position side.
+        - `selfTradePreventionMode` is only effective when `timeInForce` set to `IOC` or `GTC`.
+
+                Args:
+                    algo_type (Union[NewCmAlgoOrderAlgoTypeEnum, None]): Only support `CONDITIONAL`
+                    symbol (Union[str, None]):
+                    side (Union[NewCmAlgoOrderSideEnum, None]):
+                    type (Union[NewCmAlgoOrderTypeEnum, None]): Conditional order type
+                    position_side (Optional[NewCmAlgoOrderPositionSideEnum] = None): Default `BOTH` for One-way Mode; `LONG` or `SHORT` for Hedge Mode
+                    time_in_force (Optional[NewCmAlgoOrderTimeInForceEnum] = None):
+                    quantity (Optional[float] = None): Order quantity measured by contract number. Cannot be sent with `closePosition`=`true`(Close-All)
+                    price (Optional[float] = None): Order price
+                    trigger_price (Optional[float] = None): Trigger price
+                    working_type (Optional[NewCmAlgoOrderWorkingTypeEnum] = None): Trigger price type. Default `CONTRACT_PRICE`
+                    price_match (Optional[NewCmAlgoOrderPriceMatchEnum] = None): Can't be passed together with `price`
+                    close_position (Optional[NewCmAlgoOrderClosePositionEnum] = None): Close-All, used with `STOP_MARKET` or `TAKE_PROFIT_MARKET`.
+                    price_protect (Optional[NewCmAlgoOrderPriceProtectEnum] = None): Price protection. Default `false`
+                    reduce_only (Optional[NewCmAlgoOrderReduceOnlyEnum] = None): Cannot be sent in Hedge Mode; cannot be sent with `closePosition`=`true`
+                    activate_price (Optional[float] = None): Used with `TRAILING_STOP_MARKET`, default as latest price
+                    callback_rate (Optional[float] = None): Used with `TRAILING_STOP_MARKET`, min 0.1, max 20 (1 = 1%)
+                    client_algo_id (Optional[str] = None): Unique id among open orders. Auto-generated if not sent
+                    new_order_resp_type (Optional[NewCmAlgoOrderNewOrderRespTypeEnum] = None):
+                    self_trade_prevention_mode (Optional[NewCmAlgoOrderSelfTradePreventionModeEnum] = None):
+                    recv_window (Optional[int] = None):
+
+                Returns:
+                    ApiResponse[NewCmAlgoOrderResponse]
+
+                Raises:
+                    RequiredError: If a required parameter is missing.
+
+        """
+
+        if algo_type is None:
+            raise RequiredError(
+                field="algo_type",
+                error_message="Missing required parameter 'algo_type'",
+            )
+        if symbol is None:
+            raise RequiredError(
+                field="symbol", error_message="Missing required parameter 'symbol'"
+            )
+        if side is None:
+            raise RequiredError(
+                field="side", error_message="Missing required parameter 'side'"
+            )
+        if type is None:
+            raise RequiredError(
+                field="type", error_message="Missing required parameter 'type'"
+            )
+
+        request_body = {}
+        payload = {
+            "algo_type": algo_type,
+            "symbol": symbol,
+            "side": side,
+            "type": type,
+            "position_side": position_side,
+            "time_in_force": time_in_force,
+            "quantity": quantity,
+            "price": price,
+            "trigger_price": trigger_price,
+            "working_type": working_type,
+            "price_match": price_match,
+            "close_position": close_position,
+            "price_protect": price_protect,
+            "reduce_only": reduce_only,
+            "activate_price": activate_price,
+            "callback_rate": callback_rate,
+            "client_algo_id": client_algo_id,
+            "new_order_resp_type": new_order_resp_type,
+            "self_trade_prevention_mode": self_trade_prevention_mode,
+            "recv_window": recv_window,
+        }
+
+        return send_request(
+            self._session,
+            self._configuration,
+            method="POST",
+            path="/papi/v1/cm/algo/order",
+            payload=payload,
+            body=request_body,
+            time_unit=self._configuration.time_unit,
+            response_model=NewCmAlgoOrderResponse,
+            is_signed=True,
+            signer=self._signer,
+        )
+
     def new_cm_conditional_order(
         self,
         symbol: Union[str, None],
@@ -2196,6 +2447,62 @@ class TradeApi:
             signer=self._signer,
         )
 
+    def query_all_current_cm_open_algo_orders(
+        self,
+        algo_type: Optional[str] = None,
+        symbol: Optional[str] = None,
+        algo_id: Optional[int] = None,
+        recv_window: Optional[int] = None,
+    ) -> ApiResponse[QueryAllCurrentCmOpenAlgoOrdersResponse]:
+        """
+                Query All Current CM Open Algo Orders (USER_DATA)
+                GET /papi/v1/cm/algo/openAlgoOrders
+                https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-all-current-cm-open-algo-orders
+
+                Get all CM open algo orders on a symbol. If the symbol is not sent, orders for all symbols will be returned.
+
+        Weight(IP): 1
+
+        Security Type: USER_DATA
+
+        Notes:
+        - Weight: 1 for a single symbol; 40 when the symbol parameter is omitted.
+
+                Args:
+                    algo_type (Optional[str] = None):
+                    symbol (Optional[str] = None):
+                    algo_id (Optional[int] = None):
+                    recv_window (Optional[int] = None):
+
+                Returns:
+                    ApiResponse[QueryAllCurrentCmOpenAlgoOrdersResponse]
+
+                Raises:
+                    RequiredError: If a required parameter is missing.
+
+        """
+
+        request_body = {}
+        payload = {
+            "algo_type": algo_type,
+            "symbol": symbol,
+            "algo_id": algo_id,
+            "recv_window": recv_window,
+        }
+
+        return send_request(
+            self._session,
+            self._configuration,
+            method="GET",
+            path="/papi/v1/cm/algo/openAlgoOrders",
+            payload=payload,
+            body=request_body,
+            time_unit=self._configuration.time_unit,
+            response_model=QueryAllCurrentCmOpenAlgoOrdersResponse,
+            is_signed=True,
+            signer=self._signer,
+        )
+
     def query_all_current_cm_open_conditional_orders(
         self,
         symbol: Optional[str] = None,
@@ -2533,6 +2840,74 @@ class TradeApi:
             signer=self._signer,
         )
 
+    def query_cm_algo_order_history(
+        self,
+        symbol: Union[str, None],
+        algo_id: Optional[int] = None,
+        start_time: Optional[int] = None,
+        end_time: Optional[int] = None,
+        limit: Optional[int] = None,
+        recv_window: Optional[int] = None,
+    ) -> ApiResponse[QueryCmAlgoOrderHistoryResponse]:
+        """
+                Query CM Algo Order History (USER_DATA)
+                GET /papi/v1/cm/algo/allAlgoOrders
+                https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-cm-algo-order-history
+
+                Get all algo orders: ACTIVE, CANCELED, TRIGGERED or FINISHED.
+
+        Weight(IP): 5
+
+        Security Type: USER_DATA
+
+        Notes:
+        - If `algoId` is set, it will get orders >= that `algoId`. Otherwise most recent orders are returned.
+        - The query time period must be less than 7 days (default as the recent 7 days).
+
+                Args:
+                    symbol (Union[str, None]):
+                    algo_id (Optional[int] = None): Only return orders >= this algoId
+                    start_time (Optional[int] = None):
+                    end_time (Optional[int] = None):
+                    limit (Optional[int] = None): Default 500; max 1000
+                    recv_window (Optional[int] = None):
+
+                Returns:
+                    ApiResponse[QueryCmAlgoOrderHistoryResponse]
+
+                Raises:
+                    RequiredError: If a required parameter is missing.
+
+        """
+
+        if symbol is None:
+            raise RequiredError(
+                field="symbol", error_message="Missing required parameter 'symbol'"
+            )
+
+        request_body = {}
+        payload = {
+            "symbol": symbol,
+            "algo_id": algo_id,
+            "start_time": start_time,
+            "end_time": end_time,
+            "limit": limit,
+            "recv_window": recv_window,
+        }
+
+        return send_request(
+            self._session,
+            self._configuration,
+            method="GET",
+            path="/papi/v1/cm/algo/allAlgoOrders",
+            payload=payload,
+            body=request_body,
+            time_unit=self._configuration.time_unit,
+            response_model=QueryCmAlgoOrderHistoryResponse,
+            is_signed=True,
+            signer=self._signer,
+        )
+
     def query_cm_conditional_order_history(
         self,
         symbol: Union[str, None],
@@ -2730,6 +3105,59 @@ class TradeApi:
             body=request_body,
             time_unit=self._configuration.time_unit,
             response_model=QueryCmOrderResponse,
+            is_signed=True,
+            signer=self._signer,
+        )
+
+    def query_current_cm_open_algo_order(
+        self,
+        algo_id: Optional[int] = None,
+        client_algo_id: Optional[str] = None,
+        recv_window: Optional[int] = None,
+    ) -> ApiResponse[QueryCurrentCmOpenAlgoOrderResponse]:
+        """
+                Query Current CM Open Algo Order (USER_DATA)
+                GET /papi/v1/cm/algo/algoOrder
+                https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-current-cm-open-algo-order
+
+                Check a CM algo order's status. Orders will not be found if: status is CANCELED/EXPIRED with no fills and created 3+ days ago; or created 90+ days ago.
+
+        Weight(IP): 1
+
+        Security Type: USER_DATA
+
+        Notes:
+        - Either `algoId` or `clientAlgoId` must be sent. `algoId` is self-increment for each specific `symbol`.
+
+                Args:
+                    algo_id (Optional[int] = None): Algo order ID
+                    client_algo_id (Optional[str] = None): Client algo order ID
+                    recv_window (Optional[int] = None):
+
+                Returns:
+                    ApiResponse[QueryCurrentCmOpenAlgoOrderResponse]
+
+                Raises:
+                    RequiredError: If a required parameter is missing.
+
+        """
+
+        request_body = {}
+        payload = {
+            "algo_id": algo_id,
+            "client_algo_id": client_algo_id,
+            "recv_window": recv_window,
+        }
+
+        return send_request(
+            self._session,
+            self._configuration,
+            method="GET",
+            path="/papi/v1/cm/algo/algoOrder",
+            payload=payload,
+            body=request_body,
+            time_unit=self._configuration.time_unit,
+            response_model=QueryCurrentCmOpenAlgoOrderResponse,
             is_signed=True,
             signer=self._signer,
         )

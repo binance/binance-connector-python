@@ -26,21 +26,37 @@ class CmNotionalAndLeverageBracketsResponseInnerBracketsInner(BaseModel):
     CmNotionalAndLeverageBracketsResponseInnerBracketsInner
     """  # noqa: E501
 
-    bracket: Optional[StrictInt] = Field(default=None, description="bracket level")
+    bracket: Optional[StrictInt] = Field(
+        default=None, description="bracket level", json_schema_extra={"examples": [1]}
+    )
     initial_leverage: Optional[StrictInt] = Field(
-        default=None, description="the maximum leverage", alias="initialLeverage"
+        default=None,
+        description="the maximum leverage",
+        alias="initialLeverage",
+        json_schema_extra={"examples": [125]},
     )
     qty_cap: Optional[StrictInt] = Field(
-        default=None, description="upper edge of base asset quantity", alias="qtyCap"
+        default=None,
+        description="upper edge of base asset quantity",
+        alias="qtyCap",
+        json_schema_extra={"examples": [50]},
     )
     qty_floor: Optional[StrictInt] = Field(
-        default=None, description="lower edge of base asset quantity", alias="qtyFloor"
+        default=None,
+        description="lower edge of base asset quantity",
+        alias="qtyFloor",
+        json_schema_extra={"examples": [0]},
     )
     maint_margin_ratio: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="maintenance margin rate", alias="maintMarginRatio"
+        default=None,
+        description="maintenance margin rate",
+        alias="maintMarginRatio",
+        json_schema_extra={"examples": [0.004]},
     )
     cum: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="Auxiliary number for quick calculation"
+        default=None,
+        description="Auxiliary number for quick calculation",
+        json_schema_extra={"examples": [0]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

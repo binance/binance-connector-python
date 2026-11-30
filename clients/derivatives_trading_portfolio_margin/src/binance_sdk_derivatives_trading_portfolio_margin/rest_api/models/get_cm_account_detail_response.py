@@ -33,10 +33,48 @@ class GetCmAccountDetailResponse(BaseModel):
     """  # noqa: E501
 
     assets: Optional[List[GetCmAccountDetailResponseAssetsInner]] = Field(
-        default=None, description="Assets."
+        default=None,
+        description="Assets.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "BTC",
+                        "crossWalletBalance": "0.00241969",
+                        "crossUnPnl": "0.00000000",
+                        "maintMargin": "0.00000000",
+                        "initialMargin": "0.00000000",
+                        "positionInitialMargin": "0.00000000",
+                        "openOrderInitialMargin": "0.00000000",
+                        "updateTime": 1625474304765,
+                    }
+                ]
+            ]
+        },
     )
     positions: Optional[List[GetCmAccountDetailResponsePositionsInner]] = Field(
-        default=None, description="positions of all symbols in the market are returned"
+        default=None,
+        description="positions of all symbols in the market are returned",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "BTCUSD_201225",
+                        "positionAmt": "0",
+                        "initialMargin": "0",
+                        "maintMargin": "0",
+                        "unrealizedProfit": "0.00000000",
+                        "positionInitialMargin": "0",
+                        "openOrderInitialMargin": "0",
+                        "leverage": "125",
+                        "positionSide": "BOTH",
+                        "entryPrice": "0.0",
+                        "maxQty": "50",
+                        "updateTime": 0,
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["assets", "positions"]

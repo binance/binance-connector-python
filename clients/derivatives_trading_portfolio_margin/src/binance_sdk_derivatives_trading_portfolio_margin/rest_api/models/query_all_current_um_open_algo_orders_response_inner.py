@@ -26,30 +26,82 @@ class QueryAllCurrentUmOpenAlgoOrdersResponseInner(BaseModel):
     QueryAllCurrentUmOpenAlgoOrdersResponseInner
     """  # noqa: E501
 
-    algo_id: Optional[StrictInt] = Field(default=None, alias="algoId")
-    client_algo_id: Optional[StrictStr] = Field(default=None, alias="clientAlgoId")
-    algo_type: Optional[StrictStr] = Field(default=None, alias="algoType")
-    order_type: Optional[StrictStr] = Field(default=None, alias="orderType")
-    symbol: Optional[StrictStr] = None
-    side: Optional[StrictStr] = None
-    position_side: Optional[StrictStr] = Field(default=None, alias="positionSide")
-    time_in_force: Optional[StrictStr] = Field(default=None, alias="timeInForce")
-    quantity: Optional[StrictStr] = None
-    algo_status: Optional[StrictStr] = Field(default=None, alias="algoStatus")
-    trigger_price: Optional[StrictStr] = Field(default=None, alias="triggerPrice")
-    price: Optional[StrictStr] = None
-    self_trade_prevention_mode: Optional[StrictStr] = Field(
-        default=None, alias="selfTradePreventionMode"
+    algo_id: Optional[StrictInt] = Field(
+        default=None, alias="algoId", json_schema_extra={"examples": [2146760]}
     )
-    working_type: Optional[StrictStr] = Field(default=None, alias="workingType")
-    price_match: Optional[StrictStr] = Field(default=None, alias="priceMatch")
-    close_position: Optional[StrictBool] = Field(default=None, alias="closePosition")
-    price_protect: Optional[StrictBool] = Field(default=None, alias="priceProtect")
-    reduce_only: Optional[StrictBool] = Field(default=None, alias="reduceOnly")
-    create_time: Optional[StrictInt] = Field(default=None, alias="createTime")
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
-    trigger_time: Optional[StrictInt] = Field(default=None, alias="triggerTime")
-    good_till_date: Optional[StrictInt] = Field(default=None, alias="goodTillDate")
+    client_algo_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="clientAlgoId",
+        json_schema_extra={"examples": ["6B2I9XVcJpCjqPAJ4YoFX7"]},
+    )
+    algo_type: Optional[StrictStr] = Field(
+        default=None, alias="algoType", json_schema_extra={"examples": ["CONDITIONAL"]}
+    )
+    order_type: Optional[StrictStr] = Field(
+        default=None, alias="orderType", json_schema_extra={"examples": ["TAKE_PROFIT"]}
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BNBUSDT"]}
+    )
+    side: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["SELL"]}
+    )
+    position_side: Optional[StrictStr] = Field(
+        default=None, alias="positionSide", json_schema_extra={"examples": ["BOTH"]}
+    )
+    time_in_force: Optional[StrictStr] = Field(
+        default=None, alias="timeInForce", json_schema_extra={"examples": ["GTC"]}
+    )
+    quantity: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.01"]}
+    )
+    algo_status: Optional[StrictStr] = Field(
+        default=None, alias="algoStatus", json_schema_extra={"examples": ["NEW"]}
+    )
+    trigger_price: Optional[StrictStr] = Field(
+        default=None, alias="triggerPrice", json_schema_extra={"examples": ["750.000"]}
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["750.000"]}
+    )
+    self_trade_prevention_mode: Optional[StrictStr] = Field(
+        default=None,
+        alias="selfTradePreventionMode",
+        json_schema_extra={"examples": ["EXPIRE_MAKER"]},
+    )
+    working_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="workingType",
+        json_schema_extra={"examples": ["CONTRACT_PRICE"]},
+    )
+    price_match: Optional[StrictStr] = Field(
+        default=None, alias="priceMatch", json_schema_extra={"examples": ["NONE"]}
+    )
+    close_position: Optional[StrictBool] = Field(
+        default=None, alias="closePosition", json_schema_extra={"examples": [False]}
+    )
+    price_protect: Optional[StrictBool] = Field(
+        default=None, alias="priceProtect", json_schema_extra={"examples": [False]}
+    )
+    reduce_only: Optional[StrictBool] = Field(
+        default=None, alias="reduceOnly", json_schema_extra={"examples": [False]}
+    )
+    create_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="createTime",
+        json_schema_extra={"examples": [1750485492076]},
+    )
+    update_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="updateTime",
+        json_schema_extra={"examples": [1750485492076]},
+    )
+    trigger_time: Optional[StrictInt] = Field(
+        default=None, alias="triggerTime", json_schema_extra={"examples": [0]}
+    )
+    good_till_date: Optional[StrictInt] = Field(
+        default=None, alias="goodTillDate", json_schema_extra={"examples": [0]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "algoId",

@@ -29,10 +29,32 @@ class QueryUserNegativeBalanceAutoExchangeRecordResponse(BaseModel):
     QueryUserNegativeBalanceAutoExchangeRecordResponse
     """  # noqa: E501
 
-    total: Optional[StrictInt] = Field(default=None, description="Total.")
+    total: Optional[StrictInt] = Field(
+        default=None, description="Total.", json_schema_extra={"examples": [2]}
+    )
     rows: Optional[
         List[QueryUserNegativeBalanceAutoExchangeRecordResponseRowsInner]
-    ] = Field(default=None, description="Rows.")
+    ] = Field(
+        default=None,
+        description="Rows.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "startTime": 1736263046841,
+                        "endTime": 1736263248179,
+                        "details": [
+                            {
+                                "asset": "ETH",
+                                "negativeBalance": 1.10264488,
+                                "negativeMaxThreshold": 5,
+                            }
+                        ],
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["total", "rows"]
 

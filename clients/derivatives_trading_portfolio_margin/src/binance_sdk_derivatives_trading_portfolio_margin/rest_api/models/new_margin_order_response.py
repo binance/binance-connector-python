@@ -30,49 +30,95 @@ class NewMarginOrderResponse(BaseModel):
     """  # noqa: E501
 
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["BTCUSDT"]},
     )
     order_id: Optional[StrictInt] = Field(
         default=None,
         description="Normal orderID after trigger if appliable, only have when the strategy is triggered",
         alias="orderId",
+        json_schema_extra={"examples": [28]},
     )
     client_order_id: Optional[StrictStr] = Field(
-        default=None, description="Client Order ID.", alias="clientOrderId"
+        default=None,
+        description="Client Order ID.",
+        alias="clientOrderId",
+        json_schema_extra={"examples": ["6gCrw2kRUAF9CvJDGP16IP"]},
     )
     transact_time: Optional[StrictInt] = Field(
-        default=None, description="Transact Time.", alias="transactTime"
+        default=None,
+        description="Transact Time.",
+        alias="transactTime",
+        json_schema_extra={"examples": [1507725176595]},
     )
-    price: Optional[StrictStr] = Field(default=None, description="Price.")
+    price: Optional[StrictStr] = Field(
+        default=None,
+        description="Price.",
+        json_schema_extra={"examples": ["1.00000000"]},
+    )
     orig_qty: Optional[StrictStr] = Field(
-        default=None, description="Orig Qty.", alias="origQty"
+        default=None,
+        description="Orig Qty.",
+        alias="origQty",
+        json_schema_extra={"examples": ["10.00000000"]},
     )
     executed_qty: Optional[StrictStr] = Field(
-        default=None, description="Executed Qty.", alias="executedQty"
+        default=None,
+        description="Executed Qty.",
+        alias="executedQty",
+        json_schema_extra={"examples": ["10.00000000"]},
     )
     cummulative_quote_qty: Optional[StrictStr] = Field(
-        default=None, description="Cummulative Quote Qty.", alias="cummulativeQuoteQty"
+        default=None,
+        description="Cummulative Quote Qty.",
+        alias="cummulativeQuoteQty",
+        json_schema_extra={"examples": ["10.00000000"]},
     )
-    status: Optional[StrictStr] = Field(default=None, description="Status.")
+    status: Optional[StrictStr] = Field(
+        default=None, description="Status.", json_schema_extra={"examples": ["FILLED"]}
+    )
     time_in_force: Optional[StrictStr] = Field(
-        default=None, description="Time In Force.", alias="timeInForce"
+        default=None,
+        description="Time In Force.",
+        alias="timeInForce",
+        json_schema_extra={"examples": ["GTC"]},
     )
     type: Optional[StrictStr] = Field(
-        default=None, description="Normal order type after trigger if appliable"
+        default=None,
+        description="Normal order type after trigger if appliable",
+        json_schema_extra={"examples": ["MARKET"]},
     )
-    side: Optional[StrictStr] = Field(default=None, description="Side.")
+    side: Optional[StrictStr] = Field(
+        default=None, description="Side.", json_schema_extra={"examples": ["SELL"]}
+    )
     margin_buy_borrow_amount: Optional[StrictStr] = Field(
         default=None,
         description="will not return if no margin trade happens",
         alias="marginBuyBorrowAmount",
+        json_schema_extra={"examples": ["5"]},
     )
     margin_buy_borrow_asset: Optional[StrictStr] = Field(
         default=None,
         description="will not return if no margin trade happens",
         alias="marginBuyBorrowAsset",
+        json_schema_extra={"examples": ["BTC"]},
     )
     fills: Optional[List[NewMarginOrderResponseFillsInner]] = Field(
-        default=None, description="Fills."
+        default=None,
+        description="Fills.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "price": "4000.00000000",
+                        "qty": "1.00000000",
+                        "commission": "4.00000000",
+                        "commissionAsset": "USDT",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

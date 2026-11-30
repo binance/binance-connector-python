@@ -27,20 +27,47 @@ class GetUmIncomeHistoryResponseInner(BaseModel):
     """  # noqa: E501
 
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": [""]},
     )
     income_type: Optional[StrictStr] = Field(
-        default=None, description="Income type.", alias="incomeType"
+        default=None,
+        description="Income type.",
+        alias="incomeType",
+        json_schema_extra={"examples": ["TRANSFER"]},
     )
-    income: Optional[StrictStr] = Field(default=None, description="Income amount.")
-    asset: Optional[StrictStr] = Field(default=None, description="Income asset.")
-    info: Optional[StrictStr] = Field(default=None, description="Extra information.")
-    time: Optional[StrictInt] = Field(default=None, description="Event time.")
+    income: Optional[StrictStr] = Field(
+        default=None,
+        description="Income amount.",
+        json_schema_extra={"examples": ["-0.37500000"]},
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None,
+        description="Income asset.",
+        json_schema_extra={"examples": ["USDT"]},
+    )
+    info: Optional[StrictStr] = Field(
+        default=None,
+        description="Extra information.",
+        json_schema_extra={"examples": ["TRANSFER"]},
+    )
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time.",
+        json_schema_extra={"examples": [1570608000000]},
+    )
     tran_id: Optional[StrictStr] = Field(
-        default=None, description="Transaction ID.", alias="tranId"
+        default=None,
+        description="Transaction ID.",
+        alias="tranId",
+        json_schema_extra={"examples": ["9689322392"]},
     )
     trade_id: Optional[StrictStr] = Field(
-        default=None, description="Trade ID, if existing.", alias="tradeId"
+        default=None,
+        description="Trade ID, if existing.",
+        alias="tradeId",
+        json_schema_extra={"examples": [""]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

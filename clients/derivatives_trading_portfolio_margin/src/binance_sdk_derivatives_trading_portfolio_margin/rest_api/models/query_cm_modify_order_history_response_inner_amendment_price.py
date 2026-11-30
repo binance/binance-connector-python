@@ -26,8 +26,12 @@ class QueryCmModifyOrderHistoryResponseInnerAmendmentPrice(BaseModel):
     Price.
     """  # noqa: E501
 
-    before: Optional[StrictStr] = Field(default=None, description="Before.")
-    after: Optional[StrictStr] = Field(default=None, description="After.")
+    before: Optional[StrictStr] = Field(
+        default=None, description="Before.", json_schema_extra={"examples": ["30004"]}
+    )
+    after: Optional[StrictStr] = Field(
+        default=None, description="After.", json_schema_extra={"examples": ["30003.2"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["before", "after"]
 

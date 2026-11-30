@@ -30,16 +30,19 @@ class UmPositionAdlQuantileEstimationResponseInnerAdlQuantile(BaseModel):
         default=None,
         description='adl quantile for "LONG" position in hedge mode',
         alias="LONG",
+        json_schema_extra={"examples": [3]},
     )
     short: Optional[StrictInt] = Field(
         default=None,
         description='adl quantile for "SHORT" position in hedge mode',
         alias="SHORT",
+        json_schema_extra={"examples": [3]},
     )
     both: Optional[StrictInt] = Field(
         default=None,
         description="adl quantile for position in one-way mode",
         alias="BOTH",
+        json_schema_extra={"examples": [0]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["LONG", "SHORT", "BOTH"]

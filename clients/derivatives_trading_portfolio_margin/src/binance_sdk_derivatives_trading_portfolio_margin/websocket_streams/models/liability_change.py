@@ -26,15 +26,37 @@ class LiabilityChange(BaseModel):
     LiabilityChange
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
-    a: Optional[StrictStr] = Field(default=None, description="Asset")
-    t: Optional[StrictStr] = Field(default=None, description="Type")
-    T: Optional[StrictInt] = Field(
-        default=None, description="Transaction ID", alias="T"
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1573200697110]},
     )
-    p: Optional[StrictStr] = Field(default=None, description="Principal")
-    i: Optional[StrictStr] = Field(default=None, description="Interest")
-    l: Optional[StrictStr] = Field(default=None, description="Total Liability")
+    a: Optional[StrictStr] = Field(
+        default=None, description="Asset", json_schema_extra={"examples": ["BTC"]}
+    )
+    t: Optional[StrictStr] = Field(
+        default=None, description="Type", json_schema_extra={"examples": ["BORROW"]}
+    )
+    T: Optional[StrictInt] = Field(
+        default=None,
+        description="Transaction ID",
+        alias="T",
+        json_schema_extra={"examples": [1352286576452864800]},
+    )
+    p: Optional[StrictStr] = Field(
+        default=None,
+        description="Principal",
+        json_schema_extra={"examples": ["1.03453430"]},
+    )
+    i: Optional[StrictStr] = Field(
+        default=None, description="Interest", json_schema_extra={"examples": ["0"]}
+    )
+    l: Optional[StrictStr] = Field(
+        default=None,
+        description="Total Liability",
+        json_schema_extra={"examples": ["1.03476851"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["E", "a", "t", "T", "p", "i", "l"]
 

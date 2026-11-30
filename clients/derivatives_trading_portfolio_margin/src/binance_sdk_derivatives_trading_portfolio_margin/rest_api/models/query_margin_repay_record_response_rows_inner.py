@@ -26,16 +26,40 @@ class QueryMarginRepayRecordResponseRowsInner(BaseModel):
     QueryMarginRepayRecordResponseRowsInner
     """  # noqa: E501
 
-    amount: Optional[StrictStr] = Field(default=None, description="Total amount repaid")
-    asset: Optional[StrictStr] = Field(default=None, description="asset name")
-    interest: Optional[StrictStr] = Field(default=None, description="Interest repaid")
-    principal: Optional[StrictStr] = Field(default=None, description="Principal repaid")
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Total amount repaid",
+        json_schema_extra={"examples": ["14.00000000"]},
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset name", json_schema_extra={"examples": ["BNB"]}
+    )
+    interest: Optional[StrictStr] = Field(
+        default=None,
+        description="Interest repaid",
+        json_schema_extra={"examples": ["0.01866667"]},
+    )
+    principal: Optional[StrictStr] = Field(
+        default=None,
+        description="Principal repaid",
+        json_schema_extra={"examples": ["13.98133333"]},
+    )
     status: Optional[StrictStr] = Field(
         default=None,
         description="one of PENDING (pending execution), CONFIRMED (successfully execution), FAILED (execution failed, nothing happened to your account)",
+        json_schema_extra={"examples": ["CONFIRMED"]},
     )
-    timestamp: Optional[StrictInt] = Field(default=None, description="Timestamp.")
-    tx_id: Optional[StrictInt] = Field(default=None, description="Tx ID.", alias="txId")
+    timestamp: Optional[StrictInt] = Field(
+        default=None,
+        description="Timestamp.",
+        json_schema_extra={"examples": [1563438204000]},
+    )
+    tx_id: Optional[StrictInt] = Field(
+        default=None,
+        description="Tx ID.",
+        alias="txId",
+        json_schema_extra={"examples": [2970933056]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "amount",

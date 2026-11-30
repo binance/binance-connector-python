@@ -27,19 +27,32 @@ class UmFuturesSymbolConfigurationResponseInner(BaseModel):
     """  # noqa: E501
 
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["BTCUSDT"]},
     )
     margin_type: Optional[StrictStr] = Field(
-        default=None, description="Margin Type.", alias="marginType"
+        default=None,
+        description="Margin Type.",
+        alias="marginType",
+        json_schema_extra={"examples": ["CROSSED"]},
     )
     is_auto_add_margin: Optional[StrictStr] = Field(
-        default=None, description="Is Auto Add Margin.", alias="isAutoAddMargin"
+        default=None,
+        description="Is Auto Add Margin.",
+        alias="isAutoAddMargin",
+        json_schema_extra={"examples": ["false"]},
     )
     leverage: Optional[StrictInt] = Field(
-        default=None, description="current initial leverage"
+        default=None,
+        description="current initial leverage",
+        json_schema_extra={"examples": [21]},
     )
     max_notional_value: Optional[StrictStr] = Field(
-        default=None, description="Max Notional Value.", alias="maxNotionalValue"
+        default=None,
+        description="Max Notional Value.",
+        alias="maxNotionalValue",
+        json_schema_extra={"examples": ["1000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

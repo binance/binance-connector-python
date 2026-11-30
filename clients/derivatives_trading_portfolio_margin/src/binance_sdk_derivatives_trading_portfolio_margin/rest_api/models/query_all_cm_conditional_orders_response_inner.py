@@ -27,71 +27,115 @@ class QueryAllCmConditionalOrdersResponseInner(BaseModel):
     """  # noqa: E501
 
     new_client_strategy_id: Optional[StrictStr] = Field(
-        default=None, description="New Client Strategy ID.", alias="newClientStrategyId"
+        default=None,
+        description="New Client Strategy ID.",
+        alias="newClientStrategyId",
+        json_schema_extra={"examples": ["abc"]},
     )
     strategy_id: Optional[StrictInt] = Field(
-        default=None, description="Strategy ID.", alias="strategyId"
+        default=None,
+        description="Strategy ID.",
+        alias="strategyId",
+        json_schema_extra={"examples": [123445]},
     )
     strategy_status: Optional[StrictStr] = Field(
-        default=None, description="Strategy Status.", alias="strategyStatus"
+        default=None,
+        description="Strategy Status.",
+        alias="strategyStatus",
+        json_schema_extra={"examples": ["TRIGGERED"]},
     )
     strategy_type: Optional[StrictStr] = Field(
-        default=None, description="Strategy Type.", alias="strategyType"
+        default=None,
+        description="Strategy Type.",
+        alias="strategyType",
+        json_schema_extra={"examples": ["TRAILING_STOP_MARKET"]},
     )
     orig_qty: Optional[StrictStr] = Field(
-        default=None, description="Orig Qty.", alias="origQty"
+        default=None,
+        description="Orig Qty.",
+        alias="origQty",
+        json_schema_extra={"examples": ["0.40"]},
     )
-    price: Optional[StrictStr] = Field(default=None, description="Price.")
+    price: Optional[StrictStr] = Field(
+        default=None, description="Price.", json_schema_extra={"examples": ["0"]}
+    )
     reduce_only: Optional[StrictBool] = Field(
-        default=None, description="Reduce Only.", alias="reduceOnly"
+        default=None,
+        description="Reduce Only.",
+        alias="reduceOnly",
+        json_schema_extra={"examples": [False]},
     )
-    side: Optional[StrictStr] = Field(default=None, description="Side.")
+    side: Optional[StrictStr] = Field(
+        default=None, description="Side.", json_schema_extra={"examples": ["BUY"]}
+    )
     position_side: Optional[StrictStr] = Field(
         default=None,
         description="BOTH means that it is the position of One-way Mode",
         alias="positionSide",
+        json_schema_extra={"examples": ["SHORT"]},
     )
     stop_price: Optional[StrictStr] = Field(
         default=None,
         description="please ignore when order type is TRAILING_STOP_MARKET",
         alias="stopPrice",
+        json_schema_extra={"examples": ["9300"]},
     )
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["BTCUSD"]},
     )
     order_id: Optional[StrictInt] = Field(
         default=None,
         description="Normal orderID after trigger if appliable, only have when the strategy is triggered",
         alias="orderId",
+        json_schema_extra={"examples": [12123343534]},
     )
     status: Optional[StrictStr] = Field(
         default=None,
         description="Normal order status after trigger if appliable, only have when the strategy is triggered",
+        json_schema_extra={"examples": ["NEW"]},
     )
     book_time: Optional[StrictInt] = Field(
-        default=None, description="order time", alias="bookTime"
+        default=None,
+        description="order time",
+        alias="bookTime",
+        json_schema_extra={"examples": [1566818724710]},
     )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="last update time", alias="updateTime"
+        default=None,
+        description="last update time",
+        alias="updateTime",
+        json_schema_extra={"examples": [1566818724722]},
     )
     trigger_time: Optional[StrictInt] = Field(
-        default=None, description="Trigger Time.", alias="triggerTime"
+        default=None,
+        description="Trigger Time.",
+        alias="triggerTime",
+        json_schema_extra={"examples": [1566818724750]},
     )
     time_in_force: Optional[StrictStr] = Field(
-        default=None, description="Time In Force.", alias="timeInForce"
+        default=None,
+        description="Time In Force.",
+        alias="timeInForce",
+        json_schema_extra={"examples": ["GTC"]},
     )
     type: Optional[StrictStr] = Field(
-        default=None, description="Normal order type after trigger if appliable"
+        default=None,
+        description="Normal order type after trigger if appliable",
+        json_schema_extra={"examples": ["MARKET"]},
     )
     activate_price: Optional[StrictStr] = Field(
         default=None,
         description="activation price, only return with TRAILING_STOP_MARKET order",
         alias="activatePrice",
+        json_schema_extra={"examples": ["9020"]},
     )
     price_rate: Optional[StrictStr] = Field(
         default=None,
         description="callback rate, only return with TRAILING_STOP_MARKET order",
         alias="priceRate",
+        json_schema_extra={"examples": ["0.3"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

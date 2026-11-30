@@ -26,7 +26,9 @@ class ChangeAutoRepayFuturesStatusResponse(BaseModel):
     ChangeAutoRepayFuturesStatusResponse
     """  # noqa: E501
 
-    msg: Optional[StrictStr] = Field(default=None, description="Msg.")
+    msg: Optional[StrictStr] = Field(
+        default=None, description="Msg.", json_schema_extra={"examples": ["success"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["msg"]
 

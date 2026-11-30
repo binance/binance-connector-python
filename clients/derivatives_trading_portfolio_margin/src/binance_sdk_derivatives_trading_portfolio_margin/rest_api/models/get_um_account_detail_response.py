@@ -33,10 +33,50 @@ class GetUmAccountDetailResponse(BaseModel):
     """  # noqa: E501
 
     assets: Optional[List[GetUmAccountDetailResponseAssetsInner]] = Field(
-        default=None, description="Assets."
+        default=None,
+        description="Assets.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "USDT",
+                        "crossWalletBalance": "23.72469206",
+                        "crossUnPnl": "0.00000000",
+                        "maintMargin": "0.00000000",
+                        "initialMargin": "0.00000000",
+                        "positionInitialMargin": "0.00000000",
+                        "openOrderInitialMargin": "0.00000000",
+                        "updateTime": 1625474304765,
+                    }
+                ]
+            ]
+        },
     )
     positions: Optional[List[GetUmAccountDetailResponsePositionsInner]] = Field(
-        default=None, description="positions of all symbols in the market are returned"
+        default=None,
+        description="positions of all symbols in the market are returned",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "BTCUSDT",
+                        "initialMargin": "0",
+                        "maintMargin": "0",
+                        "unrealizedProfit": "0.00000000",
+                        "positionInitialMargin": "0",
+                        "openOrderInitialMargin": "0",
+                        "leverage": "100",
+                        "entryPrice": "0.00000",
+                        "maxNotional": "250000",
+                        "bidNotional": "0",
+                        "askNotional": "0",
+                        "positionSide": "BOTH",
+                        "positionAmt": "0",
+                        "updateTime": 0,
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["assets", "positions"]

@@ -32,11 +32,24 @@ class AccountUpdate(BaseModel):
     fs: Optional[StrictStr] = Field(
         default=None,
         description="Event business unit. 'UM' for USDS-M futures and 'CM' for COIN-M futures",
+        json_schema_extra={"examples": ["UM"]},
     )
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
-    T: Optional[StrictInt] = Field(default=None, description="Transaction", alias="T")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1564745798939]},
+    )
+    T: Optional[StrictInt] = Field(
+        default=None,
+        description="Transaction",
+        alias="T",
+        json_schema_extra={"examples": [1564745798938]},
+    )
     i: Optional[StrictStr] = Field(
-        default=None, description="Account Alias, ignore for UM"
+        default=None,
+        description="Account Alias, ignore for UM",
+        json_schema_extra={"examples": [""]},
     )
     a: Optional[AccountUpdateA] = None
     additional_properties: Dict[str, Any] = {}

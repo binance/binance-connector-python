@@ -28,14 +28,20 @@ class QueryUserNegativeBalanceAutoExchangeRecordResponseRowsInnerDetailsInner(
     QueryUserNegativeBalanceAutoExchangeRecordResponseRowsInnerDetailsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset name")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset name", json_schema_extra={"examples": ["ETH"]}
+    )
     negative_balance: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="negative balance amount", alias="negativeBalance"
+        default=None,
+        description="negative balance amount",
+        alias="negativeBalance",
+        json_schema_extra={"examples": [1.10264488]},
     )
     negative_max_threshold: Optional[StrictInt] = Field(
         default=None,
         description="the max negative balance threshold",
         alias="negativeMaxThreshold",
+        json_schema_extra={"examples": [5]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

@@ -36,12 +36,46 @@ class PortfolioMarginUmTradingQuantitativeRulesIndicatorsResponseIndicators(Base
         List[
             PortfolioMarginUmTradingQuantitativeRulesIndicatorsResponseIndicatorsBTCUSDTInner
         ]
-    ] = Field(default=None, description="BTCUSDT.", alias="BTCUSDT")
+    ] = Field(
+        default=None,
+        description="BTCUSDT.",
+        alias="BTCUSDT",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "isLocked": True,
+                        "plannedRecoverTime": 1545741270000,
+                        "indicator": "UFR",
+                        "value": 0.05,
+                        "triggerValue": 0.995,
+                    }
+                ]
+            ]
+        },
+    )
     account: Optional[
         List[
             PortfolioMarginUmTradingQuantitativeRulesIndicatorsResponseIndicatorsACCOUNTInner
         ]
-    ] = Field(default=None, description="ACCOUNT.", alias="ACCOUNT")
+    ] = Field(
+        default=None,
+        description="ACCOUNT.",
+        alias="ACCOUNT",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "indicator": "TMV",
+                        "value": 10,
+                        "triggerValue": 1,
+                        "plannedRecoverTime": 1644919865000,
+                        "isLocked": True,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["BTCUSDT", "ACCOUNT"]
 

@@ -27,34 +27,67 @@ class UmAccountTradeListResponseInner(BaseModel):
     """  # noqa: E501
 
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["BTCUSDT"]},
     )
-    id: Optional[StrictInt] = Field(default=None, description="ID.")
+    id: Optional[StrictInt] = Field(
+        default=None, description="ID.", json_schema_extra={"examples": [67880589]}
+    )
     order_id: Optional[StrictInt] = Field(
         default=None,
         description="Normal orderID after trigger if appliable, only have when the strategy is triggered",
         alias="orderId",
+        json_schema_extra={"examples": [270093109]},
     )
-    side: Optional[StrictStr] = Field(default=None, description="Side.")
-    price: Optional[StrictStr] = Field(default=None, description="Price.")
-    qty: Optional[StrictStr] = Field(default=None, description="Qty.")
+    side: Optional[StrictStr] = Field(
+        default=None, description="Side.", json_schema_extra={"examples": ["SELL"]}
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, description="Price.", json_schema_extra={"examples": ["28511.00"]}
+    )
+    qty: Optional[StrictStr] = Field(
+        default=None, description="Qty.", json_schema_extra={"examples": ["0.010"]}
+    )
     realized_pnl: Optional[StrictStr] = Field(
-        default=None, description="Realized Pnl.", alias="realizedPnl"
+        default=None,
+        description="Realized Pnl.",
+        alias="realizedPnl",
+        json_schema_extra={"examples": ["2.58500000"]},
     )
     quote_qty: Optional[StrictStr] = Field(
-        default=None, description="Quote Qty.", alias="quoteQty"
+        default=None,
+        description="Quote Qty.",
+        alias="quoteQty",
+        json_schema_extra={"examples": ["285.11000"]},
     )
-    commission: Optional[StrictStr] = Field(default=None, description="Commission.")
+    commission: Optional[StrictStr] = Field(
+        default=None,
+        description="Commission.",
+        json_schema_extra={"examples": ["0.11404400"]},
+    )
     commission_asset: Optional[StrictStr] = Field(
-        default=None, description="Commission Asset.", alias="commissionAsset"
+        default=None,
+        description="Commission Asset.",
+        alias="commissionAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
-    time: Optional[StrictInt] = Field(default=None, description="Event time.")
-    buyer: Optional[StrictBool] = Field(default=None, description="Buyer.")
-    maker: Optional[StrictBool] = Field(default=None, description="Maker.")
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time.",
+        json_schema_extra={"examples": [1680688557875]},
+    )
+    buyer: Optional[StrictBool] = Field(
+        default=None, description="Buyer.", json_schema_extra={"examples": [False]}
+    )
+    maker: Optional[StrictBool] = Field(
+        default=None, description="Maker.", json_schema_extra={"examples": [False]}
+    )
     position_side: Optional[StrictStr] = Field(
         default=None,
         description="BOTH means that it is the position of One-way Mode",
         alias="positionSide",
+        json_schema_extra={"examples": ["BOTH"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

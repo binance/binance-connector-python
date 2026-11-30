@@ -27,48 +27,74 @@ class GetCmAccountDetailResponsePositionsInner(BaseModel):
     """  # noqa: E501
 
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["BTCUSD_201225"]},
     )
     position_amt: Optional[StrictStr] = Field(
-        default=None, description="position amount", alias="positionAmt"
+        default=None,
+        description="position amount",
+        alias="positionAmt",
+        json_schema_extra={"examples": ["0"]},
     )
     initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="total intial margin required with the latest mark price",
         alias="initialMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     maint_margin: Optional[StrictStr] = Field(
-        default=None, description="maintenance margin", alias="maintMargin"
+        default=None,
+        description="maintenance margin",
+        alias="maintMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     unrealized_profit: Optional[StrictStr] = Field(
-        default=None, description="unrealized profit", alias="unrealizedProfit"
+        default=None,
+        description="unrealized profit",
+        alias="unrealizedProfit",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     position_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="positions margin required with the latest mark price",
         alias="positionInitialMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     open_order_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="open orders intial margin required with the latest mark price",
         alias="openOrderInitialMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     leverage: Optional[StrictStr] = Field(
-        default=None, description="current initial leverage"
+        default=None,
+        description="current initial leverage",
+        json_schema_extra={"examples": ["125"]},
     )
     position_side: Optional[StrictStr] = Field(
         default=None,
         description="BOTH means that it is the position of One-way Mode",
         alias="positionSide",
+        json_schema_extra={"examples": ["BOTH"]},
     )
     entry_price: Optional[StrictStr] = Field(
-        default=None, description="average entry price", alias="entryPrice"
+        default=None,
+        description="average entry price",
+        alias="entryPrice",
+        json_schema_extra={"examples": ["0.0"]},
     )
     max_qty: Optional[StrictStr] = Field(
-        default=None, description="maximum quantity of base asset", alias="maxQty"
+        default=None,
+        description="maximum quantity of base asset",
+        alias="maxQty",
+        json_schema_extra={"examples": ["50"]},
     )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="last update time", alias="updateTime"
+        default=None,
+        description="last update time",
+        alias="updateTime",
+        json_schema_extra={"examples": [0]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

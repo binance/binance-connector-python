@@ -30,6 +30,7 @@ class GetUmCurrentPositionModeResponse(BaseModel):
         default=None,
         description='"true": Hedge Mode; "false": One-way Mode',
         alias="dualSidePosition",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["dualSidePosition"]

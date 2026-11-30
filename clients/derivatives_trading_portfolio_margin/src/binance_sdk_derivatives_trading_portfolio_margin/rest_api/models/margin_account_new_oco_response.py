@@ -33,41 +33,99 @@ class MarginAccountNewOcoResponse(BaseModel):
     """  # noqa: E501
 
     order_list_id: Optional[StrictInt] = Field(
-        default=None, description="Order List ID.", alias="orderListId"
+        default=None,
+        description="Order List ID.",
+        alias="orderListId",
+        json_schema_extra={"examples": [0]},
     )
     contingency_type: Optional[StrictStr] = Field(
-        default=None, description="Contingency Type.", alias="contingencyType"
+        default=None,
+        description="Contingency Type.",
+        alias="contingencyType",
+        json_schema_extra={"examples": ["OCO"]},
     )
     list_status_type: Optional[StrictStr] = Field(
-        default=None, description="List Status Type.", alias="listStatusType"
+        default=None,
+        description="List Status Type.",
+        alias="listStatusType",
+        json_schema_extra={"examples": ["EXEC_STARTED"]},
     )
     list_order_status: Optional[StrictStr] = Field(
-        default=None, description="List Order Status.", alias="listOrderStatus"
+        default=None,
+        description="List Order Status.",
+        alias="listOrderStatus",
+        json_schema_extra={"examples": ["EXECUTING"]},
     )
     list_client_order_id: Optional[StrictStr] = Field(
-        default=None, description="List Client Order ID.", alias="listClientOrderId"
+        default=None,
+        description="List Client Order ID.",
+        alias="listClientOrderId",
+        json_schema_extra={"examples": ["JYVpp3F0f5CAG15DhtrqLp"]},
     )
     transaction_time: Optional[StrictInt] = Field(
-        default=None, description="Transaction Time.", alias="transactionTime"
+        default=None,
+        description="Transaction Time.",
+        alias="transactionTime",
+        json_schema_extra={"examples": [1563417480525]},
     )
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["LTCBTC"]},
     )
     margin_buy_borrow_amount: Optional[StrictStr] = Field(
         default=None,
         description="will not return if no margin trade happens",
         alias="marginBuyBorrowAmount",
+        json_schema_extra={"examples": ["5"]},
     )
     margin_buy_borrow_asset: Optional[StrictStr] = Field(
         default=None,
         description="will not return if no margin trade happens",
         alias="marginBuyBorrowAsset",
+        json_schema_extra={"examples": ["BTC"]},
     )
     orders: Optional[List[MarginAccountNewOcoResponseOrdersInner]] = Field(
-        default=None, description="Orders."
+        default=None,
+        description="Orders.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "LTCBTC",
+                        "orderId": 2,
+                        "clientOrderId": "Kk7sqHb9J6mJWTMDVW7Vos",
+                    }
+                ]
+            ]
+        },
     )
     order_reports: Optional[List[MarginAccountNewOcoResponseOrderReportsInner]] = Field(
-        default=None, description="Order Reports.", alias="orderReports"
+        default=None,
+        description="Order Reports.",
+        alias="orderReports",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "LTCBTC",
+                        "orderId": 2,
+                        "orderListId": 0,
+                        "clientOrderId": "Kk7sqHb9J6mJWTMDVW7Vos",
+                        "transactTime": 1563417480525,
+                        "price": "0.000000",
+                        "origQty": "0.624363",
+                        "executedQty": "0.000000",
+                        "cummulativeQuoteQty": "0.000000",
+                        "status": "NEW",
+                        "timeInForce": "GTC",
+                        "type": "STOP_LOSS",
+                        "side": "BUY",
+                        "stopPrice": "0.960664",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

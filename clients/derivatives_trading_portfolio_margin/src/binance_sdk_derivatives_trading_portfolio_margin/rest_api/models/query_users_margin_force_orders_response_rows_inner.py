@@ -27,27 +27,52 @@ class QueryUsersMarginForceOrdersResponseRowsInner(BaseModel):
     """  # noqa: E501
 
     avg_price: Optional[StrictStr] = Field(
-        default=None, description="Avg Price.", alias="avgPrice"
+        default=None,
+        description="Avg Price.",
+        alias="avgPrice",
+        json_schema_extra={"examples": ["0.00388359"]},
     )
     executed_qty: Optional[StrictStr] = Field(
-        default=None, description="Executed Qty.", alias="executedQty"
+        default=None,
+        description="Executed Qty.",
+        alias="executedQty",
+        json_schema_extra={"examples": ["31.39000000"]},
     )
     order_id: Optional[StrictInt] = Field(
         default=None,
         description="Normal orderID after trigger if appliable, only have when the strategy is triggered",
         alias="orderId",
+        json_schema_extra={"examples": [180015097]},
     )
-    price: Optional[StrictStr] = Field(default=None, description="Price.")
-    qty: Optional[StrictStr] = Field(default=None, description="Qty.")
-    side: Optional[StrictStr] = Field(default=None, description="Side.")
+    price: Optional[StrictStr] = Field(
+        default=None,
+        description="Price.",
+        json_schema_extra={"examples": ["0.00388110"]},
+    )
+    qty: Optional[StrictStr] = Field(
+        default=None,
+        description="Qty.",
+        json_schema_extra={"examples": ["31.39000000"]},
+    )
+    side: Optional[StrictStr] = Field(
+        default=None, description="Side.", json_schema_extra={"examples": ["SELL"]}
+    )
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trade symbol, if existing."
+        default=None,
+        description="Trade symbol, if existing.",
+        json_schema_extra={"examples": ["BNBBTC"]},
     )
     time_in_force: Optional[StrictStr] = Field(
-        default=None, description="Time In Force.", alias="timeInForce"
+        default=None,
+        description="Time In Force.",
+        alias="timeInForce",
+        json_schema_extra={"examples": ["GTC"]},
     )
     updated_time: Optional[StrictInt] = Field(
-        default=None, description="Updated Time.", alias="updatedTime"
+        default=None,
+        description="Updated Time.",
+        alias="updatedTime",
+        json_schema_extra={"examples": [1558941374745]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

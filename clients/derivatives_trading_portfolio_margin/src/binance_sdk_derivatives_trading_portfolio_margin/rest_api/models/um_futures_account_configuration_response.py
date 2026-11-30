@@ -27,30 +27,52 @@ class UmFuturesAccountConfigurationResponse(BaseModel):
     """  # noqa: E501
 
     fee_tier: Optional[StrictInt] = Field(
-        default=None, description="account commission tier", alias="feeTier"
+        default=None,
+        description="account commission tier",
+        alias="feeTier",
+        json_schema_extra={"examples": [0]},
     )
     can_trade: Optional[StrictBool] = Field(
-        default=None, description="if can trade", alias="canTrade"
+        default=None,
+        description="if can trade",
+        alias="canTrade",
+        json_schema_extra={"examples": [True]},
     )
     can_deposit: Optional[StrictBool] = Field(
-        default=None, description="if can transfer in asset", alias="canDeposit"
+        default=None,
+        description="if can transfer in asset",
+        alias="canDeposit",
+        json_schema_extra={"examples": [True]},
     )
     can_withdraw: Optional[StrictBool] = Field(
-        default=None, description="if can transfer out asset", alias="canWithdraw"
+        default=None,
+        description="if can transfer out asset",
+        alias="canWithdraw",
+        json_schema_extra={"examples": [True]},
     )
     dual_side_position: Optional[StrictBool] = Field(
         default=None,
         description='"true": Hedge Mode; "false": One-way Mode',
         alias="dualSidePosition",
+        json_schema_extra={"examples": [True]},
     )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="reserved property, please ignore", alias="updateTime"
+        default=None,
+        description="reserved property, please ignore",
+        alias="updateTime",
+        json_schema_extra={"examples": [1724416653850]},
     )
     multi_assets_margin: Optional[StrictBool] = Field(
-        default=None, description="Multi Assets Margin.", alias="multiAssetsMargin"
+        default=None,
+        description="Multi Assets Margin.",
+        alias="multiAssetsMargin",
+        json_schema_extra={"examples": [False]},
     )
     trade_group_id: Optional[StrictInt] = Field(
-        default=None, description="Trade Group ID.", alias="tradeGroupId"
+        default=None,
+        description="Trade Group ID.",
+        alias="tradeGroupId",
+        json_schema_extra={"examples": [-1]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

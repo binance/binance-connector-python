@@ -29,11 +29,23 @@ class OutboundAccountPosition(BaseModel):
     OutboundAccountPosition
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
-    u: Optional[StrictInt] = Field(
-        default=None, description="Time of last account update"
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1564034571105]},
     )
-    U: Optional[StrictInt] = Field(default=None, description="Time updateID", alias="U")
+    u: Optional[StrictInt] = Field(
+        default=None,
+        description="Time of last account update",
+        json_schema_extra={"examples": [1564034571073]},
+    )
+    U: Optional[StrictInt] = Field(
+        default=None,
+        description="Time updateID",
+        alias="U",
+        json_schema_extra={"examples": [1027053479517]},
+    )
     B: Optional[List[OutboundAccountPositionBInner]] = Field(
         default=None, description="Balances Array", alias="B"
     )

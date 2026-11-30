@@ -26,15 +26,31 @@ class QueryPortfolioMarginNegativeBalanceInterestHistoryResponseInner(BaseModel)
     QueryPortfolioMarginNegativeBalanceInterestHistoryResponseInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset name")
-    interest: Optional[StrictStr] = Field(default=None, description="interest amount")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset name", json_schema_extra={"examples": ["USDT"]}
+    )
+    interest: Optional[StrictStr] = Field(
+        default=None,
+        description="interest amount",
+        json_schema_extra={"examples": ["24.4440"]},
+    )
     interest_accured_time: Optional[StrictInt] = Field(
-        default=None, description="Interest Accured Time.", alias="interestAccuredTime"
+        default=None,
+        description="Interest Accured Time.",
+        alias="interestAccuredTime",
+        json_schema_extra={"examples": [1670227200000]},
     )
     interest_rate: Optional[StrictStr] = Field(
-        default=None, description="daily interest rate", alias="interestRate"
+        default=None,
+        description="daily interest rate",
+        alias="interestRate",
+        json_schema_extra={"examples": ["0.0001164"]},
     )
-    principal: Optional[StrictStr] = Field(default=None, description="Principal repaid")
+    principal: Optional[StrictStr] = Field(
+        default=None,
+        description="Principal repaid",
+        json_schema_extra={"examples": ["210000"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "asset",
