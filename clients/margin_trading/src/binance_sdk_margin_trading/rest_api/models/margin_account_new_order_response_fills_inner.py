@@ -26,14 +26,28 @@ class MarginAccountNewOrderResponseFillsInner(BaseModel):
     MarginAccountNewOrderResponseFillsInner
     """  # noqa: E501
 
-    price: Optional[StrictStr] = Field(default=None, description="price.")
-    qty: Optional[StrictStr] = Field(default=None, description="qty.")
-    commission: Optional[StrictStr] = Field(default=None, description="commission.")
+    price: Optional[StrictStr] = Field(
+        default=None, description="price.", json_schema_extra={"examples": ["65982.53"]}
+    )
+    qty: Optional[StrictStr] = Field(
+        default=None, description="qty.", json_schema_extra={"examples": ["0.001"]}
+    )
+    commission: Optional[StrictStr] = Field(
+        default=None,
+        description="commission.",
+        json_schema_extra={"examples": ["0.06598253"]},
+    )
     commission_asset: Optional[StrictStr] = Field(
-        default=None, description="commission Asset.", alias="commissionAsset"
+        default=None,
+        description="commission Asset.",
+        alias="commissionAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
     trade_id: Optional[StrictInt] = Field(
-        default=None, description="trade Id.", alias="tradeId"
+        default=None,
+        description="trade Id.",
+        alias="tradeId",
+        json_schema_extra={"examples": [3570680726]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

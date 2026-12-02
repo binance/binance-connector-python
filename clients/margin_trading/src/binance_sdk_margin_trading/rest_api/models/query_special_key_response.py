@@ -27,18 +27,34 @@ class QuerySpecialKeyResponse(BaseModel):
     """  # noqa: E501
 
     api_key: Optional[StrictStr] = Field(
-        default=None, description="api Key.", alias="apiKey"
+        default=None,
+        description="api Key.",
+        alias="apiKey",
+        json_schema_extra={
+            "examples": [
+                "npOzOAeLVgr2TuxWfNo43AaPWpBbJEoKezh1o8mSQb6ryE2odE11A4AoVlJbQoGx"
+            ]
+        },
     )
     ip: Optional[StrictStr] = Field(
         default=None,
         description="0.0.0.0 is just an initial statereference (no extra meaning).",
+        json_schema_extra={"examples": ["0.0.0.0,192.168.0.1,192.168.0.2"]},
     )
     api_name: Optional[StrictStr] = Field(
-        default=None, description="api Name.", alias="apiName"
+        default=None,
+        description="api Name.",
+        alias="apiName",
+        json_schema_extra={"examples": ["testName"]},
     )
-    type: Optional[StrictStr] = Field(default=None, description="type.")
+    type: Optional[StrictStr] = Field(
+        default=None, description="type.", json_schema_extra={"examples": ["RSA"]}
+    )
     permission_mode: Optional[StrictStr] = Field(
-        default=None, description="permission Mode.", alias="permissionMode"
+        default=None,
+        description="permission Mode.",
+        alias="permissionMode",
+        json_schema_extra={"examples": ["TRADE"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

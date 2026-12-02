@@ -26,30 +26,66 @@ class QueryMarginAccountsTradeListResponseInner(BaseModel):
     QueryMarginAccountsTradeListResponseInner
     """  # noqa: E501
 
-    commission: Optional[StrictStr] = Field(default=None, description="commission.")
-    commission_asset: Optional[StrictStr] = Field(
-        default=None, description="commission Asset.", alias="commissionAsset"
+    commission: Optional[StrictStr] = Field(
+        default=None,
+        description="commission.",
+        json_schema_extra={"examples": ["0.00006000"]},
     )
-    id: Optional[StrictInt] = Field(default=None, description="id.")
+    commission_asset: Optional[StrictStr] = Field(
+        default=None,
+        description="commission Asset.",
+        alias="commissionAsset",
+        json_schema_extra={"examples": ["BTC"]},
+    )
+    id: Optional[StrictInt] = Field(
+        default=None, description="id.", json_schema_extra={"examples": [34]}
+    )
     is_best_match: Optional[StrictBool] = Field(
-        default=None, description="is Best Match.", alias="isBestMatch"
+        default=None,
+        description="is Best Match.",
+        alias="isBestMatch",
+        json_schema_extra={"examples": [True]},
     )
     is_buyer: Optional[StrictBool] = Field(
-        default=None, description="is Buyer.", alias="isBuyer"
+        default=None,
+        description="is Buyer.",
+        alias="isBuyer",
+        json_schema_extra={"examples": [False]},
     )
     is_maker: Optional[StrictBool] = Field(
-        default=None, description="is Maker.", alias="isMaker"
+        default=None,
+        description="is Maker.",
+        alias="isMaker",
+        json_schema_extra={"examples": [False]},
     )
     order_id: Optional[StrictInt] = Field(
-        default=None, description="order Id.", alias="orderId"
+        default=None,
+        description="order Id.",
+        alias="orderId",
+        json_schema_extra={"examples": [39324]},
     )
-    price: Optional[StrictStr] = Field(default=None, description="price.")
-    qty: Optional[StrictStr] = Field(default=None, description="qty.")
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol.")
+    price: Optional[StrictStr] = Field(
+        default=None,
+        description="price.",
+        json_schema_extra={"examples": ["0.02000000"]},
+    )
+    qty: Optional[StrictStr] = Field(
+        default=None, description="qty.", json_schema_extra={"examples": ["3.00000000"]}
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="symbol.", json_schema_extra={"examples": ["BNBBTC"]}
+    )
     is_isolated: Optional[StrictBool] = Field(
-        default=None, description="is Isolated.", alias="isIsolated"
+        default=None,
+        description="is Isolated.",
+        alias="isIsolated",
+        json_schema_extra={"examples": [False]},
     )
-    time: Optional[StrictInt] = Field(default=None, description="time.")
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="time.",
+        json_schema_extra={"examples": [1561973357171]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "commission",

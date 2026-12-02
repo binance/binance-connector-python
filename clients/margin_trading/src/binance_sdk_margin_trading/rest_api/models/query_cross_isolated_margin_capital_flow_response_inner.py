@@ -26,16 +26,37 @@ class QueryCrossIsolatedMarginCapitalFlowResponseInner(BaseModel):
     QueryCrossIsolatedMarginCapitalFlowResponseInner
     """  # noqa: E501
 
-    id: Optional[StrictInt] = Field(default=None, description="id.")
-    tran_id: Optional[StrictInt] = Field(
-        default=None, description="tran Id.", alias="tranId"
+    id: Optional[StrictInt] = Field(
+        default=None, description="id.", json_schema_extra={"examples": [123456]}
     )
-    timestamp: Optional[StrictInt] = Field(default=None, description="timestamp.")
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol.")
-    type: Optional[StrictStr] = Field(default=None, description="type.")
-    amount: Optional[StrictStr] = Field(default=None, description="amount.")
-    note: Optional[StrictStr] = Field(default=None, description="note.")
+    tran_id: Optional[StrictInt] = Field(
+        default=None,
+        description="tran Id.",
+        alias="tranId",
+        json_schema_extra={"examples": [123123]},
+    )
+    timestamp: Optional[StrictInt] = Field(
+        default=None,
+        description="timestamp.",
+        json_schema_extra={"examples": [1691116657000]},
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["USDT"]}
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="symbol.", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    type: Optional[StrictStr] = Field(
+        default=None, description="type.", json_schema_extra={"examples": ["BORROW"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, description="amount.", json_schema_extra={"examples": ["101"]}
+    )
+    note: Optional[StrictStr] = Field(
+        default=None,
+        description="note.",
+        json_schema_extra={"examples": ["INSTITUTIONAL_LOAN_TRANSFER"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "id",

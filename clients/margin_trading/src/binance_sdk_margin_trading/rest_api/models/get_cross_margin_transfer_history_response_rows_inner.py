@@ -26,27 +26,56 @@ class GetCrossMarginTransferHistoryResponseRowsInner(BaseModel):
     GetCrossMarginTransferHistoryResponseRowsInner
     """  # noqa: E501
 
-    amount: Optional[StrictStr] = Field(default=None, description="amount.")
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
-    status: Optional[StrictStr] = Field(default=None, description="status.")
-    timestamp: Optional[StrictInt] = Field(default=None, description="timestamp.")
-    tx_id: Optional[StrictInt] = Field(default=None, description="tx Id.", alias="txId")
-    type: Optional[StrictStr] = Field(default=None, description="type.")
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="amount.",
+        json_schema_extra={"examples": ["0.10000000"]},
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["BNB"]}
+    )
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="status.",
+        json_schema_extra={"examples": ["CONFIRMED"]},
+    )
+    timestamp: Optional[StrictInt] = Field(
+        default=None,
+        description="timestamp.",
+        json_schema_extra={"examples": [1566898617]},
+    )
+    tx_id: Optional[StrictInt] = Field(
+        default=None,
+        description="tx Id.",
+        alias="txId",
+        json_schema_extra={"examples": [5240372201]},
+    )
+    type: Optional[StrictStr] = Field(
+        default=None, description="type.", json_schema_extra={"examples": ["ROLL_IN"]}
+    )
     trans_from: Optional[StrictStr] = Field(
         default=None,
         description="SPOT,FUTURES,FIAT,DELIVERY,MINING,ISOLATED_MARGIN,FUNDING,MOTHER_SPOT,OPTION,SUB_SPOT,SUB_MARGIN,CROSS_MARGIN",
         alias="transFrom",
+        json_schema_extra={"examples": ["SPOT"]},
     )
     trans_to: Optional[StrictStr] = Field(
         default=None,
         description="SPOT,FUTURES,FIAT,DELIVERY,MINING,ISOLATED_MARGIN,FUNDING,MOTHER_SPOT,OPTION,SUB_SPOT,SUB_MARGIN,CROSS_MARGIN",
         alias="transTo",
+        json_schema_extra={"examples": ["ISOLATED_MARGIN"]},
     )
     from_symbol: Optional[StrictStr] = Field(
-        default=None, description="from Symbol.", alias="fromSymbol"
+        default=None,
+        description="from Symbol.",
+        alias="fromSymbol",
+        json_schema_extra={"examples": ["BNBUSDT"]},
     )
     to_symbol: Optional[StrictStr] = Field(
-        default=None, description="to Symbol.", alias="toSymbol"
+        default=None,
+        description="to Symbol.",
+        alias="toSymbol",
+        json_schema_extra={"examples": ["BTCUSDT"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

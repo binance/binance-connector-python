@@ -26,18 +26,33 @@ class GetAllIsolatedMarginSymbolResponseInner(BaseModel):
     GetAllIsolatedMarginSymbolResponseInner
     """  # noqa: E501
 
-    base: Optional[StrictStr] = Field(default=None, description="base.")
+    base: Optional[StrictStr] = Field(
+        default=None, description="base.", json_schema_extra={"examples": ["BNB"]}
+    )
     is_buy_allowed: Optional[StrictBool] = Field(
-        default=None, description="is Buy Allowed.", alias="isBuyAllowed"
+        default=None,
+        description="is Buy Allowed.",
+        alias="isBuyAllowed",
+        json_schema_extra={"examples": [True]},
     )
     is_margin_trade: Optional[StrictBool] = Field(
-        default=None, description="is Margin Trade.", alias="isMarginTrade"
+        default=None,
+        description="is Margin Trade.",
+        alias="isMarginTrade",
+        json_schema_extra={"examples": [True]},
     )
     is_sell_allowed: Optional[StrictBool] = Field(
-        default=None, description="is Sell Allowed.", alias="isSellAllowed"
+        default=None,
+        description="is Sell Allowed.",
+        alias="isSellAllowed",
+        json_schema_extra={"examples": [True]},
     )
-    quote: Optional[StrictStr] = Field(default=None, description="quote.")
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol.")
+    quote: Optional[StrictStr] = Field(
+        default=None, description="quote.", json_schema_extra={"examples": ["BTC"]}
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="symbol.", json_schema_extra={"examples": ["BNBBTC"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "base",

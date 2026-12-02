@@ -32,64 +32,160 @@ class MarginAccountCancelAllOpenOrdersOnASymbolResponseInner(BaseModel):
     MarginAccountCancelAllOpenOrdersOnASymbolResponseInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol.")
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="symbol.", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     is_isolated: Optional[StrictBool] = Field(
-        default=None, description="if isolated margin", alias="isIsolated"
+        default=None,
+        description="if isolated margin",
+        alias="isIsolated",
+        json_schema_extra={"examples": [True]},
     )
     orig_client_order_id: Optional[StrictStr] = Field(
-        default=None, description="orig Client Order Id.", alias="origClientOrderId"
+        default=None,
+        description="orig Client Order Id.",
+        alias="origClientOrderId",
+        json_schema_extra={"examples": ["E6APeyTJvkMvLMYMqu1KQ4"]},
     )
     order_id: Optional[StrictInt] = Field(
-        default=None, description="order Id.", alias="orderId"
+        default=None,
+        description="order Id.",
+        alias="orderId",
+        json_schema_extra={"examples": [11]},
     )
     order_list_id: Optional[StrictInt] = Field(
-        default=None, description="order List Id.", alias="orderListId"
+        default=None,
+        description="order List Id.",
+        alias="orderListId",
+        json_schema_extra={"examples": [-1]},
     )
     client_order_id: Optional[StrictStr] = Field(
-        default=None, description="client Order Id.", alias="clientOrderId"
+        default=None,
+        description="client Order Id.",
+        alias="clientOrderId",
+        json_schema_extra={"examples": ["pXLV6Hz6mprAcVYpVMTGgx"]},
     )
-    price: Optional[StrictStr] = Field(default=None, description="price.")
+    price: Optional[StrictStr] = Field(
+        default=None, description="price.", json_schema_extra={"examples": ["0.089853"]}
+    )
     orig_qty: Optional[StrictStr] = Field(
-        default=None, description="orig Qty.", alias="origQty"
+        default=None,
+        description="orig Qty.",
+        alias="origQty",
+        json_schema_extra={"examples": ["0.178622"]},
     )
     executed_qty: Optional[StrictStr] = Field(
-        default=None, description="executed Qty.", alias="executedQty"
+        default=None,
+        description="executed Qty.",
+        alias="executedQty",
+        json_schema_extra={"examples": ["0.000000"]},
     )
     cummulative_quote_qty: Optional[StrictStr] = Field(
-        default=None, description="cummulative Quote Qty.", alias="cummulativeQuoteQty"
+        default=None,
+        description="cummulative Quote Qty.",
+        alias="cummulativeQuoteQty",
+        json_schema_extra={"examples": ["0.000000"]},
     )
-    status: Optional[StrictStr] = Field(default=None, description="status.")
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="status.",
+        json_schema_extra={"examples": ["CANCELED"]},
+    )
     time_in_force: Optional[StrictStr] = Field(
-        default=None, description="time In Force.", alias="timeInForce"
+        default=None,
+        description="time In Force.",
+        alias="timeInForce",
+        json_schema_extra={"examples": ["GTC"]},
     )
-    type: Optional[StrictStr] = Field(default=None, description="type.")
-    side: Optional[StrictStr] = Field(default=None, description="side.")
+    type: Optional[StrictStr] = Field(
+        default=None, description="type.", json_schema_extra={"examples": ["LIMIT"]}
+    )
+    side: Optional[StrictStr] = Field(
+        default=None, description="side.", json_schema_extra={"examples": ["BUY"]}
+    )
     self_trade_prevention_mode: Optional[StrictStr] = Field(
         default=None,
         description="self Trade Prevention Mode.",
         alias="selfTradePreventionMode",
+        json_schema_extra={"examples": ["NONE"]},
     )
     contingency_type: Optional[StrictStr] = Field(
-        default=None, description="contingency Type.", alias="contingencyType"
+        default=None,
+        description="contingency Type.",
+        alias="contingencyType",
+        json_schema_extra={"examples": ["OCO"]},
     )
     list_status_type: Optional[StrictStr] = Field(
-        default=None, description="list Status Type.", alias="listStatusType"
+        default=None,
+        description="list Status Type.",
+        alias="listStatusType",
+        json_schema_extra={"examples": ["ALL_DONE"]},
     )
     list_order_status: Optional[StrictStr] = Field(
-        default=None, description="list Order Status.", alias="listOrderStatus"
+        default=None,
+        description="list Order Status.",
+        alias="listOrderStatus",
+        json_schema_extra={"examples": ["ALL_DONE"]},
     )
     list_client_order_id: Optional[StrictStr] = Field(
-        default=None, description="list Client Order Id.", alias="listClientOrderId"
+        default=None,
+        description="list Client Order Id.",
+        alias="listClientOrderId",
+        json_schema_extra={"examples": ["2inzWQdDvZLHbbAmAozX2N"]},
     )
     transaction_time: Optional[StrictInt] = Field(
-        default=None, description="transaction Time.", alias="transactionTime"
+        default=None,
+        description="transaction Time.",
+        alias="transactionTime",
+        json_schema_extra={"examples": [1585230948299]},
     )
     orders: Optional[
         List[MarginAccountCancelAllOpenOrdersOnASymbolResponseInnerOrdersInner]
-    ] = Field(default=None, description="orders list.")
+    ] = Field(
+        default=None,
+        description="orders list.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "BTCUSDT",
+                        "orderId": 20,
+                        "clientOrderId": "CwOOIPHSmYywx6jZX77TdL",
+                    }
+                ]
+            ]
+        },
+    )
     order_reports: Optional[
         List[MarginAccountCancelAllOpenOrdersOnASymbolResponseInnerOrderReportsInner]
-    ] = Field(default=None, description="order Reports list.", alias="orderReports")
+    ] = Field(
+        default=None,
+        description="order Reports list.",
+        alias="orderReports",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "BTCUSDT",
+                        "origClientOrderId": "CwOOIPHSmYywx6jZX77TdL",
+                        "orderId": 20,
+                        "orderListId": 1929,
+                        "clientOrderId": "pXLV6Hz6mprAcVYpVMTGgx",
+                        "price": "0.668611",
+                        "origQty": "0.690354",
+                        "executedQty": "0.000000",
+                        "cummulativeQuoteQty": "0.000000",
+                        "status": "CANCELED",
+                        "timeInForce": "GTC",
+                        "type": "STOP_LOSS_LIMIT",
+                        "side": "BUY",
+                        "stopPrice": "0.378131",
+                        "icebergQty": "0.017083",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "symbol",

@@ -26,11 +26,14 @@ class GetFutureHourlyInterestRateResponseInner(BaseModel):
     GetFutureHourlyInterestRateResponseInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["BTC"]}
+    )
     next_hourly_interest_rate: Optional[StrictStr] = Field(
         default=None,
         description="next Hourly Interest Rate.",
         alias="nextHourlyInterestRate",
+        json_schema_extra={"examples": ["0.00000571"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "nextHourlyInterestRate"]

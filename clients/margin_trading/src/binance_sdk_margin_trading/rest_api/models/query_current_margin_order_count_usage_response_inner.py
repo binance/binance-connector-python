@@ -27,14 +27,28 @@ class QueryCurrentMarginOrderCountUsageResponseInner(BaseModel):
     """  # noqa: E501
 
     rate_limit_type: Optional[StrictStr] = Field(
-        default=None, description="rate Limit Type.", alias="rateLimitType"
+        default=None,
+        description="rate Limit Type.",
+        alias="rateLimitType",
+        json_schema_extra={"examples": ["ORDERS"]},
     )
-    interval: Optional[StrictStr] = Field(default=None, description="interval.")
+    interval: Optional[StrictStr] = Field(
+        default=None,
+        description="interval.",
+        json_schema_extra={"examples": ["SECOND"]},
+    )
     interval_num: Optional[StrictInt] = Field(
-        default=None, description="interval Num.", alias="intervalNum"
+        default=None,
+        description="interval Num.",
+        alias="intervalNum",
+        json_schema_extra={"examples": [10]},
     )
-    limit: Optional[StrictInt] = Field(default=None, description="limit.")
-    count: Optional[StrictInt] = Field(default=None, description="count.")
+    limit: Optional[StrictInt] = Field(
+        default=None, description="limit.", json_schema_extra={"examples": [10000]}
+    )
+    count: Optional[StrictInt] = Field(
+        default=None, description="count.", json_schema_extra={"examples": [0]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "rateLimitType",

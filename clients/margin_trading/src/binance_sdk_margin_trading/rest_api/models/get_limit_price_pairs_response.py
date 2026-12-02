@@ -30,6 +30,7 @@ class GetLimitPricePairsResponse(BaseModel):
         default=None,
         description="cross Margin Symbols list.",
         alias="crossMarginSymbols",
+        json_schema_extra={"examples": [["BLURUSDC"]]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["crossMarginSymbols"]

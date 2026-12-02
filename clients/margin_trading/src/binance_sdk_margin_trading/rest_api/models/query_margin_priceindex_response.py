@@ -27,10 +27,19 @@ class QueryMarginPriceindexResponse(BaseModel):
     """  # noqa: E501
 
     calc_time: Optional[StrictInt] = Field(
-        default=None, description="calc Time.", alias="calcTime"
+        default=None,
+        description="calc Time.",
+        alias="calcTime",
+        json_schema_extra={"examples": [1562046418000]},
     )
-    price: Optional[StrictStr] = Field(default=None, description="price.")
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol.")
+    price: Optional[StrictStr] = Field(
+        default=None,
+        description="price.",
+        json_schema_extra={"examples": ["0.00333930"]},
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="symbol.", json_schema_extra={"examples": ["BNBBTC"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["calcTime", "price", "symbol"]
 

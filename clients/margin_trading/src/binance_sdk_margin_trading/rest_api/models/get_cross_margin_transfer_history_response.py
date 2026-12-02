@@ -30,9 +30,30 @@ class GetCrossMarginTransferHistoryResponse(BaseModel):
     """  # noqa: E501
 
     rows: Optional[List[GetCrossMarginTransferHistoryResponseRowsInner]] = Field(
-        default=None, description="rows list."
+        default=None,
+        description="rows list.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "amount": "0.10000000",
+                        "asset": "BNB",
+                        "status": "CONFIRMED",
+                        "timestamp": 1566898617,
+                        "txId": 5240372201,
+                        "type": "ROLL_IN",
+                        "transFrom": "SPOT",
+                        "transTo": "ISOLATED_MARGIN",
+                        "fromSymbol": "BNBUSDT",
+                        "toSymbol": "BTCUSDT",
+                    }
+                ]
+            ]
+        },
     )
-    total: Optional[StrictInt] = Field(default=None, description="total.")
+    total: Optional[StrictInt] = Field(
+        default=None, description="total.", json_schema_extra={"examples": [3]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

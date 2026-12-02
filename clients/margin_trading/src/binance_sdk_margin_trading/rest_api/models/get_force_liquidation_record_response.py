@@ -30,9 +30,30 @@ class GetForceLiquidationRecordResponse(BaseModel):
     """  # noqa: E501
 
     rows: Optional[List[GetForceLiquidationRecordResponseRowsInner]] = Field(
-        default=None, description="rows list."
+        default=None,
+        description="rows list.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "avgPrice": "0.00388359",
+                        "executedQty": "31.39000000",
+                        "orderId": 180015097,
+                        "price": "0.00388110",
+                        "qty": "31.39000000",
+                        "side": "SELL",
+                        "symbol": "BNBBTC",
+                        "timeInForce": "GTC",
+                        "isIsolated": True,
+                        "updatedTime": 1558941374745,
+                    }
+                ]
+            ]
+        },
     )
-    total: Optional[StrictInt] = Field(default=None, description="total.")
+    total: Optional[StrictInt] = Field(
+        default=None, description="total.", json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

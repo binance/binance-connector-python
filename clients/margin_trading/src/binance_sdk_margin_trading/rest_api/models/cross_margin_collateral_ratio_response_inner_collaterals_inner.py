@@ -27,13 +27,22 @@ class CrossMarginCollateralRatioResponseInnerCollateralsInner(BaseModel):
     """  # noqa: E501
 
     min_usd_value: Optional[StrictStr] = Field(
-        default=None, description="min Usd Value.", alias="minUsdValue"
+        default=None,
+        description="min Usd Value.",
+        alias="minUsdValue",
+        json_schema_extra={"examples": ["0"]},
     )
     max_usd_value: Optional[StrictStr] = Field(
-        default=None, description="max Usd Value.", alias="maxUsdValue"
+        default=None,
+        description="max Usd Value.",
+        alias="maxUsdValue",
+        json_schema_extra={"examples": ["13000000"]},
     )
     discount_rate: Optional[StrictStr] = Field(
-        default=None, description="discount Rate.", alias="discountRate"
+        default=None,
+        description="discount Rate.",
+        alias="discountRate",
+        json_schema_extra={"examples": ["1"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["minUsdValue", "maxUsdValue", "discountRate"]

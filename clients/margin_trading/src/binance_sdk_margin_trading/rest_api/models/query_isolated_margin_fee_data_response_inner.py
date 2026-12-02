@@ -30,12 +30,25 @@ class QueryIsolatedMarginFeeDataResponseInner(BaseModel):
     """  # noqa: E501
 
     vip_level: Optional[StrictInt] = Field(
-        default=None, description="vip Level.", alias="vipLevel"
+        default=None,
+        description="vip Level.",
+        alias="vipLevel",
+        json_schema_extra={"examples": [0]},
     )
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol.")
-    leverage: Optional[StrictStr] = Field(default=None, description="leverage.")
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="symbol.", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    leverage: Optional[StrictStr] = Field(
+        default=None, description="leverage.", json_schema_extra={"examples": ["10"]}
+    )
     data: Optional[List[QueryIsolatedMarginFeeDataResponseInnerDataInner]] = Field(
-        default=None, description="data list."
+        default=None,
+        description="data list.",
+        json_schema_extra={
+            "examples": [
+                [{"coin": "BTC", "dailyInterest": "0.00026125", "borrowLimit": "270"}]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["vipLevel", "symbol", "leverage", "data"]

@@ -26,11 +26,30 @@ class UserLiabilityChange(BaseModel):
     UserLiabilityChange
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
-    a: Optional[StrictStr] = Field(default=None, description="Asset")
-    t: Optional[StrictStr] = Field(default=None, description="Liability Update Type")
-    p: Optional[StrictStr] = Field(default=None, description="Principle Quantity")
-    i: Optional[StrictStr] = Field(default=None, description="Interest Quantity")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1701949801133]},
+    )
+    a: Optional[StrictStr] = Field(
+        default=None, description="Asset", json_schema_extra={"examples": ["BTC"]}
+    )
+    t: Optional[StrictStr] = Field(
+        default=None,
+        description="Liability Update Type",
+        json_schema_extra={"examples": ["BORROW"]},
+    )
+    p: Optional[StrictStr] = Field(
+        default=None,
+        description="Principle Quantity",
+        json_schema_extra={"examples": ["0.00000100"]},
+    )
+    i: Optional[StrictStr] = Field(
+        default=None,
+        description="Interest Quantity",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["E", "a", "t", "p", "i"]
 

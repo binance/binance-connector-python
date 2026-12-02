@@ -29,9 +29,17 @@ class QueryMarginAvailableInventoryResponse(BaseModel):
     assets: Optional[Dict[str, StrictStr]] = Field(
         default=None,
         description="Available inventory per asset. Keys are asset symbols, values are available amounts.",
+        json_schema_extra={
+            "examples": [
+                {"MATIC": "200", "STPT": "30000", "TVK": "10000", "SHIB": "4000000"}
+            ]
+        },
     )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="update Time.", alias="updateTime"
+        default=None,
+        description="update Time.",
+        alias="updateTime",
+        json_schema_extra={"examples": [1699272487]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["assets", "updateTime"]

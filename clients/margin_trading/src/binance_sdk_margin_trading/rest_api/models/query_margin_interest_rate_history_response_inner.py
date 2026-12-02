@@ -26,13 +26,25 @@ class QueryMarginInterestRateHistoryResponseInner(BaseModel):
     QueryMarginInterestRateHistoryResponseInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
-    daily_interest_rate: Optional[StrictStr] = Field(
-        default=None, description="daily Interest Rate.", alias="dailyInterestRate"
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["BTC"]}
     )
-    timestamp: Optional[StrictInt] = Field(default=None, description="timestamp.")
+    daily_interest_rate: Optional[StrictStr] = Field(
+        default=None,
+        description="daily Interest Rate.",
+        alias="dailyInterestRate",
+        json_schema_extra={"examples": ["0.00025000"]},
+    )
+    timestamp: Optional[StrictInt] = Field(
+        default=None,
+        description="timestamp.",
+        json_schema_extra={"examples": [1611544731000]},
+    )
     vip_level: Optional[StrictInt] = Field(
-        default=None, description="vip Level.", alias="vipLevel"
+        default=None,
+        description="vip Level.",
+        alias="vipLevel",
+        json_schema_extra={"examples": [1]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

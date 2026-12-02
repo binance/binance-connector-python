@@ -30,14 +30,35 @@ class QueryLiabilityCoinLeverageBracketInCrossMarginProModeResponseInner(BaseMod
     """  # noqa: E501
 
     asset_names: Optional[List[StrictStr]] = Field(
-        default=None, description="asset Names list.", alias="assetNames"
+        default=None,
+        description="asset Names list.",
+        alias="assetNames",
+        json_schema_extra={"examples": [["SHIB"]]},
     )
-    rank: Optional[StrictInt] = Field(default=None, description="rank.")
+    rank: Optional[StrictInt] = Field(
+        default=None, description="rank.", json_schema_extra={"examples": [1]}
+    )
     brackets: Optional[
         List[
             QueryLiabilityCoinLeverageBracketInCrossMarginProModeResponseInnerBracketsInner
         ]
-    ] = Field(default=None, description="brackets list.")
+    ] = Field(
+        default=None,
+        description="brackets list.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "leverage": 10,
+                        "maxDebt": 1000000,
+                        "maintenanceMarginRate": 0.02,
+                        "initialMarginRate": 0.1112,
+                        "fastNum": 60000,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["assetNames", "rank", "brackets"]
 

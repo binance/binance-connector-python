@@ -26,7 +26,9 @@ class AdjustCrossMarginMaxLeverageResponse(BaseModel):
     AdjustCrossMarginMaxLeverageResponse
     """  # noqa: E501
 
-    success: Optional[StrictBool] = Field(default=None, description="success.")
+    success: Optional[StrictBool] = Field(
+        default=None, description="success.", json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["success"]
 

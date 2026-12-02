@@ -27,10 +27,16 @@ class QueryEnabledIsolatedMarginAccountLimitResponse(BaseModel):
     """  # noqa: E501
 
     enabled_account: Optional[StrictInt] = Field(
-        default=None, description="enabled Account.", alias="enabledAccount"
+        default=None,
+        description="enabled Account.",
+        alias="enabledAccount",
+        json_schema_extra={"examples": [5]},
     )
     max_account: Optional[StrictInt] = Field(
-        default=None, description="max Account.", alias="maxAccount"
+        default=None,
+        description="max Account.",
+        alias="maxAccount",
+        json_schema_extra={"examples": [20]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["enabledAccount", "maxAccount"]

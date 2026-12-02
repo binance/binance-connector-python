@@ -28,20 +28,32 @@ class QueryLiabilityCoinLeverageBracketInCrossMarginProModeResponseInnerBrackets
     QueryLiabilityCoinLeverageBracketInCrossMarginProModeResponseInnerBracketsInner
     """  # noqa: E501
 
-    leverage: Optional[StrictInt] = Field(default=None, description="leverage.")
+    leverage: Optional[StrictInt] = Field(
+        default=None, description="leverage.", json_schema_extra={"examples": [10]}
+    )
     max_debt: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="max Debt.", alias="maxDebt"
+        default=None,
+        description="max Debt.",
+        alias="maxDebt",
+        json_schema_extra={"examples": [1000000]},
     )
     maintenance_margin_rate: Optional[Union[StrictFloat, StrictInt]] = Field(
         default=None,
         description="maintenance Margin Rate.",
         alias="maintenanceMarginRate",
+        json_schema_extra={"examples": [0.02]},
     )
     initial_margin_rate: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="initial Margin Rate.", alias="initialMarginRate"
+        default=None,
+        description="initial Margin Rate.",
+        alias="initialMarginRate",
+        json_schema_extra={"examples": [0.1112]},
     )
     fast_num: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="fast Num.", alias="fastNum"
+        default=None,
+        description="fast Num.",
+        alias="fastNum",
+        json_schema_extra={"examples": [60000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

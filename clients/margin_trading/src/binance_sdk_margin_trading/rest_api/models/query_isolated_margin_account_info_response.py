@@ -30,16 +30,68 @@ class QueryIsolatedMarginAccountInfoResponse(BaseModel):
     """  # noqa: E501
 
     assets: Optional[List[QueryIsolatedMarginAccountInfoResponseAssetsInner]] = Field(
-        default=None, description="assets list."
+        default=None,
+        description="assets list.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "baseAsset": {
+                            "asset": "BTC",
+                            "borrowEnabled": True,
+                            "borrowed": "0.00000000",
+                            "free": "0.00000000",
+                            "interest": "0.00000000",
+                            "locked": "0.00000000",
+                            "netAsset": "0.00000000",
+                            "netAssetOfBtc": "0.00000000",
+                            "repayEnabled": True,
+                            "totalAsset": "0.00000000",
+                        },
+                        "quoteAsset": {
+                            "asset": "USDT",
+                            "borrowEnabled": True,
+                            "borrowed": "0.00000000",
+                            "free": "0.00000000",
+                            "interest": "0.00000000",
+                            "locked": "0.00000000",
+                            "netAsset": "0.00000000",
+                            "netAssetOfBtc": "0.00000000",
+                            "repayEnabled": True,
+                            "totalAsset": "0.00000000",
+                        },
+                        "symbol": "BTCUSDT",
+                        "isolatedCreated": True,
+                        "enabled": True,
+                        "marginLevel": "0.00000000",
+                        "marginLevelStatus": "EXCESSIVE",
+                        "marginRatio": "0.00000000",
+                        "indexPrice": "10000.00000000",
+                        "liquidatePrice": "1000.00000000",
+                        "liquidateRate": "1.00000000",
+                        "tradeEnabled": True,
+                    }
+                ]
+            ]
+        },
     )
     total_asset_of_btc: Optional[StrictStr] = Field(
-        default=None, description="total Asset Of Btc.", alias="totalAssetOfBtc"
+        default=None,
+        description="total Asset Of Btc.",
+        alias="totalAssetOfBtc",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_liability_of_btc: Optional[StrictStr] = Field(
-        default=None, description="total Liability Of Btc.", alias="totalLiabilityOfBtc"
+        default=None,
+        description="total Liability Of Btc.",
+        alias="totalLiabilityOfBtc",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_net_asset_of_btc: Optional[StrictStr] = Field(
-        default=None, description="total Net Asset Of Btc.", alias="totalNetAssetOfBtc"
+        default=None,
+        description="total Net Asset Of Btc.",
+        alias="totalNetAssetOfBtc",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

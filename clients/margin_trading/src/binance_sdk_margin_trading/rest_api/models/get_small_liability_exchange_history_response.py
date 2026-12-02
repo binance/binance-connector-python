@@ -29,9 +29,26 @@ class GetSmallLiabilityExchangeHistoryResponse(BaseModel):
     GetSmallLiabilityExchangeHistoryResponse
     """  # noqa: E501
 
-    total: Optional[StrictInt] = Field(default=None, description="total.")
+    total: Optional[StrictInt] = Field(
+        default=None, description="total.", json_schema_extra={"examples": [1]}
+    )
     rows: Optional[List[GetSmallLiabilityExchangeHistoryResponseRowsInner]] = Field(
-        default=None, description="rows list."
+        default=None,
+        description="rows list.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "ETH",
+                        "amount": "0.00083434",
+                        "targetAsset": "BUSD",
+                        "targetAmount": "1.37576819",
+                        "bizType": "EXCHANGE_SMALL_LIABILITY",
+                        "timestamp": 1672801339253,
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["total", "rows"]

@@ -26,12 +26,20 @@ class QueryIsolatedMarginFeeDataResponseInnerDataInner(BaseModel):
     QueryIsolatedMarginFeeDataResponseInnerDataInner
     """  # noqa: E501
 
-    coin: Optional[StrictStr] = Field(default=None, description="coin.")
+    coin: Optional[StrictStr] = Field(
+        default=None, description="coin.", json_schema_extra={"examples": ["BTC"]}
+    )
     daily_interest: Optional[StrictStr] = Field(
-        default=None, description="daily Interest.", alias="dailyInterest"
+        default=None,
+        description="daily Interest.",
+        alias="dailyInterest",
+        json_schema_extra={"examples": ["0.00026125"]},
     )
     borrow_limit: Optional[StrictStr] = Field(
-        default=None, description="borrow Limit.", alias="borrowLimit"
+        default=None,
+        description="borrow Limit.",
+        alias="borrowLimit",
+        json_schema_extra={"examples": ["270"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["coin", "dailyInterest", "borrowLimit"]

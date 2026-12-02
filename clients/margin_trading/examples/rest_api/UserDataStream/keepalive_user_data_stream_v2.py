@@ -23,9 +23,7 @@ client = MarginTrading(config_rest_api=configuration_rest_api)
 
 def keepalive_user_data_stream_v2():
     try:
-        response = client.rest_api.keepalive_user_data_stream_v2(
-            listen_key="listen_key_example"
-        )
+        response = client.rest_api.keepalive_user_data_stream_v2()
 
         rate_limits = response.rate_limits
         logging.info(f"keepalive_user_data_stream_v2() rate limits: {rate_limits}")

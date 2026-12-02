@@ -30,21 +30,28 @@ class LiquidationLoanRepayResponse(BaseModel):
         default=None,
         description="Unique identifier for this repayment transaction",
         alias="repayId",
+        json_schema_extra={"examples": [12345678]},
     )
     asset: Optional[StrictStr] = Field(
-        default=None, description="Asset used for repayment"
+        default=None,
+        description="Asset used for repayment",
+        json_schema_extra={"examples": ["USDT"]},
     )
     amount: Optional[StrictStr] = Field(
-        default=None, description="Actual repayment amount"
+        default=None,
+        description="Actual repayment amount",
+        json_schema_extra={"examples": ["300.00000000"]},
     )
     status: Optional[StrictStr] = Field(
         default=None,
         description="Repayment status: `SUCCESS` (completed) or `PENDING` (processing)",
+        json_schema_extra={"examples": ["SUCCESS"]},
     )
     create_time: Optional[StrictInt] = Field(
         default=None,
         description="Unix timestamp (milliseconds) when the repayment was created",
         alias="createTime",
+        json_schema_extra={"examples": [1714492800000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

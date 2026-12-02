@@ -177,70 +177,31 @@ class TestUserDataStreamApi:
     def test_keepalive_user_data_stream_v2_success(self):
         """Test keepalive_user_data_stream_v2() successfully with required parameters only."""
 
-        params = {"listen_key": "listen_key_example"}
-
         self.set_mock_response({})
 
-        response = self.client.keepalive_user_data_stream_v2(**params)
+        response = self.client.keepalive_user_data_stream_v2()
 
         actual_call_args = self.mock_session.request.call_args
         request_kwargs = actual_call_args.kwargs
-        parsed_params = parse_qs(request_kwargs["params"])
-        camel_case_params = {snake_to_camel(k): v for k, v in params.items()}
-        normalized = normalize_query_values(parsed_params, camel_case_params)
 
         self.mock_session.request.assert_called_once()
 
         assert "url" in request_kwargs
         assert "/sapi/v2/margin/listen-key" in request_kwargs["url"]
         assert request_kwargs["method"] == "PUT"
-        assert normalized["listenKey"] == "listen_key_example"
 
         assert response is not None
 
         assert response.data() == {}
-
-    def test_keepalive_user_data_stream_v2_success_with_optional_params(self):
-        """Test keepalive_user_data_stream_v2() successfully with optional parameters."""
-
-        params = {"listen_key": "listen_key_example"}
-
-        self.set_mock_response({})
-
-        response = self.client.keepalive_user_data_stream_v2(**params)
-
-        actual_call_args = self.mock_session.request.call_args
-        request_kwargs = actual_call_args.kwargs
-
-        assert "url" in request_kwargs
-        assert "/sapi/v2/margin/listen-key" in request_kwargs["url"]
-        assert request_kwargs["method"] == "PUT"
-
-        self.mock_session.request.assert_called_once()
-        assert response is not None
-
-        assert response.data() == {}
-
-    def test_keepalive_user_data_stream_v2_missing_required_param_listen_key(self):
-        """Test that keepalive_user_data_stream_v2() raises RequiredError when 'listen_key' is missing."""
-        params = {"listen_key": "listen_key_example"}
-        params["listen_key"] = None
-
-        with pytest.raises(
-            RequiredError, match="Missing required parameter 'listen_key'"
-        ):
-            self.client.keepalive_user_data_stream_v2(**params)
 
     def test_keepalive_user_data_stream_v2_server_error(self):
         """Test that keepalive_user_data_stream_v2() raises an error when the server returns an error."""
-
-        params = {"listen_key": "listen_key_example"}
 
         mock_error = Exception("ResponseError")
         self.client.keepalive_user_data_stream_v2 = MagicMock(side_effect=mock_error)
 
         with pytest.raises(Exception, match="ResponseError"):
-            self.client.keepalive_user_data_stream_v2(**params)
+            self.client.keepalive_user_data_stream_v2()
 
     def test_start_user_data_stream_success(self):
         """Test start_user_data_stream() successfully with required parameters only."""

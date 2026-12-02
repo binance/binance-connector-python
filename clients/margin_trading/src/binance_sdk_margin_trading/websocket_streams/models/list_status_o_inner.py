@@ -26,9 +26,17 @@ class ListStatusOInner(BaseModel):
     ListStatusOInner
     """  # noqa: E501
 
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    i: Optional[StrictInt] = Field(default=None, description="orderId")
-    c: Optional[StrictStr] = Field(default=None, description="ClientOrderId")
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["ETHBTC"]}
+    )
+    i: Optional[StrictInt] = Field(
+        default=None, description="orderId", json_schema_extra={"examples": [17]}
+    )
+    c: Optional[StrictStr] = Field(
+        default=None,
+        description="ClientOrderId",
+        json_schema_extra={"examples": ["AJYsMjErWJesZvqlJCTUgL"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["s", "i", "c"]
 

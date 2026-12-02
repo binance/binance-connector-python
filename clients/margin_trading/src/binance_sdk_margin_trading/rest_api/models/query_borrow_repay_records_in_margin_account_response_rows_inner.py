@@ -29,24 +29,48 @@ class QueryBorrowRepayRecordsInMarginAccountResponseRowsInner(BaseModel):
     type: Optional[StrictStr] = Field(
         default=None,
         description="AUTO,MANUAL for Cross Margin Borrow; MANUAL，AUTO，BNB_AUTO_REPAY，POINT_AUTO_REPAY for Cross Margin Repay; AUTO，MANUAL for Isolated Margin Borrow/Repay;",
+        json_schema_extra={"examples": ["AUTO"]},
     )
     isolated_symbol: Optional[StrictStr] = Field(
         default=None,
         description="isolated symbol, will not be returned for crossed margin",
         alias="isolatedSymbol",
+        json_schema_extra={"examples": ["BNBUSDT"]},
     )
     amount: Optional[StrictStr] = Field(
-        default=None, description="Total amount borrowed/repaid"
+        default=None,
+        description="Total amount borrowed/repaid",
+        json_schema_extra={"examples": ["14.00000000"]},
     )
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
-    interest: Optional[StrictStr] = Field(default=None, description="Interest repaid")
-    principal: Optional[StrictStr] = Field(default=None, description="Principal repaid")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["BNB"]}
+    )
+    interest: Optional[StrictStr] = Field(
+        default=None,
+        description="Interest repaid",
+        json_schema_extra={"examples": ["0.01866667"]},
+    )
+    principal: Optional[StrictStr] = Field(
+        default=None,
+        description="Principal repaid",
+        json_schema_extra={"examples": ["13.98133333"]},
+    )
     status: Optional[StrictStr] = Field(
         default=None,
         description="one of PENDING (pending execution), CONFIRMED (successfully execution), FAILED (execution failed, nothing happened to your account);",
+        json_schema_extra={"examples": ["CONFIRMED"]},
     )
-    timestamp: Optional[StrictInt] = Field(default=None, description="timestamp.")
-    tx_id: Optional[StrictInt] = Field(default=None, description="tx Id.", alias="txId")
+    timestamp: Optional[StrictInt] = Field(
+        default=None,
+        description="timestamp.",
+        json_schema_extra={"examples": [1563438204000]},
+    )
+    tx_id: Optional[StrictInt] = Field(
+        default=None,
+        description="tx Id.",
+        alias="txId",
+        json_schema_extra={"examples": [2970933056]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "type",

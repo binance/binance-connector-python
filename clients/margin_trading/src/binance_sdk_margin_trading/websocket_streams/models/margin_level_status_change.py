@@ -26,9 +26,22 @@ class MarginLevelStatusChange(BaseModel):
     MarginLevelStatusChange
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
-    l: Optional[StrictStr] = Field(default=None, description="Margin level")
-    s: Optional[StrictStr] = Field(default=None, description="Margin call status")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1701949763462]},
+    )
+    l: Optional[StrictStr] = Field(
+        default=None,
+        description="Margin level",
+        json_schema_extra={"examples": ["1.1"]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="Margin call status",
+        json_schema_extra={"examples": ["MARGIN_CALL"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["E", "l", "s"]
 

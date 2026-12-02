@@ -27,10 +27,16 @@ class GetBnbBurnStatusResponse(BaseModel):
     """  # noqa: E501
 
     spot_bnb_burn: Optional[StrictBool] = Field(
-        default=None, description="spot BNBBurn.", alias="spotBNBBurn"
+        default=None,
+        description="spot BNBBurn.",
+        alias="spotBNBBurn",
+        json_schema_extra={"examples": [True]},
     )
     interest_bnb_burn: Optional[StrictBool] = Field(
-        default=None, description="interest BNBBurn.", alias="interestBNBBurn"
+        default=None,
+        description="interest BNBBurn.",
+        alias="interestBNBBurn",
+        json_schema_extra={"examples": [False]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["spotBNBBurn", "interestBNBBurn"]

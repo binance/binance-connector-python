@@ -26,8 +26,12 @@ class EnableIsolatedMarginAccountResponse(BaseModel):
     EnableIsolatedMarginAccountResponse
     """  # noqa: E501
 
-    success: Optional[StrictBool] = Field(default=None, description="success.")
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol.")
+    success: Optional[StrictBool] = Field(
+        default=None, description="success.", json_schema_extra={"examples": [True]}
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="symbol.", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["success", "symbol"]
 

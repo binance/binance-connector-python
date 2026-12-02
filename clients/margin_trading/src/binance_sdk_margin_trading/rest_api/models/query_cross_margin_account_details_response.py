@@ -32,49 +32,95 @@ class QueryCrossMarginAccountDetailsResponse(BaseModel):
     created: Optional[StrictBool] = Field(
         default=None,
         description="True means margin account created , false means margin account not created.",
+        json_schema_extra={"examples": [True]},
     )
     borrow_enabled: Optional[StrictBool] = Field(
-        default=None, description="borrow Enabled.", alias="borrowEnabled"
+        default=None,
+        description="borrow Enabled.",
+        alias="borrowEnabled",
+        json_schema_extra={"examples": [True]},
     )
     margin_level: Optional[StrictStr] = Field(
-        default=None, description="margin Level.", alias="marginLevel"
+        default=None,
+        description="margin Level.",
+        alias="marginLevel",
+        json_schema_extra={"examples": ["11.64405625"]},
     )
     collateral_margin_level: Optional[StrictStr] = Field(
         default=None,
         description="collateral Margin Level.",
         alias="collateralMarginLevel",
+        json_schema_extra={"examples": ["3.2"]},
     )
     total_asset_of_btc: Optional[StrictStr] = Field(
-        default=None, description="total Asset Of Btc.", alias="totalAssetOfBtc"
+        default=None,
+        description="total Asset Of Btc.",
+        alias="totalAssetOfBtc",
+        json_schema_extra={"examples": ["6.82728457"]},
     )
     total_liability_of_btc: Optional[StrictStr] = Field(
-        default=None, description="total Liability Of Btc.", alias="totalLiabilityOfBtc"
+        default=None,
+        description="total Liability Of Btc.",
+        alias="totalLiabilityOfBtc",
+        json_schema_extra={"examples": ["0.58633215"]},
     )
     total_net_asset_of_btc: Optional[StrictStr] = Field(
-        default=None, description="total Net Asset Of Btc.", alias="totalNetAssetOfBtc"
+        default=None,
+        description="total Net Asset Of Btc.",
+        alias="totalNetAssetOfBtc",
+        json_schema_extra={"examples": ["6.24095242"]},
     )
     total_collateral_value_in_usdt: Optional[StrictStr] = Field(
         default=None,
         description="Total Collateral Value In USDT.",
         alias="TotalCollateralValueInUSDT",
+        json_schema_extra={"examples": ["5.82728457"]},
     )
     trade_enabled: Optional[StrictBool] = Field(
-        default=None, description="trade Enabled.", alias="tradeEnabled"
+        default=None,
+        description="trade Enabled.",
+        alias="tradeEnabled",
+        json_schema_extra={"examples": [True]},
     )
     transfer_in_enabled: Optional[StrictBool] = Field(
-        default=None, description="transfer In Enabled.", alias="transferInEnabled"
+        default=None,
+        description="transfer In Enabled.",
+        alias="transferInEnabled",
+        json_schema_extra={"examples": [True]},
     )
     transfer_out_enabled: Optional[StrictBool] = Field(
-        default=None, description="transfer Out Enabled.", alias="transferOutEnabled"
+        default=None,
+        description="transfer Out Enabled.",
+        alias="transferOutEnabled",
+        json_schema_extra={"examples": [True]},
     )
     account_type: Optional[StrictStr] = Field(
         default=None,
         description="// MARGIN_1 for Cross Margin Classic, MARGIN_2 for Cross Margin Pro",
         alias="accountType",
+        json_schema_extra={"examples": ["MARGIN_1"]},
     )
     user_assets: Optional[
         List[QueryCrossMarginAccountDetailsResponseUserAssetsInner]
-    ] = Field(default=None, description="user Assets list.", alias="userAssets")
+    ] = Field(
+        default=None,
+        description="user Assets list.",
+        alias="userAssets",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "BTC",
+                        "borrowed": "0.00000000",
+                        "free": "0.00499500",
+                        "interest": "0.00000000",
+                        "locked": "0.00000000",
+                        "netAsset": "0.00499500",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "created",

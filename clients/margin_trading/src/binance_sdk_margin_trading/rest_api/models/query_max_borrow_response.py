@@ -29,11 +29,13 @@ class QueryMaxBorrowResponse(BaseModel):
     amount: Optional[StrictStr] = Field(
         default=None,
         description="account's currently max borrowable amount with sufficient system availability",
+        json_schema_extra={"examples": ["1.69248805"]},
     )
     borrow_limit: Optional[StrictStr] = Field(
         default=None,
         description="max borrowable amount limited by the account level",
         alias="borrowLimit",
+        json_schema_extra={"examples": ["60"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["amount", "borrowLimit"]

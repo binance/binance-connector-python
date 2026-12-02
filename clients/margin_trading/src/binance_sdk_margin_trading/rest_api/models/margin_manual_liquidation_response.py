@@ -26,14 +26,30 @@ class MarginManualLiquidationResponse(BaseModel):
     MarginManualLiquidationResponse
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
-    interest: Optional[StrictStr] = Field(default=None, description="interest.")
-    principal: Optional[StrictStr] = Field(default=None, description="principal.")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["ETH"]}
+    )
+    interest: Optional[StrictStr] = Field(
+        default=None,
+        description="interest.",
+        json_schema_extra={"examples": ["0.00083334"]},
+    )
+    principal: Optional[StrictStr] = Field(
+        default=None,
+        description="principal.",
+        json_schema_extra={"examples": ["0.001"]},
+    )
     liability_asset: Optional[StrictStr] = Field(
-        default=None, description="liability Asset.", alias="liabilityAsset"
+        default=None,
+        description="liability Asset.",
+        alias="liabilityAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
     liability_qty: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="liability Qty.", alias="liabilityQty"
+        default=None,
+        description="liability Qty.",
+        alias="liabilityQty",
+        json_schema_extra={"examples": [0.3552]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

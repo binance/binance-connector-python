@@ -27,24 +27,46 @@ class QueryCrossMarginFeeDataResponseInner(BaseModel):
     """  # noqa: E501
 
     vip_level: Optional[StrictInt] = Field(
-        default=None, description="vip Level.", alias="vipLevel"
+        default=None,
+        description="vip Level.",
+        alias="vipLevel",
+        json_schema_extra={"examples": [0]},
     )
-    coin: Optional[StrictStr] = Field(default=None, description="coin.")
+    coin: Optional[StrictStr] = Field(
+        default=None, description="coin.", json_schema_extra={"examples": ["BTC"]}
+    )
     transfer_in: Optional[StrictBool] = Field(
-        default=None, description="transfer In.", alias="transferIn"
+        default=None,
+        description="transfer In.",
+        alias="transferIn",
+        json_schema_extra={"examples": [True]},
     )
-    borrowable: Optional[StrictBool] = Field(default=None, description="borrowable.")
+    borrowable: Optional[StrictBool] = Field(
+        default=None, description="borrowable.", json_schema_extra={"examples": [True]}
+    )
     daily_interest: Optional[StrictStr] = Field(
-        default=None, description="daily Interest.", alias="dailyInterest"
+        default=None,
+        description="daily Interest.",
+        alias="dailyInterest",
+        json_schema_extra={"examples": ["0.00026125"]},
     )
     yearly_interest: Optional[StrictStr] = Field(
-        default=None, description="yearly Interest.", alias="yearlyInterest"
+        default=None,
+        description="yearly Interest.",
+        alias="yearlyInterest",
+        json_schema_extra={"examples": ["0.0953"]},
     )
     borrow_limit: Optional[StrictStr] = Field(
-        default=None, description="borrow Limit.", alias="borrowLimit"
+        default=None,
+        description="borrow Limit.",
+        alias="borrowLimit",
+        json_schema_extra={"examples": ["180"]},
     )
     marginable_pairs: Optional[List[StrictStr]] = Field(
-        default=None, description="marginable Pairs list.", alias="marginablePairs"
+        default=None,
+        description="marginable Pairs list.",
+        alias="marginablePairs",
+        json_schema_extra={"examples": [["BNBBTC"]]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

@@ -26,26 +26,51 @@ class GetInterestHistoryResponseRowsInner(BaseModel):
     GetInterestHistoryResponseRowsInner
     """  # noqa: E501
 
-    tx_id: Optional[StrictInt] = Field(default=None, description="tx Id.", alias="txId")
-    interest_accured_time: Optional[StrictInt] = Field(
-        default=None, description="interest Accured Time.", alias="interestAccuredTime"
+    tx_id: Optional[StrictInt] = Field(
+        default=None,
+        description="tx Id.",
+        alias="txId",
+        json_schema_extra={"examples": [1352286576452864800]},
     )
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
+    interest_accured_time: Optional[StrictInt] = Field(
+        default=None,
+        description="interest Accured Time.",
+        alias="interestAccuredTime",
+        json_schema_extra={"examples": [1672160400000]},
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["USDT"]}
+    )
     raw_asset: Optional[StrictStr] = Field(
         default=None,
         description="will not be returned for isolated margin",
         alias="rawAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
-    principal: Optional[StrictStr] = Field(default=None, description="principal.")
-    interest: Optional[StrictStr] = Field(default=None, description="interest.")
+    principal: Optional[StrictStr] = Field(
+        default=None,
+        description="principal.",
+        json_schema_extra={"examples": ["45.3313"]},
+    )
+    interest: Optional[StrictStr] = Field(
+        default=None,
+        description="interest.",
+        json_schema_extra={"examples": ["0.00024995"]},
+    )
     interest_rate: Optional[StrictStr] = Field(
-        default=None, description="interest Rate.", alias="interestRate"
+        default=None,
+        description="interest Rate.",
+        alias="interestRate",
+        json_schema_extra={"examples": ["0.00013233"]},
     )
-    type: Optional[StrictStr] = Field(default=None, description="type.")
+    type: Optional[StrictStr] = Field(
+        default=None, description="type.", json_schema_extra={"examples": ["ON_BORROW"]}
+    )
     isolated_symbol: Optional[StrictStr] = Field(
         default=None,
         description="isolated symbol, will not be returned for crossed margin",
         alias="isolatedSymbol",
+        json_schema_extra={"examples": ["BNBUSDT"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

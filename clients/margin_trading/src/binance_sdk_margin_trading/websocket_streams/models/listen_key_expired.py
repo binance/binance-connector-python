@@ -26,8 +26,21 @@ class ListenKeyExpired(BaseModel):
     ListenKeyExpired
     """  # noqa: E501
 
-    E: Optional[StrictStr] = Field(default=None, description="Event time", alias="E")
-    listen_key: Optional[StrictStr] = Field(default=None, alias="listenKey")
+    E: Optional[StrictStr] = Field(
+        default=None,
+        description="Event time",
+        alias="E",
+        json_schema_extra={"examples": ["1699596037418"]},
+    )
+    listen_key: Optional[StrictStr] = Field(
+        default=None,
+        alias="listenKey",
+        json_schema_extra={
+            "examples": [
+                "OfYGbUzi3PraNagEkdKuFwUHn48brFsItTdsuiIXrucEvD0rhRXZ7I6URWfE8YE8"
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["E", "listen_key"]
 

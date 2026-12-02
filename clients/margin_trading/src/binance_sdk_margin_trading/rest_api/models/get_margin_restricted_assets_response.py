@@ -30,11 +30,13 @@ class GetMarginRestrictedAssetsResponse(BaseModel):
         default=None,
         description="open Long Restricted Asset list.",
         alias="openLongRestrictedAsset",
+        json_schema_extra={"examples": [["ADA"]]},
     )
     max_collateral_exceeded_asset: Optional[List[StrictStr]] = Field(
         default=None,
         description="max Collateral Exceeded Asset list.",
         alias="maxCollateralExceededAsset",
+        json_schema_extra={"examples": [["ACH"]]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

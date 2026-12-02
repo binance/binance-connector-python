@@ -27,18 +27,26 @@ class QueryLiquidationLoanResponse(BaseModel):
     """  # noqa: E501
 
     asset: Optional[StrictStr] = Field(
-        default=None, description="The asset of the liquidation loan (USDC by default)"
+        default=None,
+        description="The asset of the liquidation loan (USDC by default)",
+        json_schema_extra={"examples": ["USDC"]},
     )
     amount: Optional[StrictStr] = Field(
-        default=None, description="Total liquidation loan amount"
+        default=None,
+        description="Total liquidation loan amount",
+        json_schema_extra={"examples": ["1000.00000000"]},
     )
     repaid_amount: Optional[StrictStr] = Field(
-        default=None, description="Amount that has been repaid", alias="repaidAmount"
+        default=None,
+        description="Amount that has been repaid",
+        alias="repaidAmount",
+        json_schema_extra={"examples": ["300.00000000"]},
     )
     remaining_amount: Optional[StrictStr] = Field(
         default=None,
         description="Outstanding amount remaining to be repaid",
         alias="remainingAmount",
+        json_schema_extra={"examples": ["700.00000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

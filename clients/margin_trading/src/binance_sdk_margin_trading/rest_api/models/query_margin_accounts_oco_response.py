@@ -30,29 +30,64 @@ class QueryMarginAccountsOcoResponse(BaseModel):
     """  # noqa: E501
 
     order_list_id: Optional[StrictInt] = Field(
-        default=None, description="order List Id.", alias="orderListId"
+        default=None,
+        description="order List Id.",
+        alias="orderListId",
+        json_schema_extra={"examples": [27]},
     )
     contingency_type: Optional[StrictStr] = Field(
-        default=None, description="contingency Type.", alias="contingencyType"
+        default=None,
+        description="contingency Type.",
+        alias="contingencyType",
+        json_schema_extra={"examples": ["OCO"]},
     )
     list_status_type: Optional[StrictStr] = Field(
-        default=None, description="list Status Type.", alias="listStatusType"
+        default=None,
+        description="list Status Type.",
+        alias="listStatusType",
+        json_schema_extra={"examples": ["EXEC_STARTED"]},
     )
     list_order_status: Optional[StrictStr] = Field(
-        default=None, description="list Order Status.", alias="listOrderStatus"
+        default=None,
+        description="list Order Status.",
+        alias="listOrderStatus",
+        json_schema_extra={"examples": ["EXECUTING"]},
     )
     list_client_order_id: Optional[StrictStr] = Field(
-        default=None, description="list Client Order Id.", alias="listClientOrderId"
+        default=None,
+        description="list Client Order Id.",
+        alias="listClientOrderId",
+        json_schema_extra={"examples": ["h2USkA5YQpaXHPIrkd96xE"]},
     )
     transaction_time: Optional[StrictInt] = Field(
-        default=None, description="transaction Time.", alias="transactionTime"
+        default=None,
+        description="transaction Time.",
+        alias="transactionTime",
+        json_schema_extra={"examples": [1565245656253]},
     )
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol.")
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="symbol.", json_schema_extra={"examples": ["LTCBTC"]}
+    )
     is_isolated: Optional[StrictBool] = Field(
-        default=None, description="if isolated margin", alias="isIsolated"
+        default=None,
+        description="if isolated margin",
+        alias="isIsolated",
+        json_schema_extra={"examples": [True]},
     )
     orders: Optional[List[QueryMarginAccountsOcoResponseOrdersInner]] = Field(
-        default=None, description="orders list."
+        default=None,
+        description="orders list.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "LTCBTC",
+                        "orderId": 4,
+                        "clientOrderId": "qD1gy3kc3Gx0rihm9Y3xwS",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

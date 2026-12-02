@@ -33,32 +33,94 @@ class MarginAccountNewOtocoResponse(BaseModel):
     """  # noqa: E501
 
     order_list_id: Optional[StrictInt] = Field(
-        default=None, description="order List Id.", alias="orderListId"
+        default=None,
+        description="order List Id.",
+        alias="orderListId",
+        json_schema_extra={"examples": [13509]},
     )
     contingency_type: Optional[StrictStr] = Field(
-        default=None, description="contingency Type.", alias="contingencyType"
+        default=None,
+        description="contingency Type.",
+        alias="contingencyType",
+        json_schema_extra={"examples": ["OTO"]},
     )
     list_status_type: Optional[StrictStr] = Field(
-        default=None, description="list Status Type.", alias="listStatusType"
+        default=None,
+        description="list Status Type.",
+        alias="listStatusType",
+        json_schema_extra={"examples": ["EXEC_STARTED"]},
     )
     list_order_status: Optional[StrictStr] = Field(
-        default=None, description="list Order Status.", alias="listOrderStatus"
+        default=None,
+        description="list Order Status.",
+        alias="listOrderStatus",
+        json_schema_extra={"examples": ["EXECUTING"]},
     )
     list_client_order_id: Optional[StrictStr] = Field(
-        default=None, description="list Client Order Id.", alias="listClientOrderId"
+        default=None,
+        description="list Client Order Id.",
+        alias="listClientOrderId",
+        json_schema_extra={"examples": ["u2AUo48LLef5qVenRtwJZy"]},
     )
     transaction_time: Optional[StrictInt] = Field(
-        default=None, description="transaction Time.", alias="transactionTime"
+        default=None,
+        description="transaction Time.",
+        alias="transactionTime",
+        json_schema_extra={"examples": [1725521881300]},
     )
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol.")
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="symbol.", json_schema_extra={"examples": ["BNBUSDT"]}
+    )
     is_isolated: Optional[StrictBool] = Field(
-        default=None, description="is Isolated.", alias="isIsolated"
+        default=None,
+        description="is Isolated.",
+        alias="isIsolated",
+        json_schema_extra={"examples": [False]},
     )
     orders: Optional[List[MarginAccountNewOtocoResponseOrdersInner]] = Field(
-        default=None, description="orders list."
+        default=None,
+        description="orders list.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "BNBUSDT",
+                        "orderId": 28282534,
+                        "clientOrderId": "IfYDxvrZI4kiyqYpRH13iI",
+                    }
+                ]
+            ]
+        },
     )
     order_reports: Optional[List[MarginAccountNewOtocoResponseOrderReportsInner]] = (
-        Field(default=None, description="order Reports list.", alias="orderReports")
+        Field(
+            default=None,
+            description="order Reports list.",
+            alias="orderReports",
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "symbol": "BNBUSDT",
+                            "orderId": 28282534,
+                            "orderListId": 13509,
+                            "clientOrderId": "IfYDxvrZI4kiyqYpRH13iI",
+                            "transactTime": 1725521881300,
+                            "price": "300.00000000",
+                            "origQty": "1.00000000",
+                            "executedQty": "0",
+                            "cummulativeQuoteQty": "0",
+                            "status": "NEW",
+                            "timeInForce": "GTC",
+                            "type": "LIMIT",
+                            "side": "BUY",
+                            "selfTradePreventionMode": "NONE",
+                            "stopPrice": "299.00000000",
+                        }
+                    ]
+                ]
+            },
+        )
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

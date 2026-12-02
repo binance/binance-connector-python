@@ -30,9 +30,26 @@ class QueryLiquidationLoanRepayHistoryResponse(BaseModel):
     """  # noqa: E501
 
     total: Optional[StrictInt] = Field(
-        default=None, description="Total number of repayment records"
+        default=None,
+        description="Total number of repayment records",
+        json_schema_extra={"examples": [2]},
     )
-    rows: Optional[List[QueryLiquidationLoanRepayHistoryResponseRowsInner]] = None
+    rows: Optional[List[QueryLiquidationLoanRepayHistoryResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "repayId": 12345678,
+                        "asset": "USDC",
+                        "amount": "300.00000000",
+                        "status": "SUCCESS",
+                        "createTime": 1714492800000,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["total", "rows"]
 

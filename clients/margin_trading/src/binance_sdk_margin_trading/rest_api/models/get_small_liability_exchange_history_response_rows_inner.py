@@ -26,18 +26,37 @@ class GetSmallLiabilityExchangeHistoryResponseRowsInner(BaseModel):
     GetSmallLiabilityExchangeHistoryResponseRowsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
-    amount: Optional[StrictStr] = Field(default=None, description="amount.")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["ETH"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="amount.",
+        json_schema_extra={"examples": ["0.00083434"]},
+    )
     target_asset: Optional[StrictStr] = Field(
-        default=None, description="target Asset.", alias="targetAsset"
+        default=None,
+        description="target Asset.",
+        alias="targetAsset",
+        json_schema_extra={"examples": ["BUSD"]},
     )
     target_amount: Optional[StrictStr] = Field(
-        default=None, description="target Amount.", alias="targetAmount"
+        default=None,
+        description="target Amount.",
+        alias="targetAmount",
+        json_schema_extra={"examples": ["1.37576819"]},
     )
     biz_type: Optional[StrictStr] = Field(
-        default=None, description="biz Type.", alias="bizType"
+        default=None,
+        description="biz Type.",
+        alias="bizType",
+        json_schema_extra={"examples": ["EXCHANGE_SMALL_LIABILITY"]},
     )
-    timestamp: Optional[StrictInt] = Field(default=None, description="timestamp.")
+    timestamp: Optional[StrictInt] = Field(
+        default=None,
+        description="timestamp.",
+        json_schema_extra={"examples": [1672801339253]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "asset",

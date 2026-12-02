@@ -189,7 +189,7 @@ class MarginTradingRestAPI:
         Returns:
             ApiResponse[T]: The API response, where T is the expected response type.
         """
-        return send_request[T](
+        return send_request(
             self._session,
             self.configuration,
             method,
@@ -217,7 +217,7 @@ class MarginTradingRestAPI:
         Returns:
             ApiResponse[T]: The API response, where T is the expected response type.
         """
-        return send_request[T](
+        return send_request(
             self._session,
             self.configuration,
             method,
@@ -2863,6 +2863,18 @@ class MarginTradingRestAPI:
 
                 Close out a user data stream.
 
+        **Note:** After this request, you will receive another WebSocket message:
+
+        ```json
+        {
+          "e": "eventStreamTerminated",
+          "E": 1793646860552
+        }
+        ```
+
+        - `e` (string): event type. Example: `eventStreamTerminated`
+        - `E` (integer): current timestamp. Example: `1793646860552`
+
         Weight(IP): 1
 
         Security Type: USER_STREAM
@@ -2907,19 +2919,17 @@ class MarginTradingRestAPI:
 
     def keepalive_user_data_stream_v2(
         self,
-        listen_key: Union[str, None],
     ) -> ApiResponse[None]:
         """
                 Keepalive User Data Stream V2 (USER_STREAM)
 
-                Keepalive a user data stream to prevent a time out.
+                Keep alive a user data stream to prevent a timeout. Each successful request extends the listen key validity for 1 hour.
 
         Weight(IP): 1
 
         Security Type: USER_STREAM
 
                 Args:
-                    listen_key (Union[str, None]):
 
                 Returns:
                     ApiResponse[None]
@@ -2929,7 +2939,7 @@ class MarginTradingRestAPI:
 
         """
 
-        return self._userDataStreamApi.keepalive_user_data_stream_v2(listen_key)
+        return self._userDataStreamApi.keepalive_user_data_stream_v2()
 
     def start_user_data_stream(
         self,

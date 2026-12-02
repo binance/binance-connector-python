@@ -26,7 +26,11 @@ class QueryMaxTransferOutAmountResponse(BaseModel):
     QueryMaxTransferOutAmountResponse
     """  # noqa: E501
 
-    amount: Optional[StrictStr] = Field(default=None, description="amount.")
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="amount.",
+        json_schema_extra={"examples": ["3.59498107"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["amount"]
 

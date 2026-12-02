@@ -26,25 +26,58 @@ class QueryIsolatedMarginAccountInfoResponseAssetsInnerBaseAsset(BaseModel):
     base Asset object.
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
-    borrow_enabled: Optional[StrictBool] = Field(
-        default=None, description="borrow Enabled.", alias="borrowEnabled"
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["BTC"]}
     )
-    borrowed: Optional[StrictStr] = Field(default=None, description="borrowed.")
-    free: Optional[StrictStr] = Field(default=None, description="free.")
-    interest: Optional[StrictStr] = Field(default=None, description="interest.")
-    locked: Optional[StrictStr] = Field(default=None, description="locked.")
+    borrow_enabled: Optional[StrictBool] = Field(
+        default=None,
+        description="borrow Enabled.",
+        alias="borrowEnabled",
+        json_schema_extra={"examples": [True]},
+    )
+    borrowed: Optional[StrictStr] = Field(
+        default=None,
+        description="borrowed.",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
+    free: Optional[StrictStr] = Field(
+        default=None,
+        description="free.",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
+    interest: Optional[StrictStr] = Field(
+        default=None,
+        description="interest.",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
+    locked: Optional[StrictStr] = Field(
+        default=None,
+        description="locked.",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
     net_asset: Optional[StrictStr] = Field(
-        default=None, description="net Asset.", alias="netAsset"
+        default=None,
+        description="net Asset.",
+        alias="netAsset",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     net_asset_of_btc: Optional[StrictStr] = Field(
-        default=None, description="net Asset Of Btc.", alias="netAssetOfBtc"
+        default=None,
+        description="net Asset Of Btc.",
+        alias="netAssetOfBtc",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     repay_enabled: Optional[StrictBool] = Field(
-        default=None, description="repay Enabled.", alias="repayEnabled"
+        default=None,
+        description="repay Enabled.",
+        alias="repayEnabled",
+        json_schema_extra={"examples": [True]},
     )
     total_asset: Optional[StrictStr] = Field(
-        default=None, description="total Asset.", alias="totalAsset"
+        default=None,
+        description="total Asset.",
+        alias="totalAsset",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

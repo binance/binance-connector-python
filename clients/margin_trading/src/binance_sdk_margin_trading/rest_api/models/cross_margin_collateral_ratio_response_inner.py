@@ -31,9 +31,20 @@ class CrossMarginCollateralRatioResponseInner(BaseModel):
 
     collaterals: Optional[
         List[CrossMarginCollateralRatioResponseInnerCollateralsInner]
-    ] = Field(default=None, description="collaterals list.")
+    ] = Field(
+        default=None,
+        description="collaterals list.",
+        json_schema_extra={
+            "examples": [
+                [{"minUsdValue": "0", "maxUsdValue": "13000000", "discountRate": "1"}]
+            ]
+        },
+    )
     asset_names: Optional[List[StrictStr]] = Field(
-        default=None, description="asset Names list.", alias="assetNames"
+        default=None,
+        description="asset Names list.",
+        alias="assetNames",
+        json_schema_extra={"examples": [["BNX"]]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["collaterals", "assetNames"]

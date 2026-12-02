@@ -27,25 +27,46 @@ class GetAllMarginAssetsResponseInner(BaseModel):
     """  # noqa: E501
 
     asset_full_name: Optional[StrictStr] = Field(
-        default=None, description="asset Full Name.", alias="assetFullName"
+        default=None,
+        description="asset Full Name.",
+        alias="assetFullName",
+        json_schema_extra={"examples": ["USD coin"]},
     )
     asset_name: Optional[StrictStr] = Field(
-        default=None, description="asset Name.", alias="assetName"
+        default=None,
+        description="asset Name.",
+        alias="assetName",
+        json_schema_extra={"examples": ["USDC"]},
     )
     is_borrowable: Optional[StrictBool] = Field(
-        default=None, description="is Borrowable.", alias="isBorrowable"
+        default=None,
+        description="is Borrowable.",
+        alias="isBorrowable",
+        json_schema_extra={"examples": [True]},
     )
     is_mortgageable: Optional[StrictBool] = Field(
-        default=None, description="is Mortgageable.", alias="isMortgageable"
+        default=None,
+        description="is Mortgageable.",
+        alias="isMortgageable",
+        json_schema_extra={"examples": [True]},
     )
     user_min_borrow: Optional[StrictStr] = Field(
-        default=None, description="user Min Borrow.", alias="userMinBorrow"
+        default=None,
+        description="user Min Borrow.",
+        alias="userMinBorrow",
+        json_schema_extra={"examples": ["5.00000000"]},
     )
     user_min_repay: Optional[StrictStr] = Field(
-        default=None, description="user Min Repay.", alias="userMinRepay"
+        default=None,
+        description="user Min Repay.",
+        alias="userMinRepay",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     delist_time: Optional[StrictInt] = Field(
-        default=None, description="delist Time.", alias="delistTime"
+        default=None,
+        description="delist Time.",
+        alias="delistTime",
+        json_schema_extra={"examples": [1704973040000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

@@ -26,15 +26,25 @@ class QueryMarginAccountsOpenOtootocoOrderListsResponseInnerOrdersInner(BaseMode
     QueryMarginAccountsOpenOtootocoOrderListsResponseInnerOrdersInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol.")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol.",
+        json_schema_extra={"examples": ["ASTERUSDT"]},
+    )
     order_id: Optional[StrictInt] = Field(
         default=None,
         description="order Id. Returns `null` if the working order is not filled yet.",
         alias="orderId",
+        json_schema_extra={"examples": [499470863]},
     )
-    status: Optional[StrictStr] = Field(default=None, description="status.")
+    status: Optional[StrictStr] = Field(
+        default=None, description="status.", json_schema_extra={"examples": ["NEW"]}
+    )
     client_order_id: Optional[StrictStr] = Field(
-        default=None, description="client Order Id.", alias="clientOrderId"
+        default=None,
+        description="client Order Id.",
+        alias="clientOrderId",
+        json_schema_extra={"examples": ["web_f8890794e27b42a1a2ef6b5aef79a949"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "orderId", "status", "clientOrderId"]

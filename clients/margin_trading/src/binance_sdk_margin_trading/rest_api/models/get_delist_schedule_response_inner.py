@@ -27,15 +27,22 @@ class GetDelistScheduleResponseInner(BaseModel):
     """  # noqa: E501
 
     delist_time: Optional[StrictInt] = Field(
-        default=None, description="delist Time.", alias="delistTime"
+        default=None,
+        description="delist Time.",
+        alias="delistTime",
+        json_schema_extra={"examples": [1686161202000]},
     )
     cross_margin_assets: Optional[List[StrictStr]] = Field(
-        default=None, description="cross Margin Assets list.", alias="crossMarginAssets"
+        default=None,
+        description="cross Margin Assets list.",
+        alias="crossMarginAssets",
+        json_schema_extra={"examples": [["BTC"]]},
     )
     isolated_margin_symbols: Optional[List[StrictStr]] = Field(
         default=None,
         description="isolated Margin Symbols list.",
         alias="isolatedMarginSymbols",
+        json_schema_extra={"examples": [["ADAUSDT"]]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

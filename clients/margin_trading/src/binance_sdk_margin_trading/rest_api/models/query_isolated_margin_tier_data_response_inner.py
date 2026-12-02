@@ -26,28 +26,41 @@ class QueryIsolatedMarginTierDataResponseInner(BaseModel):
     QueryIsolatedMarginTierDataResponseInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol.")
-    tier: Optional[StrictInt] = Field(default=None, description="tier.")
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="symbol.", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    tier: Optional[StrictInt] = Field(
+        default=None, description="tier.", json_schema_extra={"examples": [1]}
+    )
     effective_multiple: Optional[StrictStr] = Field(
-        default=None, description="effective Multiple.", alias="effectiveMultiple"
+        default=None,
+        description="effective Multiple.",
+        alias="effectiveMultiple",
+        json_schema_extra={"examples": ["10"]},
     )
     initial_risk_ratio: Optional[StrictStr] = Field(
-        default=None, description="initial Risk Ratio.", alias="initialRiskRatio"
+        default=None,
+        description="initial Risk Ratio.",
+        alias="initialRiskRatio",
+        json_schema_extra={"examples": ["1.111"]},
     )
     liquidation_risk_ratio: Optional[StrictStr] = Field(
         default=None,
         description="liquidation Risk Ratio.",
         alias="liquidationRiskRatio",
+        json_schema_extra={"examples": ["1.05"]},
     )
     base_asset_max_borrowable: Optional[StrictStr] = Field(
         default=None,
         description="base Asset Max Borrowable.",
         alias="baseAssetMaxBorrowable",
+        json_schema_extra={"examples": ["9"]},
     )
     quote_asset_max_borrowable: Optional[StrictStr] = Field(
         default=None,
         description="quote Asset Max Borrowable.",
         alias="quoteAssetMaxBorrowable",
+        json_schema_extra={"examples": ["70000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

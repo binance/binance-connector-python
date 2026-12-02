@@ -27,13 +27,22 @@ class GetSummaryOfMarginAccountResponse(BaseModel):
     """  # noqa: E501
 
     normal_bar: Optional[StrictStr] = Field(
-        default=None, description="normal Bar.", alias="normalBar"
+        default=None,
+        description="normal Bar.",
+        alias="normalBar",
+        json_schema_extra={"examples": ["1.5"]},
     )
     margin_call_bar: Optional[StrictStr] = Field(
-        default=None, description="margin Call Bar.", alias="marginCallBar"
+        default=None,
+        description="margin Call Bar.",
+        alias="marginCallBar",
+        json_schema_extra={"examples": ["1.3"]},
     )
     force_liquidation_bar: Optional[StrictStr] = Field(
-        default=None, description="force Liquidation Bar.", alias="forceLiquidationBar"
+        default=None,
+        description="force Liquidation Bar.",
+        alias="forceLiquidationBar",
+        json_schema_extra={"examples": ["1.1"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

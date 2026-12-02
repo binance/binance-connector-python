@@ -27,14 +27,30 @@ class CreateSpecialKeyResponse(BaseModel):
     """  # noqa: E501
 
     api_key: Optional[StrictStr] = Field(
-        default=None, description="api Key.", alias="apiKey"
+        default=None,
+        description="api Key.",
+        alias="apiKey",
+        json_schema_extra={
+            "examples": [
+                "npOzOAeLVgr2TuxWfNo43AaPWpBbJEoKezh1o8mSQb6ryE2odE11A4AoVlJbQoGx"
+            ]
+        },
     )
     secret_key: Optional[StrictStr] = Field(
         default=None,
         description="secretKey will be null when creating an RSA key",
         alias="secretKey",
+        json_schema_extra={
+            "examples": [
+                "87ssWB7azoy6ACRfyp6OVOL5U3rtZptX31QWw2kWjl1jHEYRbyM1pd6qykRBQw8p"
+            ]
+        },
     )
-    type: Optional[StrictStr] = Field(default=None, description="HMAC_SHA256 or RSA")
+    type: Optional[StrictStr] = Field(
+        default=None,
+        description="HMAC_SHA256 or RSA",
+        json_schema_extra={"examples": ["HMAC_SHA256"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["apiKey", "secretKey", "type"]
 

@@ -38,35 +38,61 @@ class QueryIsolatedMarginAccountInfoResponseAssetsInner(BaseModel):
     quote_asset: Optional[
         QueryIsolatedMarginAccountInfoResponseAssetsInnerQuoteAsset
     ] = Field(default=None, alias="quoteAsset")
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol.")
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="symbol.", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     isolated_created: Optional[StrictBool] = Field(
-        default=None, description="isolated Created.", alias="isolatedCreated"
+        default=None,
+        description="isolated Created.",
+        alias="isolatedCreated",
+        json_schema_extra={"examples": [True]},
     )
     enabled: Optional[StrictBool] = Field(
-        default=None, description="true-enabled, false-disabled"
+        default=None,
+        description="true-enabled, false-disabled",
+        json_schema_extra={"examples": [True]},
     )
     margin_level: Optional[StrictStr] = Field(
-        default=None, description="margin Level.", alias="marginLevel"
+        default=None,
+        description="margin Level.",
+        alias="marginLevel",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     margin_level_status: Optional[StrictStr] = Field(
         default=None,
         description='"EXCESSIVE", "NORMAL", "MARGIN_CALL", "PRE_LIQUIDATION", "FORCE_LIQUIDATION"',
         alias="marginLevelStatus",
+        json_schema_extra={"examples": ["EXCESSIVE"]},
     )
     margin_ratio: Optional[StrictStr] = Field(
-        default=None, description="margin Ratio.", alias="marginRatio"
+        default=None,
+        description="margin Ratio.",
+        alias="marginRatio",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     index_price: Optional[StrictStr] = Field(
-        default=None, description="index Price.", alias="indexPrice"
+        default=None,
+        description="index Price.",
+        alias="indexPrice",
+        json_schema_extra={"examples": ["10000.00000000"]},
     )
     liquidate_price: Optional[StrictStr] = Field(
-        default=None, description="liquidate Price.", alias="liquidatePrice"
+        default=None,
+        description="liquidate Price.",
+        alias="liquidatePrice",
+        json_schema_extra={"examples": ["1000.00000000"]},
     )
     liquidate_rate: Optional[StrictStr] = Field(
-        default=None, description="liquidate Rate.", alias="liquidateRate"
+        default=None,
+        description="liquidate Rate.",
+        alias="liquidateRate",
+        json_schema_extra={"examples": ["1.00000000"]},
     )
     trade_enabled: Optional[StrictBool] = Field(
-        default=None, description="trade Enabled.", alias="tradeEnabled"
+        default=None,
+        description="trade Enabled.",
+        alias="tradeEnabled",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

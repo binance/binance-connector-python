@@ -26,11 +26,14 @@ class GetMarginAssetRiskBasedLiquidationRatioResponseInner(BaseModel):
     GetMarginAssetRiskBasedLiquidationRatioResponseInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["USDC"]}
+    )
     risk_based_liquidation_ratio: Optional[StrictStr] = Field(
         default=None,
         description="risk Based Liquidation Ratio.",
         alias="riskBasedLiquidationRatio",
+        json_schema_extra={"examples": ["0.01"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "riskBasedLiquidationRatio"]
