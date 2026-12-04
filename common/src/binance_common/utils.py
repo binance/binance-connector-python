@@ -888,6 +888,11 @@ def ws_streams_placeholder_preserve_case(
     return _ws_streams_placeholder(stream, params, lowercase_values=False)
 
 
+# Streams only deliver data for EVM addresses in lowercase. Other chains
+# (Solana, Tron, Sui) use case-sensitive addresses and are kept as given.
+_EVM_ADDRESS = re.compile(r"0x[0-9a-fA-F]{40}")
+
+
 def _ws_streams_placeholder(
     stream: str, params: Optional[dict], lowercase_values: bool
 ) -> str:
@@ -915,7 +920,14 @@ def _ws_streams_placeholder(
                         else (
                             f"@{v[nf]}"
                             if nf == "updatespeed"
-                            else (m.group(1) or "") + str(v[nf])
+                            else (m.group(1) or "")
+                            + (
+                                str(v[nf]).lower()
+                                if lowercase_values
+                                and nf == "contractaddress"
+                                and _EVM_ADDRESS.fullmatch(str(v[nf]))
+                                else str(v[nf])
+                            )
                         )
                     )
                     if nf in v and v[nf] is not None
