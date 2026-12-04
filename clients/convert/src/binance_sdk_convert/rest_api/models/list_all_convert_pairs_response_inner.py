@@ -26,21 +26,28 @@ class ListAllConvertPairsResponseInner(BaseModel):
     ListAllConvertPairsResponseInner
     """  # noqa: E501
 
-    from_asset: Optional[StrictStr] = Field(default=None, alias="fromAsset")
-    to_asset: Optional[StrictStr] = Field(default=None, alias="toAsset")
+    from_asset: Optional[StrictStr] = Field(
+        default=None, alias="fromAsset", json_schema_extra={"examples": ["BTC"]}
+    )
+    to_asset: Optional[StrictStr] = Field(
+        default=None, alias="toAsset", json_schema_extra={"examples": ["USDT"]}
+    )
     from_asset_min_amount: Optional[StrictStr] = Field(
-        default=None, alias="fromAssetMinAmount"
+        default=None,
+        alias="fromAssetMinAmount",
+        json_schema_extra={"examples": ["0.0004"]},
     )
     from_asset_max_amount: Optional[StrictStr] = Field(
-        default=None, alias="fromAssetMaxAmount"
+        default=None, alias="fromAssetMaxAmount", json_schema_extra={"examples": ["50"]}
     )
     to_asset_min_amount: Optional[StrictStr] = Field(
-        default=None, alias="toAssetMinAmount"
+        default=None, alias="toAssetMinAmount", json_schema_extra={"examples": ["20"]}
     )
     to_asset_max_amount: Optional[StrictStr] = Field(
         default=None,
         description="9E+24 signals that this symbol has a very large upper limit close to infinity",
         alias="toAssetMaxAmount",
+        json_schema_extra={"examples": ["2500000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

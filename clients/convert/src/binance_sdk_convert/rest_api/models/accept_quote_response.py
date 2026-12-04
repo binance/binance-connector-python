@@ -26,10 +26,21 @@ class AcceptQuoteResponse(BaseModel):
     AcceptQuoteResponse
     """  # noqa: E501
 
-    order_id: Optional[StrictStr] = Field(default=None, alias="orderId")
-    create_time: Optional[StrictInt] = Field(default=None, alias="createTime")
+    order_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="orderId",
+        json_schema_extra={"examples": ["933256278426274426"]},
+    )
+    create_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="createTime",
+        json_schema_extra={"examples": [1623381330472]},
+    )
     order_status: Optional[StrictStr] = Field(
-        default=None, description="Order processing status", alias="orderStatus"
+        default=None,
+        description="Order processing status",
+        alias="orderStatus",
+        json_schema_extra={"examples": ["PROCESS"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["orderId", "createTime", "orderStatus"]

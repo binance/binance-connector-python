@@ -29,11 +29,39 @@ class GetConvertTradeHistoryResponse(BaseModel):
     GetConvertTradeHistoryResponse
     """  # noqa: E501
 
-    list: Optional[List[GetConvertTradeHistoryResponseListInner]] = None
-    start_time: Optional[StrictInt] = Field(default=None, alias="startTime")
-    end_time: Optional[StrictInt] = Field(default=None, alias="endTime")
-    limit: Optional[StrictInt] = None
-    more_data: Optional[StrictBool] = Field(default=None, alias="moreData")
+    list: Optional[List[GetConvertTradeHistoryResponseListInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "quoteId": "f3b91c525b2644c7bc1e1cd31b6e1aa6",
+                        "orderId": 940708407462087200,
+                        "orderStatus": "SUCCESS",
+                        "fromAsset": "USDT",
+                        "fromAmount": "20",
+                        "toAsset": "BNB",
+                        "toAmount": "0.06154036",
+                        "ratio": "0.00307702",
+                        "inverseRatio": "324.99",
+                        "createTime": 1624248872184,
+                    }
+                ]
+            ]
+        },
+    )
+    start_time: Optional[StrictInt] = Field(
+        default=None, alias="startTime", json_schema_extra={"examples": [1623824139000]}
+    )
+    end_time: Optional[StrictInt] = Field(
+        default=None, alias="endTime", json_schema_extra={"examples": [1626416139000]}
+    )
+    limit: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [100]}
+    )
+    more_data: Optional[StrictBool] = Field(
+        default=None, alias="moreData", json_schema_extra={"examples": [False]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "list",

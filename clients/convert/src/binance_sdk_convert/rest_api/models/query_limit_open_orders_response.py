@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_convert.rest_api.models.query_limit_open_orders_response_list_inner import (
     QueryLimitOpenOrdersResponseListInner,
@@ -29,7 +29,28 @@ class QueryLimitOpenOrdersResponse(BaseModel):
     QueryLimitOpenOrdersResponse
     """  # noqa: E501
 
-    list: Optional[List[QueryLimitOpenOrdersResponseListInner]] = None
+    list: Optional[List[QueryLimitOpenOrdersResponseListInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "quoteId": "18sdf87kh9df",
+                        "orderId": 1150901289839,
+                        "orderStatus": "SUCCESS",
+                        "fromAsset": "BNB",
+                        "fromAmount": "10",
+                        "toAsset": "USDT",
+                        "toAmount": "2317.89",
+                        "ratio": "231.789",
+                        "inverseRatio": "0.00431427",
+                        "createTime": 1614089498000,
+                        "expiredTimestamp": 1614099498000,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["list"]
 

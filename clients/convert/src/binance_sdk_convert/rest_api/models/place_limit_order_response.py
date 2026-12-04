@@ -26,8 +26,14 @@ class PlaceLimitOrderResponse(BaseModel):
     PlaceLimitOrderResponse
     """  # noqa: E501
 
-    order_id: Optional[StrictInt] = Field(default=None, alias="orderId")
-    status: Optional[StrictStr] = None
+    order_id: Optional[StrictInt] = Field(
+        default=None,
+        alias="orderId",
+        json_schema_extra={"examples": [1603680255057330400]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["PROCESS"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["orderId", "status"]
 

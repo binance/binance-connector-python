@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Set
 from typing_extensions import Self
@@ -26,8 +26,12 @@ class QueryOrderQuantityPrecisionPerAssetResponseInner(BaseModel):
     QueryOrderQuantityPrecisionPerAssetResponseInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    fraction: Optional[StrictInt] = None
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTC"]}
+    )
+    fraction: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [8]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "fraction"]
 

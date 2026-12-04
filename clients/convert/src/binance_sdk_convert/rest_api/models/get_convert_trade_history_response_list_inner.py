@@ -26,28 +26,62 @@ class GetConvertTradeHistoryResponseListInner(BaseModel):
     GetConvertTradeHistoryResponseListInner
     """  # noqa: E501
 
-    quote_id: Optional[StrictStr] = Field(default=None, alias="quoteId")
-    order_id: Optional[StrictInt] = Field(default=None, alias="orderId")
+    quote_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="quoteId",
+        json_schema_extra={"examples": ["f3b91c525b2644c7bc1e1cd31b6e1aa6"]},
+    )
+    order_id: Optional[StrictInt] = Field(
+        default=None,
+        alias="orderId",
+        json_schema_extra={"examples": [940708407462087200]},
+    )
     order_status: Optional[StrictStr] = Field(
-        default=None, description="Order status", alias="orderStatus"
+        default=None,
+        description="Order status",
+        alias="orderStatus",
+        json_schema_extra={"examples": ["SUCCESS"]},
     )
     from_asset: Optional[StrictStr] = Field(
-        default=None, description="Source asset", alias="fromAsset"
+        default=None,
+        description="Source asset",
+        alias="fromAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
     from_amount: Optional[StrictStr] = Field(
-        default=None, description="Source amount", alias="fromAmount"
+        default=None,
+        description="Source amount",
+        alias="fromAmount",
+        json_schema_extra={"examples": ["20"]},
     )
     to_asset: Optional[StrictStr] = Field(
-        default=None, description="Destination asset", alias="toAsset"
+        default=None,
+        description="Destination asset",
+        alias="toAsset",
+        json_schema_extra={"examples": ["BNB"]},
     )
     to_amount: Optional[StrictStr] = Field(
-        default=None, description="Destination amount", alias="toAmount"
+        default=None,
+        description="Destination amount",
+        alias="toAmount",
+        json_schema_extra={"examples": ["0.06154036"]},
     )
-    ratio: Optional[StrictStr] = Field(default=None, description="Price ratio")
+    ratio: Optional[StrictStr] = Field(
+        default=None,
+        description="Price ratio",
+        json_schema_extra={"examples": ["0.00307702"]},
+    )
     inverse_ratio: Optional[StrictStr] = Field(
-        default=None, description="Inverse price ratio", alias="inverseRatio"
+        default=None,
+        description="Inverse price ratio",
+        alias="inverseRatio",
+        json_schema_extra={"examples": ["324.99"]},
     )
-    create_time: Optional[StrictInt] = Field(default=None, alias="createTime")
+    create_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="createTime",
+        json_schema_extra={"examples": [1624248872184]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "quoteId",
