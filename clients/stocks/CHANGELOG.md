@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.0.0 - 2026-12-04
+
+### Changed (4)
+
+- Updated `binance-common` library to version `4.11.0`
+
+#### REST API
+
+- Fixed `send_request()` and `send_signed_request()` raising `TypeError: 'function' object is not subscriptable`
+- Modified response for `bstocks_corporate_action_records()` (`GET /sapi/v1/bstocks/corp-action/history`):
+  - `items` now uses the new `BstocksCorporateActionRecordsResponseItemsInner` model instead of `CorporateActionRecordsResponseItemsInner` (same fields)
+- Updated description of `bstocks_corporate_action_records()` (`GET /sapi/v1/bstocks/corp-action/history`)
+
 ## 2.0.0 - 2026-11-27
 
 ### Added (2)

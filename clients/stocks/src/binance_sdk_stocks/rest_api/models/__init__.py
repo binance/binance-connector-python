@@ -11,6 +11,9 @@ Do not edit the class manually.
 from .bstocks_corporate_action_records_response import (
     BstocksCorporateActionRecordsResponse as BstocksCorporateActionRecordsResponse,
 )
+from .bstocks_corporate_action_records_response_items_inner import (
+    BstocksCorporateActionRecordsResponseItemsInner as BstocksCorporateActionRecordsResponseItemsInner,
+)
 from .cancel_all_equity_orders_response import (
     CancelAllEquityOrdersResponse as CancelAllEquityOrdersResponse,
 )

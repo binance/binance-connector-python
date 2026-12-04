@@ -72,7 +72,7 @@ class TestTokenizedApi:
                 {
                     "id": 123456,
                     "userId": 100001,
-                    "assetCode": "EQ_AAPL",
+                    "assetCode": "AAPLB",
                     "eventType": "FORWARD_SPLIT",
                     "amount": "10.50000000",
                     "dbModifyTime": 1795593600000,
@@ -144,7 +144,7 @@ class TestTokenizedApi:
                 {
                     "id": 123456,
                     "userId": 100001,
-                    "assetCode": "EQ_AAPL",
+                    "assetCode": "AAPLB",
                     "eventType": "FORWARD_SPLIT",
                     "amount": "10.50000000",
                     "dbModifyTime": 1795593600000,

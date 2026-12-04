@@ -48,7 +48,7 @@ class TokenizedApi:
         recv_window: Optional[int] = None,
     ) -> ApiResponse[BstocksCorporateActionRecordsResponse]:
         """
-                Bstocks Corporate Action Records (USER_DATA)
+                bStocks Corporate Action Records (USER_DATA)
                 GET /sapi/v1/bstocks/corp-action/history
                 https://developers.binance.com/en/docs/catalog/advanced-trading-stocks-trading/api/rest-api/tokenized#bstocks-corporate-action-records
 

@@ -17,8 +17,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
-from binance_sdk_stocks.rest_api.models.corporate_action_records_response_items_inner import (
-    CorporateActionRecordsResponseItemsInner,
+from binance_sdk_stocks.rest_api.models.bstocks_corporate_action_records_response_items_inner import (
+    BstocksCorporateActionRecordsResponseItemsInner,
 )
 from typing import Set
 from typing_extensions import Self
@@ -29,7 +29,7 @@ class BstocksCorporateActionRecordsResponse(BaseModel):
     BstocksCorporateActionRecordsResponse
     """  # noqa: E501
 
-    items: Optional[List[CorporateActionRecordsResponseItemsInner]] = Field(
+    items: Optional[List[BstocksCorporateActionRecordsResponseItemsInner]] = Field(
         default=None,
         description="Corporate action asset change records on this page.",
         json_schema_extra={
@@ -38,7 +38,7 @@ class BstocksCorporateActionRecordsResponse(BaseModel):
                     {
                         "id": 123456,
                         "userId": 100001,
-                        "assetCode": "EQ_AAPL",
+                        "assetCode": "AAPLB",
                         "eventType": "FORWARD_SPLIT",
                         "amount": "10.50000000",
                         "dbModifyTime": 1795593600000,
@@ -135,7 +135,7 @@ class BstocksCorporateActionRecordsResponse(BaseModel):
             {
                 "items": (
                     [
-                        CorporateActionRecordsResponseItemsInner.from_dict(_item)
+                        BstocksCorporateActionRecordsResponseItemsInner.from_dict(_item)
                         for _item in obj["items"]
                     ]
                     if obj.get("items") is not None

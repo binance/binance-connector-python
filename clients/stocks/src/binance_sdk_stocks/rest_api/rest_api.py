@@ -100,7 +100,7 @@ class StocksRestAPI:
         Returns:
             ApiResponse[T]: The API response, where T is the expected response type.
         """
-        return send_request[T](
+        return send_request(
             self._session,
             self.configuration,
             method,
@@ -128,7 +128,7 @@ class StocksRestAPI:
         Returns:
             ApiResponse[T]: The API response, where T is the expected response type.
         """
-        return send_request[T](
+        return send_request(
             self._session,
             self.configuration,
             method,
@@ -249,7 +249,7 @@ class StocksRestAPI:
         recv_window: Optional[int] = None,
     ) -> ApiResponse[BstocksCorporateActionRecordsResponse]:
         """
-                Bstocks Corporate Action Records (USER_DATA)
+                bStocks Corporate Action Records (USER_DATA)
 
                 Query the asset balance changes caused by corporate actions (for example stock splits and cash dividends) on the caller's account. Cursor-style pagination — supply the `nextTime` and `nextId` from the previous page's response as `lastTime` and `lastId` to fetch the next page. Records are returned in descending order of modification time. This endpoint is equivalent to `/sapi/v1/equity/corp-action/history`.
 
