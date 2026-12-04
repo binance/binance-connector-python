@@ -1,5 +1,18 @@
 # Changelog
 
+## 4.11.0 - 2026-12-04
+
+### Added (2)
+
+- Added Sphinx documentation and a Read the Docs configuration.
+- Added a header to every source and test file.
+
+### Changed (3)
+
+- Fixed WebSocket Streams subscriptions failing when `stream_url` is an empty string.
+- `<pair>` and `<underlying>` values in stream names are now lowercased like `<symbol>`.
+- REST error responses with an empty or malformed JSON body now raise the error for their HTTP status instead of `NetworkError`.
+
 ## 4.10.0 - 2026-11-17
 
 ### Changed (5)

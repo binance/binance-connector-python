@@ -1,3 +1,15 @@
+# Binance Connector Python - binance-common
+# Common types and utilities shared by the Binance modular connectors.
+#
+# Repository:    https://github.com/binance/binance-connector-python
+# Documentation: https://developers.binance.com
+# Issues:        https://github.com/binance/binance-connector-python/issues
+#
+# Copyright (c) 2025 Binance
+# SPDX-License-Identifier: MIT
+# Provided "as is", without warranty of any kind. See LICENCE for full terms.
+# Use of the Binance API is subject to https://www.binance.com/en/terms
+
 import aiohttp
 import asyncio
 import copy
@@ -125,8 +137,7 @@ class WebSocketConnection:
         self.accepts_requests = True
 
     def cancel_scheduled_reconnect(self) -> None:
-        """Cancel the pending automatic reconnect for this connection.
-        """
+        """Cancel the pending automatic reconnect for this connection."""
 
         if self.scheduled_reconnect_task is None:
             return
@@ -213,7 +224,7 @@ class WebSocketCommon:
 
         Args:
             url_path (Optional[str]): Only consider connections serving this
-                URL path.
+                URL path. ``None`` or an empty string means any connection.
 
         Returns:
             list[WebSocketConnection]: The usable connections, in pool order.
@@ -511,8 +522,7 @@ class WebSocketCommon:
                     data = self.parse_signed_stream_message(data)
                 if not isinstance(data, dict):
                     error = ValueError(
-                        f"Expected a JSON object, received "
-                        f"{type(data).__name__}"
+                        f"Expected a JSON object, received {type(data).__name__}"
                     )
                     logging.error(
                         f"Ignoring a message on WebSocket {connection.id}: {error}"
@@ -558,9 +568,7 @@ class WebSocketCommon:
                 else:
                     if data.get("error"):
                         logging.error(f"Error received from server: {data['error']}")
-                        self._emit_connection_event(
-                            connection, "error", data["error"]
-                        )
+                        self._emit_connection_event(connection, "error", data["error"])
                         continue
 
                     stream = data.get("stream")
@@ -768,15 +776,11 @@ class WebSocketCommon:
                 await connection.websocket.close()
                 logging.info(f"WebSocket {connection.id} closed after failure.")
             except Exception as e:
-                logging.error(
-                    f"Error closing failed WebSocket {connection.id}: {e}"
-                )
+                logging.error(f"Error closing failed WebSocket {connection.id}: {e}")
 
         if connection in self.connections:
             self.connections.remove(connection)
-            logging.info(
-                f"WebSocket {connection.id} removed from the connection pool."
-            )
+            logging.info(f"WebSocket {connection.id} removed from the connection pool.")
 
         self._forget_connection_streams(connection)
 
@@ -1194,7 +1198,10 @@ class WebSocketCommon:
             if connection.connection_callback_map:
                 new_connection.connection_callback_map = defaultdict(
                     list,
-                    {event: callbacks.copy() for event, callbacks in connection.connection_callback_map.items()}
+                    {
+                        event: callbacks.copy()
+                        for event, callbacks in connection.connection_callback_map.items()
+                    },
                 )
 
             session_logged_on = False
@@ -2227,6 +2234,7 @@ class WebSocketAPIBase(WebSocketCommon):
                     self._forget_session_user_data(connection)
 
                 if response_model and hasattr(response_model, "from_dict"):
+
                     def data_function():
                         try:
                             return response_model.from_dict(ws_response)

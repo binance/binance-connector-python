@@ -1,3 +1,15 @@
+# Binance Connector Python - binance-common
+# Common types and utilities shared by the Binance modular connectors.
+#
+# Repository:    https://github.com/binance/binance-connector-python
+# Documentation: https://developers.binance.com
+# Issues:        https://github.com/binance/binance-connector-python/issues
+#
+# Copyright (c) 2025 Binance
+# SPDX-License-Identifier: MIT
+# Provided "as is", without warranty of any kind. See LICENCE for full terms.
+# Use of the Binance API is subject to https://www.binance.com/en/terms
+
 import asyncio
 import hashlib
 import hmac
@@ -1091,9 +1103,7 @@ class TestWebSocketCommon:
         ws_common = WebSocketCommon(MagicMock())
         callback = MagicMock()
         connection = MagicMock()
-        connection.connection_callback_map = {
-            "connected": [callback]
-        }
+        connection.connection_callback_map = {"connected": [callback]}
 
         ws_common._emit_connection_event(connection, "connected", connection)
 
@@ -1104,9 +1114,7 @@ class TestWebSocketCommon:
         cb1 = MagicMock()
         cb2 = MagicMock()
         connection = MagicMock()
-        connection.connection_callback_map = {
-            "connected": [cb1, cb2]
-        }
+        connection.connection_callback_map = {"connected": [cb1, cb2]}
 
         ws_common._emit_connection_event(connection, "connected", connection)
 
@@ -1171,7 +1179,9 @@ class TestWebSocketCommon:
         received = []
         connection = MagicMock()
         connection.id = "test_id"
-        connection.connection_callback_map = {"ping": [lambda data: received.append(data)]}
+        connection.connection_callback_map = {
+            "ping": [lambda data: received.append(data)]
+        }
 
         ws_common._emit_connection_event(connection, "ping", b"payload")
 
@@ -1385,7 +1395,6 @@ class TestWebSocketCommon:
         ws_common._emit_connection_event(connection, "ping", b"payload")
 
         callback.assert_called_once_with(b"payload")
-
 
     def test_off_connection_removes_from_every_connection(self):
         ws_common = WebSocketCommon(MagicMock())
@@ -1833,9 +1842,7 @@ class TestWebSocketCommon:
             stream_url="wss://test.com/ws",
         )
 
-        task = asyncio.ensure_future(
-            ws_common.schedule_reconnect(old_conn, config, 0)
-        )
+        task = asyncio.ensure_future(ws_common.schedule_reconnect(old_conn, config, 0))
         old_conn.scheduled_reconnect_task = task
 
         await task
@@ -2087,7 +2094,9 @@ class TestReconnectAttemptsConfiguration:
     @pytest.mark.parametrize("attempts", [1, 2, 3, 5, MAX_RECONNECT_ATTEMPTS])
     def test_accepts_the_supported_range(self, attempts):
         assert (
-            ConfigurationWebSocketStreams(reconnect_attempts=attempts).reconnect_attempts
+            ConfigurationWebSocketStreams(
+                reconnect_attempts=attempts
+            ).reconnect_attempts
             == attempts
         )
         assert (
@@ -2641,9 +2650,7 @@ class TestWebSocketStreamBase:
         assert new_conn.websocket.send_str.call_count == 1
         payload = json.loads(new_conn.websocket.send_str.call_args[0][0])
         assert payload["params"] == streams
-        assert all(
-            mock_registry.stream_connections_map[s] is new_conn for s in streams
-        )
+        assert all(mock_registry.stream_connections_map[s] is new_conn for s in streams)
 
     @pytest.mark.asyncio
     async def test_resubscribe_global_streams_uses_an_int_id_when_required(
@@ -4118,7 +4125,9 @@ class TestUserDataResubscription:
         await self._subscribe(api, second, 1, self._signature_request())
 
         api.round_robin_index = 0
-        await self._send(api, {"method": "userDataStream.unsubscribe", "params": {}}, {})
+        await self._send(
+            api, {"method": "userDataStream.unsubscribe", "params": {}}, {}
+        )
 
         # Only the connection that sent the request had its streams closed.
         assert api.user_stream_connections.stream_connections_map == {1: second}
@@ -4491,9 +4500,7 @@ class TestCloseDuringReplacement:
             stream.connections.append(new)
 
         async def resubscribe(old_conn, new_conn):
-            stream.stream_connections.stream_connections_map["btcusdt@trade"] = (
-                new_conn
-            )
+            stream.stream_connections.stream_connections_map["btcusdt@trade"] = new_conn
             await stream.close_connection(connection=old_conn)
 
         stream.init_connection = fake_init
@@ -4520,9 +4527,7 @@ class TestCloseDuringReplacement:
             stream.connections.append(new)
 
         async def resubscribe(old_conn, new_conn):
-            stream.stream_connections.stream_connections_map["btcusdt@trade"] = (
-                new_conn
-            )
+            stream.stream_connections.stream_connections_map["btcusdt@trade"] = new_conn
 
         stream.init_connection = fake_init
         stream._resubscribe_global_streams = resubscribe

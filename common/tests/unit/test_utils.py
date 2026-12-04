@@ -1,3 +1,15 @@
+# Binance Connector Python - binance-common
+# Common types and utilities shared by the Binance modular connectors.
+#
+# Repository:    https://github.com/binance/binance-connector-python
+# Documentation: https://developers.binance.com
+# Issues:        https://github.com/binance/binance-connector-python/issues
+#
+# Copyright (c) 2025 Binance
+# SPDX-License-Identifier: MIT
+# Provided "as is", without warranty of any kind. See LICENCE for full terms.
+# Use of the Binance API is subject to https://www.binance.com/en/terms
+
 import copy
 from decimal import Context, Decimal, localcontext
 import pickle
@@ -1932,6 +1944,18 @@ class TestWsStreamsPlaceholder(unittest.TestCase):
         params = {"pair": "BTCUSD", "update_speed": "1s"}
         result = ws_streams_placeholder(stream, params)
         self.assertEqual(result, "btcusd@indexPrice@1s")
+
+    def test_underlying_is_lowercased_like_symbol(self):
+        stream = "<underlying>@openInterest@<expirationDate>"
+        params = {"underlying": "ETHUSDT", "expiration_date": "221125"}
+        result = ws_streams_placeholder(stream, params)
+        self.assertEqual(result, "ethusdt@openInterest@221125")
+
+    def test_pair_and_underlying_case_preserved_when_requested(self):
+        stream = "<pair>_<contractType>@continuousKline_<interval>"
+        params = {"pair": "BTCUSDT", "contract_type": "perpetual", "interval": "1m"}
+        result = ws_streams_placeholder_preserve_case(stream, params)
+        self.assertEqual(result, "BTCUSDT_perpetual@continuousKline_1m")
 
     def test_enum_values_are_unwrapped(self):
         class IntervalEnum(Enum):

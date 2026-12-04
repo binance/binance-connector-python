@@ -1,3 +1,15 @@
+# Binance Connector Python - binance-common
+# Common types and utilities shared by the Binance modular connectors.
+#
+# Repository:    https://github.com/binance/binance-connector-python
+# Documentation: https://developers.binance.com
+# Issues:        https://github.com/binance/binance-connector-python/issues
+#
+# Copyright (c) 2025 Binance
+# SPDX-License-Identifier: MIT
+# Provided "as is", without warranty of any kind. See LICENCE for full terms.
+# Use of the Binance API is subject to https://www.binance.com/en/terms
+
 import copy
 import hashlib
 import hmac
@@ -864,7 +876,7 @@ def ws_streams_placeholder_preserve_case(
 ) -> str:
     """Replaces placeholders in the stream string with values from the params dictionary,
     without changing the case of any value. Same as `ws_streams_placeholder`, except that
-    `<symbol>` and `<windowSize>` values are kept as given.
+    `<symbol>`, `<pair>`, `<underlying>` and `<windowSize>` values are kept as given.
 
     Args:
         stream (str): The stream string with placeholders.
@@ -899,7 +911,7 @@ def _ws_streams_placeholder(
                 lambda nf, v=normalized_variables: (
                     (
                         (str(v[nf]).lower() if lowercase_values else str(v[nf]))
-                        if nf in ("symbol", "pair", "windowsize")
+                        if nf in ("symbol", "pair", "underlying", "windowsize")
                         else (
                             f"@{v[nf]}"
                             if nf == "updatespeed"
@@ -1265,8 +1277,7 @@ def redact_configuration(configuration: Any) -> dict:
 
 
 class RedactedRepr(_ConfigurationAttributes):
-    """Renders a configuration with its credentials redacted.
-    """
+    """Renders a configuration with its credentials redacted."""
 
     @property
     def __dict__(self) -> dict:

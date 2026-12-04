@@ -46,4 +46,4 @@ This SDK is not intended to constitute investment advice or a recommendation to 
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](./LICENCE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](https://github.com/binance/binance-connector-python/blob/master/common/LICENCE) file for details.
