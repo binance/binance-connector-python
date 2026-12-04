@@ -30,10 +30,29 @@ class QueryVIPLoanFixedRateMarketResponse(BaseModel):
     """  # noqa: E501
 
     total: Optional[StrictInt] = Field(
-        default=None, description="Total number of records"
+        default=None,
+        description="Total number of records",
+        json_schema_extra={"examples": [25]},
     )
     rows: Optional[List[QueryVIPLoanFixedRateMarketResponseRowsInner]] = Field(
-        default=None, description="Current page data"
+        default=None,
+        description="Current page data",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "requestId": 1234567890,
+                        "requestNo": 100001,
+                        "coin": "USDT",
+                        "interestRate": "0.05",
+                        "duration": 30,
+                        "minimumAmount": "100",
+                        "availableAmount": "1000000",
+                        "estimatedInterest": "4109.59",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["total", "rows"]

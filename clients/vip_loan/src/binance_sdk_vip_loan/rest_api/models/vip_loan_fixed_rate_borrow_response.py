@@ -27,42 +27,62 @@ class VipLoanFixedRateBorrowResponse(BaseModel):
     """  # noqa: E501
 
     borrow_coin: Optional[StrictStr] = Field(
-        default=None, description="Echo of input parameter", alias="borrowCoin"
+        default=None,
+        description="Echo of input parameter",
+        alias="borrowCoin",
+        json_schema_extra={"examples": ["BUSD"]},
     )
     borrow_amount: Optional[StrictStr] = Field(
         default=None,
         description="Actual total borrow amount (aggregated when multiple supplyRequest)",
         alias="borrowAmount",
+        json_schema_extra={"examples": ["100.5"]},
     )
     actual_received_amount: Optional[StrictStr] = Field(
-        default=None, description="Actual received amount", alias="actualReceivedAmount"
+        default=None,
+        description="Actual received amount",
+        alias="actualReceivedAmount",
+        json_schema_extra={"examples": ["98.75"]},
     )
     collateral_coin: Optional[StrictStr] = Field(
         default=None,
         description="Echo of input parameter, comma-separated",
         alias="collateralCoin",
+        json_schema_extra={"examples": ["BNB,BNB-Earn,ETH,BTC"]},
     )
     collateral_account_id: Optional[StrictStr] = Field(
         default=None,
         description="Echo of input parameter, comma-separated",
         alias="collateralAccountId",
+        json_schema_extra={"examples": ["12345,67890,13579"]},
     )
     borrow_interest_rate: Optional[StrictStr] = Field(
         default=None,
         description="Actual borrow interest rate (weighted average when multiple)",
         alias="borrowInterestRate",
+        json_schema_extra={"examples": ["0.01501231"]},
     )
     duration: Optional[StrictStr] = Field(
-        default=None, description='`{loanTerm}Days`, e.g. "30Days"'
+        default=None,
+        description='`{loanTerm}Days`, e.g. "30Days"',
+        json_schema_extra={"examples": ["30Days"]},
     )
     auto_repay: Optional[StrictBool] = Field(
-        default=None, description="Echo of input parameter", alias="autoRepay"
+        default=None,
+        description="Echo of input parameter",
+        alias="autoRepay",
+        json_schema_extra={"examples": [True]},
     )
     order_id: Optional[StrictInt] = Field(
-        default=None, description="Order ID", alias="orderId"
+        default=None,
+        description="Order ID",
+        alias="orderId",
+        json_schema_extra={"examples": [123456789]},
     )
     status: Optional[StrictStr] = Field(
-        default=None, description="`Succeeds` / `Failed` / `Processing`"
+        default=None,
+        description="`Succeeds` / `Failed` / `Processing`",
+        json_schema_extra={"examples": ["Succeeds"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

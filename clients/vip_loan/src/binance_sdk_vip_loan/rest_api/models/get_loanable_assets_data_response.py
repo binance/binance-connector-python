@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_vip_loan.rest_api.models.get_loanable_assets_data_response_rows_inner import (
     GetLoanableAssetsDataResponseRowsInner,
@@ -29,8 +29,30 @@ class GetLoanableAssetsDataResponse(BaseModel):
     GetLoanableAssetsDataResponse
     """  # noqa: E501
 
-    rows: Optional[List[GetLoanableAssetsDataResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[GetLoanableAssetsDataResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "loanCoin": "BUSD",
+                        "_flexibleDailyInterestRate": "0.001503",
+                        "_flexibleYearlyInterestRate": "0.548595",
+                        "_30dDailyInterestRate": "0.000136",
+                        "_30dYearlyInterestRate": "0.03450",
+                        "_60dDailyInterestRate": "0.000145",
+                        "_60dYearlyInterestRate": "0.04103",
+                        "minLimit": "100",
+                        "maxLimit": "1000000",
+                        "vipLevel": 1,
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

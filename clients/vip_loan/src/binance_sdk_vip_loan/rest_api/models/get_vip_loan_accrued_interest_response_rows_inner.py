@@ -26,17 +26,30 @@ class GetVIPLoanAccruedInterestResponseRowsInner(BaseModel):
     GetVIPLoanAccruedInterestResponseRowsInner
     """  # noqa: E501
 
-    loan_coin: Optional[StrictStr] = Field(default=None, alias="loanCoin")
-    principal_amount: Optional[StrictStr] = Field(default=None, alias="principalAmount")
-    interest_amount: Optional[StrictStr] = Field(default=None, alias="interestAmount")
-    annual_interest_rate: Optional[StrictStr] = Field(
-        default=None, alias="annualInterestRate"
+    loan_coin: Optional[StrictStr] = Field(
+        default=None, alias="loanCoin", json_schema_extra={"examples": ["USDT"]}
     )
-    accrual_time: Optional[StrictInt] = Field(default=None, alias="accrualTime")
+    principal_amount: Optional[StrictStr] = Field(
+        default=None, alias="principalAmount", json_schema_extra={"examples": ["10000"]}
+    )
+    interest_amount: Optional[StrictStr] = Field(
+        default=None, alias="interestAmount", json_schema_extra={"examples": ["1.2"]}
+    )
+    annual_interest_rate: Optional[StrictStr] = Field(
+        default=None,
+        alias="annualInterestRate",
+        json_schema_extra={"examples": ["0.001273"]},
+    )
+    accrual_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="accrualTime",
+        json_schema_extra={"examples": [1575018510000]},
+    )
     order_id: Optional[StrictInt] = Field(
         default=None,
         description="Latest order ID for the renewal order.",
         alias="orderId",
+        json_schema_extra={"examples": [756783308056935400]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_vip_loan.rest_api.models.query_application_status_response_rows_inner import (
     QueryApplicationStatusResponseRowsInner,
@@ -29,8 +29,30 @@ class QueryApplicationStatusResponse(BaseModel):
     QueryApplicationStatusResponse
     """  # noqa: E501
 
-    rows: Optional[List[QueryApplicationStatusResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[QueryApplicationStatusResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "loanAccountId": "12345678",
+                        "orderId": "12345678",
+                        "requestId": "12345678",
+                        "loanCoin": "BTC",
+                        "loanAmount": "100.55",
+                        "collateralAccountId": "12345678,12345678,12345678",
+                        "collateralCoin": "BUSD,USDT,USDT-Earn,ETH",
+                        "loanTerm": "30",
+                        "status": "Repaid",
+                        "loanDate": "1676851200000",
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

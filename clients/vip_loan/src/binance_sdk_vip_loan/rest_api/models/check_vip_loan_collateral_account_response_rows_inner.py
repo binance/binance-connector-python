@@ -27,9 +27,15 @@ class CheckVIPLoanCollateralAccountResponseRowsInner(BaseModel):
     """  # noqa: E501
 
     collateral_account_id: Optional[StrictStr] = Field(
-        default=None, alias="collateralAccountId"
+        default=None,
+        alias="collateralAccountId",
+        json_schema_extra={"examples": ["12345678"]},
     )
-    collateral_coin: Optional[StrictStr] = Field(default=None, alias="collateralCoin")
+    collateral_coin: Optional[StrictStr] = Field(
+        default=None,
+        alias="collateralCoin",
+        json_schema_extra={"examples": ["BNB,BTC,ETH"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["collateralAccountId", "collateralCoin"]
 

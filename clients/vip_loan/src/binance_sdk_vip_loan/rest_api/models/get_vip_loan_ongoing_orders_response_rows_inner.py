@@ -26,42 +26,66 @@ class GetVIPLoanOngoingOrdersResponseRowsInner(BaseModel):
     GetVIPLoanOngoingOrdersResponseRowsInner
     """  # noqa: E501
 
-    order_id: Optional[StrictInt] = Field(default=None, alias="orderId")
-    loan_coin: Optional[StrictStr] = Field(default=None, alias="loanCoin")
-    total_debt: Optional[StrictStr] = Field(default=None, alias="totalDebt")
+    order_id: Optional[StrictInt] = Field(
+        default=None, alias="orderId", json_schema_extra={"examples": [100000001]}
+    )
+    loan_coin: Optional[StrictStr] = Field(
+        default=None, alias="loanCoin", json_schema_extra={"examples": ["BUSD"]}
+    )
+    total_debt: Optional[StrictStr] = Field(
+        default=None, alias="totalDebt", json_schema_extra={"examples": ["10000"]}
+    )
     loan_rate: Optional[StrictStr] = Field(
         default=None,
         description="For flexible loans, this is the flexible rate.",
         alias="loanRate",
+        json_schema_extra={"examples": ["0.0123"]},
     )
     residual_interest: Optional[StrictStr] = Field(
-        default=None, alias="residualInterest"
+        default=None,
+        alias="residualInterest",
+        json_schema_extra={"examples": ["10.27687923"]},
     )
     collateral_account_id: Optional[StrictStr] = Field(
-        default=None, alias="collateralAccountId"
+        default=None,
+        alias="collateralAccountId",
+        json_schema_extra={"examples": ["12345678,23456789"]},
     )
     collateral_coin: Optional[StrictStr] = Field(
         default=None,
         description="Includes `<ASSET>-Earn` entries when a Simple Earn Flexible position is pledged.",
         alias="collateralCoin",
+        json_schema_extra={"examples": ["BNB,BNB-Earn,BTC,ETH"]},
     )
     total_collateral_value_after_haircut: Optional[StrictStr] = Field(
-        default=None, alias="totalCollateralValueAfterHaircut"
+        default=None,
+        alias="totalCollateralValueAfterHaircut",
+        json_schema_extra={"examples": ["25000.27565492"]},
     )
     locked_collateral_value: Optional[StrictStr] = Field(
-        default=None, alias="lockedCollateralValue"
+        default=None,
+        alias="lockedCollateralValue",
+        json_schema_extra={"examples": ["25000.27565492"]},
     )
-    current_ltv: Optional[StrictStr] = Field(default=None, alias="currentLTV")
+    current_ltv: Optional[StrictStr] = Field(
+        default=None, alias="currentLTV", json_schema_extra={"examples": ["0.57"]}
+    )
     expiration_time: Optional[StrictInt] = Field(
         default=None,
         description="For flexible loans, this value is `0`.",
         alias="expirationTime",
+        json_schema_extra={"examples": [1575018510000]},
     )
-    loan_date: Optional[StrictStr] = Field(default=None, alias="loanDate")
+    loan_date: Optional[StrictStr] = Field(
+        default=None,
+        alias="loanDate",
+        json_schema_extra={"examples": ["1676851200000"]},
+    )
     loan_term: Optional[StrictStr] = Field(
         default=None,
         description="For flexible loans, this value is `open term`.",
         alias="loanTerm",
+        json_schema_extra={"examples": ["30days"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

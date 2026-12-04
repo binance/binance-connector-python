@@ -26,19 +26,44 @@ class GetVIPLoanRepaymentHistoryResponseRowsInner(BaseModel):
     GetVIPLoanRepaymentHistoryResponseRowsInner
     """  # noqa: E501
 
-    loan_coin: Optional[StrictStr] = Field(default=None, alias="loanCoin")
-    repay_amount: Optional[StrictStr] = Field(default=None, alias="repayAmount")
-    repay_principal: Optional[StrictStr] = Field(default=None, alias="repayPrincipal")
-    repay_interest: Optional[StrictStr] = Field(default=None, alias="repayInterest")
-    collateral_coin: Optional[StrictStr] = Field(default=None, alias="collateralCoin")
+    loan_coin: Optional[StrictStr] = Field(
+        default=None, alias="loanCoin", json_schema_extra={"examples": ["BUSD"]}
+    )
+    repay_amount: Optional[StrictStr] = Field(
+        default=None, alias="repayAmount", json_schema_extra={"examples": ["10000"]}
+    )
+    repay_principal: Optional[StrictStr] = Field(
+        default=None, alias="repayPrincipal", json_schema_extra={"examples": ["9500"]}
+    )
+    repay_interest: Optional[StrictStr] = Field(
+        default=None, alias="repayInterest", json_schema_extra={"examples": ["500"]}
+    )
+    collateral_coin: Optional[StrictStr] = Field(
+        default=None,
+        alias="collateralCoin",
+        json_schema_extra={"examples": ["BNB,BTC,ETH"]},
+    )
     repay_status: Optional[StrictStr] = Field(
         default=None,
         description="Repayment status (`Repaid`, `Repaying`, `Failed`).",
         alias="repayStatus",
+        json_schema_extra={"examples": ["Repaid"]},
     )
-    loan_date: Optional[StrictStr] = Field(default=None, alias="loanDate")
-    repay_time: Optional[StrictStr] = Field(default=None, alias="repayTime")
-    order_id: Optional[StrictStr] = Field(default=None, alias="orderId")
+    loan_date: Optional[StrictStr] = Field(
+        default=None,
+        alias="loanDate",
+        json_schema_extra={"examples": ["1676851200000"]},
+    )
+    repay_time: Optional[StrictStr] = Field(
+        default=None,
+        alias="repayTime",
+        json_schema_extra={"examples": ["1575018510000"]},
+    )
+    order_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="orderId",
+        json_schema_extra={"examples": ["756783308056935434"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "loanCoin",

@@ -26,30 +26,48 @@ class GetCollateralAssetDataResponseRowsInner(BaseModel):
     GetCollateralAssetDataResponseRowsInner
     """  # noqa: E501
 
-    collateral_coin: Optional[StrictStr] = Field(default=None, alias="collateralCoin")
+    collateral_coin: Optional[StrictStr] = Field(
+        default=None, alias="collateralCoin", json_schema_extra={"examples": ["BUSD"]}
+    )
     var_1st_collateral_ratio: Optional[StrictStr] = Field(
-        default=None, alias="_1stCollateralRatio"
+        default=None,
+        alias="_1stCollateralRatio",
+        json_schema_extra={"examples": ["100%"]},
     )
     var_1st_collateral_range: Optional[StrictStr] = Field(
-        default=None, alias="_1stCollateralRange"
+        default=None,
+        alias="_1stCollateralRange",
+        json_schema_extra={"examples": ["1-10000000"]},
     )
     var_2nd_collateral_ratio: Optional[StrictStr] = Field(
-        default=None, alias="_2ndCollateralRatio"
+        default=None,
+        alias="_2ndCollateralRatio",
+        json_schema_extra={"examples": ["80%"]},
     )
     var_2nd_collateral_range: Optional[StrictStr] = Field(
-        default=None, alias="_2ndCollateralRange"
+        default=None,
+        alias="_2ndCollateralRange",
+        json_schema_extra={"examples": ["10000000-100000000"]},
     )
     var_3rd_collateral_ratio: Optional[StrictStr] = Field(
-        default=None, alias="_3rdCollateralRatio"
+        default=None,
+        alias="_3rdCollateralRatio",
+        json_schema_extra={"examples": ["60%"]},
     )
     var_3rd_collateral_range: Optional[StrictStr] = Field(
-        default=None, alias="_3rdCollateralRange"
+        default=None,
+        alias="_3rdCollateralRange",
+        json_schema_extra={"examples": ["100000000-1000000000"]},
     )
     var_4th_collateral_ratio: Optional[StrictStr] = Field(
-        default=None, alias="_4thCollateralRatio"
+        default=None,
+        alias="_4thCollateralRatio",
+        json_schema_extra={"examples": ["0%"]},
     )
     var_4th_collateral_range: Optional[StrictStr] = Field(
-        default=None, alias="_4thCollateralRange"
+        default=None,
+        alias="_4thCollateralRange",
+        json_schema_extra={"examples": [">10000000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

@@ -26,28 +26,48 @@ class GetLoanableAssetsDataResponseRowsInner(BaseModel):
     GetLoanableAssetsDataResponseRowsInner
     """  # noqa: E501
 
-    loan_coin: Optional[StrictStr] = Field(default=None, alias="loanCoin")
+    loan_coin: Optional[StrictStr] = Field(
+        default=None, alias="loanCoin", json_schema_extra={"examples": ["BUSD"]}
+    )
     flexible_daily_interest_rate: Optional[StrictStr] = Field(
-        default=None, alias="_flexibleDailyInterestRate"
+        default=None,
+        alias="_flexibleDailyInterestRate",
+        json_schema_extra={"examples": ["0.001503"]},
     )
     flexible_yearly_interest_rate: Optional[StrictStr] = Field(
-        default=None, alias="_flexibleYearlyInterestRate"
+        default=None,
+        alias="_flexibleYearlyInterestRate",
+        json_schema_extra={"examples": ["0.548595"]},
     )
     var_30d_daily_interest_rate: Optional[StrictStr] = Field(
-        default=None, alias="_30dDailyInterestRate"
+        default=None,
+        alias="_30dDailyInterestRate",
+        json_schema_extra={"examples": ["0.000136"]},
     )
     var_30d_yearly_interest_rate: Optional[StrictStr] = Field(
-        default=None, alias="_30dYearlyInterestRate"
+        default=None,
+        alias="_30dYearlyInterestRate",
+        json_schema_extra={"examples": ["0.03450"]},
     )
     var_60d_daily_interest_rate: Optional[StrictStr] = Field(
-        default=None, alias="_60dDailyInterestRate"
+        default=None,
+        alias="_60dDailyInterestRate",
+        json_schema_extra={"examples": ["0.000145"]},
     )
     var_60d_yearly_interest_rate: Optional[StrictStr] = Field(
-        default=None, alias="_60dYearlyInterestRate"
+        default=None,
+        alias="_60dYearlyInterestRate",
+        json_schema_extra={"examples": ["0.04103"]},
     )
-    min_limit: Optional[StrictStr] = Field(default=None, alias="minLimit")
-    max_limit: Optional[StrictStr] = Field(default=None, alias="maxLimit")
-    vip_level: Optional[StrictInt] = Field(default=None, alias="vipLevel")
+    min_limit: Optional[StrictStr] = Field(
+        default=None, alias="minLimit", json_schema_extra={"examples": ["100"]}
+    )
+    max_limit: Optional[StrictStr] = Field(
+        default=None, alias="maxLimit", json_schema_extra={"examples": ["1000000"]}
+    )
+    vip_level: Optional[StrictInt] = Field(
+        default=None, alias="vipLevel", json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "loanCoin",

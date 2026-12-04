@@ -26,20 +26,33 @@ class VipLoanRepayResponse(BaseModel):
     VipLoanRepayResponse
     """  # noqa: E501
 
-    loan_coin: Optional[StrictStr] = Field(default=None, alias="loanCoin")
-    repay_amount: Optional[StrictStr] = Field(default=None, alias="repayAmount")
+    loan_coin: Optional[StrictStr] = Field(
+        default=None, alias="loanCoin", json_schema_extra={"examples": ["BUSD"]}
+    )
+    repay_amount: Optional[StrictStr] = Field(
+        default=None, alias="repayAmount", json_schema_extra={"examples": ["200.5"]}
+    )
     remaining_principal: Optional[StrictStr] = Field(
-        default=None, alias="remainingPrincipal"
+        default=None,
+        alias="remainingPrincipal",
+        json_schema_extra={"examples": ["100.5"]},
     )
     remaining_interest: Optional[StrictStr] = Field(
-        default=None, alias="remainingInterest"
+        default=None, alias="remainingInterest", json_schema_extra={"examples": ["0"]}
     )
-    collateral_coin: Optional[StrictStr] = Field(default=None, alias="collateralCoin")
-    current_ltv: Optional[StrictStr] = Field(default=None, alias="currentLTV")
+    collateral_coin: Optional[StrictStr] = Field(
+        default=None,
+        alias="collateralCoin",
+        json_schema_extra={"examples": ["BNB,BTC,ETH"]},
+    )
+    current_ltv: Optional[StrictStr] = Field(
+        default=None, alias="currentLTV", json_schema_extra={"examples": ["0.25"]}
+    )
     repay_status: Optional[StrictStr] = Field(
         default=None,
         description="Repayment status (`Repaid`, `Repaying`, `Failed`).",
         alias="repayStatus",
+        json_schema_extra={"examples": ["Repaid"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

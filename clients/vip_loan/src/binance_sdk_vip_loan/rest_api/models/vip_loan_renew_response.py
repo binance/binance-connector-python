@@ -27,15 +27,30 @@ class VipLoanRenewResponse(BaseModel):
     """  # noqa: E501
 
     loan_account_id: Optional[StrictStr] = Field(
-        default=None, description="Loan receiving account.", alias="loanAccountId"
+        default=None,
+        description="Loan receiving account.",
+        alias="loanAccountId",
+        json_schema_extra={"examples": ["12345678"]},
     )
-    loan_coin: Optional[StrictStr] = Field(default=None, alias="loanCoin")
-    loan_amount: Optional[StrictStr] = Field(default=None, alias="loanAmount")
+    loan_coin: Optional[StrictStr] = Field(
+        default=None, alias="loanCoin", json_schema_extra={"examples": ["BTC"]}
+    )
+    loan_amount: Optional[StrictStr] = Field(
+        default=None, alias="loanAmount", json_schema_extra={"examples": ["100.55"]}
+    )
     collateral_account_id: Optional[StrictStr] = Field(
-        default=None, alias="collateralAccountId"
+        default=None,
+        alias="collateralAccountId",
+        json_schema_extra={"examples": ["12345677,12345678,12345679"]},
     )
-    collateral_coin: Optional[StrictStr] = Field(default=None, alias="collateralCoin")
-    loan_term: Optional[StrictStr] = Field(default=None, alias="loanTerm")
+    collateral_coin: Optional[StrictStr] = Field(
+        default=None,
+        alias="collateralCoin",
+        json_schema_extra={"examples": ["BUSD,USDT,ETH"]},
+    )
+    loan_term: Optional[StrictStr] = Field(
+        default=None, alias="loanTerm", json_schema_extra={"examples": ["30"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "loanAccountId",

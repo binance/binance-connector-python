@@ -26,14 +26,22 @@ class GetBorrowInterestRateResponseInner(BaseModel):
     GetBorrowInterestRateResponseInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BUSD"]}
+    )
     flexible_daily_interest_rate: Optional[StrictStr] = Field(
-        default=None, alias="flexibleDailyInterestRate"
+        default=None,
+        alias="flexibleDailyInterestRate",
+        json_schema_extra={"examples": ["0.001503"]},
     )
     flexible_yearly_interest_rate: Optional[StrictStr] = Field(
-        default=None, alias="flexibleYearlyInterestRate"
+        default=None,
+        alias="flexibleYearlyInterestRate",
+        json_schema_extra={"examples": ["0.548595"]},
     )
-    time: Optional[StrictInt] = None
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1577233578000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "asset",

@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_vip_loan.rest_api.models.get_collateral_asset_data_response_rows_inner import (
     GetCollateralAssetDataResponseRowsInner,
@@ -29,8 +29,29 @@ class GetCollateralAssetDataResponse(BaseModel):
     GetCollateralAssetDataResponse
     """  # noqa: E501
 
-    rows: Optional[List[GetCollateralAssetDataResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[GetCollateralAssetDataResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "collateralCoin": "BUSD",
+                        "_1stCollateralRatio": "100%",
+                        "_1stCollateralRange": "1-10000000",
+                        "_2ndCollateralRatio": "80%",
+                        "_2ndCollateralRange": "10000000-100000000",
+                        "_3rdCollateralRatio": "60%",
+                        "_3rdCollateralRange": "100000000-1000000000",
+                        "_4thCollateralRatio": "0%",
+                        "_4thCollateralRange": ">10000000000",
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

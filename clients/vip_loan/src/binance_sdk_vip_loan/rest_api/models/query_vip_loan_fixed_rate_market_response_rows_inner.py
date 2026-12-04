@@ -27,26 +27,48 @@ class QueryVIPLoanFixedRateMarketResponseRowsInner(BaseModel):
     """  # noqa: E501
 
     request_id: Optional[StrictInt] = Field(
-        default=None, description="Supply request ID", alias="requestId"
+        default=None,
+        description="Supply request ID",
+        alias="requestId",
+        json_schema_extra={"examples": [1234567890]},
     )
     request_no: Optional[StrictInt] = Field(
-        default=None, description="Request number", alias="requestNo"
+        default=None,
+        description="Request number",
+        alias="requestNo",
+        json_schema_extra={"examples": [100001]},
     )
-    coin: Optional[StrictStr] = Field(default=None, description="Coin")
+    coin: Optional[StrictStr] = Field(
+        default=None, description="Coin", json_schema_extra={"examples": ["USDT"]}
+    )
     interest_rate: Optional[StrictStr] = Field(
-        default=None, description="Annual interest rate", alias="interestRate"
+        default=None,
+        description="Annual interest rate",
+        alias="interestRate",
+        json_schema_extra={"examples": ["0.05"]},
     )
-    duration: Optional[StrictInt] = Field(default=None, description="Duration in days")
+    duration: Optional[StrictInt] = Field(
+        default=None,
+        description="Duration in days",
+        json_schema_extra={"examples": [30]},
+    )
     minimum_amount: Optional[StrictStr] = Field(
-        default=None, description="Minimum borrow amount", alias="minimumAmount"
+        default=None,
+        description="Minimum borrow amount",
+        alias="minimumAmount",
+        json_schema_extra={"examples": ["100"]},
     )
     available_amount: Optional[StrictStr] = Field(
         default=None,
         description="Maximum available borrow amount",
         alias="availableAmount",
+        json_schema_extra={"examples": ["1000000"]},
     )
     estimated_interest: Optional[StrictStr] = Field(
-        default=None, description="Estimated interest", alias="estimatedInterest"
+        default=None,
+        description="Estimated interest",
+        alias="estimatedInterest",
+        json_schema_extra={"examples": ["4109.59"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

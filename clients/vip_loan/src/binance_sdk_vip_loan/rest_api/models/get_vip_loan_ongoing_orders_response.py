@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_vip_loan.rest_api.models.get_vip_loan_ongoing_orders_response_rows_inner import (
     GetVIPLoanOngoingOrdersResponseRowsInner,
@@ -29,8 +29,33 @@ class GetVIPLoanOngoingOrdersResponse(BaseModel):
     GetVIPLoanOngoingOrdersResponse
     """  # noqa: E501
 
-    rows: Optional[List[GetVIPLoanOngoingOrdersResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[GetVIPLoanOngoingOrdersResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "orderId": 100000001,
+                        "loanCoin": "BUSD",
+                        "totalDebt": "10000",
+                        "loanRate": "0.0123",
+                        "residualInterest": "10.27687923",
+                        "collateralAccountId": "12345678,23456789",
+                        "collateralCoin": "BNB,BNB-Earn,BTC,ETH",
+                        "totalCollateralValueAfterHaircut": "25000.27565492",
+                        "lockedCollateralValue": "25000.27565492",
+                        "currentLTV": "0.57",
+                        "expirationTime": 1575018510000,
+                        "loanDate": "1676851200000",
+                        "loanTerm": "30days",
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

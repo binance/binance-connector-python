@@ -27,21 +27,37 @@ class VipLoanBorrowResponse(BaseModel):
     """  # noqa: E501
 
     loan_account_id: Optional[StrictStr] = Field(
-        default=None, description="Loan receiving account.", alias="loanAccountId"
+        default=None,
+        description="Loan receiving account.",
+        alias="loanAccountId",
+        json_schema_extra={"examples": ["12345678"]},
     )
-    request_id: Optional[StrictStr] = Field(default=None, alias="requestId")
-    loan_coin: Optional[StrictStr] = Field(default=None, alias="loanCoin")
-    is_flexible_rate: Optional[StrictStr] = Field(default=None, alias="isFlexibleRate")
-    loan_amount: Optional[StrictStr] = Field(default=None, alias="loanAmount")
+    request_id: Optional[StrictStr] = Field(
+        default=None, alias="requestId", json_schema_extra={"examples": ["12345678"]}
+    )
+    loan_coin: Optional[StrictStr] = Field(
+        default=None, alias="loanCoin", json_schema_extra={"examples": ["BTC"]}
+    )
+    is_flexible_rate: Optional[StrictStr] = Field(
+        default=None, alias="isFlexibleRate", json_schema_extra={"examples": ["Yes"]}
+    )
+    loan_amount: Optional[StrictStr] = Field(
+        default=None, alias="loanAmount", json_schema_extra={"examples": ["100.55"]}
+    )
     collateral_account_id: Optional[StrictStr] = Field(
-        default=None, alias="collateralAccountId"
+        default=None,
+        alias="collateralAccountId",
+        json_schema_extra={"examples": ["12345678,12345678,12345678"]},
     )
     collateral_coin: Optional[StrictStr] = Field(
         default=None,
         description="Includes `<ASSET>-Earn` entries when a Simple Earn Flexible position is pledged.",
         alias="collateralCoin",
+        json_schema_extra={"examples": ["BUSD,USDT,USDT-Earn,ETH"]},
     )
-    loan_term: Optional[StrictStr] = Field(default=None, alias="loanTerm")
+    loan_term: Optional[StrictStr] = Field(
+        default=None, alias="loanTerm", json_schema_extra={"examples": ["30"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "loanAccountId",
