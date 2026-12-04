@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_sub_account.rest_api.models.query_sub_account_api_key_response_rows_inner import (
     QuerySubAccountApiKeyResponseRowsInner,
@@ -29,8 +29,31 @@ class QuerySubAccountApiKeyResponse(BaseModel):
     QuerySubAccountApiKeyResponse
     """  # noqa: E501
 
-    total: Optional[StrictInt] = None
-    rows: Optional[List[QuerySubAccountApiKeyResponseRowsInner]] = None
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
+    rows: Optional[List[QuerySubAccountApiKeyResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "email": "123@test.com",
+                        "apiName": "myKey",
+                        "apikey": "k5V49ldtn4tszj6W3hystegdfvmGbqDzjmkCtpTvC0G74WhK7yd4rfCTo4lShf",
+                        "canTrade": True,
+                        "canMarginLoanRepay": False,
+                        "canFuturesTrade": False,
+                        "canUniversalTransfer": False,
+                        "canVanillaOptions": False,
+                        "canFixApiTrading": True,
+                        "canFixApiReading": False,
+                        "timestamp": 1640000000000,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["total", "rows"]
 

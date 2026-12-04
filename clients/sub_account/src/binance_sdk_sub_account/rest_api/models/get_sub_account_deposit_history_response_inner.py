@@ -26,22 +26,56 @@ class GetSubAccountDepositHistoryResponseInner(BaseModel):
     GetSubAccountDepositHistoryResponseInner
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    amount: Optional[StrictStr] = None
-    coin: Optional[StrictStr] = None
-    network: Optional[StrictStr] = None
+    id: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["769800519366885376"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.001"]}
+    )
+    coin: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BNB"]}
+    )
+    network: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BNB"]}
+    )
     status: Optional[StrictInt] = Field(
         default=None,
         description="Deposit status: 0=pending, 6=credited but cannot withdraw, 7=wrong deposit, 8=waiting user confirmation, 1=success.",
+        json_schema_extra={"examples": [0]},
     )
-    address: Optional[StrictStr] = None
-    address_tag: Optional[StrictStr] = Field(default=None, alias="addressTag")
-    tx_id: Optional[StrictStr] = Field(default=None, alias="txId")
-    insert_time: Optional[StrictInt] = Field(default=None, alias="insertTime")
-    transfer_type: Optional[StrictInt] = Field(default=None, alias="transferType")
-    confirm_times: Optional[StrictStr] = Field(default=None, alias="confirmTimes")
-    unlock_confirm: Optional[StrictInt] = Field(default=None, alias="unlockConfirm")
-    wallet_type: Optional[StrictInt] = Field(default=None, alias="walletType")
+    address: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["bnb136ns6lfw4zs5hg4n85vdthaad7hq5m4gtkgf23"]},
+    )
+    address_tag: Optional[StrictStr] = Field(
+        default=None, alias="addressTag", json_schema_extra={"examples": ["101764890"]}
+    )
+    tx_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="txId",
+        json_schema_extra={
+            "examples": [
+                "98A3EA560C6B3336D348B6C83F0F95ECE4F1F5919E94BD006E5BF3BF264FACFC"
+            ]
+        },
+    )
+    insert_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="insertTime",
+        json_schema_extra={"examples": [1661493146000]},
+    )
+    transfer_type: Optional[StrictInt] = Field(
+        default=None, alias="transferType", json_schema_extra={"examples": [0]}
+    )
+    confirm_times: Optional[StrictStr] = Field(
+        default=None, alias="confirmTimes", json_schema_extra={"examples": ["1/1"]}
+    )
+    unlock_confirm: Optional[StrictInt] = Field(
+        default=None, alias="unlockConfirm", json_schema_extra={"examples": [0]}
+    )
+    wallet_type: Optional[StrictInt] = Field(
+        default=None, alias="walletType", json_schema_extra={"examples": [0]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "id",

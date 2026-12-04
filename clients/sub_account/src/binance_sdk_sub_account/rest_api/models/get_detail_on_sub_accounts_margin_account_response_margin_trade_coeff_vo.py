@@ -30,12 +30,19 @@ class GetDetailOnSubAccountsMarginAccountResponseMarginTradeCoeffVo(BaseModel):
         default=None,
         description="Liquidation margin ratio",
         alias="forceLiquidationBar",
+        json_schema_extra={"examples": ["1.10000000"]},
     )
     margin_call_bar: Optional[StrictStr] = Field(
-        default=None, description="Margin call margin ratio", alias="marginCallBar"
+        default=None,
+        description="Margin call margin ratio",
+        alias="marginCallBar",
+        json_schema_extra={"examples": ["1.50000000"]},
     )
     normal_bar: Optional[StrictStr] = Field(
-        default=None, description="Initial margin ratio", alias="normalBar"
+        default=None,
+        description="Initial margin ratio",
+        alias="normalBar",
+        json_schema_extra={"examples": ["2.00000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

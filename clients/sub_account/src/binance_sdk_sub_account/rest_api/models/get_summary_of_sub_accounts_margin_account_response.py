@@ -30,17 +30,38 @@ class GetSummaryOfSubAccountsMarginAccountResponse(BaseModel):
     """  # noqa: E501
 
     total_asset_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalAssetOfBtc"
+        default=None,
+        alias="totalAssetOfBtc",
+        json_schema_extra={"examples": ["4.33333333"]},
     )
     total_liability_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalLiabilityOfBtc"
+        default=None,
+        alias="totalLiabilityOfBtc",
+        json_schema_extra={"examples": ["2.11111112"]},
     )
     total_net_asset_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalNetAssetOfBtc"
+        default=None,
+        alias="totalNetAssetOfBtc",
+        json_schema_extra={"examples": ["2.22222221"]},
     )
     sub_account_list: Optional[
         List[GetSummaryOfSubAccountsMarginAccountResponseSubAccountListInner]
-    ] = Field(default=None, alias="subAccountList")
+    ] = Field(
+        default=None,
+        alias="subAccountList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "email": "123@test.com",
+                        "totalAssetOfBtc": "2.11111111",
+                        "totalLiabilityOfBtc": "1.11111111",
+                        "totalNetAssetOfBtc": "1.00000000",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "totalAssetOfBtc",

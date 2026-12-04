@@ -26,23 +26,40 @@ class GetFuturesPositionRiskOfSubAccountResponseInner(BaseModel):
     GetFuturesPositionRiskOfSubAccountResponseInner
     """  # noqa: E501
 
-    entry_price: Optional[StrictStr] = Field(default=None, alias="entryPrice")
+    entry_price: Optional[StrictStr] = Field(
+        default=None, alias="entryPrice", json_schema_extra={"examples": ["9975.12000"]}
+    )
     leverage: Optional[StrictStr] = Field(
-        default=None, description="current initial leverage"
+        default=None,
+        description="current initial leverage",
+        json_schema_extra={"examples": ["50"]},
     )
     max_notional: Optional[StrictStr] = Field(
         default=None,
         description="notional value limit of current initial leverage",
         alias="maxNotional",
+        json_schema_extra={"examples": ["1000000"]},
     )
     liquidation_price: Optional[StrictStr] = Field(
-        default=None, alias="liquidationPrice"
+        default=None,
+        alias="liquidationPrice",
+        json_schema_extra={"examples": ["7963.54"]},
     )
-    mark_price: Optional[StrictStr] = Field(default=None, alias="markPrice")
-    position_amount: Optional[StrictStr] = Field(default=None, alias="positionAmount")
-    symbol: Optional[StrictStr] = None
+    mark_price: Optional[StrictStr] = Field(
+        default=None,
+        alias="markPrice",
+        json_schema_extra={"examples": ["9973.50770517"]},
+    )
+    position_amount: Optional[StrictStr] = Field(
+        default=None, alias="positionAmount", json_schema_extra={"examples": ["0.010"]}
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     unrealized_profit: Optional[StrictStr] = Field(
-        default=None, alias="unrealizedProfit"
+        default=None,
+        alias="unrealizedProfit",
+        json_schema_extra={"examples": ["-0.01612295"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

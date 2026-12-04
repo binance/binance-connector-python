@@ -26,22 +26,40 @@ class SubAccountTransferHistoryResponseInner(BaseModel):
     SubAccountTransferHistoryResponseInner
     """  # noqa: E501
 
-    counter_party: Optional[StrictStr] = Field(default=None, alias="counterParty")
-    email: Optional[StrictStr] = None
+    counter_party: Optional[StrictStr] = Field(
+        default=None, alias="counterParty", json_schema_extra={"examples": ["master"]}
+    )
+    email: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["master@test.com"]}
+    )
     type: Optional[StrictInt] = Field(
-        default=None, description="1 for transfer in, 2 for transfer out"
+        default=None,
+        description="1 for transfer in, 2 for transfer out",
+        json_schema_extra={"examples": [1]},
     )
-    asset: Optional[StrictStr] = None
-    qty: Optional[StrictStr] = None
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTC"]}
+    )
+    qty: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1"]}
+    )
     from_account_type: Optional[StrictStr] = Field(
-        default=None, alias="fromAccountType"
+        default=None, alias="fromAccountType", json_schema_extra={"examples": ["SPOT"]}
     )
-    to_account_type: Optional[StrictStr] = Field(default=None, alias="toAccountType")
+    to_account_type: Optional[StrictStr] = Field(
+        default=None, alias="toAccountType", json_schema_extra={"examples": ["SPOT"]}
+    )
     status: Optional[StrictStr] = Field(
-        default=None, description="status: PROCESS / SUCCESS / FAILURE"
+        default=None,
+        description="status: PROCESS / SUCCESS / FAILURE",
+        json_schema_extra={"examples": ["SUCCESS"]},
     )
-    tran_id: Optional[StrictInt] = Field(default=None, alias="tranId")
-    time: Optional[StrictInt] = None
+    tran_id: Optional[StrictInt] = Field(
+        default=None, alias="tranId", json_schema_extra={"examples": [11798835829]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1544433325000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "counterParty",

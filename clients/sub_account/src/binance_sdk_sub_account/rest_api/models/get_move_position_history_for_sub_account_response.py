@@ -29,12 +29,34 @@ class GetMovePositionHistoryForSubAccountResponse(BaseModel):
     GetMovePositionHistoryForSubAccountResponse
     """  # noqa: E501
 
-    total: Optional[StrictInt] = None
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [3]}
+    )
     future_move_position_order_vo_list: Optional[
         List[
             GetMovePositionHistoryForSubAccountResponseFutureMovePositionOrderVoListInner
         ]
-    ] = Field(default=None, alias="futureMovePositionOrderVoList")
+    ] = Field(
+        default=None,
+        alias="futureMovePositionOrderVoList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "fromUserEmail": "testFrom@google.com",
+                        "toUserEmail": "testTo@google.com",
+                        "productType": "UM",
+                        "symbol": "BTCUSDT",
+                        "price": "105025.50981609",
+                        "quantity": "0.00100000",
+                        "positionSide": "BOTH",
+                        "side": "SELL",
+                        "timeStamp": 1737544712000,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["total", "futureMovePositionOrderVoList"]
 

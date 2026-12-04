@@ -29,8 +29,30 @@ class QueryUniversalTransferHistoryResponse(BaseModel):
     QueryUniversalTransferHistoryResponse
     """  # noqa: E501
 
-    result: Optional[List[QueryUniversalTransferHistoryResponseResultInner]] = None
-    total_count: Optional[StrictInt] = Field(default=None, alias="totalCount")
+    result: Optional[List[QueryUniversalTransferHistoryResponseResultInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "tranId": 92275823339,
+                        "fromEmail": "abctest@gmail.com",
+                        "toEmail": "deftest@gmail.com",
+                        "asset": "BNB",
+                        "amount": "0.01",
+                        "createTimeStamp": 1640317374000,
+                        "fromAccountType": "USDT_FUTURE",
+                        "toAccountType": "SPOT",
+                        "status": "SUCCESS",
+                        "clientTranId": "test",
+                    }
+                ]
+            ]
+        },
+    )
+    total_count: Optional[StrictInt] = Field(
+        default=None, alias="totalCount", json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["result", "totalCount"]
 

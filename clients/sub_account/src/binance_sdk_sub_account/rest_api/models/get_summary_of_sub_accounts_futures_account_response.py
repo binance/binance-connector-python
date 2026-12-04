@@ -30,32 +30,68 @@ class GetSummaryOfSubAccountsFuturesAccountResponse(BaseModel):
     """  # noqa: E501
 
     total_initial_margin: Optional[StrictStr] = Field(
-        default=None, alias="totalInitialMargin"
+        default=None,
+        alias="totalInitialMargin",
+        json_schema_extra={"examples": ["9.83137400"]},
     )
     total_maintenance_margin: Optional[StrictStr] = Field(
-        default=None, alias="totalMaintenanceMargin"
+        default=None,
+        alias="totalMaintenanceMargin",
+        json_schema_extra={"examples": ["0.41568700"]},
     )
     total_margin_balance: Optional[StrictStr] = Field(
-        default=None, alias="totalMarginBalance"
+        default=None,
+        alias="totalMarginBalance",
+        json_schema_extra={"examples": ["23.03235621"]},
     )
     total_open_order_initial_margin: Optional[StrictStr] = Field(
-        default=None, alias="totalOpenOrderInitialMargin"
+        default=None,
+        alias="totalOpenOrderInitialMargin",
+        json_schema_extra={"examples": ["9.00000000"]},
     )
     total_position_initial_margin: Optional[StrictStr] = Field(
-        default=None, alias="totalPositionInitialMargin"
+        default=None,
+        alias="totalPositionInitialMargin",
+        json_schema_extra={"examples": ["0.83137400"]},
     )
     total_unrealized_profit: Optional[StrictStr] = Field(
-        default=None, alias="totalUnrealizedProfit"
+        default=None,
+        alias="totalUnrealizedProfit",
+        json_schema_extra={"examples": ["0.03219710"]},
     )
     total_wallet_balance: Optional[StrictStr] = Field(
-        default=None, alias="totalWalletBalance"
+        default=None,
+        alias="totalWalletBalance",
+        json_schema_extra={"examples": ["22.15879444"]},
     )
     asset: Optional[StrictStr] = Field(
-        default=None, description="The sum of BUSD and USDT"
+        default=None,
+        description="The sum of BUSD and USDT",
+        json_schema_extra={"examples": ["USD"]},
     )
     sub_account_list: Optional[
         List[GetSummaryOfSubAccountsFuturesAccountResponseSubAccountListInner]
-    ] = Field(default=None, alias="subAccountList")
+    ] = Field(
+        default=None,
+        alias="subAccountList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "email": "123@test.com",
+                        "totalInitialMargin": "9.00000000",
+                        "totalMaintenanceMargin": "0.00000000",
+                        "totalMarginBalance": "22.12659734",
+                        "totalOpenOrderInitialMargin": "9.00000000",
+                        "totalPositionInitialMargin": "0.00000000",
+                        "totalUnrealizedProfit": "0.00000000",
+                        "totalWalletBalance": "22.12659734",
+                        "asset": "USD",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "totalInitialMargin",

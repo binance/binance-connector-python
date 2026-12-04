@@ -26,12 +26,24 @@ class GetDetailOnSubAccountsMarginAccountResponseMarginUserAssetVoListInner(Base
     GetDetailOnSubAccountsMarginAccountResponseMarginUserAssetVoListInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    borrowed: Optional[StrictStr] = None
-    free: Optional[StrictStr] = None
-    interest: Optional[StrictStr] = None
-    locked: Optional[StrictStr] = None
-    net_asset: Optional[StrictStr] = Field(default=None, alias="netAsset")
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTC"]}
+    )
+    borrowed: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00000000"]}
+    )
+    free: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00499500"]}
+    )
+    interest: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00000000"]}
+    )
+    locked: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00000000"]}
+    )
+    net_asset: Optional[StrictStr] = Field(
+        default=None, alias="netAsset", json_schema_extra={"examples": ["0.00499500"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "asset",

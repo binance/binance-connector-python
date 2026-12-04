@@ -28,17 +28,27 @@ class GetSummaryOfSubAccountsFuturesAccountV2ResponseDeliveryAccountSummaryRespS
     GetSummaryOfSubAccountsFuturesAccountV2ResponseDeliveryAccountSummaryRespSubAccountListInner
     """  # noqa: E501
 
-    email: Optional[StrictStr] = None
+    email: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["123@test.com"]}
+    )
     total_margin_balance: Optional[StrictStr] = Field(
-        default=None, alias="totalMarginBalance"
+        default=None,
+        alias="totalMarginBalance",
+        json_schema_extra={"examples": ["22.12659734"]},
     )
     total_unrealized_profit: Optional[StrictStr] = Field(
-        default=None, alias="totalUnrealizedProfit"
+        default=None,
+        alias="totalUnrealizedProfit",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_wallet_balance: Optional[StrictStr] = Field(
-        default=None, alias="totalWalletBalance"
+        default=None,
+        alias="totalWalletBalance",
+        json_schema_extra={"examples": ["22.12659734"]},
     )
-    asset: Optional[StrictStr] = None
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTC"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "email",

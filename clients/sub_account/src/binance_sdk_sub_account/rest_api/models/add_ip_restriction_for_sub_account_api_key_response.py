@@ -26,10 +26,26 @@ class AddIpRestrictionForSubAccountApiKeyResponse(BaseModel):
     AddIpRestrictionForSubAccountApiKeyResponse
     """  # noqa: E501
 
-    status: Optional[StrictStr] = None
-    ip_list: Optional[List[StrictStr]] = Field(default=None, alias="ipList")
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
-    api_key: Optional[StrictStr] = Field(default=None, alias="apiKey")
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["2"]}
+    )
+    ip_list: Optional[List[StrictStr]] = Field(
+        default=None, alias="ipList", json_schema_extra={"examples": [["69.210.67.14"]]}
+    )
+    update_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="updateTime",
+        json_schema_extra={"examples": [1636371437000]},
+    )
+    api_key: Optional[StrictStr] = Field(
+        default=None,
+        alias="apiKey",
+        json_schema_extra={
+            "examples": [
+                "k5V49ldtn4tszj6W3hystegdfvmGbqDzjmkCtpTvC0G74WhK7yd4rfCTo4lShf"
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["status", "ipList", "updateTime", "apiKey"]
 

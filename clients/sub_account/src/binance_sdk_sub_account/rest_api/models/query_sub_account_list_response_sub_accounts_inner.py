@@ -26,16 +26,32 @@ class QuerySubAccountListResponseSubAccountsInner(BaseModel):
     QuerySubAccountListResponseSubAccountsInner
     """  # noqa: E501
 
-    sub_user_id: Optional[StrictInt] = Field(default=None, alias="subUserId")
-    email: Optional[StrictStr] = None
-    remark: Optional[StrictStr] = None
-    is_freeze: Optional[StrictBool] = Field(default=None, alias="isFreeze")
-    create_time: Optional[StrictInt] = Field(default=None, alias="createTime")
+    sub_user_id: Optional[StrictInt] = Field(
+        default=None, alias="subUserId", json_schema_extra={"examples": [123456]}
+    )
+    email: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["testsub@gmail.com"]}
+    )
+    remark: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["remark"]}
+    )
+    is_freeze: Optional[StrictBool] = Field(
+        default=None, alias="isFreeze", json_schema_extra={"examples": [False]}
+    )
+    create_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="createTime",
+        json_schema_extra={"examples": [1544433328000]},
+    )
     is_managed_sub_account: Optional[StrictBool] = Field(
-        default=None, alias="isManagedSubAccount"
+        default=None,
+        alias="isManagedSubAccount",
+        json_schema_extra={"examples": [False]},
     )
     is_asset_management_sub_account: Optional[StrictBool] = Field(
-        default=None, alias="isAssetManagementSubAccount"
+        default=None,
+        alias="isAssetManagementSubAccount",
+        json_schema_extra={"examples": [False]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

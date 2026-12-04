@@ -26,14 +26,24 @@ class QueryManagedSubAccountAssetDetailsResponseInner(BaseModel):
     QueryManagedSubAccountAssetDetailsResponseInner
     """  # noqa: E501
 
-    coin: Optional[StrictStr] = None
-    name: Optional[StrictStr] = None
-    total_balance: Optional[StrictStr] = Field(default=None, alias="totalBalance")
-    available_balance: Optional[StrictStr] = Field(
-        default=None, alias="availableBalance"
+    coin: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["INJ"]}
     )
-    in_order: Optional[StrictStr] = Field(default=None, alias="inOrder")
-    btc_value: Optional[StrictStr] = Field(default=None, alias="btcValue")
+    name: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["Injective Protocol"]}
+    )
+    total_balance: Optional[StrictStr] = Field(
+        default=None, alias="totalBalance", json_schema_extra={"examples": ["0"]}
+    )
+    available_balance: Optional[StrictStr] = Field(
+        default=None, alias="availableBalance", json_schema_extra={"examples": ["0"]}
+    )
+    in_order: Optional[StrictStr] = Field(
+        default=None, alias="inOrder", json_schema_extra={"examples": ["0"]}
+    )
+    btc_value: Optional[StrictStr] = Field(
+        default=None, alias="btcValue", json_schema_extra={"examples": ["0"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "coin",

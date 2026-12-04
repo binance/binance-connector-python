@@ -29,10 +29,34 @@ class QueryManagedSubAccountListResponse(BaseModel):
     QueryManagedSubAccountListResponse
     """  # noqa: E501
 
-    total: Optional[StrictInt] = None
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [3]}
+    )
     manager_sub_user_info_vo_list: Optional[
         List[QueryManagedSubAccountListResponseManagerSubUserInfoVoListInner]
-    ] = Field(default=None, alias="managerSubUserInfoVoList")
+    ] = Field(
+        default=None,
+        alias="managerSubUserInfoVoList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "rootUserId": 1000138475670,
+                        "managersubUserId": 1000137842513,
+                        "bindParentUserId": 1000138475669,
+                        "email": "test_0_virtual@kq3kno9imanagedsub.com",
+                        "insertTimeStamp": 1678435149000,
+                        "bindParentEmail": "wdyw8xsh8pey@test.com",
+                        "isSubUserEnabled": True,
+                        "isUserActive": True,
+                        "isMarginEnabled": False,
+                        "isFutureEnabled": False,
+                        "isSignedLVTRiskAgreement": False,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["total", "managerSubUserInfoVoList"]
 

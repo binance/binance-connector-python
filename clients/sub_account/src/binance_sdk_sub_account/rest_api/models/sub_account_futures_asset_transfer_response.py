@@ -26,8 +26,12 @@ class SubAccountFuturesAssetTransferResponse(BaseModel):
     SubAccountFuturesAssetTransferResponse
     """  # noqa: E501
 
-    success: Optional[StrictBool] = None
-    txn_id: Optional[StrictStr] = Field(default=None, alias="txnId")
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    txn_id: Optional[StrictStr] = Field(
+        default=None, alias="txnId", json_schema_extra={"examples": ["2934662589"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["success", "txnId"]
 

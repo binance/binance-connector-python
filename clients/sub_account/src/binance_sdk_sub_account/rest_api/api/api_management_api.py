@@ -247,6 +247,7 @@ class ApiManagementApi:
         - `status=3` requires `thirdPartyName`
         - Asset Sub Account is not supported
         - The caller must pass the KYC IP restriction check
+        - `publicKey` is rejected if passed in the URL query string. The example sends it in the request body with `--data-urlencode`
 
                 Args:
                     email (Union[str, None]): Sub-account email

@@ -451,7 +451,7 @@ class TestApiManagementApi:
 
         params = {
             "email": "123@test.com",
-            "api_name": "myKey",
+            "api_name": "my-fix-api",
             "status": 2,
         }
 
@@ -488,7 +488,7 @@ class TestApiManagementApi:
         assert "/sapi/v2/sub-account/subAccountApi" in request_kwargs["url"]
         assert request_kwargs["method"] == "POST"
         assert normalized["email"] == "123@test.com"
-        assert normalized["apiName"] == "myKey"
+        assert normalized["apiName"] == "my-fix-api"
         assert normalized["status"] == 2
 
         assert response is not None
@@ -522,7 +522,7 @@ class TestApiManagementApi:
 
         params = {
             "email": "123@test.com",
-            "api_name": "myKey",
+            "api_name": "my-fix-api",
             "status": 2,
             "can_trade": True,
             "can_margin_loan_repay": False,
@@ -530,10 +530,10 @@ class TestApiManagementApi:
             "can_universal_transfer": False,
             "can_vanilla_options": False,
             "can_fix_api_trading": True,
-            "can_fix_api_reading": False,
-            "ip_address": "69.210.67.14",
+            "can_fix_api_reading": True,
+            "ip_address": "1.2.3.4",
             "third_party_name": "thirdParty",
-            "public_key": "",
+            "public_key": "-----BEGIN PUBLIC KEY----- MCowBQYDK2VwAyEAptEM59ao3nOD2baduIA830qZU4k4mqfvv7PwHVAfZhg= -----END PUBLIC KEY-----",
             "recv_window": 5000,
         }
 
@@ -592,7 +592,7 @@ class TestApiManagementApi:
         """Test that create_sub_account_api_key_v2() raises RequiredError when 'email' is missing."""
         params = {
             "email": "123@test.com",
-            "api_name": "myKey",
+            "api_name": "my-fix-api",
             "status": 2,
         }
         params["email"] = None
@@ -604,7 +604,7 @@ class TestApiManagementApi:
         """Test that create_sub_account_api_key_v2() raises RequiredError when 'api_name' is missing."""
         params = {
             "email": "123@test.com",
-            "api_name": "myKey",
+            "api_name": "my-fix-api",
             "status": 2,
         }
         params["api_name"] = None
@@ -618,7 +618,7 @@ class TestApiManagementApi:
         """Test that create_sub_account_api_key_v2() raises RequiredError when 'status' is missing."""
         params = {
             "email": "123@test.com",
-            "api_name": "myKey",
+            "api_name": "my-fix-api",
             "status": 2,
         }
         params["status"] = None
@@ -631,7 +631,7 @@ class TestApiManagementApi:
 
         params = {
             "email": "123@test.com",
-            "api_name": "myKey",
+            "api_name": "my-fix-api",
             "status": 2,
         }
 

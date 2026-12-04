@@ -26,8 +26,12 @@ class UniversalTransferResponse(BaseModel):
     UniversalTransferResponse
     """  # noqa: E501
 
-    tran_id: Optional[StrictInt] = Field(default=None, alias="tranId")
-    client_tran_id: Optional[StrictStr] = Field(default=None, alias="clientTranId")
+    tran_id: Optional[StrictInt] = Field(
+        default=None, alias="tranId", json_schema_extra={"examples": [11945860693]}
+    )
+    client_tran_id: Optional[StrictStr] = Field(
+        default=None, alias="clientTranId", json_schema_extra={"examples": ["test"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["tranId", "clientTranId"]
 

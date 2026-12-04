@@ -32,23 +32,52 @@ class GetDetailOnSubAccountsMarginAccountResponse(BaseModel):
     GetDetailOnSubAccountsMarginAccountResponse
     """  # noqa: E501
 
-    email: Optional[StrictStr] = None
-    margin_level: Optional[StrictStr] = Field(default=None, alias="marginLevel")
+    email: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["123@test.com"]}
+    )
+    margin_level: Optional[StrictStr] = Field(
+        default=None,
+        alias="marginLevel",
+        json_schema_extra={"examples": ["11.64405625"]},
+    )
     total_asset_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalAssetOfBtc"
+        default=None,
+        alias="totalAssetOfBtc",
+        json_schema_extra={"examples": ["6.82728457"]},
     )
     total_liability_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalLiabilityOfBtc"
+        default=None,
+        alias="totalLiabilityOfBtc",
+        json_schema_extra={"examples": ["0.58633215"]},
     )
     total_net_asset_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalNetAssetOfBtc"
+        default=None,
+        alias="totalNetAssetOfBtc",
+        json_schema_extra={"examples": ["6.24095242"]},
     )
     margin_trade_coeff_vo: Optional[
         GetDetailOnSubAccountsMarginAccountResponseMarginTradeCoeffVo
     ] = Field(default=None, alias="marginTradeCoeffVo")
     margin_user_asset_vo_list: Optional[
         List[GetDetailOnSubAccountsMarginAccountResponseMarginUserAssetVoListInner]
-    ] = Field(default=None, alias="marginUserAssetVoList")
+    ] = Field(
+        default=None,
+        alias="marginUserAssetVoList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "BTC",
+                        "borrowed": "0.00000000",
+                        "free": "0.00499500",
+                        "interest": "0.00000000",
+                        "locked": "0.00000000",
+                        "netAsset": "0.00499500",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "email",

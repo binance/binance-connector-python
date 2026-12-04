@@ -28,20 +28,46 @@ class GetFuturesPositionRiskOfSubAccountV2ResponseDeliveryPositionRiskVosInner(
     GetFuturesPositionRiskOfSubAccountV2ResponseDeliveryPositionRiskVosInner
     """  # noqa: E501
 
-    entry_price: Optional[StrictStr] = Field(default=None, alias="entryPrice")
-    mark_price: Optional[StrictStr] = Field(default=None, alias="markPrice")
-    leverage: Optional[StrictStr] = None
-    isolated: Optional[StrictStr] = None
-    isolated_wallet: Optional[StrictStr] = Field(default=None, alias="isolatedWallet")
-    isolated_margin: Optional[StrictStr] = Field(default=None, alias="isolatedMargin")
-    is_auto_add_margin: Optional[StrictStr] = Field(
-        default=None, alias="isAutoAddMargin"
+    entry_price: Optional[StrictStr] = Field(
+        default=None, alias="entryPrice", json_schema_extra={"examples": ["9975.12000"]}
     )
-    position_side: Optional[StrictStr] = Field(default=None, alias="positionSide")
-    position_amount: Optional[StrictStr] = Field(default=None, alias="positionAmount")
-    symbol: Optional[StrictStr] = None
+    mark_price: Optional[StrictStr] = Field(
+        default=None,
+        alias="markPrice",
+        json_schema_extra={"examples": ["9973.50770517"]},
+    )
+    leverage: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["20"]}
+    )
+    isolated: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["false"]}
+    )
+    isolated_wallet: Optional[StrictStr] = Field(
+        default=None,
+        alias="isolatedWallet",
+        json_schema_extra={"examples": ["9973.50770517"]},
+    )
+    isolated_margin: Optional[StrictStr] = Field(
+        default=None,
+        alias="isolatedMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
+    is_auto_add_margin: Optional[StrictStr] = Field(
+        default=None, alias="isAutoAddMargin", json_schema_extra={"examples": ["false"]}
+    )
+    position_side: Optional[StrictStr] = Field(
+        default=None, alias="positionSide", json_schema_extra={"examples": ["BOTH"]}
+    )
+    position_amount: Optional[StrictStr] = Field(
+        default=None, alias="positionAmount", json_schema_extra={"examples": ["1.230"]}
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSD_201225"]}
+    )
     unrealized_profit: Optional[StrictStr] = Field(
-        default=None, alias="unrealizedProfit"
+        default=None,
+        alias="unrealizedProfit",
+        json_schema_extra={"examples": ["-0.01612295"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

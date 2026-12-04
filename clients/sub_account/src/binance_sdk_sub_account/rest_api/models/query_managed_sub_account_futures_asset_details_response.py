@@ -29,11 +29,45 @@ class QueryManagedSubAccountFuturesAssetDetailsResponse(BaseModel):
     QueryManagedSubAccountFuturesAssetDetailsResponse
     """  # noqa: E501
 
-    code: Optional[StrictStr] = None
-    message: Optional[StrictStr] = None
+    code: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["200"]}
+    )
+    message: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["OK"]}
+    )
     snapshot_vos: Optional[
         List[QueryManagedSubAccountFuturesAssetDetailsResponseSnapshotVosInner]
-    ] = Field(default=None, alias="snapshotVos")
+    ] = Field(
+        default=None,
+        alias="snapshotVos",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "type": "FUTURES",
+                        "updateTime": 1672893855394,
+                        "data": {
+                            "assets": [
+                                {
+                                    "asset": "USDT",
+                                    "marginBalance": 100,
+                                    "walletBalance": 120,
+                                }
+                            ],
+                            "position": [
+                                {
+                                    "symbol": "BTCUSDT",
+                                    "entryPrice": 17000,
+                                    "markPrice": 17000,
+                                    "positionAmt": 1.0e-4,
+                                }
+                            ],
+                        },
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "message", "snapshotVos"]
 

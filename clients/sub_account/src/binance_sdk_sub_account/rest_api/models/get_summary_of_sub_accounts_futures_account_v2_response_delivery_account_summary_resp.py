@@ -32,20 +32,44 @@ class GetSummaryOfSubAccountsFuturesAccountV2ResponseDeliveryAccountSummaryResp(
     """  # noqa: E501
 
     total_margin_balance_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalMarginBalanceOfBTC"
+        default=None,
+        alias="totalMarginBalanceOfBTC",
+        json_schema_extra={"examples": ["25.03221121"]},
     )
     total_unrealized_profit_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalUnrealizedProfitOfBTC"
+        default=None,
+        alias="totalUnrealizedProfitOfBTC",
+        json_schema_extra={"examples": ["0.12233410"]},
     )
     total_wallet_balance_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalWalletBalanceOfBTC"
+        default=None,
+        alias="totalWalletBalanceOfBTC",
+        json_schema_extra={"examples": ["22.15879444"]},
     )
-    asset: Optional[StrictStr] = None
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTC"]}
+    )
     sub_account_list: Optional[
         List[
             GetSummaryOfSubAccountsFuturesAccountV2ResponseDeliveryAccountSummaryRespSubAccountListInner
         ]
-    ] = Field(default=None, alias="subAccountList")
+    ] = Field(
+        default=None,
+        alias="subAccountList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "email": "123@test.com",
+                        "totalMarginBalance": "22.12659734",
+                        "totalUnrealizedProfit": "0.00000000",
+                        "totalWalletBalance": "22.12659734",
+                        "asset": "BTC",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "totalMarginBalanceOfBTC",

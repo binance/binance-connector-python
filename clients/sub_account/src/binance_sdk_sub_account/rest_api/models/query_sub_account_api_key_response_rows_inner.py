@@ -26,29 +26,48 @@ class QuerySubAccountApiKeyResponseRowsInner(BaseModel):
     QuerySubAccountApiKeyResponseRowsInner
     """  # noqa: E501
 
-    email: Optional[StrictStr] = None
-    api_name: Optional[StrictStr] = Field(default=None, alias="apiName")
-    apikey: Optional[StrictStr] = None
-    can_trade: Optional[StrictBool] = Field(default=None, alias="canTrade")
+    email: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["123@test.com"]}
+    )
+    api_name: Optional[StrictStr] = Field(
+        default=None, alias="apiName", json_schema_extra={"examples": ["myKey"]}
+    )
+    apikey: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                "k5V49ldtn4tszj6W3hystegdfvmGbqDzjmkCtpTvC0G74WhK7yd4rfCTo4lShf"
+            ]
+        },
+    )
+    can_trade: Optional[StrictBool] = Field(
+        default=None, alias="canTrade", json_schema_extra={"examples": [True]}
+    )
     can_margin_loan_repay: Optional[StrictBool] = Field(
-        default=None, alias="canMarginLoanRepay"
+        default=None,
+        alias="canMarginLoanRepay",
+        json_schema_extra={"examples": [False]},
     )
     can_futures_trade: Optional[StrictBool] = Field(
-        default=None, alias="canFuturesTrade"
+        default=None, alias="canFuturesTrade", json_schema_extra={"examples": [False]}
     )
     can_universal_transfer: Optional[StrictBool] = Field(
-        default=None, alias="canUniversalTransfer"
+        default=None,
+        alias="canUniversalTransfer",
+        json_schema_extra={"examples": [False]},
     )
     can_vanilla_options: Optional[StrictBool] = Field(
-        default=None, alias="canVanillaOptions"
+        default=None, alias="canVanillaOptions", json_schema_extra={"examples": [False]}
     )
     can_fix_api_trading: Optional[StrictBool] = Field(
-        default=None, alias="canFixApiTrading"
+        default=None, alias="canFixApiTrading", json_schema_extra={"examples": [True]}
     )
     can_fix_api_reading: Optional[StrictBool] = Field(
-        default=None, alias="canFixApiReading"
+        default=None, alias="canFixApiReading", json_schema_extra={"examples": [False]}
     )
-    timestamp: Optional[StrictInt] = None
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1640000000000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "email",

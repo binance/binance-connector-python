@@ -30,26 +30,53 @@ class QuerySubAccountTransactionStatisticsResponse(BaseModel):
     """  # noqa: E501
 
     recent30_btc_total: Optional[StrictStr] = Field(
-        default=None, alias="recent30BtcTotal"
+        default=None, alias="recent30BtcTotal", json_schema_extra={"examples": ["0"]}
     )
     recent30_btc_futures_total: Optional[StrictStr] = Field(
-        default=None, alias="recent30BtcFuturesTotal"
+        default=None,
+        alias="recent30BtcFuturesTotal",
+        json_schema_extra={"examples": ["0"]},
     )
     recent30_btc_margin_total: Optional[StrictStr] = Field(
-        default=None, alias="recent30BtcMarginTotal"
+        default=None,
+        alias="recent30BtcMarginTotal",
+        json_schema_extra={"examples": ["0"]},
     )
     recent30_busd_total: Optional[StrictStr] = Field(
-        default=None, alias="recent30BusdTotal"
+        default=None, alias="recent30BusdTotal", json_schema_extra={"examples": ["0"]}
     )
     recent30_busd_futures_total: Optional[StrictStr] = Field(
-        default=None, alias="recent30BusdFuturesTotal"
+        default=None,
+        alias="recent30BusdFuturesTotal",
+        json_schema_extra={"examples": ["0"]},
     )
     recent30_busd_margin_total: Optional[StrictStr] = Field(
-        default=None, alias="recent30BusdMarginTotal"
+        default=None,
+        alias="recent30BusdMarginTotal",
+        json_schema_extra={"examples": ["0"]},
     )
     trade_info_vos: Optional[
         List[QuerySubAccountTransactionStatisticsResponseTradeInfoVosInner]
-    ] = Field(default=None, alias="tradeInfoVos")
+    ] = Field(
+        default=None,
+        alias="tradeInfoVos",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "userId": 1000138138384,
+                        "btc": 0,
+                        "btcFutures": 0,
+                        "btcMargin": 0,
+                        "busd": 0,
+                        "busdFutures": 0,
+                        "busdMargin": 0,
+                        "date": 1676851200000,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "recent30BtcTotal",

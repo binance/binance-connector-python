@@ -26,7 +26,9 @@ class WithdrawlAssetsFromTheManagedSubAccountResponse(BaseModel):
     WithdrawlAssetsFromTheManagedSubAccountResponse
     """  # noqa: E501
 
-    tran_id: Optional[StrictInt] = Field(default=None, alias="tranId")
+    tran_id: Optional[StrictInt] = Field(
+        default=None, alias="tranId", json_schema_extra={"examples": [66157362489]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["tranId"]
 

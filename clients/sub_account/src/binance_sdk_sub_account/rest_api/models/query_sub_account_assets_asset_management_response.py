@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_sub_account.rest_api.models.query_sub_account_assets_asset_management_response_balances_inner import (
     QuerySubAccountAssetsAssetManagementResponseBalancesInner,
@@ -31,7 +31,22 @@ class QuerySubAccountAssetsAssetManagementResponse(BaseModel):
 
     balances: Optional[
         List[QuerySubAccountAssetsAssetManagementResponseBalancesInner]
-    ] = None
+    ] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "freeze": "0",
+                        "withdrawing": "0",
+                        "asset": "ADA",
+                        "free": "10000",
+                        "locked": "0",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["balances"]
 

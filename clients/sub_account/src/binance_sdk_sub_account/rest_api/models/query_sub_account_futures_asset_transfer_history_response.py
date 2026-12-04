@@ -29,11 +29,31 @@ class QuerySubAccountFuturesAssetTransferHistoryResponse(BaseModel):
     QuerySubAccountFuturesAssetTransferHistoryResponse
     """  # noqa: E501
 
-    success: Optional[StrictBool] = None
-    futures_type: Optional[StrictInt] = Field(default=None, alias="futuresType")
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    futures_type: Optional[StrictInt] = Field(
+        default=None, alias="futuresType", json_schema_extra={"examples": [2]}
+    )
     transfers: Optional[
         List[QuerySubAccountFuturesAssetTransferHistoryResponseTransfersInner]
-    ] = None
+    ] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "from": "aaa@test.com",
+                        "to": "bbb@test.com",
+                        "asset": "BTC",
+                        "qty": "1",
+                        "tranId": 11897001102,
+                        "time": 1544433328000,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["success", "futuresType", "transfers"]
 

@@ -26,12 +26,24 @@ class QuerySubAccountFuturesAssetTransferHistoryResponseTransfersInner(BaseModel
     QuerySubAccountFuturesAssetTransferHistoryResponseTransfersInner
     """  # noqa: E501
 
-    var_from: Optional[StrictStr] = Field(default=None, alias="from")
-    to: Optional[StrictStr] = None
-    asset: Optional[StrictStr] = None
-    qty: Optional[StrictStr] = None
-    tran_id: Optional[StrictInt] = Field(default=None, alias="tranId")
-    time: Optional[StrictInt] = None
+    var_from: Optional[StrictStr] = Field(
+        default=None, alias="from", json_schema_extra={"examples": ["aaa@test.com"]}
+    )
+    to: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["bbb@test.com"]}
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTC"]}
+    )
+    qty: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1"]}
+    )
+    tran_id: Optional[StrictInt] = Field(
+        default=None, alias="tranId", json_schema_extra={"examples": [11897001102]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1544433328000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["from", "to", "asset", "qty", "tranId", "time"]
 

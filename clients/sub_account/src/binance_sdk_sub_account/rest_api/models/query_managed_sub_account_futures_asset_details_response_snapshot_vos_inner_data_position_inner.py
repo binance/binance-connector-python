@@ -28,11 +28,17 @@ class QueryManagedSubAccountFuturesAssetDetailsResponseSnapshotVosInnerDataPosit
     QueryManagedSubAccountFuturesAssetDetailsResponseSnapshotVosInnerDataPositionInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    entry_price: Optional[StrictInt] = Field(default=None, alias="entryPrice")
-    mark_price: Optional[StrictInt] = Field(default=None, alias="markPrice")
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    entry_price: Optional[StrictInt] = Field(
+        default=None, alias="entryPrice", json_schema_extra={"examples": [17000]}
+    )
+    mark_price: Optional[StrictInt] = Field(
+        default=None, alias="markPrice", json_schema_extra={"examples": [17000]}
+    )
     position_amt: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, alias="positionAmt"
+        default=None, alias="positionAmt", json_schema_extra={"examples": [1.0e-4]}
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

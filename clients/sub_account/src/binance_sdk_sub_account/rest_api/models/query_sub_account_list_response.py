@@ -30,7 +30,23 @@ class QuerySubAccountListResponse(BaseModel):
     """  # noqa: E501
 
     sub_accounts: Optional[List[QuerySubAccountListResponseSubAccountsInner]] = Field(
-        default=None, alias="subAccounts"
+        default=None,
+        alias="subAccounts",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "subUserId": 123456,
+                        "email": "testsub@gmail.com",
+                        "remark": "remark",
+                        "isFreeze": False,
+                        "createTime": 1544433328000,
+                        "isManagedSubAccount": False,
+                        "isAssetManagementSubAccount": False,
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["subAccounts"]

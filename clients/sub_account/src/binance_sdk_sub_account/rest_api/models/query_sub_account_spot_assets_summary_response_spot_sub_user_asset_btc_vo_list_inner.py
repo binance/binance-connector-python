@@ -26,8 +26,14 @@ class QuerySubAccountSpotAssetsSummaryResponseSpotSubUserAssetBtcVoListInner(Bas
     QuerySubAccountSpotAssetsSummaryResponseSpotSubUserAssetBtcVoListInner
     """  # noqa: E501
 
-    email: Optional[StrictStr] = None
-    total_asset: Optional[StrictStr] = Field(default=None, alias="totalAsset")
+    email: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["sub123@test.com"]}
+    )
+    total_asset: Optional[StrictStr] = Field(
+        default=None,
+        alias="totalAsset",
+        json_schema_extra={"examples": ["9999.00000000"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["email", "totalAsset"]
 

@@ -29,8 +29,14 @@ class QueryManagedSubAccountFuturesAssetDetailsResponseSnapshotVosInner(BaseMode
     QueryManagedSubAccountFuturesAssetDetailsResponseSnapshotVosInner
     """  # noqa: E501
 
-    type: Optional[StrictStr] = None
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
+    type: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["FUTURES"]}
+    )
+    update_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="updateTime",
+        json_schema_extra={"examples": [1672893855394]},
+    )
     data: Optional[
         QueryManagedSubAccountFuturesAssetDetailsResponseSnapshotVosInnerData
     ] = None

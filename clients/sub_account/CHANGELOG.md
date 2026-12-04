@@ -1,5 +1,18 @@
 # Changelog
 
+## 9.0.0 - 2026-12-04
+
+### Changed (5)
+
+- Updated `binance-common` library to version `4.11.0`
+
+#### REST API
+
+- Fixed `send_request()` and `send_signed_request()` raising `TypeError: 'function' object is not subscriptable`
+- Updated description of `create_sub_account_api_key_v2()` (`POST /sapi/v2/sub-account/subAccountApi`)
+- Updated description of `move_position_for_sub_account()` (`POST /sapi/v1/sub-account/futures/move-position`)
+- Added example values to the REST API model fields
+
 ## 8.9.0 - 2026-11-17
 
 ### Changed (1)

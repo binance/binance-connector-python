@@ -28,14 +28,29 @@ class QueryManagedSubAccountSnapshotResponseSnapshotVosInnerDataPositionInner(
     QueryManagedSubAccountSnapshotResponseSnapshotVosInnerDataPositionInner
     """  # noqa: E501
 
-    entry_price: Optional[StrictStr] = Field(default=None, alias="entryPrice")
-    mark_price: Optional[StrictStr] = Field(default=None, alias="markPrice")
-    position_amt: Optional[StrictStr] = Field(default=None, alias="positionAmt")
-    symbol: Optional[StrictStr] = None
+    entry_price: Optional[StrictStr] = Field(
+        default=None,
+        alias="entryPrice",
+        json_schema_extra={"examples": ["7130.41000000"]},
+    )
+    mark_price: Optional[StrictStr] = Field(
+        default=None,
+        alias="markPrice",
+        json_schema_extra={"examples": ["7257.66239673"]},
+    )
+    position_amt: Optional[StrictStr] = Field(
+        default=None,
+        alias="positionAmt",
+        json_schema_extra={"examples": ["0.01000000"]},
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     un_realized_profit: Optional[StrictStr] = Field(
         default=None,
         description="Only show the value at the time of opening the position",
         alias="unRealizedProfit",
+        json_schema_extra={"examples": ["1.24029054"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

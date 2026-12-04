@@ -26,9 +26,14 @@ class EnableFuturesForSubAccountResponse(BaseModel):
     EnableFuturesForSubAccountResponse
     """  # noqa: E501
 
-    email: Optional[StrictStr] = None
+    email: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["123@test.com"]}
+    )
     is_futures_enabled: Optional[StrictBool] = Field(
-        default=None, description="true or false", alias="isFuturesEnabled"
+        default=None,
+        description="true or false",
+        alias="isFuturesEnabled",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["email", "isFuturesEnabled"]

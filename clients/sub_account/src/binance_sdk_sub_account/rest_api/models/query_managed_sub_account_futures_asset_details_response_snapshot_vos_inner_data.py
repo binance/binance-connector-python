@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_sub_account.rest_api.models.query_managed_sub_account_futures_asset_details_response_snapshot_vos_inner_data_assets_inner import (
     QueryManagedSubAccountFuturesAssetDetailsResponseSnapshotVosInnerDataAssetsInner,
@@ -36,12 +36,33 @@ class QueryManagedSubAccountFuturesAssetDetailsResponseSnapshotVosInnerData(Base
         List[
             QueryManagedSubAccountFuturesAssetDetailsResponseSnapshotVosInnerDataAssetsInner
         ]
-    ] = None
+    ] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [{"asset": "USDT", "marginBalance": 100, "walletBalance": 120}]
+            ]
+        },
+    )
     position: Optional[
         List[
             QueryManagedSubAccountFuturesAssetDetailsResponseSnapshotVosInnerDataPositionInner
         ]
-    ] = None
+    ] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "BTCUSDT",
+                        "entryPrice": 17000,
+                        "markPrice": 17000,
+                        "positionAmt": 1.0e-4,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["assets", "position"]
 

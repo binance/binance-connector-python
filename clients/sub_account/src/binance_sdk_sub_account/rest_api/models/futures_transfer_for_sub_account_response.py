@@ -26,7 +26,9 @@ class FuturesTransferForSubAccountResponse(BaseModel):
     FuturesTransferForSubAccountResponse
     """  # noqa: E501
 
-    txn_id: Optional[StrictStr] = Field(default=None, alias="txnId")
+    txn_id: Optional[StrictStr] = Field(
+        default=None, alias="txnId", json_schema_extra={"examples": ["2966662589"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["txnId"]
 

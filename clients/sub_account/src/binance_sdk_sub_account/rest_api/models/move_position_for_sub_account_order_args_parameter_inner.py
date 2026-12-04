@@ -26,12 +26,17 @@ class MovePositionForSubAccountOrderArgsParameterInner(BaseModel):
     MovePositionForSubAccountOrderArgsParameterInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    quantity: Optional[Union[StrictFloat, StrictInt]] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    quantity: Optional[Union[StrictFloat, StrictInt]] = Field(
+        default=None, json_schema_extra={"examples": [0.001]}
+    )
     position_side: Optional[StrictStr] = Field(
         default=None,
         description="Required when productType=UM. Optional and ignored when productType=OPTION (the response returns positionSide as null).",
         alias="positionSide",
+        json_schema_extra={"examples": ["BOTH"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "quantity", "positionSide"]

@@ -25,7 +25,7 @@ def create_sub_account_api_key_v2():
     try:
         response = client.rest_api.create_sub_account_api_key_v2(
             email="123@test.com",
-            api_name="myKey",
+            api_name="my-fix-api",
             status=2,
         )
 

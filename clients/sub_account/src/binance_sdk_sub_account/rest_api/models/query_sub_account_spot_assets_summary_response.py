@@ -29,13 +29,23 @@ class QuerySubAccountSpotAssetsSummaryResponse(BaseModel):
     QuerySubAccountSpotAssetsSummaryResponse
     """  # noqa: E501
 
-    total_count: Optional[StrictInt] = Field(default=None, alias="totalCount")
+    total_count: Optional[StrictInt] = Field(
+        default=None, alias="totalCount", json_schema_extra={"examples": [2]}
+    )
     master_account_total_asset: Optional[StrictStr] = Field(
-        default=None, alias="masterAccountTotalAsset"
+        default=None,
+        alias="masterAccountTotalAsset",
+        json_schema_extra={"examples": ["0.23231201"]},
     )
     spot_sub_user_asset_btc_vo_list: Optional[
         List[QuerySubAccountSpotAssetsSummaryResponseSpotSubUserAssetBtcVoListInner]
-    ] = Field(default=None, alias="spotSubUserAssetBtcVoList")
+    ] = Field(
+        default=None,
+        alias="spotSubUserAssetBtcVoList",
+        json_schema_extra={
+            "examples": [[{"email": "sub123@test.com", "totalAsset": "9999.00000000"}]]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "totalCount",

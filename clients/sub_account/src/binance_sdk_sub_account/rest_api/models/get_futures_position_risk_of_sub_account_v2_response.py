@@ -34,10 +34,51 @@ class GetFuturesPositionRiskOfSubAccountV2Response(BaseModel):
 
     future_position_risk_vos: Optional[
         List[GetFuturesPositionRiskOfSubAccountResponseInner]
-    ] = Field(default=None, alias="futurePositionRiskVos")
+    ] = Field(
+        default=None,
+        alias="futurePositionRiskVos",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "entryPrice": "9975.12000",
+                        "leverage": "50",
+                        "maxNotional": "1000000",
+                        "liquidationPrice": "7963.54",
+                        "markPrice": "9973.50770517",
+                        "positionAmount": "0.010",
+                        "symbol": "BTCUSDT",
+                        "unrealizedProfit": "-0.01612295",
+                    }
+                ]
+            ]
+        },
+    )
     delivery_position_risk_vos: Optional[
         List[GetFuturesPositionRiskOfSubAccountV2ResponseDeliveryPositionRiskVosInner]
-    ] = Field(default=None, alias="deliveryPositionRiskVos")
+    ] = Field(
+        default=None,
+        alias="deliveryPositionRiskVos",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "entryPrice": "9975.12000",
+                        "markPrice": "9973.50770517",
+                        "leverage": "20",
+                        "isolated": "false",
+                        "isolatedWallet": "9973.50770517",
+                        "isolatedMargin": "0.00000000",
+                        "isAutoAddMargin": "false",
+                        "positionSide": "BOTH",
+                        "positionAmount": "1.230",
+                        "symbol": "BTCUSD_201225",
+                        "unrealizedProfit": "-0.01612295",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "futurePositionRiskVos",

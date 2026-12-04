@@ -26,12 +26,24 @@ class QueryManagedSubAccountMarginAssetDetailsResponseUserAssetsInner(BaseModel)
     QueryManagedSubAccountMarginAssetDetailsResponseUserAssetsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    borrowed: Optional[StrictStr] = None
-    free: Optional[StrictStr] = None
-    interest: Optional[StrictStr] = None
-    locked: Optional[StrictStr] = None
-    net_asset: Optional[StrictStr] = Field(default=None, alias="netAsset")
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["MATIC"]}
+    )
+    borrowed: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    free: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    interest: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    locked: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    net_asset: Optional[StrictStr] = Field(
+        default=None, alias="netAsset", json_schema_extra={"examples": ["0"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "asset",

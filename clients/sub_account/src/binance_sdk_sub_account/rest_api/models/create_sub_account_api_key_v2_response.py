@@ -26,34 +26,59 @@ class CreateSubAccountApiKeyV2Response(BaseModel):
     CreateSubAccountApiKeyV2Response
     """  # noqa: E501
 
-    api_name: Optional[StrictStr] = Field(default=None, alias="apiName")
-    api_key: Optional[StrictStr] = Field(default=None, alias="apiKey")
+    api_name: Optional[StrictStr] = Field(
+        default=None, alias="apiName", json_schema_extra={"examples": ["myKey"]}
+    )
+    api_key: Optional[StrictStr] = Field(
+        default=None,
+        alias="apiKey",
+        json_schema_extra={
+            "examples": [
+                "vmPUZE6mv9SD5VNHk4HlWFsOr6aKE2zvsw0MuIgwCIPy6utIco14y7Ju91duEh8A"
+            ]
+        },
+    )
     secret_key: Optional[StrictStr] = Field(
         default=None,
         description="Secret Key. Returned only once on creation, please keep it safe.",
         alias="secretKey",
+        json_schema_extra={
+            "examples": [
+                "NhqPtmdSJYdKjVHjA7PZj4Mge3R5YNiP1e3UZjInClVN65XAbvqqM6A7H5fATj0j"
+            ]
+        },
     )
-    can_trade: Optional[StrictBool] = Field(default=None, alias="canTrade")
+    can_trade: Optional[StrictBool] = Field(
+        default=None, alias="canTrade", json_schema_extra={"examples": [True]}
+    )
     can_margin_loan_repay: Optional[StrictBool] = Field(
-        default=None, alias="canMarginLoanRepay"
+        default=None,
+        alias="canMarginLoanRepay",
+        json_schema_extra={"examples": [False]},
     )
     can_futures_trade: Optional[StrictBool] = Field(
-        default=None, alias="canFuturesTrade"
+        default=None, alias="canFuturesTrade", json_schema_extra={"examples": [False]}
     )
     can_universal_transfer: Optional[StrictBool] = Field(
-        default=None, alias="canUniversalTransfer"
+        default=None,
+        alias="canUniversalTransfer",
+        json_schema_extra={"examples": [False]},
     )
     can_vanilla_options: Optional[StrictBool] = Field(
-        default=None, alias="canVanillaOptions"
+        default=None, alias="canVanillaOptions", json_schema_extra={"examples": [False]}
     )
     can_fix_api_trading: Optional[StrictBool] = Field(
-        default=None, alias="canFixApiTrading"
+        default=None, alias="canFixApiTrading", json_schema_extra={"examples": [True]}
     )
     can_fix_api_reading: Optional[StrictBool] = Field(
-        default=None, alias="canFixApiReading"
+        default=None, alias="canFixApiReading", json_schema_extra={"examples": [False]}
     )
-    status: Optional[StrictInt] = None
-    ip_list: Optional[List[StrictStr]] = Field(default=None, alias="ipList")
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [2]}
+    )
+    ip_list: Optional[List[StrictStr]] = Field(
+        default=None, alias="ipList", json_schema_extra={"examples": [["69.210.67.14"]]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "apiName",

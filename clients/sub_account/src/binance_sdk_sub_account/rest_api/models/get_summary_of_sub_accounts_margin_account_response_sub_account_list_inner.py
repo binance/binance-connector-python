@@ -26,15 +26,23 @@ class GetSummaryOfSubAccountsMarginAccountResponseSubAccountListInner(BaseModel)
     GetSummaryOfSubAccountsMarginAccountResponseSubAccountListInner
     """  # noqa: E501
 
-    email: Optional[StrictStr] = None
+    email: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["123@test.com"]}
+    )
     total_asset_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalAssetOfBtc"
+        default=None,
+        alias="totalAssetOfBtc",
+        json_schema_extra={"examples": ["2.11111111"]},
     )
     total_liability_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalLiabilityOfBtc"
+        default=None,
+        alias="totalLiabilityOfBtc",
+        json_schema_extra={"examples": ["1.11111111"]},
     )
     total_net_asset_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalNetAssetOfBtc"
+        default=None,
+        alias="totalNetAssetOfBtc",
+        json_schema_extra={"examples": ["1.00000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

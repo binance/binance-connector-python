@@ -28,18 +28,44 @@ class QueryManagedSubAccountTransferLogMasterAccountInvestorResponseManagerSubTr
     QueryManagedSubAccountTransferLogMasterAccountInvestorResponseManagerSubTransferHistoryVosInner
     """  # noqa: E501
 
-    from_email: Optional[StrictStr] = Field(default=None, alias="fromEmail")
-    from_account_type: Optional[StrictStr] = Field(
-        default=None, alias="fromAccountType"
+    from_email: Optional[StrictStr] = Field(
+        default=None,
+        alias="fromEmail",
+        json_schema_extra={"examples": ["test_0_virtual@kq3kno9imanagedsub.com"]},
     )
-    to_email: Optional[StrictStr] = Field(default=None, alias="toEmail")
-    to_account_type: Optional[StrictStr] = Field(default=None, alias="toAccountType")
-    asset: Optional[StrictStr] = None
-    amount: Optional[StrictStr] = None
-    scheduled_data: Optional[StrictInt] = Field(default=None, alias="scheduledData")
-    create_time: Optional[StrictInt] = Field(default=None, alias="createTime")
-    status: Optional[StrictStr] = None
-    tran_id: Optional[StrictInt] = Field(default=None, alias="tranId")
+    from_account_type: Optional[StrictStr] = Field(
+        default=None, alias="fromAccountType", json_schema_extra={"examples": ["SPOT"]}
+    )
+    to_email: Optional[StrictStr] = Field(
+        default=None,
+        alias="toEmail",
+        json_schema_extra={"examples": ["wdywl0lddakh@test.com"]},
+    )
+    to_account_type: Optional[StrictStr] = Field(
+        default=None, alias="toAccountType", json_schema_extra={"examples": ["SPOT"]}
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BNB"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.01"]}
+    )
+    scheduled_data: Optional[StrictInt] = Field(
+        default=None,
+        alias="scheduledData",
+        json_schema_extra={"examples": [1679416673000]},
+    )
+    create_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="createTime",
+        json_schema_extra={"examples": [1679416673000]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["SUCCESS"]}
+    )
+    tran_id: Optional[StrictInt] = Field(
+        default=None, alias="tranId", json_schema_extra={"examples": [91077779]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "fromEmail",

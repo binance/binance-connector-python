@@ -26,14 +26,26 @@ class QuerySubAccountTransactionStatisticsResponseTradeInfoVosInner(BaseModel):
     QuerySubAccountTransactionStatisticsResponseTradeInfoVosInner
     """  # noqa: E501
 
-    user_id: Optional[StrictInt] = Field(default=None, alias="userId")
-    btc: Optional[StrictInt] = None
-    btc_futures: Optional[StrictInt] = Field(default=None, alias="btcFutures")
-    btc_margin: Optional[StrictInt] = Field(default=None, alias="btcMargin")
-    busd: Optional[StrictInt] = None
-    busd_futures: Optional[StrictInt] = Field(default=None, alias="busdFutures")
-    busd_margin: Optional[StrictInt] = Field(default=None, alias="busdMargin")
-    var_date: Optional[StrictInt] = Field(default=None, alias="date")
+    user_id: Optional[StrictInt] = Field(
+        default=None, alias="userId", json_schema_extra={"examples": [1000138138384]}
+    )
+    btc: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    btc_futures: Optional[StrictInt] = Field(
+        default=None, alias="btcFutures", json_schema_extra={"examples": [0]}
+    )
+    btc_margin: Optional[StrictInt] = Field(
+        default=None, alias="btcMargin", json_schema_extra={"examples": [0]}
+    )
+    busd: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    busd_futures: Optional[StrictInt] = Field(
+        default=None, alias="busdFutures", json_schema_extra={"examples": [0]}
+    )
+    busd_margin: Optional[StrictInt] = Field(
+        default=None, alias="busdMargin", json_schema_extra={"examples": [0]}
+    )
+    var_date: Optional[StrictInt] = Field(
+        default=None, alias="date", json_schema_extra={"examples": [1676851200000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "userId",

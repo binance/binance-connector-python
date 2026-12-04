@@ -26,18 +26,43 @@ class MovePositionForSubAccountResponseMovePositionOrdersInner(BaseModel):
     MovePositionForSubAccountResponseMovePositionOrdersInner
     """  # noqa: E501
 
-    from_user_email: Optional[StrictStr] = Field(default=None, alias="fromUserEmail")
-    to_user_email: Optional[StrictStr] = Field(default=None, alias="toUserEmail")
-    product_type: Optional[StrictStr] = Field(default=None, alias="productType")
-    symbol: Optional[StrictStr] = None
-    price_type: Optional[StrictStr] = Field(default=None, alias="priceType")
-    price: Optional[StrictStr] = None
-    quantity: Optional[StrictStr] = None
-    position_side: Optional[StrictStr] = Field(
-        default=None, description="null when productType=OPTION.", alias="positionSide"
+    from_user_email: Optional[StrictStr] = Field(
+        default=None,
+        alias="fromUserEmail",
+        json_schema_extra={"examples": ["testFrom@google.com"]},
     )
-    side: Optional[StrictStr] = None
-    success: Optional[StrictBool] = None
+    to_user_email: Optional[StrictStr] = Field(
+        default=None,
+        alias="toUserEmail",
+        json_schema_extra={"examples": ["testTo@google.com"]},
+    )
+    product_type: Optional[StrictStr] = Field(
+        default=None, alias="productType", json_schema_extra={"examples": ["UM"]}
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    price_type: Optional[StrictStr] = Field(
+        default=None, alias="priceType", json_schema_extra={"examples": ["MARK_PRICE"]}
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["97139.00000000"]}
+    )
+    quantity: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.001"]}
+    )
+    position_side: Optional[StrictStr] = Field(
+        default=None,
+        description="null when productType=OPTION.",
+        alias="positionSide",
+        json_schema_extra={"examples": ["BOTH"]},
+    )
+    side: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BUY"]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "fromUserEmail",

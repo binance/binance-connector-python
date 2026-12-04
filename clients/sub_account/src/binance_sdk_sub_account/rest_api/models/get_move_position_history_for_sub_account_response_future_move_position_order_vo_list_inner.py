@@ -28,15 +28,37 @@ class GetMovePositionHistoryForSubAccountResponseFutureMovePositionOrderVoListIn
     GetMovePositionHistoryForSubAccountResponseFutureMovePositionOrderVoListInner
     """  # noqa: E501
 
-    from_user_email: Optional[StrictStr] = Field(default=None, alias="fromUserEmail")
-    to_user_email: Optional[StrictStr] = Field(default=None, alias="toUserEmail")
-    product_type: Optional[StrictStr] = Field(default=None, alias="productType")
-    symbol: Optional[StrictStr] = None
-    price: Optional[StrictStr] = None
-    quantity: Optional[StrictStr] = None
-    position_side: Optional[StrictStr] = Field(default=None, alias="positionSide")
-    side: Optional[StrictStr] = None
-    time_stamp: Optional[StrictInt] = Field(default=None, alias="timeStamp")
+    from_user_email: Optional[StrictStr] = Field(
+        default=None,
+        alias="fromUserEmail",
+        json_schema_extra={"examples": ["testFrom@google.com"]},
+    )
+    to_user_email: Optional[StrictStr] = Field(
+        default=None,
+        alias="toUserEmail",
+        json_schema_extra={"examples": ["testTo@google.com"]},
+    )
+    product_type: Optional[StrictStr] = Field(
+        default=None, alias="productType", json_schema_extra={"examples": ["UM"]}
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["105025.50981609"]}
+    )
+    quantity: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00100000"]}
+    )
+    position_side: Optional[StrictStr] = Field(
+        default=None, alias="positionSide", json_schema_extra={"examples": ["BOTH"]}
+    )
+    side: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["SELL"]}
+    )
+    time_stamp: Optional[StrictInt] = Field(
+        default=None, alias="timeStamp", json_schema_extra={"examples": [1737544712000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "fromUserEmail",

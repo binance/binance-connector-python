@@ -26,32 +26,51 @@ class QueryManagedSubAccountListResponseManagerSubUserInfoVoListInner(BaseModel)
     QueryManagedSubAccountListResponseManagerSubUserInfoVoListInner
     """  # noqa: E501
 
-    root_user_id: Optional[StrictInt] = Field(default=None, alias="rootUserId")
+    root_user_id: Optional[StrictInt] = Field(
+        default=None,
+        alias="rootUserId",
+        json_schema_extra={"examples": [1000138475670]},
+    )
     managersub_user_id: Optional[StrictInt] = Field(
-        default=None, alias="managersubUserId"
+        default=None,
+        alias="managersubUserId",
+        json_schema_extra={"examples": [1000137842513]},
     )
     bind_parent_user_id: Optional[StrictInt] = Field(
-        default=None, alias="bindParentUserId"
+        default=None,
+        alias="bindParentUserId",
+        json_schema_extra={"examples": [1000138475669]},
     )
-    email: Optional[StrictStr] = None
+    email: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["test_0_virtual@kq3kno9imanagedsub.com"]},
+    )
     insert_time_stamp: Optional[StrictInt] = Field(
-        default=None, alias="insertTimeStamp"
+        default=None,
+        alias="insertTimeStamp",
+        json_schema_extra={"examples": [1678435149000]},
     )
     bind_parent_email: Optional[StrictStr] = Field(
-        default=None, alias="bindParentEmail"
+        default=None,
+        alias="bindParentEmail",
+        json_schema_extra={"examples": ["wdyw8xsh8pey@test.com"]},
     )
     is_sub_user_enabled: Optional[StrictBool] = Field(
-        default=None, alias="isSubUserEnabled"
+        default=None, alias="isSubUserEnabled", json_schema_extra={"examples": [True]}
     )
-    is_user_active: Optional[StrictBool] = Field(default=None, alias="isUserActive")
+    is_user_active: Optional[StrictBool] = Field(
+        default=None, alias="isUserActive", json_schema_extra={"examples": [True]}
+    )
     is_margin_enabled: Optional[StrictBool] = Field(
-        default=None, alias="isMarginEnabled"
+        default=None, alias="isMarginEnabled", json_schema_extra={"examples": [False]}
     )
     is_future_enabled: Optional[StrictBool] = Field(
-        default=None, alias="isFutureEnabled"
+        default=None, alias="isFutureEnabled", json_schema_extra={"examples": [False]}
     )
     is_signed_lvt_risk_agreement: Optional[StrictBool] = Field(
-        default=None, alias="isSignedLVTRiskAgreement"
+        default=None,
+        alias="isSignedLVTRiskAgreement",
+        json_schema_extra={"examples": [False]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

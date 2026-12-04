@@ -29,17 +29,50 @@ class GetDetailOnSubAccountsFuturesAccountV2ResponseDeliveryAccountResp(BaseMode
     GetDetailOnSubAccountsFuturesAccountV2ResponseDeliveryAccountResp
     """  # noqa: E501
 
-    email: Optional[StrictStr] = None
+    email: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["abc@test.com"]}
+    )
     assets: Optional[
         List[
             GetDetailOnSubAccountsFuturesAccountV2ResponseDeliveryAccountRespAssetsInner
         ]
-    ] = None
-    can_deposit: Optional[StrictBool] = Field(default=None, alias="canDeposit")
-    can_trade: Optional[StrictBool] = Field(default=None, alias="canTrade")
-    can_withdraw: Optional[StrictBool] = Field(default=None, alias="canWithdraw")
-    fee_tier: Optional[StrictInt] = Field(default=None, alias="feeTier")
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
+    ] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "BTC",
+                        "initialMargin": "0.00000000",
+                        "maintenanceMargin": "0.00000000",
+                        "marginBalance": "0.88308000",
+                        "maxWithdrawAmount": "0.88308000",
+                        "openOrderInitialMargin": "0.00000000",
+                        "positionInitialMargin": "0.00000000",
+                        "unrealizedProfit": "0.00000000",
+                        "walletBalance": "0.88308000",
+                    }
+                ]
+            ]
+        },
+    )
+    can_deposit: Optional[StrictBool] = Field(
+        default=None, alias="canDeposit", json_schema_extra={"examples": [True]}
+    )
+    can_trade: Optional[StrictBool] = Field(
+        default=None, alias="canTrade", json_schema_extra={"examples": [True]}
+    )
+    can_withdraw: Optional[StrictBool] = Field(
+        default=None, alias="canWithdraw", json_schema_extra={"examples": [True]}
+    )
+    fee_tier: Optional[StrictInt] = Field(
+        default=None, alias="feeTier", json_schema_extra={"examples": [2]}
+    )
+    update_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="updateTime",
+        json_schema_extra={"examples": [1598959682001]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "email",

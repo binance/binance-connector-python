@@ -31,7 +31,28 @@ class MovePositionForSubAccountResponse(BaseModel):
 
     move_position_orders: Optional[
         List[MovePositionForSubAccountResponseMovePositionOrdersInner]
-    ] = Field(default=None, alias="movePositionOrders")
+    ] = Field(
+        default=None,
+        alias="movePositionOrders",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "fromUserEmail": "testFrom@google.com",
+                        "toUserEmail": "testTo@google.com",
+                        "productType": "UM",
+                        "symbol": "BTCUSDT",
+                        "priceType": "MARK_PRICE",
+                        "price": "97139.00000000",
+                        "quantity": "0.001",
+                        "positionSide": "BOTH",
+                        "side": "BUY",
+                        "success": True,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["movePositionOrders"]
 

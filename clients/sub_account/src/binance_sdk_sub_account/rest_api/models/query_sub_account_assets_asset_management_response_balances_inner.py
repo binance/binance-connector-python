@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Set
 from typing_extensions import Self
@@ -26,11 +26,21 @@ class QuerySubAccountAssetsAssetManagementResponseBalancesInner(BaseModel):
     QuerySubAccountAssetsAssetManagementResponseBalancesInner
     """  # noqa: E501
 
-    freeze: Optional[StrictStr] = None
-    withdrawing: Optional[StrictStr] = None
-    asset: Optional[StrictStr] = None
-    free: Optional[StrictStr] = None
-    locked: Optional[StrictStr] = None
+    freeze: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    withdrawing: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["ADA"]}
+    )
+    free: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["10000"]}
+    )
+    locked: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "freeze",

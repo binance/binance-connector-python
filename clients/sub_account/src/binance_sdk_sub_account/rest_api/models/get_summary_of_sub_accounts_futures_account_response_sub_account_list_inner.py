@@ -26,30 +26,48 @@ class GetSummaryOfSubAccountsFuturesAccountResponseSubAccountListInner(BaseModel
     GetSummaryOfSubAccountsFuturesAccountResponseSubAccountListInner
     """  # noqa: E501
 
-    email: Optional[StrictStr] = None
+    email: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["123@test.com"]}
+    )
     total_initial_margin: Optional[StrictStr] = Field(
-        default=None, alias="totalInitialMargin"
+        default=None,
+        alias="totalInitialMargin",
+        json_schema_extra={"examples": ["9.00000000"]},
     )
     total_maintenance_margin: Optional[StrictStr] = Field(
-        default=None, alias="totalMaintenanceMargin"
+        default=None,
+        alias="totalMaintenanceMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_margin_balance: Optional[StrictStr] = Field(
-        default=None, alias="totalMarginBalance"
+        default=None,
+        alias="totalMarginBalance",
+        json_schema_extra={"examples": ["22.12659734"]},
     )
     total_open_order_initial_margin: Optional[StrictStr] = Field(
-        default=None, alias="totalOpenOrderInitialMargin"
+        default=None,
+        alias="totalOpenOrderInitialMargin",
+        json_schema_extra={"examples": ["9.00000000"]},
     )
     total_position_initial_margin: Optional[StrictStr] = Field(
-        default=None, alias="totalPositionInitialMargin"
+        default=None,
+        alias="totalPositionInitialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_unrealized_profit: Optional[StrictStr] = Field(
-        default=None, alias="totalUnrealizedProfit"
+        default=None,
+        alias="totalUnrealizedProfit",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_wallet_balance: Optional[StrictStr] = Field(
-        default=None, alias="totalWalletBalance"
+        default=None,
+        alias="totalWalletBalance",
+        json_schema_extra={"examples": ["22.12659734"]},
     )
     asset: Optional[StrictStr] = Field(
-        default=None, description="The sum of BUSD and USDT"
+        default=None,
+        description="The sum of BUSD and USDT",
+        json_schema_extra={"examples": ["USD"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

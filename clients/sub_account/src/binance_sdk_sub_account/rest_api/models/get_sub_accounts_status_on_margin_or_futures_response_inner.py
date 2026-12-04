@@ -26,23 +26,46 @@ class GetSubAccountsStatusOnMarginOrFuturesResponseInner(BaseModel):
     GetSubAccountsStatusOnMarginOrFuturesResponseInner
     """  # noqa: E501
 
-    email: Optional[StrictStr] = Field(default=None, description="user email")
+    email: Optional[StrictStr] = Field(
+        default=None,
+        description="user email",
+        json_schema_extra={"examples": ["123@test.com"]},
+    )
     is_sub_user_enabled: Optional[StrictBool] = Field(
-        default=None, description="true or false", alias="isSubUserEnabled"
+        default=None,
+        description="true or false",
+        alias="isSubUserEnabled",
+        json_schema_extra={"examples": [True]},
     )
     is_user_active: Optional[StrictBool] = Field(
-        default=None, description="true or false", alias="isUserActive"
+        default=None,
+        description="true or false",
+        alias="isUserActive",
+        json_schema_extra={"examples": [True]},
     )
     insert_time: Optional[StrictInt] = Field(
-        default=None, description="sub account create time", alias="insertTime"
+        default=None,
+        description="sub account create time",
+        alias="insertTime",
+        json_schema_extra={"examples": [1570791523523]},
     )
     is_margin_enabled: Optional[StrictBool] = Field(
-        default=None, description="true or false for margin", alias="isMarginEnabled"
+        default=None,
+        description="true or false for margin",
+        alias="isMarginEnabled",
+        json_schema_extra={"examples": [True]},
     )
     is_future_enabled: Optional[StrictBool] = Field(
-        default=None, description="true or false for futures.", alias="isFutureEnabled"
+        default=None,
+        description="true or false for futures.",
+        alias="isFutureEnabled",
+        json_schema_extra={"examples": [True]},
     )
-    mobile: Optional[StrictInt] = Field(default=None, description="user mobile number")
+    mobile: Optional[StrictInt] = Field(
+        default=None,
+        description="user mobile number",
+        json_schema_extra={"examples": [1570791523523]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "email",

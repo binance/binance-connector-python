@@ -29,40 +29,91 @@ class GetDetailOnSubAccountsFuturesAccountResponse(BaseModel):
     GetDetailOnSubAccountsFuturesAccountResponse
     """  # noqa: E501
 
-    email: Optional[StrictStr] = None
-    asset: Optional[StrictStr] = None
-    assets: Optional[List[GetDetailOnSubAccountsFuturesAccountResponseAssetsInner]] = (
-        None
+    email: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["abc@test.com"]}
     )
-    can_deposit: Optional[StrictBool] = Field(default=None, alias="canDeposit")
-    can_trade: Optional[StrictBool] = Field(default=None, alias="canTrade")
-    can_withdraw: Optional[StrictBool] = Field(default=None, alias="canWithdraw")
-    fee_tier: Optional[StrictInt] = Field(default=None, alias="feeTier")
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
+    )
+    assets: Optional[List[GetDetailOnSubAccountsFuturesAccountResponseAssetsInner]] = (
+        Field(
+            default=None,
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "asset": "USDT",
+                            "initialMargin": "0.00000000",
+                            "maintenanceMargin": "0.00000000",
+                            "marginBalance": "0.88308000",
+                            "maxWithdrawAmount": "0.88308000",
+                            "openOrderInitialMargin": "0.00000000",
+                            "positionInitialMargin": "0.00000000",
+                            "unrealizedProfit": "0.00000000",
+                            "walletBalance": "0.88308000",
+                        }
+                    ]
+                ]
+            },
+        )
+    )
+    can_deposit: Optional[StrictBool] = Field(
+        default=None, alias="canDeposit", json_schema_extra={"examples": [True]}
+    )
+    can_trade: Optional[StrictBool] = Field(
+        default=None, alias="canTrade", json_schema_extra={"examples": [True]}
+    )
+    can_withdraw: Optional[StrictBool] = Field(
+        default=None, alias="canWithdraw", json_schema_extra={"examples": [True]}
+    )
+    fee_tier: Optional[StrictInt] = Field(
+        default=None, alias="feeTier", json_schema_extra={"examples": [2]}
+    )
     max_withdraw_amount: Optional[StrictStr] = Field(
-        default=None, alias="maxWithdrawAmount"
+        default=None,
+        alias="maxWithdrawAmount",
+        json_schema_extra={"examples": ["0.88308000"]},
     )
     total_initial_margin: Optional[StrictStr] = Field(
-        default=None, alias="totalInitialMargin"
+        default=None,
+        alias="totalInitialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_maintenance_margin: Optional[StrictStr] = Field(
-        default=None, alias="totalMaintenanceMargin"
+        default=None,
+        alias="totalMaintenanceMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_margin_balance: Optional[StrictStr] = Field(
-        default=None, alias="totalMarginBalance"
+        default=None,
+        alias="totalMarginBalance",
+        json_schema_extra={"examples": ["0.88308000"]},
     )
     total_open_order_initial_margin: Optional[StrictStr] = Field(
-        default=None, alias="totalOpenOrderInitialMargin"
+        default=None,
+        alias="totalOpenOrderInitialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_position_initial_margin: Optional[StrictStr] = Field(
-        default=None, alias="totalPositionInitialMargin"
+        default=None,
+        alias="totalPositionInitialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_unrealized_profit: Optional[StrictStr] = Field(
-        default=None, alias="totalUnrealizedProfit"
+        default=None,
+        alias="totalUnrealizedProfit",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_wallet_balance: Optional[StrictStr] = Field(
-        default=None, alias="totalWalletBalance"
+        default=None,
+        alias="totalWalletBalance",
+        json_schema_extra={"examples": ["0.88308000"]},
     )
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
+    update_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="updateTime",
+        json_schema_extra={"examples": [1576756674610]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "email",

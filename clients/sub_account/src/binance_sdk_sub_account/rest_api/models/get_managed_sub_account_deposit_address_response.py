@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Set
 from typing_extensions import Self
@@ -26,10 +26,22 @@ class GetManagedSubAccountDepositAddressResponse(BaseModel):
     GetManagedSubAccountDepositAddressResponse
     """  # noqa: E501
 
-    coin: Optional[StrictStr] = None
-    address: Optional[StrictStr] = None
-    tag: Optional[StrictStr] = None
-    url: Optional[StrictStr] = None
+    coin: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
+    )
+    address: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["0x206c22d833bb0bb2102da6b7c7d4c3eb14bcf73d"]},
+    )
+    tag: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": [""]})
+    url: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                "https://etherscan.io/address/0x206c22d833bb0bb2102da6b7c7d4c3eb14bcf73d"
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["coin", "address", "tag", "url"]
 

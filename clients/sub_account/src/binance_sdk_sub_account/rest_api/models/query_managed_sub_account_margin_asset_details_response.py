@@ -29,19 +29,38 @@ class QueryManagedSubAccountMarginAssetDetailsResponse(BaseModel):
     QueryManagedSubAccountMarginAssetDetailsResponse
     """  # noqa: E501
 
-    margin_level: Optional[StrictStr] = Field(default=None, alias="marginLevel")
+    margin_level: Optional[StrictStr] = Field(
+        default=None, alias="marginLevel", json_schema_extra={"examples": ["999"]}
+    )
     total_asset_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalAssetOfBtc"
+        default=None, alias="totalAssetOfBtc", json_schema_extra={"examples": ["0"]}
     )
     total_liability_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalLiabilityOfBtc"
+        default=None, alias="totalLiabilityOfBtc", json_schema_extra={"examples": ["0"]}
     )
     total_net_asset_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalNetAssetOfBtc"
+        default=None, alias="totalNetAssetOfBtc", json_schema_extra={"examples": ["0"]}
     )
     user_assets: Optional[
         List[QueryManagedSubAccountMarginAssetDetailsResponseUserAssetsInner]
-    ] = Field(default=None, alias="userAssets")
+    ] = Field(
+        default=None,
+        alias="userAssets",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "MATIC",
+                        "borrowed": "0",
+                        "free": "0",
+                        "interest": "0",
+                        "locked": "0",
+                        "netAsset": "0",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "marginLevel",

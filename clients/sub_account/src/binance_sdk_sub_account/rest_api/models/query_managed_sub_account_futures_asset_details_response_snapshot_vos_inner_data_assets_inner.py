@@ -28,9 +28,15 @@ class QueryManagedSubAccountFuturesAssetDetailsResponseSnapshotVosInnerDataAsset
     QueryManagedSubAccountFuturesAssetDetailsResponseSnapshotVosInnerDataAssetsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    margin_balance: Optional[StrictInt] = Field(default=None, alias="marginBalance")
-    wallet_balance: Optional[StrictInt] = Field(default=None, alias="walletBalance")
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
+    )
+    margin_balance: Optional[StrictInt] = Field(
+        default=None, alias="marginBalance", json_schema_extra={"examples": [100]}
+    )
+    wallet_balance: Optional[StrictInt] = Field(
+        default=None, alias="walletBalance", json_schema_extra={"examples": [120]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "marginBalance", "walletBalance"]
 

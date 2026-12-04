@@ -26,25 +26,49 @@ class GetDetailOnSubAccountsFuturesAccountResponseAssetsInner(BaseModel):
     GetDetailOnSubAccountsFuturesAccountResponseAssetsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    initial_margin: Optional[StrictStr] = Field(default=None, alias="initialMargin")
-    maintenance_margin: Optional[StrictStr] = Field(
-        default=None, alias="maintenanceMargin"
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
     )
-    margin_balance: Optional[StrictStr] = Field(default=None, alias="marginBalance")
+    initial_margin: Optional[StrictStr] = Field(
+        default=None,
+        alias="initialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
+    maintenance_margin: Optional[StrictStr] = Field(
+        default=None,
+        alias="maintenanceMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
+    margin_balance: Optional[StrictStr] = Field(
+        default=None,
+        alias="marginBalance",
+        json_schema_extra={"examples": ["0.88308000"]},
+    )
     max_withdraw_amount: Optional[StrictStr] = Field(
-        default=None, alias="maxWithdrawAmount"
+        default=None,
+        alias="maxWithdrawAmount",
+        json_schema_extra={"examples": ["0.88308000"]},
     )
     open_order_initial_margin: Optional[StrictStr] = Field(
-        default=None, alias="openOrderInitialMargin"
+        default=None,
+        alias="openOrderInitialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     position_initial_margin: Optional[StrictStr] = Field(
-        default=None, alias="positionInitialMargin"
+        default=None,
+        alias="positionInitialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     unrealized_profit: Optional[StrictStr] = Field(
-        default=None, alias="unrealizedProfit"
+        default=None,
+        alias="unrealizedProfit",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
-    wallet_balance: Optional[StrictStr] = Field(default=None, alias="walletBalance")
+    wallet_balance: Optional[StrictStr] = Field(
+        default=None,
+        alias="walletBalance",
+        json_schema_extra={"examples": ["0.88308000"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "asset",

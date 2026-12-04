@@ -33,8 +33,31 @@ class QueryManagedSubAccountTransferLogMasterAccountInvestorResponse(BaseModel):
         List[
             QueryManagedSubAccountTransferLogMasterAccountInvestorResponseManagerSubTransferHistoryVosInner
         ]
-    ] = Field(default=None, alias="managerSubTransferHistoryVos")
-    count: Optional[StrictInt] = None
+    ] = Field(
+        default=None,
+        alias="managerSubTransferHistoryVos",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "fromEmail": "test_0_virtual@kq3kno9imanagedsub.com",
+                        "fromAccountType": "SPOT",
+                        "toEmail": "wdywl0lddakh@test.com",
+                        "toAccountType": "SPOT",
+                        "asset": "BNB",
+                        "amount": "0.01",
+                        "scheduledData": 1679416673000,
+                        "createTime": 1679416673000,
+                        "status": "SUCCESS",
+                        "tranId": 91077779,
+                    }
+                ]
+            ]
+        },
+    )
+    count: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [2]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["managerSubTransferHistoryVos", "count"]
 
