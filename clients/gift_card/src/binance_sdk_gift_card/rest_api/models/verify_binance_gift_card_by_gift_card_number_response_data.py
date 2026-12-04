@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Set
 from typing_extensions import Self
@@ -26,9 +26,17 @@ class VerifyBinanceGiftCardByGiftCardNumberResponseData(BaseModel):
     VerifyBinanceGiftCardByGiftCardNumberResponseData
     """  # noqa: E501
 
-    valid: Optional[StrictBool] = None
-    token: Optional[StrictStr] = None
-    amount: Optional[StrictStr] = None
+    valid: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    token: Optional[StrictStr] = Field(
+        default=None, description="coin", json_schema_extra={"examples": ["BNB"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="amount",
+        json_schema_extra={"examples": ["0.00000001"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["valid", "token", "amount"]
 

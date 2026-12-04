@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Set
 from typing_extensions import Self
@@ -26,10 +26,23 @@ class FetchRsaPublicKeyResponse(BaseModel):
     FetchRsaPublicKeyResponse
     """  # noqa: E501
 
-    code: Optional[StrictStr] = None
-    message: Optional[StrictStr] = None
-    data: Optional[StrictStr] = None
-    success: Optional[StrictBool] = None
+    code: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["000000"]}
+    )
+    message: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
+    )
+    data: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCXBBVKLAc1GQ5FsIFFqOHrPTox5noBONIKr+IAedTR9FkVxq6e65updEbfdhRNkMOeYIO2i0UylrjGC0X8YSoIszmrVHeV0l06Zh1oJuZos1+7N+WLuz9JvlPaawof3GUakTxYWWCa9+8KIbLKsoKMdfS96VT+8iOXO3quMGKUmQIDAQAB"
+            ]
+        },
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "message", "data", "success"]
 

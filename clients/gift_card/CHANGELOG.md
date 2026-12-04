@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.0.0 - 2026-12-04
+
+### Changed (4)
+
+- Updated `binance-common` library to version `4.11.0`
+
+#### REST API
+
+- Fixed `send_request()` and `send_signed_request()` raising `TypeError: 'function' object is not subscriptable`
+- Added descriptions to response fields
+  - affected methods:
+    - `verify_binance_gift_card_by_gift_card_number()` (`GET /sapi/v1/giftcard/verify`)
+- Added example values to the REST API model fields
+
 ## 3.10.0 - 2026-11-17
 
 ### Changed (1)

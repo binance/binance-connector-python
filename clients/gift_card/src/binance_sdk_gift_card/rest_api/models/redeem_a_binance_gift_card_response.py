@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_gift_card.rest_api.models.redeem_a_binance_gift_card_response_data import (
     RedeemABinanceGiftCardResponseData,
@@ -29,10 +29,16 @@ class RedeemABinanceGiftCardResponse(BaseModel):
     RedeemABinanceGiftCardResponse
     """  # noqa: E501
 
-    code: Optional[StrictStr] = None
-    message: Optional[StrictStr] = None
+    code: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["000000"]}
+    )
+    message: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
+    )
     data: Optional[RedeemABinanceGiftCardResponseData] = None
-    success: Optional[StrictBool] = None
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "message", "data", "success"]
 

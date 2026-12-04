@@ -26,10 +26,22 @@ class RedeemABinanceGiftCardResponseData(BaseModel):
     RedeemABinanceGiftCardResponseData
     """  # noqa: E501
 
-    reference_no: Optional[StrictStr] = Field(default=None, alias="referenceNo")
-    identity_no: Optional[StrictStr] = Field(default=None, alias="identityNo")
-    token: Optional[StrictStr] = None
-    amount: Optional[StrictStr] = None
+    reference_no: Optional[StrictStr] = Field(
+        default=None,
+        alias="referenceNo",
+        json_schema_extra={"examples": ["0033002328060227"]},
+    )
+    identity_no: Optional[StrictStr] = Field(
+        default=None,
+        alias="identityNo",
+        json_schema_extra={"examples": ["10317392647411060736"]},
+    )
+    token: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BNB"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00000001"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["referenceNo", "identityNo", "token", "amount"]
 

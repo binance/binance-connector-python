@@ -26,9 +26,19 @@ class CreateADualTokenGiftCardResponseData(BaseModel):
     CreateADualTokenGiftCardResponseData
     """  # noqa: E501
 
-    reference_no: Optional[StrictStr] = Field(default=None, alias="referenceNo")
-    code: Optional[StrictStr] = None
-    expired_time: Optional[StrictInt] = Field(default=None, alias="expiredTime")
+    reference_no: Optional[StrictStr] = Field(
+        default=None,
+        alias="referenceNo",
+        json_schema_extra={"examples": ["0033002144060553"]},
+    )
+    code: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["6H9EKF5ECCWFBHGE"]}
+    )
+    expired_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="expiredTime",
+        json_schema_extra={"examples": [1727417154000]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["referenceNo", "code", "expiredTime"]
 

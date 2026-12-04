@@ -26,9 +26,15 @@ class FetchTokenLimitResponseDataInner(BaseModel):
     FetchTokenLimitResponseDataInner
     """  # noqa: E501
 
-    coin: Optional[StrictStr] = None
-    from_min: Optional[StrictStr] = Field(default=None, alias="fromMin")
-    from_max: Optional[StrictStr] = Field(default=None, alias="fromMax")
+    coin: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BNB"]}
+    )
+    from_min: Optional[StrictStr] = Field(
+        default=None, alias="fromMin", json_schema_extra={"examples": ["0.01"]}
+    )
+    from_max: Optional[StrictStr] = Field(
+        default=None, alias="fromMax", json_schema_extra={"examples": ["1"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["coin", "fromMin", "fromMax"]
 
