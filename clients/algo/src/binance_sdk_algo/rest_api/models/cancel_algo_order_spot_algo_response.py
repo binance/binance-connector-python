@@ -26,10 +26,16 @@ class CancelAlgoOrderSpotAlgoResponse(BaseModel):
     CancelAlgoOrderSpotAlgoResponse
     """  # noqa: E501
 
-    algo_id: Optional[StrictInt] = Field(default=None, alias="algoId")
-    success: Optional[StrictBool] = None
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
+    algo_id: Optional[StrictInt] = Field(
+        default=None, alias="algoId", json_schema_extra={"examples": [14511]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["OK"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["algoId", "success", "code", "msg"]
 

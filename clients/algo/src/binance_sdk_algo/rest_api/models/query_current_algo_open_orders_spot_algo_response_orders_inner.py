@@ -27,41 +27,84 @@ class QueryCurrentAlgoOpenOrdersSpotAlgoResponseOrdersInner(BaseModel):
     """  # noqa: E501
 
     algo_id: Optional[StrictInt] = Field(
-        default=None, description="Algo order ID", alias="algoId"
+        default=None,
+        description="Algo order ID",
+        alias="algoId",
+        json_schema_extra={"examples": [14517]},
     )
-    symbol: Optional[StrictStr] = Field(default=None, description="Trading symbol")
-    side: Optional[StrictStr] = Field(default=None, description="Trading side")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="Trading symbol",
+        json_schema_extra={"examples": ["ETHUSDT"]},
+    )
+    side: Optional[StrictStr] = Field(
+        default=None,
+        description="Trading side",
+        json_schema_extra={"examples": ["SELL"]},
+    )
     total_qty: Optional[StrictStr] = Field(
-        default=None, description="Total order quantity", alias="totalQty"
+        default=None,
+        description="Total order quantity",
+        alias="totalQty",
+        json_schema_extra={"examples": ["5.000"]},
     )
     executed_qty: Optional[StrictStr] = Field(
-        default=None, description="Executed quantity", alias="executedQty"
+        default=None,
+        description="Executed quantity",
+        alias="executedQty",
+        json_schema_extra={"examples": ["0.000"]},
     )
     executed_amt: Optional[StrictStr] = Field(
-        default=None, description="Executed amount", alias="executedAmt"
+        default=None,
+        description="Executed amount",
+        alias="executedAmt",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     avg_price: Optional[StrictStr] = Field(
-        default=None, description="Average execution price", alias="avgPrice"
+        default=None,
+        description="Average execution price",
+        alias="avgPrice",
+        json_schema_extra={"examples": ["0.00"]},
     )
     client_algo_id: Optional[StrictStr] = Field(
-        default=None, description="Client-defined algo order ID", alias="clientAlgoId"
+        default=None,
+        description="Client-defined algo order ID",
+        alias="clientAlgoId",
+        json_schema_extra={"examples": ["d7096549481642f8a0bb69e9e2e31f2e"]},
     )
     book_time: Optional[StrictInt] = Field(
-        default=None, description="Order creation time", alias="bookTime"
+        default=None,
+        description="Order creation time",
+        alias="bookTime",
+        json_schema_extra={"examples": [1649756817004]},
     )
     end_time: Optional[StrictInt] = Field(
-        default=None, description="End time", alias="endTime"
+        default=None,
+        description="End time",
+        alias="endTime",
+        json_schema_extra={"examples": [0]},
     )
     algo_status: Optional[StrictStr] = Field(
-        default=None, description="Algo order status", alias="algoStatus"
+        default=None,
+        description="Algo order status",
+        alias="algoStatus",
+        json_schema_extra={"examples": ["WORKING"]},
     )
     algo_type: Optional[StrictStr] = Field(
-        default=None, description="Algo order type", alias="algoType"
+        default=None,
+        description="Algo order type",
+        alias="algoType",
+        json_schema_extra={"examples": ["TWAP"]},
     )
-    urgency: Optional[StrictStr] = Field(default=None, description="Execution urgency")
+    urgency: Optional[StrictStr] = Field(
+        default=None,
+        description="Execution urgency",
+        json_schema_extra={"examples": ["LOW"]},
+    )
     duration: Optional[StrictInt] = Field(
         default=None,
         description="Order duration in seconds. Only returned for TWAP orders",
+        json_schema_extra={"examples": [86400]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

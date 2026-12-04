@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_algo.rest_api.models.query_historical_algo_orders_future_algo_response_orders_inner import (
     QueryHistoricalAlgoOrdersFutureAlgoResponseOrdersInner,
@@ -29,9 +29,35 @@ class QueryHistoricalAlgoOrdersFutureAlgoResponse(BaseModel):
     QueryHistoricalAlgoOrdersFutureAlgoResponse
     """  # noqa: E501
 
-    total: Optional[StrictInt] = None
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     orders: Optional[List[QueryHistoricalAlgoOrdersFutureAlgoResponseOrdersInner]] = (
-        None
+        Field(
+            default=None,
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "algoId": 14518,
+                            "symbol": "BNBUSDT",
+                            "side": "BUY",
+                            "positionSide": "BOTH",
+                            "totalQty": "100.00",
+                            "executedQty": "0.00",
+                            "executedAmt": "0.00000000",
+                            "avgPrice": "0.000",
+                            "clientAlgoId": "acacab56b3c44bef9f6a8f8ebd2a8408",
+                            "bookTime": 1649757019503,
+                            "endTime": 1649757088101,
+                            "algoStatus": "CANCELLED",
+                            "algoType": "VP",
+                            "urgency": "LOW",
+                        }
+                    ]
+                ]
+            },
+        )
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["total", "orders"]

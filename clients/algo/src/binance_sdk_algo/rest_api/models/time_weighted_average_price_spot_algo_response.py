@@ -26,10 +26,18 @@ class TimeWeightedAveragePriceSpotAlgoResponse(BaseModel):
     TimeWeightedAveragePriceSpotAlgoResponse
     """  # noqa: E501
 
-    client_algo_id: Optional[StrictStr] = Field(default=None, alias="clientAlgoId")
-    success: Optional[StrictBool] = None
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
+    client_algo_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="clientAlgoId",
+        json_schema_extra={"examples": ["65ce1630101a480b85915d7e11fd5078"]},
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["OK"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["clientAlgoId", "success", "code", "msg"]
 

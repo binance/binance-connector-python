@@ -27,42 +27,86 @@ class QuerySubOrdersFutureAlgoResponseSubOrdersInner(BaseModel):
     """  # noqa: E501
 
     algo_id: Optional[StrictInt] = Field(
-        default=None, description="Algo order ID", alias="algoId"
+        default=None,
+        description="Algo order ID",
+        alias="algoId",
+        json_schema_extra={"examples": [13723]},
     )
     order_id: Optional[StrictInt] = Field(
-        default=None, description="Sub-order ID", alias="orderId"
+        default=None,
+        description="Sub-order ID",
+        alias="orderId",
+        json_schema_extra={"examples": [8389765519993909000]},
     )
     order_status: Optional[StrictStr] = Field(
-        default=None, description="Sub-order status", alias="orderStatus"
+        default=None,
+        description="Sub-order status",
+        alias="orderStatus",
+        json_schema_extra={"examples": ["FILLED"]},
     )
     executed_qty: Optional[StrictStr] = Field(
-        default=None, description="Executed quantity", alias="executedQty"
+        default=None,
+        description="Executed quantity",
+        alias="executedQty",
+        json_schema_extra={"examples": ["1.000"]},
     )
     executed_amt: Optional[StrictStr] = Field(
-        default=None, description="Executed amount", alias="executedAmt"
+        default=None,
+        description="Executed amount",
+        alias="executedAmt",
+        json_schema_extra={"examples": ["3229.44000000"]},
     )
     fee_amt: Optional[StrictStr] = Field(
-        default=None, description="Fee amount", alias="feeAmt"
+        default=None,
+        description="Fee amount",
+        alias="feeAmt",
+        json_schema_extra={"examples": ["-1.61471999"]},
     )
     fee_asset: Optional[StrictStr] = Field(
-        default=None, description="Fee asset", alias="feeAsset"
+        default=None,
+        description="Fee asset",
+        alias="feeAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
     book_time: Optional[StrictInt] = Field(
-        default=None, description="Order creation time", alias="bookTime"
+        default=None,
+        description="Order creation time",
+        alias="bookTime",
+        json_schema_extra={"examples": [1649319001964]},
     )
     avg_price: Optional[StrictStr] = Field(
-        default=None, description="Average execution price", alias="avgPrice"
+        default=None,
+        description="Average execution price",
+        alias="avgPrice",
+        json_schema_extra={"examples": ["3229.44"]},
     )
-    side: Optional[StrictStr] = Field(default=None, description="Trading side")
-    symbol: Optional[StrictStr] = Field(default=None, description="Trading symbol")
+    side: Optional[StrictStr] = Field(
+        default=None,
+        description="Trading side",
+        json_schema_extra={"examples": ["SELL"]},
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="Trading symbol",
+        json_schema_extra={"examples": ["ETHUSDT"]},
+    )
     sub_id: Optional[StrictInt] = Field(
-        default=None, description="Sub-order execution sequence ID", alias="subId"
+        default=None,
+        description="Sub-order execution sequence ID",
+        alias="subId",
+        json_schema_extra={"examples": [1]},
     )
     time_in_force: Optional[StrictStr] = Field(
-        default=None, description="Time in force", alias="timeInForce"
+        default=None,
+        description="Time in force",
+        alias="timeInForce",
+        json_schema_extra={"examples": ["IMMEDIATE_OR_CANCEL"]},
     )
     orig_qty: Optional[StrictStr] = Field(
-        default=None, description="Original order quantity", alias="origQty"
+        default=None,
+        description="Original order quantity",
+        alias="origQty",
+        json_schema_extra={"examples": ["1.000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

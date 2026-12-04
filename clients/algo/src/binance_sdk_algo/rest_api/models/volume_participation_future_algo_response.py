@@ -26,10 +26,18 @@ class VolumeParticipationFutureAlgoResponse(BaseModel):
     VolumeParticipationFutureAlgoResponse
     """  # noqa: E501
 
-    client_algo_id: Optional[StrictStr] = Field(default=None, alias="clientAlgoId")
-    success: Optional[StrictBool] = None
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
+    client_algo_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="clientAlgoId",
+        json_schema_extra={"examples": ["00358ce6a268403398bd34eaa36dffe7"]},
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["OK"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["clientAlgoId", "success", "code", "msg"]
 

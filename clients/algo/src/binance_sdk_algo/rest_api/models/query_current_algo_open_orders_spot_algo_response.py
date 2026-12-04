@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_algo.rest_api.models.query_current_algo_open_orders_spot_algo_response_orders_inner import (
     QueryCurrentAlgoOpenOrdersSpotAlgoResponseOrdersInner,
@@ -29,8 +29,36 @@ class QueryCurrentAlgoOpenOrdersSpotAlgoResponse(BaseModel):
     QueryCurrentAlgoOpenOrdersSpotAlgoResponse
     """  # noqa: E501
 
-    total: Optional[StrictInt] = None
-    orders: Optional[List[QueryCurrentAlgoOpenOrdersSpotAlgoResponseOrdersInner]] = None
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
+    orders: Optional[List[QueryCurrentAlgoOpenOrdersSpotAlgoResponseOrdersInner]] = (
+        Field(
+            default=None,
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "algoId": 14517,
+                            "symbol": "ETHUSDT",
+                            "side": "SELL",
+                            "totalQty": "5.000",
+                            "executedQty": "0.000",
+                            "executedAmt": "0.00000000",
+                            "avgPrice": "0.00",
+                            "clientAlgoId": "d7096549481642f8a0bb69e9e2e31f2e",
+                            "bookTime": 1649756817004,
+                            "endTime": 0,
+                            "algoStatus": "WORKING",
+                            "algoType": "TWAP",
+                            "urgency": "LOW",
+                            "duration": 86400,
+                        }
+                    ]
+                ]
+            },
+        )
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["total", "orders"]
 

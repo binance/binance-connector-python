@@ -29,11 +29,42 @@ class QuerySubOrdersFutureAlgoResponse(BaseModel):
     QuerySubOrdersFutureAlgoResponse
     """  # noqa: E501
 
-    total: Optional[StrictInt] = None
-    executed_qty: Optional[StrictStr] = Field(default=None, alias="executedQty")
-    executed_amt: Optional[StrictStr] = Field(default=None, alias="executedAmt")
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
+    executed_qty: Optional[StrictStr] = Field(
+        default=None, alias="executedQty", json_schema_extra={"examples": ["1.000"]}
+    )
+    executed_amt: Optional[StrictStr] = Field(
+        default=None,
+        alias="executedAmt",
+        json_schema_extra={"examples": ["3229.44000000"]},
+    )
     sub_orders: Optional[List[QuerySubOrdersFutureAlgoResponseSubOrdersInner]] = Field(
-        default=None, alias="subOrders"
+        default=None,
+        alias="subOrders",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "algoId": 13723,
+                        "orderId": 8389765519993909000,
+                        "orderStatus": "FILLED",
+                        "executedQty": "1.000",
+                        "executedAmt": "3229.44000000",
+                        "feeAmt": "-1.61471999",
+                        "feeAsset": "USDT",
+                        "bookTime": 1649319001964,
+                        "avgPrice": "3229.44",
+                        "side": "SELL",
+                        "symbol": "ETHUSDT",
+                        "subId": 1,
+                        "timeInForce": "IMMEDIATE_OR_CANCEL",
+                        "origQty": "1.000",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
