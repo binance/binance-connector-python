@@ -27,23 +27,44 @@ class HashrateResaleDetailResponseDataProfitTransferDetailsInner(BaseModel):
     """  # noqa: E501
 
     pool_username: Optional[StrictStr] = Field(
-        default=None, description="Transfer-out sub-account", alias="poolUsername"
+        default=None,
+        description="Transfer-out sub-account",
+        alias="poolUsername",
+        json_schema_extra={"examples": ["test4001"]},
     )
     to_pool_username: Optional[StrictStr] = Field(
-        default=None, description="Transfer-in sub-account", alias="toPoolUsername"
+        default=None,
+        description="Transfer-in sub-account",
+        alias="toPoolUsername",
+        json_schema_extra={"examples": ["pop"]},
     )
     algo_name: Optional[StrictStr] = Field(
-        default=None, description="Transfer algorithm name", alias="algoName"
+        default=None,
+        description="Transfer algorithm name",
+        alias="algoName",
+        json_schema_extra={"examples": ["sha256"]},
     )
     hash_rate: Optional[StrictInt] = Field(
-        default=None, description="Transferred hashrate", alias="hashRate"
+        default=None,
+        description="Transferred hashrate",
+        alias="hashRate",
+        json_schema_extra={"examples": [200000000000]},
     )
-    day: Optional[StrictInt] = Field(default=None, description="Transfer date")
+    day: Optional[StrictInt] = Field(
+        default=None,
+        description="Transfer date",
+        json_schema_extra={"examples": [20201213]},
+    )
     amount: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="Transferred income"
+        default=None,
+        description="Transferred income",
+        json_schema_extra={"examples": [0.2256872]},
     )
     coin_name: Optional[StrictStr] = Field(
-        default=None, description="Income coin", alias="coinName"
+        default=None,
+        description="Income coin",
+        alias="coinName",
+        json_schema_extra={"examples": ["BTC"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

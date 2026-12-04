@@ -30,13 +30,39 @@ class HashrateResaleListResponseData(BaseModel):
     """  # noqa: E501
 
     config_details: Optional[List[HashrateResaleListResponseDataConfigDetailsInner]] = (
-        Field(default=None, alias="configDetails")
+        Field(
+            default=None,
+            alias="configDetails",
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "configId": 168,
+                            "poolUsername": "123",
+                            "toPoolUsername": "user1",
+                            "algoName": "Ethash",
+                            "hashRate": 5000000,
+                            "startDay": 20201210,
+                            "endDay": 20210405,
+                            "status": 1,
+                            "type": 0,
+                        }
+                    ]
+                ]
+            },
+        )
     )
     total_num: Optional[StrictInt] = Field(
-        default=None, description="Total rows", alias="totalNum"
+        default=None,
+        description="Total rows",
+        alias="totalNum",
+        json_schema_extra={"examples": [21]},
     )
     page_size: Optional[StrictInt] = Field(
-        default=None, description="Rows per page", alias="pageSize"
+        default=None,
+        description="Rows per page",
+        alias="pageSize",
+        json_schema_extra={"examples": [200]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["configDetails", "totalNum", "pageSize"]

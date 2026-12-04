@@ -30,12 +30,30 @@ class AccountListResponseDataInner(BaseModel):
     """  # noqa: E501
 
     type: Optional[StrictStr] = Field(
-        default=None, description="Type of hashrate bucket"
+        default=None,
+        description="Type of hashrate bucket",
+        json_schema_extra={"examples": ["H_hashrate"]},
     )
     user_name: Optional[StrictStr] = Field(
-        default=None, description="Mining account", alias="userName"
+        default=None,
+        description="Mining account",
+        alias="userName",
+        json_schema_extra={"examples": ["test"]},
     )
-    list: Optional[List[AccountListResponseDataInnerListInner]] = None
+    list: Optional[List[AccountListResponseDataInnerListInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "time": 1585267200000,
+                        "hashrate": "0.00000000",
+                        "reject": "0.00000000",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["type", "userName", "list"]
 

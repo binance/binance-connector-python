@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_mining.rest_api.models.request_for_detail_miner_list_response_data_inner import (
     RequestForDetailMinerListResponseDataInner,
@@ -29,9 +29,24 @@ class RequestForDetailMinerListResponse(BaseModel):
     RequestForDetailMinerListResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
-    data: Optional[List[RequestForDetailMinerListResponseDataInner]] = None
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": [""]})
+    data: Optional[List[RequestForDetailMinerListResponseDataInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "workerName": "bhdc1.16A10404B",
+                        "type": "H_hashrate",
+                        "hashrateDatas": [
+                            {"time": 1587902400000, "hashrate": "0", "reject": 0}
+                        ],
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data"]
 

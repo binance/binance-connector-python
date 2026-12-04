@@ -31,12 +31,35 @@ class MiningAccountEarningResponseData(BaseModel):
 
     account_profits: Optional[
         List[MiningAccountEarningResponseDataAccountProfitsInner]
-    ] = Field(default=None, alias="accountProfits")
+    ] = Field(
+        default=None,
+        alias="accountProfits",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "time": 1607443200000,
+                        "coinName": "BTC",
+                        "type": 2,
+                        "puid": 59985472,
+                        "subName": "vdvaghani",
+                        "amount": 0.09186957,
+                    }
+                ]
+            ]
+        },
+    )
     total_num: Optional[StrictInt] = Field(
-        default=None, description="Total records", alias="totalNum"
+        default=None,
+        description="Total records",
+        alias="totalNum",
+        json_schema_extra={"examples": [3]},
     )
     page_size: Optional[StrictInt] = Field(
-        default=None, description="Rows per page", alias="pageSize"
+        default=None,
+        description="Rows per page",
+        alias="pageSize",
+        json_schema_extra={"examples": [20]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["accountProfits", "totalNum", "pageSize"]

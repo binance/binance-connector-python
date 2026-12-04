@@ -30,14 +30,25 @@ class RequestForDetailMinerListResponseDataInner(BaseModel):
     """  # noqa: E501
 
     worker_name: Optional[StrictStr] = Field(
-        default=None, description="Mining account name", alias="workerName"
+        default=None,
+        description="Mining account name",
+        alias="workerName",
+        json_schema_extra={"examples": ["bhdc1.16A10404B"]},
     )
     type: Optional[StrictStr] = Field(
-        default=None, description="Type of hashrate bucket"
+        default=None,
+        description="Type of hashrate bucket",
+        json_schema_extra={"examples": ["H_hashrate"]},
     )
     hashrate_datas: Optional[
         List[RequestForDetailMinerListResponseDataInnerHashrateDatasInner]
-    ] = Field(default=None, alias="hashrateDatas")
+    ] = Field(
+        default=None,
+        alias="hashrateDatas",
+        json_schema_extra={
+            "examples": [[{"time": 1587902400000, "hashrate": "0", "reject": 0}]]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["workerName", "type", "hashrateDatas"]
 

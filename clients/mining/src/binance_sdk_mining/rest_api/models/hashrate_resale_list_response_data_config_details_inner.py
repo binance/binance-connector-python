@@ -27,32 +27,56 @@ class HashrateResaleListResponseDataConfigDetailsInner(BaseModel):
     """  # noqa: E501
 
     config_id: Optional[StrictInt] = Field(
-        default=None, description="Configuration ID", alias="configId"
+        default=None,
+        description="Configuration ID",
+        alias="configId",
+        json_schema_extra={"examples": [168]},
     )
     pool_username: Optional[StrictStr] = Field(
-        default=None, description="Transfer-out sub-account", alias="poolUsername"
+        default=None,
+        description="Transfer-out sub-account",
+        alias="poolUsername",
+        json_schema_extra={"examples": ["123"]},
     )
     to_pool_username: Optional[StrictStr] = Field(
-        default=None, description="Transfer-in sub-account", alias="toPoolUsername"
+        default=None,
+        description="Transfer-in sub-account",
+        alias="toPoolUsername",
+        json_schema_extra={"examples": ["user1"]},
     )
     algo_name: Optional[StrictStr] = Field(
-        default=None, description="Transfer algorithm name", alias="algoName"
+        default=None,
+        description="Transfer algorithm name",
+        alias="algoName",
+        json_schema_extra={"examples": ["Ethash"]},
     )
     hash_rate: Optional[StrictInt] = Field(
-        default=None, description="Transferred hashrate", alias="hashRate"
+        default=None,
+        description="Transferred hashrate",
+        alias="hashRate",
+        json_schema_extra={"examples": [5000000]},
     )
     start_day: Optional[StrictInt] = Field(
-        default=None, description="Start date", alias="startDay"
+        default=None,
+        description="Start date",
+        alias="startDay",
+        json_schema_extra={"examples": [20201210]},
     )
     end_day: Optional[StrictInt] = Field(
-        default=None, description="End date", alias="endDay"
+        default=None,
+        description="End date",
+        alias="endDay",
+        json_schema_extra={"examples": [20210405]},
     )
     status: Optional[StrictInt] = Field(
-        default=None, description="Status: 0 Processing, 1 Cancelled, 2 Terminated"
+        default=None,
+        description="Status: 0 Processing, 1 Cancelled, 2 Terminated",
+        json_schema_extra={"examples": [1]},
     )
     type: Optional[StrictInt] = Field(
         default=None,
         description="Type: 0 Hashrate transfer record, 1 Hashrate receive record",
+        json_schema_extra={"examples": [0]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

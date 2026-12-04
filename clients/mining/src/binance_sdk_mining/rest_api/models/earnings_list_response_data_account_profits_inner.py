@@ -26,28 +26,50 @@ class EarningsListResponseDataAccountProfitsInner(BaseModel):
     EarningsListResponseDataAccountProfitsInner
     """  # noqa: E501
 
-    time: Optional[StrictInt] = Field(default=None, description="Mining date")
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Mining date",
+        json_schema_extra={"examples": [1586188800000]},
+    )
     type: Optional[StrictInt] = Field(
         default=None,
         description="0: Mining Wallet, 5: Mining Address, 7: Pool Savings, 8: Transferred, 31: Income Transfer, 32: Hashrate Resale-Mining Wallet, 33: Hashrate Resale-Pool Savings",
+        json_schema_extra={"examples": [31]},
     )
     hash_transfer: Optional[StrictInt] = Field(
-        default=None, description="Transferred hashrate", alias="hashTransfer"
+        default=None,
+        description="Transferred hashrate",
+        alias="hashTransfer",
+        json_schema_extra={"examples": [200000000000]},
     )
     transfer_amount: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="Transferred income", alias="transferAmount"
+        default=None,
+        description="Transferred income",
+        alias="transferAmount",
+        json_schema_extra={"examples": [0.02180958]},
     )
     day_hash_rate: Optional[StrictInt] = Field(
-        default=None, description="Daily hashrate", alias="dayHashRate"
+        default=None,
+        description="Daily hashrate",
+        alias="dayHashRate",
+        json_schema_extra={"examples": [129129903378244]},
     )
     profit_amount: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="Earnings amount", alias="profitAmount"
+        default=None,
+        description="Earnings amount",
+        alias="profitAmount",
+        json_schema_extra={"examples": [8.6083060304]},
     )
     coin_name: Optional[StrictStr] = Field(
-        default=None, description="Coin type", alias="coinName"
+        default=None,
+        description="Coin type",
+        alias="coinName",
+        json_schema_extra={"examples": ["BTC"]},
     )
     status: Optional[StrictInt] = Field(
-        default=None, description="Status: 0 Unpaid, 1 Paying, 2 Paid"
+        default=None,
+        description="Status: 0 Unpaid, 1 Paying, 2 Paid",
+        json_schema_extra={"examples": [2]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

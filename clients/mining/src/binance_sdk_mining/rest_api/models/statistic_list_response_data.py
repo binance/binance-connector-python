@@ -27,32 +27,63 @@ class StatisticListResponseData(BaseModel):
     """  # noqa: E501
 
     fifteen_min_hash_rate: Optional[StrictStr] = Field(
-        default=None, description="15-minute hashrate", alias="fifteenMinHashRate"
+        default=None,
+        description="15-minute hashrate",
+        alias="fifteenMinHashRate",
+        json_schema_extra={"examples": ["457835490067496409.00000000"]},
     )
     day_hash_rate: Optional[StrictStr] = Field(
-        default=None, description="24H hashrate", alias="dayHashRate"
+        default=None,
+        description="24H hashrate",
+        alias="dayHashRate",
+        json_schema_extra={"examples": ["214289268068874127.65000000"]},
     )
     valid_num: Optional[StrictInt] = Field(
-        default=None, description="Effective quantity", alias="validNum"
+        default=None,
+        description="Effective quantity",
+        alias="validNum",
+        json_schema_extra={"examples": [0]},
     )
     invalid_num: Optional[StrictInt] = Field(
-        default=None, description="Invalid quantity", alias="invalidNum"
+        default=None,
+        description="Invalid quantity",
+        alias="invalidNum",
+        json_schema_extra={"examples": [17562]},
     )
     profit_today: Optional[Dict[str, StrictStr]] = Field(
         default=None,
         description="Today's estimate. Keys are coin symbols (e.g. BTC, BSV, BCH), values are earning amounts as strings.",
         alias="profitToday",
+        json_schema_extra={
+            "examples": [
+                {"BTC": "0.00314332", "BSV": "56.17055953", "BCH": "106.61586001"}
+            ]
+        },
     )
     profit_yesterday: Optional[Dict[str, StrictStr]] = Field(
         default=None,
         description="Yesterday's earnings. Keys are coin symbols (e.g. BTC, BSV, BCH), values are earning amounts as strings.",
         alias="profitYesterday",
+        json_schema_extra={
+            "examples": [
+                {"BTC": "0.00314332", "BSV": "56.17055953", "BCH": "106.61586001"}
+            ]
+        },
     )
     user_name: Optional[StrictStr] = Field(
-        default=None, description="Mining account", alias="userName"
+        default=None,
+        description="Mining account",
+        alias="userName",
+        json_schema_extra={"examples": ["test"]},
     )
-    unit: Optional[StrictStr] = Field(default=None, description="Unit")
-    algo: Optional[StrictStr] = Field(default=None, description="Algorithm")
+    unit: Optional[StrictStr] = Field(
+        default=None, description="Unit", json_schema_extra={"examples": ["h/s"]}
+    )
+    algo: Optional[StrictStr] = Field(
+        default=None,
+        description="Algorithm",
+        json_schema_extra={"examples": ["sha256"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "fifteenMinHashRate",

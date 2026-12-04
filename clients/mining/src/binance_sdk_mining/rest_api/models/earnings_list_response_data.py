@@ -30,13 +30,38 @@ class EarningsListResponseData(BaseModel):
     """  # noqa: E501
 
     account_profits: Optional[List[EarningsListResponseDataAccountProfitsInner]] = (
-        Field(default=None, alias="accountProfits")
+        Field(
+            default=None,
+            alias="accountProfits",
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "time": 1586188800000,
+                            "type": 31,
+                            "hashTransfer": 200000000000,
+                            "transferAmount": 0.02180958,
+                            "dayHashRate": 129129903378244,
+                            "profitAmount": 8.6083060304,
+                            "coinName": "BTC",
+                            "status": 2,
+                        }
+                    ]
+                ]
+            },
+        )
     )
     total_num: Optional[StrictInt] = Field(
-        default=None, description="Total rows", alias="totalNum"
+        default=None,
+        description="Total rows",
+        alias="totalNum",
+        json_schema_extra={"examples": [3]},
     )
     page_size: Optional[StrictInt] = Field(
-        default=None, description="Rows per page", alias="pageSize"
+        default=None,
+        description="Rows per page",
+        alias="pageSize",
+        json_schema_extra={"examples": [20]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["accountProfits", "totalNum", "pageSize"]

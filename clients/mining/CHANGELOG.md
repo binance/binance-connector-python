@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.0.0 - 2026-12-04
+
+### Changed (3)
+
+- Updated `binance-common` library to version `4.11.0`
+
+#### REST API
+
+- Fixed `send_request()` and `send_signed_request()` raising `TypeError: 'function' object is not subscriptable`
+- Added example values to the REST API model fields
+
 ## 4.10.0 - 2026-11-17
 
 ### Changed (1)

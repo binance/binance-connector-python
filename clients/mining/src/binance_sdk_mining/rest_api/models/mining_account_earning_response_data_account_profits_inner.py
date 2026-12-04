@@ -26,19 +26,35 @@ class MiningAccountEarningResponseDataAccountProfitsInner(BaseModel):
     MiningAccountEarningResponseDataAccountProfitsInner
     """  # noqa: E501
 
-    time: Optional[StrictInt] = Field(default=None, description="Time")
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Time",
+        json_schema_extra={"examples": [1607443200000]},
+    )
     coin_name: Optional[StrictStr] = Field(
-        default=None, description="Coin", alias="coinName"
+        default=None,
+        description="Coin",
+        alias="coinName",
+        json_schema_extra={"examples": ["BTC"]},
     )
     type: Optional[StrictInt] = Field(
-        default=None, description="0: Referral, 1: Refund, 2: Rebate"
+        default=None,
+        description="0: Referral, 1: Refund, 2: Rebate",
+        json_schema_extra={"examples": [2]},
     )
-    puid: Optional[StrictInt] = Field(default=None, description="Mining sub-account ID")
+    puid: Optional[StrictInt] = Field(
+        default=None,
+        description="Mining sub-account ID",
+        json_schema_extra={"examples": [59985472]},
+    )
     sub_name: Optional[StrictStr] = Field(
-        default=None, description="Mining account", alias="subName"
+        default=None,
+        description="Mining account",
+        alias="subName",
+        json_schema_extra={"examples": ["vdvaghani"]},
     )
     amount: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="Amount"
+        default=None, description="Amount", json_schema_extra={"examples": [0.09186957]}
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

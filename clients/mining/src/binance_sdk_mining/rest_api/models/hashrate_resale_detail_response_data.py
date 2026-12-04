@@ -31,12 +31,36 @@ class HashrateResaleDetailResponseData(BaseModel):
 
     profit_transfer_details: Optional[
         List[HashrateResaleDetailResponseDataProfitTransferDetailsInner]
-    ] = Field(default=None, alias="profitTransferDetails")
+    ] = Field(
+        default=None,
+        alias="profitTransferDetails",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "poolUsername": "test4001",
+                        "toPoolUsername": "pop",
+                        "algoName": "sha256",
+                        "hashRate": 200000000000,
+                        "day": 20201213,
+                        "amount": 0.2256872,
+                        "coinName": "BTC",
+                    }
+                ]
+            ]
+        },
+    )
     total_num: Optional[StrictInt] = Field(
-        default=None, description="Total rows", alias="totalNum"
+        default=None,
+        description="Total rows",
+        alias="totalNum",
+        json_schema_extra={"examples": [8]},
     )
     page_size: Optional[StrictInt] = Field(
-        default=None, description="Rows per page", alias="pageSize"
+        default=None,
+        description="Rows per page",
+        alias="pageSize",
+        json_schema_extra={"examples": [200]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

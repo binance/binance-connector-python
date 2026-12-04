@@ -27,17 +27,34 @@ class AcquiringCoinnameResponseDataInner(BaseModel):
     """  # noqa: E501
 
     coin_name: Optional[StrictStr] = Field(
-        default=None, description="Currency name", alias="coinName"
+        default=None,
+        description="Currency name",
+        alias="coinName",
+        json_schema_extra={"examples": ["BTC"]},
     )
-    coin_id: Optional[StrictInt] = Field(default=None, description="ID", alias="coinId")
+    coin_id: Optional[StrictInt] = Field(
+        default=None,
+        description="ID",
+        alias="coinId",
+        json_schema_extra={"examples": [1]},
+    )
     pool_index: Optional[StrictInt] = Field(
-        default=None, description="Sort", alias="poolIndex"
+        default=None,
+        description="Sort",
+        alias="poolIndex",
+        json_schema_extra={"examples": [0]},
     )
     algo_id: Optional[StrictInt] = Field(
-        default=None, description="Algorithm", alias="algoId"
+        default=None,
+        description="Algorithm",
+        alias="algoId",
+        json_schema_extra={"examples": [1]},
     )
     algo_name: Optional[StrictStr] = Field(
-        default=None, description="Name of algorithm", alias="algoName"
+        default=None,
+        description="Name of algorithm",
+        alias="algoName",
+        json_schema_extra={"examples": ["SHA256-BTC"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

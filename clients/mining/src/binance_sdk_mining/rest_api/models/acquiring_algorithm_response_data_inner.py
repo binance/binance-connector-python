@@ -27,15 +27,26 @@ class AcquiringAlgorithmResponseDataInner(BaseModel):
     """  # noqa: E501
 
     algo_name: Optional[StrictStr] = Field(
-        default=None, description="Algorithm name", alias="algoName"
+        default=None,
+        description="Algorithm name",
+        alias="algoName",
+        json_schema_extra={"examples": ["SHA256-BTC"]},
     )
     algo_id: Optional[StrictInt] = Field(
-        default=None, description="Algorithm ID", alias="algoId"
+        default=None,
+        description="Algorithm ID",
+        alias="algoId",
+        json_schema_extra={"examples": [1]},
     )
     pool_index: Optional[StrictInt] = Field(
-        default=None, description="Sequence", alias="poolIndex"
+        default=None,
+        description="Sequence",
+        alias="poolIndex",
+        json_schema_extra={"examples": [100]},
     )
-    unit: Optional[StrictStr] = Field(default=None, description="Unit")
+    unit: Optional[StrictStr] = Field(
+        default=None, description="Unit", json_schema_extra={"examples": ["h/s"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["algoName", "algoId", "poolIndex", "unit"]
 

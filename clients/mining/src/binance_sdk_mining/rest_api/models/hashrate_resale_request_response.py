@@ -26,9 +26,13 @@ class HashrateResaleRequestResponse(BaseModel):
     HashrateResaleRequestResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
-    data: Optional[StrictInt] = Field(default=None, description="Configuration ID")
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": [""]})
+    data: Optional[StrictInt] = Field(
+        default=None,
+        description="Configuration ID",
+        json_schema_extra={"examples": [171]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data"]
 

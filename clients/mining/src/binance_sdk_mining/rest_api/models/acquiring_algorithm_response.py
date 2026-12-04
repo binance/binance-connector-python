@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_mining.rest_api.models.acquiring_algorithm_response_data_inner import (
     AcquiringAlgorithmResponseDataInner,
@@ -29,9 +29,23 @@ class AcquiringAlgorithmResponse(BaseModel):
     AcquiringAlgorithmResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
-    data: Optional[List[AcquiringAlgorithmResponseDataInner]] = None
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": [""]})
+    data: Optional[List[AcquiringAlgorithmResponseDataInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "algoName": "SHA256-BTC",
+                        "algoId": 1,
+                        "poolIndex": 100,
+                        "unit": "h/s",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data"]
 

@@ -26,19 +26,32 @@ class ExtraBonusListResponseDataOtherProfitsInner(BaseModel):
     ExtraBonusListResponseDataOtherProfitsInner
     """  # noqa: E501
 
-    time: Optional[StrictInt] = Field(default=None, description="Mining date")
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Mining date",
+        json_schema_extra={"examples": [1607443200000]},
+    )
     coin_name: Optional[StrictStr] = Field(
-        default=None, description="Coin name", alias="coinName"
+        default=None,
+        description="Coin name",
+        alias="coinName",
+        json_schema_extra={"examples": ["BTC"]},
     )
     type: Optional[StrictInt] = Field(
         default=None,
         description="1: Merged Mining, 2: Activity Bonus, 3: Rebate, 4: Smart Pool, 6: Income Transfer, 7: Pool Savings",
+        json_schema_extra={"examples": [4]},
     )
     profit_amount: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="Amount", alias="profitAmount"
+        default=None,
+        description="Amount",
+        alias="profitAmount",
+        json_schema_extra={"examples": [0.0011859]},
     )
     status: Optional[StrictInt] = Field(
-        default=None, description="Status: 0 Unpaid, 1 Paying, 2 Paid"
+        default=None,
+        description="Status: 0 Unpaid, 1 Paying, 2 Paid",
+        json_schema_extra={"examples": [2]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

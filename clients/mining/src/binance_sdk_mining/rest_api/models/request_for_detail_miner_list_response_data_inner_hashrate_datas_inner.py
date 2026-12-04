@@ -26,9 +26,17 @@ class RequestForDetailMinerListResponseDataInnerHashrateDatasInner(BaseModel):
     RequestForDetailMinerListResponseDataInnerHashrateDatasInner
     """  # noqa: E501
 
-    time: Optional[StrictInt] = Field(default=None, description="Time")
-    hashrate: Optional[StrictStr] = Field(default=None, description="Hashrate")
-    reject: Optional[StrictInt] = Field(default=None, description="Rejection rate")
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Time",
+        json_schema_extra={"examples": [1587902400000]},
+    )
+    hashrate: Optional[StrictStr] = Field(
+        default=None, description="Hashrate", json_schema_extra={"examples": ["0"]}
+    )
+    reject: Optional[StrictInt] = Field(
+        default=None, description="Rejection rate", json_schema_extra={"examples": [0]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["time", "hashrate", "reject"]
 

@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_mining.rest_api.models.hashrate_resale_detail_response_data import (
     HashrateResaleDetailResponseData,
@@ -29,8 +29,8 @@ class HashrateResaleDetailResponse(BaseModel):
     HashrateResaleDetailResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
+    code: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [0]})
+    msg: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": [""]})
     data: Optional[HashrateResaleDetailResponseData] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "data"]

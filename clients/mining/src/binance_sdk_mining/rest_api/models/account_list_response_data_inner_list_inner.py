@@ -26,9 +26,21 @@ class AccountListResponseDataInnerListInner(BaseModel):
     AccountListResponseDataInnerListInner
     """  # noqa: E501
 
-    time: Optional[StrictInt] = Field(default=None, description="Time")
-    hashrate: Optional[StrictStr] = Field(default=None, description="Hashrate")
-    reject: Optional[StrictStr] = Field(default=None, description="Rejection rate")
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Time",
+        json_schema_extra={"examples": [1585267200000]},
+    )
+    hashrate: Optional[StrictStr] = Field(
+        default=None,
+        description="Hashrate",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
+    reject: Optional[StrictStr] = Field(
+        default=None,
+        description="Rejection rate",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["time", "hashrate", "reject"]
 

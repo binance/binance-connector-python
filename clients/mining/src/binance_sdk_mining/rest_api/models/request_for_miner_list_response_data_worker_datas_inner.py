@@ -27,25 +27,45 @@ class RequestForMinerListResponseDataWorkerDatasInner(BaseModel):
     """  # noqa: E501
 
     worker_id: Optional[StrictStr] = Field(
-        default=None, description="Miner ID", alias="workerId"
+        default=None,
+        description="Miner ID",
+        alias="workerId",
+        json_schema_extra={"examples": ["1420554439452400131"]},
     )
     worker_name: Optional[StrictStr] = Field(
-        default=None, description="Miner name", alias="workerName"
+        default=None,
+        description="Miner name",
+        alias="workerName",
+        json_schema_extra={"examples": ["2X73"]},
     )
     status: Optional[StrictInt] = Field(
-        default=None, description="Status: 1 Valid, 2 Invalid, 3 No longer valid"
+        default=None,
+        description="Status: 1 Valid, 2 Invalid, 3 No longer valid",
+        json_schema_extra={"examples": [3]},
     )
     hash_rate: Optional[StrictInt] = Field(
-        default=None, description="Real-time rate", alias="hashRate"
+        default=None,
+        description="Real-time rate",
+        alias="hashRate",
+        json_schema_extra={"examples": [0]},
     )
     day_hash_rate: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="24H hashrate", alias="dayHashRate"
+        default=None,
+        description="24H hashrate",
+        alias="dayHashRate",
+        json_schema_extra={"examples": [1.269778129801366e13]},
     )
     reject_rate: Optional[StrictInt] = Field(
-        default=None, description="Real-time rejection rate", alias="rejectRate"
+        default=None,
+        description="Real-time rejection rate",
+        alias="rejectRate",
+        json_schema_extra={"examples": [0]},
     )
     last_share_time: Optional[StrictInt] = Field(
-        default=None, description="Last share time", alias="lastShareTime"
+        default=None,
+        description="Last share time",
+        alias="lastShareTime",
+        json_schema_extra={"examples": [1587712919000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

@@ -30,13 +30,37 @@ class RequestForMinerListResponseData(BaseModel):
     """  # noqa: E501
 
     worker_datas: Optional[List[RequestForMinerListResponseDataWorkerDatasInner]] = (
-        Field(default=None, alias="workerDatas")
+        Field(
+            default=None,
+            alias="workerDatas",
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "workerId": "1420554439452400131",
+                            "workerName": "2X73",
+                            "status": 3,
+                            "hashRate": 0,
+                            "dayHashRate": 1.269778129801366e13,
+                            "rejectRate": 0,
+                            "lastShareTime": 1587712919000,
+                        }
+                    ]
+                ]
+            },
+        )
     )
     total_num: Optional[StrictInt] = Field(
-        default=None, description="Total amount", alias="totalNum"
+        default=None,
+        description="Total amount",
+        alias="totalNum",
+        json_schema_extra={"examples": [18530]},
     )
     page_size: Optional[StrictInt] = Field(
-        default=None, description="Rows per page", alias="pageSize"
+        default=None,
+        description="Rows per page",
+        alias="pageSize",
+        json_schema_extra={"examples": [20]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["workerDatas", "totalNum", "pageSize"]
