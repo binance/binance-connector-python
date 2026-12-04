@@ -32,11 +32,23 @@ class QueryOrderBookResponse(BaseModel):
     QueryOrderBookResponse
     """  # noqa: E501
 
-    outcome: Optional[StrictStr] = None
-    token_id: Optional[StrictStr] = Field(default=None, alias="tokenId")
-    timestamp: Optional[StrictInt] = None
-    bids: Optional[List[QueryOrderBookResponseBidsInner]] = None
-    asks: Optional[List[QueryOrderBookResponseAsksInner]] = None
+    outcome: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["YES"]}
+    )
+    token_id: Optional[StrictStr] = Field(
+        default=None, alias="tokenId", json_schema_extra={"examples": ["112233"]}
+    )
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1748131800000]}
+    )
+    bids: Optional[List[QueryOrderBookResponseBidsInner]] = Field(
+        default=None,
+        json_schema_extra={"examples": [[{"price": "0.51", "size": "5000.00"}]]},
+    )
+    asks: Optional[List[QueryOrderBookResponseAsksInner]] = Field(
+        default=None,
+        json_schema_extra={"examples": [[{"price": "0.52", "size": "3000.00"}]]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "outcome",

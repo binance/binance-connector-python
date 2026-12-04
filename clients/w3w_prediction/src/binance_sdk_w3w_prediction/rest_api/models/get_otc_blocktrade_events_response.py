@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_w3w_prediction.rest_api.models.get_otc_blocktrade_events_response_events_inner import (
     GetOtcBlocktradeEventsResponseEventsInner,
@@ -29,8 +29,32 @@ class GetOtcBlocktradeEventsResponse(BaseModel):
     GetOtcBlocktradeEventsResponse
     """  # noqa: E501
 
-    cursor: Optional[StrictStr] = None
-    events: Optional[List[GetOtcBlocktradeEventsResponseEventsInner]] = None
+    cursor: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["next-cursor-string"]}
+    )
+    events: Optional[List[GetOtcBlocktradeEventsResponseEventsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "event": "CREATE",
+                        "blocktradeId": "pf-bt-001",
+                        "orderId": "26080500000001234567",
+                        "marketId": 123,
+                        "amount": "600000000000000000000",
+                        "fee": "1000000000000000",
+                        "effectiveFee": "1000000000000000",
+                        "price": "650000000000000000",
+                        "transactionHash": "transactionHash",
+                        "reason": "reason",
+                        "isMaker": True,
+                        "timestamp": "2026-08-05T10:30:00.000Z",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["cursor", "events"]
 

@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_w3w_prediction.rest_api.models.query_positions_response_counts import (
     QueryPositionsResponseCounts,
@@ -37,7 +37,44 @@ class QueryPositionsResponse(BaseModel):
 
     summary: Optional[QueryPositionsResponseSummary] = None
     counts: Optional[QueryPositionsResponseCounts] = None
-    positions: Optional[List[QueryPositionsResponsePositionsInner]] = None
+    positions: Optional[List[QueryPositionsResponsePositionsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "positionId": 1001,
+                        "vendor": "PREDICT_FUN",
+                        "chainId": "56",
+                        "tokenId": "112233",
+                        "collateralSymbol": "USDT",
+                        "topicType": "FLAT",
+                        "marketTopicId": 4229564,
+                        "marketId": 5567895,
+                        "marketTopicTitle": "BTC Price 1h Up or Down?",
+                        "marketTitle": "UP",
+                        "outcomeName": "YES",
+                        "outcomeIndex": 0,
+                        "shares": "1923.07",
+                        "avgPrice": "0.52",
+                        "totalCost": "1.00",
+                        "value": "1.06",
+                        "currentPrice": "0.55",
+                        "toWin": "1923.07",
+                        "positionStatus": "OPEN",
+                        "canClaim": False,
+                        "endDate": 1748134800000,
+                        "unrealizedPnl": "0.06",
+                        "unrealizedPnlPercent": "6.00",
+                        "realizedPnl": "0.00",
+                        "pnl": "0.06",
+                        "createdTime": 1748131500000,
+                        "updatedTime": 1748132000000,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["summary", "counts", "positions"]
 

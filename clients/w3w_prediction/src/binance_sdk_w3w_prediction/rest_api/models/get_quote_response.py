@@ -34,39 +34,93 @@ class GetQuoteResponse(BaseModel):
     GetQuoteResponse
     """  # noqa: E501
 
-    quote_id: Optional[StrictStr] = Field(default=None, alias="quoteId")
-    token_id: Optional[StrictStr] = Field(default=None, alias="tokenId")
-    chance: Optional[StrictStr] = None
-    vendor: Optional[StrictStr] = None
-    market_title: Optional[StrictStr] = Field(default=None, alias="marketTitle")
-    market_ext_id: Optional[StrictStr] = Field(default=None, alias="marketExtId")
-    side: Optional[StrictStr] = None
-    amount_in: Optional[StrictStr] = Field(default=None, alias="amountIn")
-    amount_out: Optional[StrictStr] = Field(default=None, alias="amountOut")
-    is_min_amount_out: Optional[StrictBool] = Field(
-        default=None, alias="isMinAmountOut"
+    quote_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="quoteId",
+        json_schema_extra={"examples": ["q_20260525_abc123xyz"]},
     )
-    fee_amount: Optional[StrictStr] = Field(default=None, alias="feeAmount")
-    fee_discount_bps: Optional[StrictStr] = Field(default=None, alias="feeDiscountBps")
+    token_id: Optional[StrictStr] = Field(
+        default=None, alias="tokenId", json_schema_extra={"examples": ["112233"]}
+    )
+    chance: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.52"]}
+    )
+    vendor: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["PREDICT_FUN"]}
+    )
+    market_title: Optional[StrictStr] = Field(
+        default=None, alias="marketTitle", json_schema_extra={"examples": ["UP"]}
+    )
+    market_ext_id: Optional[StrictStr] = Field(
+        default=None, alias="marketExtId", json_schema_extra={"examples": ["ext_001"]}
+    )
+    side: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BUY"]}
+    )
+    amount_in: Optional[StrictStr] = Field(
+        default=None,
+        alias="amountIn",
+        json_schema_extra={"examples": ["1000000000000000000"]},
+    )
+    amount_out: Optional[StrictStr] = Field(
+        default=None,
+        alias="amountOut",
+        json_schema_extra={"examples": ["1923070000000000000"]},
+    )
+    is_min_amount_out: Optional[StrictBool] = Field(
+        default=None, alias="isMinAmountOut", json_schema_extra={"examples": [False]}
+    )
+    fee_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="feeAmount",
+        json_schema_extra={"examples": ["20000000000000000"]},
+    )
+    fee_discount_bps: Optional[StrictStr] = Field(
+        default=None, alias="feeDiscountBps", json_schema_extra={"examples": ["0"]}
+    )
     average_price: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, alias="averagePrice"
+        default=None, alias="averagePrice", json_schema_extra={"examples": [0.52]}
     )
     last_price: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, alias="lastPrice"
+        default=None, alias="lastPrice", json_schema_extra={"examples": [0.52]}
     )
     price_impact: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, alias="priceImpact"
+        default=None, alias="priceImpact", json_schema_extra={"examples": [0.001]}
     )
-    timestamp: Optional[StrictInt] = None
-    chain_id: Optional[StrictStr] = Field(default=None, alias="chainId")
-    user_id: Optional[StrictInt] = Field(default=None, alias="userId")
-    wallet_address: Optional[StrictStr] = Field(default=None, alias="walletAddress")
-    order_type: Optional[StrictStr] = Field(default=None, alias="orderType")
-    slippage_bps: Optional[StrictInt] = Field(default=None, alias="slippageBps")
-    fee_rate_bps: Optional[StrictInt] = Field(default=None, alias="feeRateBps")
-    min_receive: Optional[StrictStr] = Field(default=None, alias="minReceive")
-    expire_at: Optional[StrictInt] = Field(default=None, alias="expireAt")
-    price_limit: Optional[StrictStr] = Field(default=None, alias="priceLimit")
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1748131500000]}
+    )
+    chain_id: Optional[StrictStr] = Field(
+        default=None, alias="chainId", json_schema_extra={"examples": ["56"]}
+    )
+    user_id: Optional[StrictInt] = Field(
+        default=None, alias="userId", json_schema_extra={"examples": [100103755893]}
+    )
+    wallet_address: Optional[StrictStr] = Field(
+        default=None,
+        alias="walletAddress",
+        json_schema_extra={"examples": ["0x12e32db8817e292508c34111cbc4b23340df542c"]},
+    )
+    order_type: Optional[StrictStr] = Field(
+        default=None, alias="orderType", json_schema_extra={"examples": ["MARKET"]}
+    )
+    slippage_bps: Optional[StrictInt] = Field(
+        default=None, alias="slippageBps", json_schema_extra={"examples": [1200]}
+    )
+    fee_rate_bps: Optional[StrictInt] = Field(
+        default=None, alias="feeRateBps", json_schema_extra={"examples": [200]}
+    )
+    min_receive: Optional[StrictStr] = Field(
+        default=None,
+        alias="minReceive",
+        json_schema_extra={"examples": ["1900000000000000000"]},
+    )
+    expire_at: Optional[StrictInt] = Field(
+        default=None, alias="expireAt", json_schema_extra={"examples": [1748131800000]}
+    )
+    price_limit: Optional[StrictStr] = Field(
+        default=None, alias="priceLimit", json_schema_extra={"examples": ["priceLimit"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "quoteId",

@@ -27,7 +27,15 @@ class GetOtcReservedBalancesAssetsParameterInner(BaseModel):
     """  # noqa: E501
 
     type: Optional[StrictStr] = None
-    token_id: Optional[StrictStr] = Field(default=None, alias="tokenId")
+    token_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="tokenId",
+        json_schema_extra={
+            "examples": [
+                "71321045679252212594626385532706912750332728571942532289631379312455583992563"
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["type", "tokenId"]
 

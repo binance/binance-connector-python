@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_w3w_prediction.rest_api.models.batch_cancel_orders_response_failed_inner import (
     BatchCancelOrdersResponseFailedInner,
@@ -29,8 +29,15 @@ class BatchCancelOrdersResponse(BaseModel):
     BatchCancelOrdersResponse
     """  # noqa: E501
 
-    canceled: Optional[List[StrictStr]] = None
-    failed: Optional[List[BatchCancelOrdersResponseFailedInner]] = None
+    canceled: Optional[List[StrictStr]] = Field(
+        default=None, json_schema_extra={"examples": [["54124"]]}
+    )
+    failed: Optional[List[BatchCancelOrdersResponseFailedInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [[{"orderId": "54126", "reason": "ORDER_NOT_FOUND"}]]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["canceled", "failed"]
 

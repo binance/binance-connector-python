@@ -26,8 +26,14 @@ class CreateInboundTransferResponse(BaseModel):
     CreateInboundTransferResponse
     """  # noqa: E501
 
-    transfer_id: Optional[StrictStr] = Field(default=None, alias="transferId")
-    status: Optional[StrictStr] = None
+    transfer_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="transferId",
+        json_schema_extra={"examples": ["tf_20260525_in_001"]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["PROCESSING"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["transferId", "status"]
 

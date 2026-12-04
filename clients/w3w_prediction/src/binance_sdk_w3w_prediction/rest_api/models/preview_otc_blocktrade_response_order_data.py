@@ -34,26 +34,72 @@ class PreviewOtcBlocktradeResponseOrderData(BaseModel):
     PreviewOtcBlocktradeResponseOrderData
     """  # noqa: E501
 
-    status: Optional[StrictStr] = None
-    market_id: Optional[StrictStr] = Field(default=None, alias="marketId")
-    token_id: Optional[StrictStr] = Field(default=None, alias="tokenId")
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["OPEN"]}
+    )
+    market_id: Optional[StrictStr] = Field(
+        default=None, alias="marketId", json_schema_extra={"examples": ["123"]}
+    )
+    token_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="tokenId",
+        json_schema_extra={
+            "examples": [
+                "71321045679252212594626385532706912750332728571942532289631379312455583992563"
+            ]
+        },
+    )
     side: Optional[StrictInt] = Field(
         default=None,
         description="0 = BUY (Bid), 1 = SELL (Ask) — see Create OTC Blocktrade for the side/quoteType mapping",
+        json_schema_extra={"examples": [0]},
     )
-    maker: Optional[StrictStr] = None
-    taker: Optional[StrictStr] = None
-    maker_amount: Optional[StrictStr] = Field(default=None, alias="makerAmount")
-    taker_amount: Optional[StrictStr] = Field(default=None, alias="takerAmount")
-    price: Optional[Union[StrictFloat, StrictInt]] = None
-    order_type: Optional[StrictStr] = Field(default=None, alias="orderType")
-    time_in_force: Optional[StrictStr] = Field(default=None, alias="timeInForce")
-    expiration: Optional[StrictInt] = None
-    filled_amount: Optional[StrictStr] = Field(default=None, alias="filledAmount")
-    quote_type: Optional[StrictStr] = Field(default=None, alias="quoteType")
-    created_at: Optional[StrictStr] = Field(default=None, alias="createdAt")
-    is_neg_risk: Optional[StrictBool] = Field(default=None, alias="isNegRisk")
-    is_yield_bearing: Optional[StrictBool] = Field(default=None, alias="isYieldBearing")
+    maker: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["0x12e32db8817e292508c34111cbc4b23340df542c"]},
+    )
+    taker: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["taker"]}
+    )
+    maker_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="makerAmount",
+        json_schema_extra={"examples": ["600000000000000000000"]},
+    )
+    taker_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="takerAmount",
+        json_schema_extra={"examples": ["1000000000000000000000"]},
+    )
+    price: Optional[Union[StrictFloat, StrictInt]] = Field(
+        default=None, json_schema_extra={"examples": [0.65]}
+    )
+    order_type: Optional[StrictStr] = Field(
+        default=None, alias="orderType", json_schema_extra={"examples": ["GTD"]}
+    )
+    time_in_force: Optional[StrictStr] = Field(
+        default=None, alias="timeInForce", json_schema_extra={"examples": ["GTD"]}
+    )
+    expiration: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1790000000]}
+    )
+    filled_amount: Optional[StrictStr] = Field(
+        default=None, alias="filledAmount", json_schema_extra={"examples": ["0"]}
+    )
+    quote_type: Optional[StrictStr] = Field(
+        default=None, alias="quoteType", json_schema_extra={"examples": ["Bid"]}
+    )
+    created_at: Optional[StrictStr] = Field(
+        default=None,
+        alias="createdAt",
+        json_schema_extra={"examples": ["2026-08-05T10:30:00.000Z"]},
+    )
+    is_neg_risk: Optional[StrictBool] = Field(
+        default=None, alias="isNegRisk", json_schema_extra={"examples": [False]}
+    )
+    is_yield_bearing: Optional[StrictBool] = Field(
+        default=None, alias="isYieldBearing", json_schema_extra={"examples": [False]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "status",

@@ -29,8 +29,26 @@ class BatchRedeemResponse(BaseModel):
     BatchRedeemResponse
     """  # noqa: E501
 
-    batch_id: Optional[StrictStr] = Field(default=None, alias="batchId")
-    results: Optional[List[BatchRedeemResponseResultsInner]] = None
+    batch_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="batchId",
+        json_schema_extra={"examples": ["batch_20260525_redeem_001"]},
+    )
+    results: Optional[List[BatchRedeemResponseResultsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "requestId": "req_001",
+                        "txHash": "0xabc123def456789abcdef123456789abcdef123456789abcdef123456789abcd",
+                        "status": "PENDING",
+                        "error": "error",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["batchId", "results"]
 

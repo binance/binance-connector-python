@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_w3w_prediction.rest_api.models.query_payment_option_balances_response_items_inner import (
     QueryPaymentOptionBalancesResponseItemsInner,
@@ -29,7 +29,20 @@ class QueryPaymentOptionBalancesResponse(BaseModel):
     QueryPaymentOptionBalancesResponse
     """  # noqa: E501
 
-    items: Optional[List[QueryPaymentOptionBalancesResponseItemsInner]] = None
+    items: Optional[List[QueryPaymentOptionBalancesResponseItemsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "accountType": "SPOT",
+                        "availableBalanceDisplay": "1000.00",
+                        "enabled": True,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["items"]
 

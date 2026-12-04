@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_w3w_prediction.rest_api.models.list_prediction_categories_response_categories_inner import (
     ListPredictionCategoriesResponseCategoriesInner,
@@ -29,7 +29,29 @@ class ListPredictionCategoriesResponse(BaseModel):
     ListPredictionCategoriesResponse
     """  # noqa: E501
 
-    categories: Optional[List[ListPredictionCategoriesResponseCategoriesInner]] = None
+    categories: Optional[List[ListPredictionCategoriesResponseCategoriesInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "id": "crypto",
+                        "name": "Crypto",
+                        "icon": "crypto_icon",
+                        "order": 1,
+                        "subcategories": [
+                            {
+                                "id": "up-down",
+                                "name": "Up/Down",
+                                "icon": "updown_icon",
+                                "order": 1,
+                            }
+                        ],
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["categories"]
 

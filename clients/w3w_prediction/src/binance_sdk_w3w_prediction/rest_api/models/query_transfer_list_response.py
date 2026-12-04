@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_w3w_prediction.rest_api.models.query_transfer_list_response_transfers_inner import (
     QueryTransferListResponseTransfersInner,
@@ -29,7 +29,30 @@ class QueryTransferListResponse(BaseModel):
     QueryTransferListResponse
     """  # noqa: E501
 
-    transfers: Optional[List[QueryTransferListResponseTransfersInner]] = None
+    transfers: Optional[List[QueryTransferListResponseTransfersInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "transferId": "tf_20260525_out_001",
+                        "direction": "OUTBOUND",
+                        "status": "SUCCESS",
+                        "walletAddress": "0x12e32db8817e292508c34111cbc4b23340df542c",
+                        "fromToken": "USDT",
+                        "fromTokenAmount": "100.00",
+                        "toToken": "USDT",
+                        "toTokenAmount": "100.00",
+                        "errorCode": "errorCode",
+                        "errorMessage": "errorMessage",
+                        "createTime": "2026-05-25T04:00:00.000+00:00",
+                        "updateTime": "2026-05-25T04:00:05.000+00:00",
+                        "completeAt": "2026-05-25T04:00:05.000+00:00",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["transfers"]
 

@@ -29,20 +29,57 @@ class QueryPnLResponse(BaseModel):
     QueryPnLResponse
     """  # noqa: E501
 
-    chain_id: Optional[StrictStr] = Field(default=None, alias="chainId")
-    wallet_address: Optional[StrictStr] = Field(default=None, alias="walletAddress")
-    pnl: Optional[Dict[str, Any]] = None
-    pnl_list: Optional[List[GetPortfolioResponsePositionsInner]] = Field(
-        default=None, alias="pnlList"
+    chain_id: Optional[StrictStr] = Field(
+        default=None, alias="chainId", json_schema_extra={"examples": ["56"]}
     )
-    total_count: Optional[StrictInt] = Field(default=None, alias="totalCount")
+    wallet_address: Optional[StrictStr] = Field(
+        default=None,
+        alias="walletAddress",
+        json_schema_extra={"examples": ["0x12e32db8817e292508c34111cbc4b23340df542c"]},
+    )
+    pnl: Optional[Dict[str, Any]] = Field(
+        default=None, json_schema_extra={"examples": [{}]}
+    )
+    pnl_list: Optional[List[GetPortfolioResponsePositionsInner]] = Field(
+        default=None,
+        alias="pnlList",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "id": 10001,
+                        "walletAddress": "0x12e32db8817e292508c34111cbc4b23340df542c",
+                        "marketTopicId": 4229564,
+                        "marketId": 5567895,
+                        "tokenId": "112233",
+                        "vendor": "PREDICT_FUN",
+                        "currentShares": "1923.07",
+                        "avgPrice": "0.52",
+                        "currentPrice": "0.55",
+                        "realizedPnl": "0.00",
+                        "unrealizedPnl": "0.06",
+                        "totalPnl": "0.06",
+                        "pnlPercentage": "6.00",
+                        "isResolved": False,
+                    }
+                ]
+            ]
+        },
+    )
+    total_count: Optional[StrictInt] = Field(
+        default=None, alias="totalCount", json_schema_extra={"examples": [1]}
+    )
     total_realized_pnl: Optional[StrictStr] = Field(
-        default=None, alias="totalRealizedPnl"
+        default=None, alias="totalRealizedPnl", json_schema_extra={"examples": ["0.00"]}
     )
     total_unrealized_pnl: Optional[StrictStr] = Field(
-        default=None, alias="totalUnrealizedPnl"
+        default=None,
+        alias="totalUnrealizedPnl",
+        json_schema_extra={"examples": ["0.06"]},
     )
-    total_pnl: Optional[StrictStr] = Field(default=None, alias="totalPnl")
+    total_pnl: Optional[StrictStr] = Field(
+        default=None, alias="totalPnl", json_schema_extra={"examples": ["0.06"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "chainId",

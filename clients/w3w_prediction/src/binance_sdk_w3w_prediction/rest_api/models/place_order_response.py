@@ -26,7 +26,9 @@ class PlaceOrderResponse(BaseModel):
     PlaceOrderResponse
     """  # noqa: E501
 
-    order_id: Optional[StrictStr] = Field(default=None, alias="orderId")
+    order_id: Optional[StrictStr] = Field(
+        default=None, alias="orderId", json_schema_extra={"examples": ["54124"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["orderId"]
 

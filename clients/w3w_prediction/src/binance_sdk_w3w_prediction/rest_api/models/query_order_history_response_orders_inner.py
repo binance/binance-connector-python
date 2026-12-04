@@ -26,38 +26,92 @@ class QueryOrderHistoryResponseOrdersInner(BaseModel):
     QueryOrderHistoryResponseOrdersInner
     """  # noqa: E501
 
-    order_id: Optional[StrictStr] = Field(default=None, alias="orderId")
-    vendor_order_id: Optional[StrictStr] = Field(default=None, alias="vendorOrderId")
-    vendor: Optional[StrictStr] = None
-    market_topic_id: Optional[StrictInt] = Field(default=None, alias="marketTopicId")
-    slug: Optional[StrictStr] = None
+    order_id: Optional[StrictStr] = Field(
+        default=None, alias="orderId", json_schema_extra={"examples": ["54100"]}
+    )
+    vendor_order_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="vendorOrderId",
+        json_schema_extra={"examples": ["0xabcd5678..."]},
+    )
+    vendor: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["PREDICT_FUN"]}
+    )
+    market_topic_id: Optional[StrictInt] = Field(
+        default=None, alias="marketTopicId", json_schema_extra={"examples": [4229500]}
+    )
+    slug: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["btc-price-1h-up-or-down-prev"]}
+    )
     market_topic_title: Optional[StrictStr] = Field(
-        default=None, alias="marketTopicTitle"
+        default=None,
+        alias="marketTopicTitle",
+        json_schema_extra={"examples": ["BTC Price 1h Up or Down?"]},
     )
-    market_id: Optional[StrictInt] = Field(default=None, alias="marketId")
-    market_title: Optional[StrictStr] = Field(default=None, alias="marketTitle")
-    outcome: Optional[StrictStr] = None
-    outcome_index: Optional[StrictInt] = Field(default=None, alias="outcomeIndex")
-    status: Optional[StrictStr] = None
-    side: Optional[StrictStr] = None
-    order_type: Optional[StrictStr] = Field(default=None, alias="orderType")
-    create_time: Optional[StrictInt] = Field(default=None, alias="createTime")
-    modify_time: Optional[StrictInt] = Field(default=None, alias="modifyTime")
-    terminal_time: Optional[StrictInt] = Field(default=None, alias="terminalTime")
+    market_id: Optional[StrictInt] = Field(
+        default=None, alias="marketId", json_schema_extra={"examples": [5567800]}
+    )
+    market_title: Optional[StrictStr] = Field(
+        default=None, alias="marketTitle", json_schema_extra={"examples": ["UP"]}
+    )
+    outcome: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["YES"]}
+    )
+    outcome_index: Optional[StrictInt] = Field(
+        default=None, alias="outcomeIndex", json_schema_extra={"examples": [0]}
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["CLOSED"]}
+    )
+    side: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BUY"]}
+    )
+    order_type: Optional[StrictStr] = Field(
+        default=None, alias="orderType", json_schema_extra={"examples": ["MARKET"]}
+    )
+    create_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="createTime",
+        json_schema_extra={"examples": [1748045100000]},
+    )
+    modify_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="modifyTime",
+        json_schema_extra={"examples": [1748045101000]},
+    )
+    terminal_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="terminalTime",
+        json_schema_extra={"examples": [1748045101000]},
+    )
     maker_usdt_amount: Optional[StrictStr] = Field(
-        default=None, alias="makerUsdtAmount"
+        default=None, alias="makerUsdtAmount", json_schema_extra={"examples": ["1.00"]}
     )
-    maker_share_qty: Optional[StrictStr] = Field(default=None, alias="makerShareQty")
+    maker_share_qty: Optional[StrictStr] = Field(
+        default=None, alias="makerShareQty", json_schema_extra={"examples": ["1923.07"]}
+    )
     filled_usdt_amount: Optional[StrictStr] = Field(
-        default=None, alias="filledUsdtAmount"
+        default=None, alias="filledUsdtAmount", json_schema_extra={"examples": ["1.00"]}
     )
-    filled_share_qty: Optional[StrictStr] = Field(default=None, alias="filledShareQty")
-    fill_percentage: Optional[StrictStr] = Field(default=None, alias="fillPercentage")
-    price: Optional[StrictStr] = None
+    filled_share_qty: Optional[StrictStr] = Field(
+        default=None,
+        alias="filledShareQty",
+        json_schema_extra={"examples": ["1923.07"]},
+    )
+    fill_percentage: Optional[StrictStr] = Field(
+        default=None, alias="fillPercentage", json_schema_extra={"examples": ["1.00"]}
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.52"]}
+    )
     market_provider_fee: Optional[StrictStr] = Field(
-        default=None, alias="marketProviderFee"
+        default=None,
+        alias="marketProviderFee",
+        json_schema_extra={"examples": ["0.02"]},
     )
-    network_fee: Optional[StrictStr] = Field(default=None, alias="networkFee")
+    network_fee: Optional[StrictStr] = Field(
+        default=None, alias="networkFee", json_schema_extra={"examples": ["0.000001"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "orderId",

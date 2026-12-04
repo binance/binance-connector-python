@@ -30,10 +30,14 @@ class RewardClaimSucceededResponse(BaseModel):
         default=None,
         description="Unique ID of this push. Use it to remove duplicates.",
         alias="pushId",
+        json_schema_extra={
+            "examples": ["pm_CLAIM_BATCH_20260528001_pm_claim_success_c9d0e1f2"]
+        },
     )
     amount: Optional[StrictStr] = Field(
         default=None,
         description="Total USDT claimed. Rounded down to 2 decimals; shown as `<0.01` if smaller.",
+        json_schema_extra={"examples": ["50.00"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["push_id", "amount"]

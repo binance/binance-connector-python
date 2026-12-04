@@ -30,10 +30,12 @@ class MarketResolutionNotificationResponse(BaseModel):
         default=None,
         description="Unique ID of this push. Use it to remove duplicates.",
         alias="pushId",
+        json_schema_extra={"examples": ["pm_8859231_pm_market_close_b4c5d6e7"]},
     )
     topic: Optional[StrictStr] = Field(
         default=None,
         description="Market title, cut to 12 characters with `..` added when longer; empty if unavailable.",
+        json_schema_extra={"examples": ["BTC will hi.."]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["push_id", "topic"]

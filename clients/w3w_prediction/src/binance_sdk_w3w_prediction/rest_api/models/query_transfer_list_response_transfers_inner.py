@@ -26,21 +26,59 @@ class QueryTransferListResponseTransfersInner(BaseModel):
     QueryTransferListResponseTransfersInner
     """  # noqa: E501
 
-    transfer_id: Optional[StrictStr] = Field(default=None, alias="transferId")
-    direction: Optional[StrictStr] = None
-    status: Optional[StrictStr] = None
-    wallet_address: Optional[StrictStr] = Field(default=None, alias="walletAddress")
-    from_token: Optional[StrictStr] = Field(default=None, alias="fromToken")
-    from_token_amount: Optional[StrictStr] = Field(
-        default=None, alias="fromTokenAmount"
+    transfer_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="transferId",
+        json_schema_extra={"examples": ["tf_20260525_out_001"]},
     )
-    to_token: Optional[StrictStr] = Field(default=None, alias="toToken")
-    to_token_amount: Optional[StrictStr] = Field(default=None, alias="toTokenAmount")
-    error_code: Optional[StrictStr] = Field(default=None, alias="errorCode")
-    error_message: Optional[StrictStr] = Field(default=None, alias="errorMessage")
-    create_time: Optional[StrictStr] = Field(default=None, alias="createTime")
-    update_time: Optional[StrictStr] = Field(default=None, alias="updateTime")
-    complete_at: Optional[StrictStr] = Field(default=None, alias="completeAt")
+    direction: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["OUTBOUND"]}
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["SUCCESS"]}
+    )
+    wallet_address: Optional[StrictStr] = Field(
+        default=None,
+        alias="walletAddress",
+        json_schema_extra={"examples": ["0x12e32db8817e292508c34111cbc4b23340df542c"]},
+    )
+    from_token: Optional[StrictStr] = Field(
+        default=None, alias="fromToken", json_schema_extra={"examples": ["USDT"]}
+    )
+    from_token_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="fromTokenAmount",
+        json_schema_extra={"examples": ["100.00"]},
+    )
+    to_token: Optional[StrictStr] = Field(
+        default=None, alias="toToken", json_schema_extra={"examples": ["USDT"]}
+    )
+    to_token_amount: Optional[StrictStr] = Field(
+        default=None, alias="toTokenAmount", json_schema_extra={"examples": ["100.00"]}
+    )
+    error_code: Optional[StrictStr] = Field(
+        default=None, alias="errorCode", json_schema_extra={"examples": ["errorCode"]}
+    )
+    error_message: Optional[StrictStr] = Field(
+        default=None,
+        alias="errorMessage",
+        json_schema_extra={"examples": ["errorMessage"]},
+    )
+    create_time: Optional[StrictStr] = Field(
+        default=None,
+        alias="createTime",
+        json_schema_extra={"examples": ["2026-05-25T04:00:00.000+00:00"]},
+    )
+    update_time: Optional[StrictStr] = Field(
+        default=None,
+        alias="updateTime",
+        json_schema_extra={"examples": ["2026-05-25T04:00:05.000+00:00"]},
+    )
+    complete_at: Optional[StrictStr] = Field(
+        default=None,
+        alias="completeAt",
+        json_schema_extra={"examples": ["2026-05-25T04:00:05.000+00:00"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "transferId",

@@ -26,34 +26,84 @@ class QueryPositionsByFilterResponsePositionsInner(BaseModel):
     QueryPositionsByFilterResponsePositionsInner
     """  # noqa: E501
 
-    position_id: Optional[StrictInt] = Field(default=None, alias="positionId")
-    vendor: Optional[StrictStr] = None
-    chain_id: Optional[StrictStr] = Field(default=None, alias="chainId")
-    token_id: Optional[StrictStr] = Field(default=None, alias="tokenId")
+    position_id: Optional[StrictInt] = Field(
+        default=None, alias="positionId", json_schema_extra={"examples": [1001]}
+    )
+    vendor: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["PREDICT_FUN"]}
+    )
+    chain_id: Optional[StrictStr] = Field(
+        default=None, alias="chainId", json_schema_extra={"examples": ["56"]}
+    )
+    token_id: Optional[StrictStr] = Field(
+        default=None, alias="tokenId", json_schema_extra={"examples": ["112233"]}
+    )
     collateral_symbol: Optional[StrictStr] = Field(
-        default=None, alias="collateralSymbol"
+        default=None, alias="collateralSymbol", json_schema_extra={"examples": ["USDT"]}
     )
-    topic_type: Optional[StrictStr] = Field(default=None, alias="topicType")
-    market_topic_id: Optional[StrictInt] = Field(default=None, alias="marketTopicId")
-    market_id: Optional[StrictInt] = Field(default=None, alias="marketId")
+    topic_type: Optional[StrictStr] = Field(
+        default=None, alias="topicType", json_schema_extra={"examples": ["FLAT"]}
+    )
+    market_topic_id: Optional[StrictInt] = Field(
+        default=None, alias="marketTopicId", json_schema_extra={"examples": [4229564]}
+    )
+    market_id: Optional[StrictInt] = Field(
+        default=None, alias="marketId", json_schema_extra={"examples": [5567895]}
+    )
     market_topic_title: Optional[StrictStr] = Field(
-        default=None, alias="marketTopicTitle"
+        default=None,
+        alias="marketTopicTitle",
+        json_schema_extra={"examples": ["BTC Price 1h Up or Down?"]},
     )
-    market_title: Optional[StrictStr] = Field(default=None, alias="marketTitle")
-    outcome_name: Optional[StrictStr] = Field(default=None, alias="outcomeName")
-    outcome_index: Optional[StrictInt] = Field(default=None, alias="outcomeIndex")
-    shares: Optional[StrictStr] = None
-    avg_price: Optional[StrictStr] = Field(default=None, alias="avgPrice")
-    total_cost: Optional[StrictStr] = Field(default=None, alias="totalCost")
-    value: Optional[StrictStr] = None
-    current_price: Optional[StrictStr] = Field(default=None, alias="currentPrice")
-    position_status: Optional[StrictStr] = Field(default=None, alias="positionStatus")
-    end_date: Optional[StrictInt] = Field(default=None, alias="endDate")
-    unrealized_pnl: Optional[StrictStr] = Field(default=None, alias="unrealizedPnl")
-    realized_pnl: Optional[StrictStr] = Field(default=None, alias="realizedPnl")
-    pnl: Optional[StrictStr] = None
-    created_time: Optional[StrictInt] = Field(default=None, alias="createdTime")
-    updated_time: Optional[StrictInt] = Field(default=None, alias="updatedTime")
+    market_title: Optional[StrictStr] = Field(
+        default=None, alias="marketTitle", json_schema_extra={"examples": ["UP"]}
+    )
+    outcome_name: Optional[StrictStr] = Field(
+        default=None, alias="outcomeName", json_schema_extra={"examples": ["YES"]}
+    )
+    outcome_index: Optional[StrictInt] = Field(
+        default=None, alias="outcomeIndex", json_schema_extra={"examples": [0]}
+    )
+    shares: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1923.07"]}
+    )
+    avg_price: Optional[StrictStr] = Field(
+        default=None, alias="avgPrice", json_schema_extra={"examples": ["0.52"]}
+    )
+    total_cost: Optional[StrictStr] = Field(
+        default=None, alias="totalCost", json_schema_extra={"examples": ["1.00"]}
+    )
+    value: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1.06"]}
+    )
+    current_price: Optional[StrictStr] = Field(
+        default=None, alias="currentPrice", json_schema_extra={"examples": ["0.55"]}
+    )
+    position_status: Optional[StrictStr] = Field(
+        default=None, alias="positionStatus", json_schema_extra={"examples": ["OPEN"]}
+    )
+    end_date: Optional[StrictInt] = Field(
+        default=None, alias="endDate", json_schema_extra={"examples": [1748134800000]}
+    )
+    unrealized_pnl: Optional[StrictStr] = Field(
+        default=None, alias="unrealizedPnl", json_schema_extra={"examples": ["0.06"]}
+    )
+    realized_pnl: Optional[StrictStr] = Field(
+        default=None, alias="realizedPnl", json_schema_extra={"examples": ["0.00"]}
+    )
+    pnl: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.06"]}
+    )
+    created_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="createdTime",
+        json_schema_extra={"examples": [1748131500000]},
+    )
+    updated_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="updatedTime",
+        json_schema_extra={"examples": [1748132000000]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "positionId",

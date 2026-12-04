@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_w3w_prediction.rest_api.models.list_otc_blocktrades_response_blocktrades_inner import (
     ListOtcBlocktradesResponseBlocktradesInner,
@@ -29,8 +29,31 @@ class ListOtcBlocktradesResponse(BaseModel):
     ListOtcBlocktradesResponse
     """  # noqa: E501
 
-    cursor: Optional[StrictStr] = None
-    blocktrades: Optional[List[ListOtcBlocktradesResponseBlocktradesInner]] = None
+    cursor: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["next-cursor-string"]}
+    )
+    blocktrades: Optional[List[ListOtcBlocktradesResponseBlocktradesInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "status": "OPEN",
+                        "marketId": "123",
+                        "tokenId": "71321045679252212594626385532706912750332728571942532289631379312455583992563",
+                        "side": 0,
+                        "maker": "0x12e32db8817e292508c34111cbc4b23340df542c",
+                        "makerAmount": "600000000000000000000",
+                        "takerAmount": "1000000000000000000000",
+                        "price": 0.65,
+                        "quoteType": "Bid",
+                        "createdAt": "2026-08-05T10:30:00.000Z",
+                        "secretToken": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["cursor", "blocktrades"]
 

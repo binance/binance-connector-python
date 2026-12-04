@@ -29,8 +29,12 @@ class PreviewOtcBlocktradeResponse(BaseModel):
     PreviewOtcBlocktradeResponse
     """  # noqa: E501
 
-    order_id: Optional[StrictStr] = Field(default=None, alias="orderId")
-    status: Optional[StrictStr] = None
+    order_id: Optional[StrictStr] = Field(
+        default=None, alias="orderId", json_schema_extra={"examples": ["orderId"]}
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["OPEN"]}
+    )
     order_data: Optional[PreviewOtcBlocktradeResponseOrderData] = Field(
         default=None, alias="orderData"
     )

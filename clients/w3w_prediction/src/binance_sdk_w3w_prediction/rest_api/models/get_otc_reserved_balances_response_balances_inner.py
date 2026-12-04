@@ -26,9 +26,15 @@ class GetOtcReservedBalancesResponseBalancesInner(BaseModel):
     GetOtcReservedBalancesResponseBalancesInner
     """  # noqa: E501
 
-    type: Optional[StrictStr] = None
-    token_id: Optional[StrictStr] = Field(default=None, alias="tokenId")
-    amount: Optional[StrictStr] = None
+    type: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
+    )
+    token_id: Optional[StrictStr] = Field(
+        default=None, alias="tokenId", json_schema_extra={"examples": ["tokenId"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["500000000000000000000"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["type", "tokenId", "amount"]
 

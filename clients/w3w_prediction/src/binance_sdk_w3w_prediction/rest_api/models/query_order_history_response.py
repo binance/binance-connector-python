@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_w3w_prediction.rest_api.models.query_order_history_response_orders_inner import (
     QueryOrderHistoryResponseOrdersInner,
@@ -29,10 +29,50 @@ class QueryOrderHistoryResponse(BaseModel):
     QueryOrderHistoryResponse
     """  # noqa: E501
 
-    total: Optional[StrictInt] = None
-    offset: Optional[StrictInt] = None
-    limit: Optional[StrictInt] = None
-    orders: Optional[List[QueryOrderHistoryResponseOrdersInner]] = None
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [15]}
+    )
+    offset: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [0]}
+    )
+    limit: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [20]}
+    )
+    orders: Optional[List[QueryOrderHistoryResponseOrdersInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "orderId": "54100",
+                        "vendorOrderId": "0xabcd5678...",
+                        "vendor": "PREDICT_FUN",
+                        "marketTopicId": 4229500,
+                        "slug": "btc-price-1h-up-or-down-prev",
+                        "marketTopicTitle": "BTC Price 1h Up or Down?",
+                        "marketId": 5567800,
+                        "marketTitle": "UP",
+                        "outcome": "YES",
+                        "outcomeIndex": 0,
+                        "status": "CLOSED",
+                        "side": "BUY",
+                        "orderType": "MARKET",
+                        "createTime": 1748045100000,
+                        "modifyTime": 1748045101000,
+                        "terminalTime": 1748045101000,
+                        "makerUsdtAmount": "1.00",
+                        "makerShareQty": "1923.07",
+                        "filledUsdtAmount": "1.00",
+                        "filledShareQty": "1923.07",
+                        "fillPercentage": "1.00",
+                        "price": "0.52",
+                        "marketProviderFee": "0.02",
+                        "networkFee": "0.000001",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["total", "offset", "limit", "orders"]
 

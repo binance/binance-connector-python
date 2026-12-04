@@ -26,8 +26,16 @@ class CreateOtcBlocktradeResponse(BaseModel):
     CreateOtcBlocktradeResponse
     """  # noqa: E501
 
-    order_id: Optional[StrictStr] = Field(default=None, alias="orderId")
-    secret_token: Optional[StrictStr] = Field(default=None, alias="secretToken")
+    order_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="orderId",
+        json_schema_extra={"examples": ["26080500000001234567"]},
+    )
+    secret_token: Optional[StrictStr] = Field(
+        default=None,
+        alias="secretToken",
+        json_schema_extra={"examples": ["a1b2c3d4-e5f6-7890-abcd-ef1234567890"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["orderId", "secretToken"]
 

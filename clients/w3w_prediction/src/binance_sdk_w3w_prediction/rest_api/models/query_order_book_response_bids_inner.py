@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Set
 from typing_extensions import Self
@@ -26,8 +26,12 @@ class QueryOrderBookResponseBidsInner(BaseModel):
     QueryOrderBookResponseBidsInner
     """  # noqa: E501
 
-    price: Optional[StrictStr] = None
-    size: Optional[StrictStr] = None
+    price: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.51"]}
+    )
+    size: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["5000.00"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["price", "size"]
 

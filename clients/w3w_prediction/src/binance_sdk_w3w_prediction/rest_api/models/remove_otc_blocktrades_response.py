@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Set
 from typing_extensions import Self
@@ -26,8 +26,12 @@ class RemoveOtcBlocktradesResponse(BaseModel):
     RemoveOtcBlocktradesResponse
     """  # noqa: E501
 
-    removed: Optional[List[StrictStr]] = None
-    noop: Optional[List[StrictStr]] = None
+    removed: Optional[List[StrictStr]] = Field(
+        default=None, json_schema_extra={"examples": [["26080500000001234567"]]}
+    )
+    noop: Optional[List[StrictStr]] = Field(
+        default=None, json_schema_extra={"examples": [["26080500000001234568"]]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["removed", "noop"]
 

@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_w3w_prediction.rest_api.models.get_otc_reserved_balances_response_balances_inner import (
     GetOtcReservedBalancesResponseBalancesInner,
@@ -29,7 +29,20 @@ class GetOtcReservedBalancesResponse(BaseModel):
     GetOtcReservedBalancesResponse
     """  # noqa: E501
 
-    balances: Optional[List[GetOtcReservedBalancesResponseBalancesInner]] = None
+    balances: Optional[List[GetOtcReservedBalancesResponseBalancesInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "type": "USDT",
+                        "tokenId": "tokenId",
+                        "amount": "500000000000000000000",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["balances"]
 

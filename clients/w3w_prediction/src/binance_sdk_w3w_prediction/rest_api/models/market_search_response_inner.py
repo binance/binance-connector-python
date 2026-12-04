@@ -26,26 +26,68 @@ class MarketSearchResponseInner(BaseModel):
     MarketSearchResponseInner
     """  # noqa: E501
 
-    market_topic_id: Optional[StrictInt] = Field(default=None, alias="marketTopicId")
-    vendor: Optional[StrictStr] = None
-    chain_id: Optional[StrictStr] = Field(default=None, alias="chainId")
-    slug: Optional[StrictStr] = None
-    title: Optional[StrictStr] = None
-    question: Optional[StrictStr] = None
-    description: Optional[StrictStr] = None
-    topic_type: Optional[StrictStr] = Field(default=None, alias="topicType")
-    chart_type: Optional[StrictStr] = Field(default=None, alias="chartType")
-    symbol: Optional[StrictStr] = None
-    participant_count: Optional[StrictInt] = Field(
-        default=None, alias="participantCount"
+    market_topic_id: Optional[StrictInt] = Field(
+        default=None, alias="marketTopicId", json_schema_extra={"examples": [4229564]}
     )
-    collateral: Optional[StrictStr] = None
-    trade_volume: Optional[StrictStr] = Field(default=None, alias="tradeVolume")
-    liquidity: Optional[StrictStr] = None
-    start_date: Optional[StrictInt] = Field(default=None, alias="startDate")
-    end_date: Optional[StrictInt] = Field(default=None, alias="endDate")
-    status: Optional[StrictStr] = None
-    markets: Optional[List[Dict[str, Any]]] = None
+    vendor: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["PREDICT_FUN"]}
+    )
+    chain_id: Optional[StrictStr] = Field(
+        default=None, alias="chainId", json_schema_extra={"examples": ["56"]}
+    )
+    slug: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["btc-price-1h-up-or-down"]}
+    )
+    title: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTC Price 1h Up or Down?"]}
+    )
+    question: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["Will BTC price go UP in the next 1 hour?"]},
+    )
+    description: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                "Resolves YES if BTC spot price is higher than the starting price."
+            ]
+        },
+    )
+    topic_type: Optional[StrictStr] = Field(
+        default=None, alias="topicType", json_schema_extra={"examples": ["FLAT"]}
+    )
+    chart_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="chartType",
+        json_schema_extra={"examples": ["CRYPTO_UP_DOWN"]},
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    participant_count: Optional[StrictInt] = Field(
+        default=None, alias="participantCount", json_schema_extra={"examples": [3420]}
+    )
+    collateral: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
+    )
+    trade_volume: Optional[StrictStr] = Field(
+        default=None, alias="tradeVolume", json_schema_extra={"examples": ["158234.56"]}
+    )
+    liquidity: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["45000.00"]}
+    )
+    start_date: Optional[StrictInt] = Field(
+        default=None, alias="startDate", json_schema_extra={"examples": [1748131200000]}
+    )
+    end_date: Optional[StrictInt] = Field(
+        default=None, alias="endDate", json_schema_extra={"examples": [1748134800000]}
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["REGISTERED"]}
+    )
+    markets: Optional[List[Dict[str, Any]]] = Field(
+        default=None, json_schema_extra={"examples": [[{}]]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "marketTopicId",

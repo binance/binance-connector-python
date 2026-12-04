@@ -29,22 +29,60 @@ class GetMarketDetailResponseMarketsInner(BaseModel):
     GetMarketDetailResponseMarketsInner
     """  # noqa: E501
 
-    market_id: Optional[StrictInt] = Field(default=None, alias="marketId")
-    external_id: Optional[StrictStr] = Field(default=None, alias="externalId")
-    title: Optional[StrictStr] = None
-    question: Optional[StrictStr] = None
-    description: Optional[StrictStr] = None
-    condition_id: Optional[StrictStr] = Field(default=None, alias="conditionId")
-    status: Optional[StrictStr] = None
-    trading_status: Optional[StrictStr] = Field(default=None, alias="tradingStatus")
-    trade_volume: Optional[StrictStr] = Field(default=None, alias="tradeVolume")
-    liquidity: Optional[StrictStr] = None
+    market_id: Optional[StrictInt] = Field(
+        default=None, alias="marketId", json_schema_extra={"examples": [5567895]}
+    )
+    external_id: Optional[StrictStr] = Field(
+        default=None, alias="externalId", json_schema_extra={"examples": ["ext_001"]}
+    )
+    title: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["UP"]}
+    )
+    question: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["Will BTC go UP?"]}
+    )
+    description: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["Resolves YES if BTC price increases."]},
+    )
+    condition_id: Optional[StrictStr] = Field(
+        default=None, alias="conditionId", json_schema_extra={"examples": ["0xabc123"]}
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["REGISTERED"]}
+    )
+    trading_status: Optional[StrictStr] = Field(
+        default=None, alias="tradingStatus", json_schema_extra={"examples": ["OPEN"]}
+    )
+    trade_volume: Optional[StrictStr] = Field(
+        default=None, alias="tradeVolume", json_schema_extra={"examples": ["90000.00"]}
+    )
+    liquidity: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["25000.00"]}
+    )
     decimal_precision: Optional[StrictInt] = Field(
         default=None,
         description="Price precision of the market, in decimal places. The price tick is 10 to the power of minus `decimalPrecision`, for example `2` means a tick of 0.01. A limit price that is not on the tick is truncated down",
         alias="decimalPrecision",
+        json_schema_extra={"examples": [2]},
     )
-    outcomes: Optional[List[GetMarketDetailResponseMarketsInnerOutcomesInner]] = None
+    outcomes: Optional[List[GetMarketDetailResponseMarketsInnerOutcomesInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "name": "YES",
+                        "price": "0.52",
+                        "chance": "0.52",
+                        "index": 0,
+                        "tokenId": "112233",
+                        "winner": True,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "marketId",

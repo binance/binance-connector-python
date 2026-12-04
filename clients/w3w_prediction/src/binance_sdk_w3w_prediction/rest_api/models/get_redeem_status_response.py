@@ -26,8 +26,18 @@ class GetRedeemStatusResponse(BaseModel):
     GetRedeemStatusResponse
     """  # noqa: E501
 
-    tx_hash: Optional[StrictStr] = Field(default=None, alias="txHash")
-    status: Optional[StrictStr] = None
+    tx_hash: Optional[StrictStr] = Field(
+        default=None,
+        alias="txHash",
+        json_schema_extra={
+            "examples": [
+                "0xabc123def456789abcdef123456789abcdef123456789abcdef123456789abcd"
+            ]
+        },
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["CONFIRMED"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["txHash", "status"]
 

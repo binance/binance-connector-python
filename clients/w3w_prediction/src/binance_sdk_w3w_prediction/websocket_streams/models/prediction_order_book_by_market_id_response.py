@@ -28,17 +28,22 @@ class PredictionOrderBookByMarketIdResponse(BaseModel):
     """  # noqa: E501
 
     msg_type: Optional[StrictStr] = Field(
-        default=None, description="Message type, always `orderbook`.", alias="msgType"
+        default=None,
+        description="Message type, always `orderbook`.",
+        alias="msgType",
+        json_schema_extra={"examples": ["orderbook"]},
     )
     market_id: Optional[StrictInt] = Field(
         default=None,
         description="Market ID of this order book, the same `markets[].marketId` used by the REST API.",
         alias="marketId",
+        json_schema_extra={"examples": [8859231]},
     )
     update_timestamp_ms: Optional[StrictInt] = Field(
         default=None,
         description="Quote update time in milliseconds (UTC). Messages for the same market may arrive out of order, so discard anything older than the snapshot you already have.",
         alias="updateTimestampMs",
+        json_schema_extra={"examples": [1717420800123]},
     )
     asks: Optional[
         List[
@@ -49,6 +54,7 @@ class PredictionOrderBookByMarketIdResponse(BaseModel):
     ] = Field(
         default=None,
         description="Ask levels sorted by price **ascending**, usually the top 50 or fewer; an empty array means no asks. Values may carry floating-point noise (e.g. `6865.999999999999`), so round them before display.",
+        json_schema_extra={"examples": [[[0.32, 500], [0.33, 1200.5]]]},
     )
     bids: Optional[
         List[
@@ -59,6 +65,7 @@ class PredictionOrderBookByMarketIdResponse(BaseModel):
     ] = Field(
         default=None,
         description="Bid levels sorted by price **descending**, usually the top 50 or fewer; an empty array means no bids. Values may carry floating-point noise (e.g. `6865.999999999999`), so round them before display.",
+        json_schema_extra={"examples": [[[0.31, 800], [0.3, 2000]]]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

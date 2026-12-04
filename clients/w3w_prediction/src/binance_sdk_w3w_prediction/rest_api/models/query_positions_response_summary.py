@@ -26,19 +26,33 @@ class QueryPositionsResponseSummary(BaseModel):
     QueryPositionsResponseSummary
     """  # noqa: E501
 
-    total_value: Optional[StrictStr] = Field(default=None, alias="totalValue")
-    position_value: Optional[StrictStr] = Field(default=None, alias="positionValue")
-    wallet_balance: Optional[StrictStr] = Field(default=None, alias="walletBalance")
+    total_value: Optional[StrictStr] = Field(
+        default=None, alias="totalValue", json_schema_extra={"examples": ["1523.45"]}
+    )
+    position_value: Optional[StrictStr] = Field(
+        default=None, alias="positionValue", json_schema_extra={"examples": ["523.45"]}
+    )
+    wallet_balance: Optional[StrictStr] = Field(
+        default=None, alias="walletBalance", json_schema_extra={"examples": ["1000.00"]}
+    )
     total_claimable_amount: Optional[StrictStr] = Field(
-        default=None, alias="totalClaimableAmount"
+        default=None,
+        alias="totalClaimableAmount",
+        json_schema_extra={"examples": ["50.00"]},
     )
     today_realized_pnl: Optional[StrictStr] = Field(
-        default=None, alias="todayRealizedPnl"
+        default=None,
+        alias="todayRealizedPnl",
+        json_schema_extra={"examples": ["15.30"]},
     )
     today_realized_pnl_percent: Optional[StrictStr] = Field(
-        default=None, alias="todayRealizedPnlPercent"
+        default=None,
+        alias="todayRealizedPnlPercent",
+        json_schema_extra={"examples": ["3.10"]},
     )
-    today_total_cost: Optional[StrictStr] = Field(default=None, alias="todayTotalCost")
+    today_total_cost: Optional[StrictStr] = Field(
+        default=None, alias="todayTotalCost", json_schema_extra={"examples": ["493.55"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "totalValue",

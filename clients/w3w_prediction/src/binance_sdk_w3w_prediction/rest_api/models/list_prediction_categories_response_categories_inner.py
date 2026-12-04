@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_w3w_prediction.rest_api.models.list_prediction_categories_response_categories_inner_subcategories_inner import (
     ListPredictionCategoriesResponseCategoriesInnerSubcategoriesInner,
@@ -29,13 +29,35 @@ class ListPredictionCategoriesResponseCategoriesInner(BaseModel):
     ListPredictionCategoriesResponseCategoriesInner
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    name: Optional[StrictStr] = None
-    icon: Optional[StrictStr] = None
-    order: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["crypto"]}
+    )
+    name: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["Crypto"]}
+    )
+    icon: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["crypto_icon"]}
+    )
+    order: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     subcategories: Optional[
         List[ListPredictionCategoriesResponseCategoriesInnerSubcategoriesInner]
-    ] = None
+    ] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "id": "up-down",
+                        "name": "Up/Down",
+                        "icon": "updown_icon",
+                        "order": 1,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "name", "icon", "order", "subcategories"]
 

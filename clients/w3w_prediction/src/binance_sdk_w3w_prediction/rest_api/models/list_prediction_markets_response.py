@@ -30,12 +30,54 @@ class ListPredictionMarketsResponse(BaseModel):
     """  # noqa: E501
 
     market_topics: Optional[List[ListPredictionMarketsResponseMarketTopicsInner]] = (
-        Field(default=None, alias="marketTopics")
+        Field(
+            default=None,
+            alias="marketTopics",
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "marketTopicId": 4229564,
+                            "vendor": "PREDICT_FUN",
+                            "chainId": "56",
+                            "slug": "btc-price-1h-up-or-down",
+                            "title": "BTC Price 1h Up or Down?",
+                            "question": "Will BTC price go UP in the next 1 hour?",
+                            "description": "Resolves YES if BTC spot price is higher than the starting price at resolution time.",
+                            "imageUrl": "https://cdn.example.com/prediction/btc-1h.png",
+                            "topicType": "FLAT",
+                            "chartType": "CRYPTO_UP_DOWN",
+                            "symbol": "BTCUSDT",
+                            "participantCount": 3420,
+                            "collateral": "USDT",
+                            "feeRateBps": 200,
+                            "slippageBps": 1200,
+                            "isYieldBearing": False,
+                            "tradeVolume": "158234.56",
+                            "liquidity": "45000.00",
+                            "publishedAt": 1748100000000,
+                            "startDate": 1748131200000,
+                            "endDate": 1748134800000,
+                            "status": "REGISTERED",
+                            "markets": [{}],
+                        }
+                    ]
+                ]
+            },
+        )
     )
-    total: Optional[StrictInt] = None
-    offset: Optional[StrictInt] = None
-    limit: Optional[StrictInt] = None
-    has_more: Optional[StrictBool] = Field(default=None, alias="hasMore")
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [128]}
+    )
+    offset: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [0]}
+    )
+    limit: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [20]}
+    )
+    has_more: Optional[StrictBool] = Field(
+        default=None, alias="hasMore", json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "marketTopics",

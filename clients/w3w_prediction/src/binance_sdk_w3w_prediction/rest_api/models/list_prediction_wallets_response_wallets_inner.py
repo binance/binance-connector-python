@@ -26,9 +26,21 @@ class ListPredictionWalletsResponseWalletsInner(BaseModel):
     ListPredictionWalletsResponseWalletsInner
     """  # noqa: E501
 
-    wallet_address: Optional[StrictStr] = Field(default=None, alias="walletAddress")
-    wallet_id: Optional[StrictStr] = Field(default=None, alias="walletId")
-    registered_time: Optional[StrictInt] = Field(default=None, alias="registeredTime")
+    wallet_address: Optional[StrictStr] = Field(
+        default=None,
+        alias="walletAddress",
+        json_schema_extra={"examples": ["0x12e32db8817e292508c34111cbc4b23340df542c"]},
+    )
+    wallet_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="walletId",
+        json_schema_extra={"examples": ["5b5c1ec3be4e4416a5872b21c1ca5d20"]},
+    )
+    registered_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="registeredTime",
+        json_schema_extra={"examples": [1748000000000]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["walletAddress", "walletId", "registeredTime"]
 

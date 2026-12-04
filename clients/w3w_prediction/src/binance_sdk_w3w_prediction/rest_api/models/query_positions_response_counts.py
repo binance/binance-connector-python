@@ -26,10 +26,14 @@ class QueryPositionsResponseCounts(BaseModel):
     QueryPositionsResponseCounts
     """  # noqa: E501
 
-    ongoing_count: Optional[StrictInt] = Field(default=None, alias="ongoingCount")
-    ended_count: Optional[StrictInt] = Field(default=None, alias="endedCount")
+    ongoing_count: Optional[StrictInt] = Field(
+        default=None, alias="ongoingCount", json_schema_extra={"examples": [3]}
+    )
+    ended_count: Optional[StrictInt] = Field(
+        default=None, alias="endedCount", json_schema_extra={"examples": [12]}
+    )
     pending_claim_count: Optional[StrictInt] = Field(
-        default=None, alias="pendingClaimCount"
+        default=None, alias="pendingClaimCount", json_schema_extra={"examples": [1]}
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

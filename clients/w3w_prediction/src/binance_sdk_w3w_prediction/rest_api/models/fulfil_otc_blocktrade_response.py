@@ -26,7 +26,11 @@ class FulfilOtcBlocktradeResponse(BaseModel):
     FulfilOtcBlocktradeResponse
     """  # noqa: E501
 
-    order_id: Optional[StrictStr] = Field(default=None, alias="orderId")
+    order_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="orderId",
+        json_schema_extra={"examples": ["26080500000001234568"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["orderId"]
 

@@ -26,10 +26,24 @@ class BatchRedeemResponseResultsInner(BaseModel):
     BatchRedeemResponseResultsInner
     """  # noqa: E501
 
-    request_id: Optional[StrictStr] = Field(default=None, alias="requestId")
-    tx_hash: Optional[StrictStr] = Field(default=None, alias="txHash")
-    status: Optional[StrictStr] = None
-    error: Optional[StrictStr] = None
+    request_id: Optional[StrictStr] = Field(
+        default=None, alias="requestId", json_schema_extra={"examples": ["req_001"]}
+    )
+    tx_hash: Optional[StrictStr] = Field(
+        default=None,
+        alias="txHash",
+        json_schema_extra={
+            "examples": [
+                "0xabc123def456789abcdef123456789abcdef123456789abcdef123456789abcd"
+            ]
+        },
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["PENDING"]}
+    )
+    error: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["error"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["requestId", "txHash", "status", "error"]
 

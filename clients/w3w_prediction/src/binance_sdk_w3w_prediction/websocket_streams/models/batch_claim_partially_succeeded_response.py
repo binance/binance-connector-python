@@ -30,6 +30,9 @@ class BatchClaimPartiallySucceededResponse(BaseModel):
         default=None,
         description="Unique ID of this push. Use it to remove duplicates.",
         alias="pushId",
+        json_schema_extra={
+            "examples": ["pm_CLAIM_BATCH_20260528003_pm_claim_partial_success_e1f2a3b4"]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["push_id"]

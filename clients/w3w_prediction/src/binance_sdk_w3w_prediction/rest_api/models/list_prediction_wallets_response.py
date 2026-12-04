@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_w3w_prediction.rest_api.models.list_prediction_wallets_response_wallets_inner import (
     ListPredictionWalletsResponseWalletsInner,
@@ -29,7 +29,20 @@ class ListPredictionWalletsResponse(BaseModel):
     ListPredictionWalletsResponse
     """  # noqa: E501
 
-    wallets: Optional[List[ListPredictionWalletsResponseWalletsInner]] = None
+    wallets: Optional[List[ListPredictionWalletsResponseWalletsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "walletAddress": "0x12e32db8817e292508c34111cbc4b23340df542c",
+                        "walletId": "5b5c1ec3be4e4416a5872b21c1ca5d20",
+                        "registeredTime": 1748000000000,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["wallets"]
 

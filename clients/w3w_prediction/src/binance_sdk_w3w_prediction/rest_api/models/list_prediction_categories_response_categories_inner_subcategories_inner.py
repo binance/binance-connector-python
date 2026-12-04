@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Set
 from typing_extensions import Self
@@ -26,10 +26,18 @@ class ListPredictionCategoriesResponseCategoriesInnerSubcategoriesInner(BaseMode
     ListPredictionCategoriesResponseCategoriesInnerSubcategoriesInner
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    name: Optional[StrictStr] = None
-    icon: Optional[StrictStr] = None
-    order: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["up-down"]}
+    )
+    name: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["Up/Down"]}
+    )
+    icon: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["updown_icon"]}
+    )
+    order: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "name", "icon", "order"]
 

@@ -29,8 +29,51 @@ class QuerySettledPositionHistoryResponse(BaseModel):
     QuerySettledPositionHistoryResponse
     """  # noqa: E501
 
-    total_count: Optional[StrictInt] = Field(default=None, alias="totalCount")
-    positions: Optional[List[QuerySettledPositionHistoryResponsePositionsInner]] = None
+    total_count: Optional[StrictInt] = Field(
+        default=None, alias="totalCount", json_schema_extra={"examples": [5]}
+    )
+    positions: Optional[List[QuerySettledPositionHistoryResponsePositionsInner]] = (
+        Field(
+            default=None,
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "positionId": 998,
+                            "vendor": "PREDICT_FUN",
+                            "chainId": "56",
+                            "tokenId": "112200",
+                            "collateralSymbol": "USDT",
+                            "topicType": "FLAT",
+                            "marketTopicId": 4229500,
+                            "marketId": 5567800,
+                            "marketTopicTitle": "BTC Price 1h Up or Down?",
+                            "marketTitle": "UP",
+                            "outcomeName": "YES",
+                            "outcomeIndex": 0,
+                            "shares": "5000.00",
+                            "avgPrice": "0.30",
+                            "totalCost": "1.50",
+                            "value": "5000.00",
+                            "currentPrice": "1.00",
+                            "toWin": "5000.00",
+                            "positionStatus": "CLAIMED",
+                            "isWinner": True,
+                            "redeemStatus": "CONFIRMED",
+                            "endDate": 1748040000000,
+                            "finalOutcome": "YES",
+                            "realizedPnl": "4998.50",
+                            "pnl": "4998.50",
+                            "claimAmount": "5000.00",
+                            "settledDate": 1748040000000,
+                            "createdTime": 1748020000000,
+                            "updatedTime": 1748040500000,
+                        }
+                    ]
+                ]
+            },
+        )
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["totalCount", "positions"]
 

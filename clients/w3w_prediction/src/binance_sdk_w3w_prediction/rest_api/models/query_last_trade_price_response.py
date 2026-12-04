@@ -26,8 +26,12 @@ class QueryLastTradePriceResponse(BaseModel):
     QueryLastTradePriceResponse
     """  # noqa: E501
 
-    market_id: Optional[StrictInt] = Field(default=None, alias="marketId")
-    last_trade_price: Optional[StrictStr] = Field(default=None, alias="lastTradePrice")
+    market_id: Optional[StrictInt] = Field(
+        default=None, alias="marketId", json_schema_extra={"examples": [5567895]}
+    )
+    last_trade_price: Optional[StrictStr] = Field(
+        default=None, alias="lastTradePrice", json_schema_extra={"examples": ["0.52"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["marketId", "lastTradePrice"]
 

@@ -27,7 +27,9 @@ class BatchCancelOrdersCancelInfoListParameterInner(BaseModel):
     """  # noqa: E501
 
     order_id: StrictStr = Field(
-        description="Internal order ID to cancel", alias="orderId"
+        description="Internal order ID to cancel",
+        alias="orderId",
+        json_schema_extra={"examples": ["54124"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["orderId"]

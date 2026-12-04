@@ -26,10 +26,24 @@ class ApplyMmWithdrawResponse(BaseModel):
     ApplyMmWithdrawResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    wallet_id: Optional[StrictStr] = Field(default=None, alias="walletId")
-    wallet_address: Optional[StrictStr] = Field(default=None, alias="walletAddress")
-    transfer_id: Optional[StrictStr] = Field(default=None, alias="transferId")
+    id: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["123456789"]}
+    )
+    wallet_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="walletId",
+        json_schema_extra={"examples": ["0ecd3be8e3674b54b1258e24f9c3706b"]},
+    )
+    wallet_address: Optional[StrictStr] = Field(
+        default=None,
+        alias="walletAddress",
+        json_schema_extra={"examples": ["0x2ac3a1fb164da5c4e76f67ae6dbe6be821c000c8"]},
+    )
+    transfer_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="transferId",
+        json_schema_extra={"examples": ["26080400000000454344"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "id",

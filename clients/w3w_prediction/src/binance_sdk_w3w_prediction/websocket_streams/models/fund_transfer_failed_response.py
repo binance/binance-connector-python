@@ -30,10 +30,14 @@ class FundTransferFailedResponse(BaseModel):
         default=None,
         description="Unique ID of this push. Use it to remove duplicates.",
         alias="pushId",
+        json_schema_extra={
+            "examples": ["pm_TRANSFER_20260528002_pm_transfer_fail_a3b4c5d6"]
+        },
     )
     amount: Optional[StrictStr] = Field(
         default=None,
         description="Amount of the attempted transfer. Rounded down to 2 decimals; shown as `<0.01` if smaller.",
+        json_schema_extra={"examples": ["100.00"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["push_id", "amount"]

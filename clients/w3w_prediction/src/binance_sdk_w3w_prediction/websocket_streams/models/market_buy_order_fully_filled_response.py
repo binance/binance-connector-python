@@ -30,14 +30,19 @@ class MarketBuyOrderFullyFilledResponse(BaseModel):
         default=None,
         description="Unique ID of this push. Use it to remove duplicates.",
         alias="pushId",
+        json_schema_extra={
+            "examples": ["pm_PM2026052812345_pm_market_buy_success_a1b2c3d4"]
+        },
     )
     amount: Optional[StrictStr] = Field(
         default=None,
         description="USDT the user paid. Rounded down to 2 decimals; shown as `<0.01` if smaller.",
+        json_schema_extra={"examples": ["12.34"]},
     )
     topic: Optional[StrictStr] = Field(
         default=None,
         description="Market title, cut to 12 characters with `..` added when longer; empty if unavailable.",
+        json_schema_extra={"examples": ["BTC will hi.."]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["push_id", "amount", "topic"]

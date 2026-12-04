@@ -26,11 +26,17 @@ class QueryPaymentOptionBalancesResponseItemsInner(BaseModel):
     QueryPaymentOptionBalancesResponseItemsInner
     """  # noqa: E501
 
-    account_type: Optional[StrictStr] = Field(default=None, alias="accountType")
-    available_balance_display: Optional[StrictStr] = Field(
-        default=None, alias="availableBalanceDisplay"
+    account_type: Optional[StrictStr] = Field(
+        default=None, alias="accountType", json_schema_extra={"examples": ["SPOT"]}
     )
-    enabled: Optional[StrictBool] = None
+    available_balance_display: Optional[StrictStr] = Field(
+        default=None,
+        alias="availableBalanceDisplay",
+        json_schema_extra={"examples": ["1000.00"]},
+    )
+    enabled: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "accountType",

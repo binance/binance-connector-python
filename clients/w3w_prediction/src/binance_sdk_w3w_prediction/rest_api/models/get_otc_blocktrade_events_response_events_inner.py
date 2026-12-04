@@ -26,18 +26,50 @@ class GetOtcBlocktradeEventsResponseEventsInner(BaseModel):
     GetOtcBlocktradeEventsResponseEventsInner
     """  # noqa: E501
 
-    event: Optional[StrictStr] = None
-    blocktrade_id: Optional[StrictStr] = Field(default=None, alias="blocktradeId")
-    order_id: Optional[StrictStr] = Field(default=None, alias="orderId")
-    market_id: Optional[StrictInt] = Field(default=None, alias="marketId")
-    amount: Optional[StrictStr] = None
-    fee: Optional[StrictStr] = None
-    effective_fee: Optional[StrictStr] = Field(default=None, alias="effectiveFee")
-    price: Optional[StrictStr] = None
-    transaction_hash: Optional[StrictStr] = Field(default=None, alias="transactionHash")
-    reason: Optional[StrictStr] = None
-    is_maker: Optional[StrictBool] = Field(default=None, alias="isMaker")
-    timestamp: Optional[StrictStr] = None
+    event: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["CREATE"]}
+    )
+    blocktrade_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="blocktradeId",
+        json_schema_extra={"examples": ["pf-bt-001"]},
+    )
+    order_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="orderId",
+        json_schema_extra={"examples": ["26080500000001234567"]},
+    )
+    market_id: Optional[StrictInt] = Field(
+        default=None, alias="marketId", json_schema_extra={"examples": [123]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["600000000000000000000"]}
+    )
+    fee: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1000000000000000"]}
+    )
+    effective_fee: Optional[StrictStr] = Field(
+        default=None,
+        alias="effectiveFee",
+        json_schema_extra={"examples": ["1000000000000000"]},
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["650000000000000000"]}
+    )
+    transaction_hash: Optional[StrictStr] = Field(
+        default=None,
+        alias="transactionHash",
+        json_schema_extra={"examples": ["transactionHash"]},
+    )
+    reason: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["reason"]}
+    )
+    is_maker: Optional[StrictBool] = Field(
+        default=None, alias="isMaker", json_schema_extra={"examples": [True]}
+    )
+    timestamp: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["2026-08-05T10:30:00.000Z"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "event",

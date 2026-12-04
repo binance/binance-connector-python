@@ -30,14 +30,19 @@ class RewardClaimFailedResponse(BaseModel):
         default=None,
         description="Unique ID of this push. Use it to remove duplicates.",
         alias="pushId",
+        json_schema_extra={
+            "examples": ["pm_CLAIM_BATCH_20260528002_pm_claim_fail_d0e1f2a3"]
+        },
     )
     amount: Optional[StrictStr] = Field(
         default=None,
         description="Amount of the **first failed claim**. Rounded down to 2 decimals; shown as `<0.01` if smaller.",
+        json_schema_extra={"examples": ["10.00"]},
     )
     outcome: Optional[StrictStr] = Field(
         default=None,
         description="Outcome name of the **first failed claim**, such as `Yes` or `No`; empty if unavailable.",
+        json_schema_extra={"examples": ["Yes"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["push_id", "amount", "outcome"]

@@ -26,9 +26,15 @@ class GetMarketDetailResponseTimelineInner(BaseModel):
     GetMarketDetailResponseTimelineInner
     """  # noqa: E501
 
-    market_topic_id: Optional[StrictInt] = Field(default=None, alias="marketTopicId")
-    start_date: Optional[StrictInt] = Field(default=None, alias="startDate")
-    end_date: Optional[StrictInt] = Field(default=None, alias="endDate")
+    market_topic_id: Optional[StrictInt] = Field(
+        default=None, alias="marketTopicId", json_schema_extra={"examples": [4229560]}
+    )
+    start_date: Optional[StrictInt] = Field(
+        default=None, alias="startDate", json_schema_extra={"examples": [1748127600000]}
+    )
+    end_date: Optional[StrictInt] = Field(
+        default=None, alias="endDate", json_schema_extra={"examples": [1748131200000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["marketTopicId", "startDate", "endDate"]
 

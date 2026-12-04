@@ -26,15 +26,29 @@ class GetMarketDetailResponseVariantData(BaseModel):
     GetMarketDetailResponseVariantData
     """  # noqa: E501
 
-    type: Optional[StrictStr] = None
-    start_price: Optional[StrictStr] = Field(default=None, alias="startPrice")
-    end_price: Optional[StrictStr] = Field(default=None, alias="endPrice")
-    price_feed_id: Optional[StrictStr] = Field(default=None, alias="priceFeedId")
+    type: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["CRYPTO_UP_DOWN"]}
+    )
+    start_price: Optional[StrictStr] = Field(
+        default=None, alias="startPrice", json_schema_extra={"examples": ["67890.12"]}
+    )
+    end_price: Optional[StrictStr] = Field(
+        default=None, alias="endPrice", json_schema_extra={"examples": ["endPrice"]}
+    )
+    price_feed_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="priceFeedId",
+        json_schema_extra={"examples": ["0xpricefeedid123"]},
+    )
     price_feed_provider: Optional[StrictStr] = Field(
-        default=None, alias="priceFeedProvider"
+        default=None,
+        alias="priceFeedProvider",
+        json_schema_extra={"examples": ["BINANCE"]},
     )
     price_feed_symbol: Optional[StrictStr] = Field(
-        default=None, alias="priceFeedSymbol"
+        default=None,
+        alias="priceFeedSymbol",
+        json_schema_extra={"examples": ["BTCUSDT"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

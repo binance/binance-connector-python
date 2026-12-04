@@ -26,20 +26,50 @@ class GetPortfolioResponsePositionsInner(BaseModel):
     GetPortfolioResponsePositionsInner
     """  # noqa: E501
 
-    id: Optional[StrictInt] = None
-    wallet_address: Optional[StrictStr] = Field(default=None, alias="walletAddress")
-    market_topic_id: Optional[StrictInt] = Field(default=None, alias="marketTopicId")
-    market_id: Optional[StrictInt] = Field(default=None, alias="marketId")
-    token_id: Optional[StrictStr] = Field(default=None, alias="tokenId")
-    vendor: Optional[StrictStr] = None
-    current_shares: Optional[StrictStr] = Field(default=None, alias="currentShares")
-    avg_price: Optional[StrictStr] = Field(default=None, alias="avgPrice")
-    current_price: Optional[StrictStr] = Field(default=None, alias="currentPrice")
-    realized_pnl: Optional[StrictStr] = Field(default=None, alias="realizedPnl")
-    unrealized_pnl: Optional[StrictStr] = Field(default=None, alias="unrealizedPnl")
-    total_pnl: Optional[StrictStr] = Field(default=None, alias="totalPnl")
-    pnl_percentage: Optional[StrictStr] = Field(default=None, alias="pnlPercentage")
-    is_resolved: Optional[StrictBool] = Field(default=None, alias="isResolved")
+    id: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [10001]}
+    )
+    wallet_address: Optional[StrictStr] = Field(
+        default=None,
+        alias="walletAddress",
+        json_schema_extra={"examples": ["0x12e32db8817e292508c34111cbc4b23340df542c"]},
+    )
+    market_topic_id: Optional[StrictInt] = Field(
+        default=None, alias="marketTopicId", json_schema_extra={"examples": [4229564]}
+    )
+    market_id: Optional[StrictInt] = Field(
+        default=None, alias="marketId", json_schema_extra={"examples": [5567895]}
+    )
+    token_id: Optional[StrictStr] = Field(
+        default=None, alias="tokenId", json_schema_extra={"examples": ["112233"]}
+    )
+    vendor: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["PREDICT_FUN"]}
+    )
+    current_shares: Optional[StrictStr] = Field(
+        default=None, alias="currentShares", json_schema_extra={"examples": ["1923.07"]}
+    )
+    avg_price: Optional[StrictStr] = Field(
+        default=None, alias="avgPrice", json_schema_extra={"examples": ["0.52"]}
+    )
+    current_price: Optional[StrictStr] = Field(
+        default=None, alias="currentPrice", json_schema_extra={"examples": ["0.55"]}
+    )
+    realized_pnl: Optional[StrictStr] = Field(
+        default=None, alias="realizedPnl", json_schema_extra={"examples": ["0.00"]}
+    )
+    unrealized_pnl: Optional[StrictStr] = Field(
+        default=None, alias="unrealizedPnl", json_schema_extra={"examples": ["0.06"]}
+    )
+    total_pnl: Optional[StrictStr] = Field(
+        default=None, alias="totalPnl", json_schema_extra={"examples": ["0.06"]}
+    )
+    pnl_percentage: Optional[StrictStr] = Field(
+        default=None, alias="pnlPercentage", json_schema_extra={"examples": ["6.00"]}
+    )
+    is_resolved: Optional[StrictBool] = Field(
+        default=None, alias="isResolved", json_schema_extra={"examples": [False]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "id",

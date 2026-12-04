@@ -26,9 +26,13 @@ class GetQuotaStatusResponse(BaseModel):
     GetQuotaStatusResponse
     """  # noqa: E501
 
-    daily_limit: Optional[StrictStr] = Field(default=None, alias="dailyLimit")
+    daily_limit: Optional[StrictStr] = Field(
+        default=None, alias="dailyLimit", json_schema_extra={"examples": ["10000.00"]}
+    )
     remaining_daily_limit: Optional[StrictStr] = Field(
-        default=None, alias="remainingDailyLimit"
+        default=None,
+        alias="remainingDailyLimit",
+        json_schema_extra={"examples": ["8500.00"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["dailyLimit", "remainingDailyLimit"]

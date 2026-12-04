@@ -29,8 +29,14 @@ class GetOtcBlocktradeDetailResponse(BaseModel):
     GetOtcBlocktradeDetailResponse
     """  # noqa: E501
 
-    order_id: Optional[StrictStr] = Field(default=None, alias="orderId")
-    status: Optional[StrictStr] = None
+    order_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="orderId",
+        json_schema_extra={"examples": ["26080500000001234567"]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["OPEN"]}
+    )
     order_data: Optional[GetOtcBlocktradeDetailResponseOrderData] = Field(
         default=None, alias="orderData"
     )

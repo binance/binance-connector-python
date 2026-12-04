@@ -30,14 +30,19 @@ class LimitOrderFullyFilledResponse(BaseModel):
         default=None,
         description="Unique ID of this push. Use it to remove duplicates.",
         alias="pushId",
+        json_schema_extra={
+            "examples": ["pm_PM2026052812347_pm_limit_order_filled_a7b8c9d0"]
+        },
     )
     amount: Optional[StrictStr] = Field(
         default=None,
         description="Filled amount in USDT — paid for a buy, received after fees for a sell. Rounded down to 2 decimals; shown as `<0.01` if smaller.",
+        json_schema_extra={"examples": ["100.00"]},
     )
     topic: Optional[StrictStr] = Field(
         default=None,
         description="Market title, cut to 12 characters with `..` added when longer; empty if unavailable.",
+        json_schema_extra={"examples": ["BTC will hi.."]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["push_id", "amount", "topic"]

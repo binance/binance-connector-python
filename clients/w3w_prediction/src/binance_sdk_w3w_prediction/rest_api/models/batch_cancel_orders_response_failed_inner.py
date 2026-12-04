@@ -26,8 +26,12 @@ class BatchCancelOrdersResponseFailedInner(BaseModel):
     BatchCancelOrdersResponseFailedInner
     """  # noqa: E501
 
-    order_id: Optional[StrictStr] = Field(default=None, alias="orderId")
-    reason: Optional[StrictStr] = None
+    order_id: Optional[StrictStr] = Field(
+        default=None, alias="orderId", json_schema_extra={"examples": ["54126"]}
+    )
+    reason: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["ORDER_NOT_FOUND"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["orderId", "reason"]
 

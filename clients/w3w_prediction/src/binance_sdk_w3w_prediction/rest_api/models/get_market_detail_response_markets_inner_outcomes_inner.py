@@ -26,14 +26,25 @@ class GetMarketDetailResponseMarketsInnerOutcomesInner(BaseModel):
     GetMarketDetailResponseMarketsInnerOutcomesInner
     """  # noqa: E501
 
-    name: Optional[StrictStr] = None
-    price: Optional[StrictStr] = None
-    chance: Optional[StrictStr] = None
-    index: Optional[StrictInt] = None
-    token_id: Optional[StrictStr] = Field(default=None, alias="tokenId")
+    name: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["YES"]}
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.52"]}
+    )
+    chance: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.52"]}
+    )
+    index: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [0]}
+    )
+    token_id: Optional[StrictStr] = Field(
+        default=None, alias="tokenId", json_schema_extra={"examples": ["112233"]}
+    )
     winner: Optional[StrictBool] = Field(
         default=None,
         description="Whether this outcome won. Returned only after the market is resolved. More than one outcome can be `true` when the payout is split",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
