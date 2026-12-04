@@ -27,66 +27,170 @@ class TokenListResponseDataInner(BaseModel):
     """  # noqa: E501
 
     token_id: Optional[StrictStr] = Field(
-        default=None, description="Unique token identifier.", alias="tokenId"
+        default=None,
+        description="Unique token identifier.",
+        alias="tokenId",
+        json_schema_extra={"examples": ["3F350C8B3621770A673159B7A19BC034"]},
     )
     chain_id: Optional[StrictStr] = Field(
-        default=None, description="Chain ID.", alias="chainId"
+        default=None,
+        description="Chain ID.",
+        alias="chainId",
+        json_schema_extra={"examples": ["56"]},
     )
     chain_icon_url: Optional[StrictStr] = Field(
-        default=None, description="Chain icon URL.", alias="chainIconUrl"
+        default=None,
+        description="Chain icon URL.",
+        alias="chainIconUrl",
+        json_schema_extra={
+            "examples": [
+                "https://bin.bnbstatic.com/image/admin_mgs_image_upload/20250228/d0216ce4-a3e9-4bda-8937-4a6aa943ccf2.png"
+            ]
+        },
     )
     chain_name: Optional[StrictStr] = Field(
-        default=None, description="Chain name.", alias="chainName"
+        default=None,
+        description="Chain name.",
+        alias="chainName",
+        json_schema_extra={"examples": ["BSC"]},
     )
     contract_address: Optional[StrictStr] = Field(
-        default=None, description="Token contract address.", alias="contractAddress"
+        default=None,
+        description="Token contract address.",
+        alias="contractAddress",
+        json_schema_extra={"examples": ["0xcf640fdf9b3d9e45cbd69fda91d7e22579c14444"]},
     )
-    name: Optional[StrictStr] = Field(default=None, description="Token name.")
-    symbol: Optional[StrictStr] = Field(default=None, description="Token symbol.")
+    name: Optional[StrictStr] = Field(
+        default=None,
+        description="Token name.",
+        json_schema_extra={"examples": ["gorilla"]},
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="Token symbol.",
+        json_schema_extra={"examples": ["gorilla"]},
+    )
     icon_url: Optional[StrictStr] = Field(
-        default=None, description="Token icon URL.", alias="iconUrl"
+        default=None,
+        description="Token icon URL.",
+        alias="iconUrl",
+        json_schema_extra={
+            "examples": [
+                "https://bin.bnbstatic.com/images/web3-data/public/token/logos/248b5406f88a4ee28913a29107875339.png"
+            ]
+        },
     )
-    price: Optional[StrictStr] = Field(default=None, description="Latest token price.")
+    price: Optional[StrictStr] = Field(
+        default=None,
+        description="Latest token price.",
+        json_schema_extra={"examples": ["0.00080595003978242023"]},
+    )
     percent_change24h: Optional[StrictStr] = Field(
         default=None,
         description="24-hour price change percentage.",
         alias="percentChange24h",
+        json_schema_extra={"examples": ["-7.42"]},
     )
     volume24h: Optional[StrictStr] = Field(
-        default=None, description="24-hour trading volume."
+        default=None,
+        description="24-hour trading volume.",
+        json_schema_extra={"examples": ["14847.711222633409558029675"]},
     )
-    market_cap: Optional[StrictStr] = Field(default=None, alias="marketCap")
-    fdv: Optional[StrictStr] = None
-    liquidity: Optional[StrictStr] = None
-    total_supply: Optional[StrictStr] = Field(default=None, alias="totalSupply")
+    market_cap: Optional[StrictStr] = Field(
+        default=None,
+        alias="marketCap",
+        json_schema_extra={"examples": ["805950.03978242"]},
+    )
+    fdv: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["805950.03978242"]}
+    )
+    liquidity: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["263192.72813121626034"]}
+    )
+    total_supply: Optional[StrictStr] = Field(
+        default=None,
+        alias="totalSupply",
+        json_schema_extra={"examples": ["1000000000"]},
+    )
     circulating_supply: Optional[StrictStr] = Field(
-        default=None, alias="circulatingSupply"
+        default=None,
+        alias="circulatingSupply",
+        json_schema_extra={"examples": ["1000000000"]},
     )
-    holders: Optional[StrictStr] = None
-    decimals: Optional[StrictInt] = None
-    listing_cex: Optional[StrictBool] = Field(default=None, alias="listingCex")
-    hot_tag: Optional[StrictBool] = Field(default=None, alias="hotTag")
-    cex_coin_name: Optional[StrictStr] = Field(default=None, alias="cexCoinName")
-    can_transfer: Optional[StrictBool] = Field(default=None, alias="canTransfer")
-    denomination: Optional[StrictInt] = None
-    offline: Optional[StrictBool] = None
-    trade_decimal: Optional[StrictInt] = Field(default=None, alias="tradeDecimal")
+    holders: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["7120"]}
+    )
+    decimals: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [18]}
+    )
+    listing_cex: Optional[StrictBool] = Field(
+        default=None, alias="listingCex", json_schema_extra={"examples": [False]}
+    )
+    hot_tag: Optional[StrictBool] = Field(
+        default=None, alias="hotTag", json_schema_extra={"examples": [False]}
+    )
+    cex_coin_name: Optional[StrictStr] = Field(
+        default=None, alias="cexCoinName", json_schema_extra={"examples": [""]}
+    )
+    can_transfer: Optional[StrictBool] = Field(
+        default=None, alias="canTransfer", json_schema_extra={"examples": [False]}
+    )
+    denomination: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
+    offline: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [False]}
+    )
+    trade_decimal: Optional[StrictInt] = Field(
+        default=None, alias="tradeDecimal", json_schema_extra={"examples": [8]}
+    )
     alpha_id: Optional[StrictStr] = Field(
-        default=None, description="ALPHA token ID, e.g. ALPHA_175.", alias="alphaId"
+        default=None,
+        description="ALPHA token ID, e.g. ALPHA_175.",
+        alias="alphaId",
+        json_schema_extra={"examples": ["ALPHA_175"]},
     )
-    offsell: Optional[StrictBool] = None
-    price_high24h: Optional[StrictStr] = Field(default=None, alias="priceHigh24h")
-    price_low24h: Optional[StrictStr] = Field(default=None, alias="priceLow24h")
-    count24h: Optional[StrictStr] = None
-    online_tge: Optional[StrictBool] = Field(default=None, alias="onlineTge")
-    online_airdrop: Optional[StrictBool] = Field(default=None, alias="onlineAirdrop")
-    score: Optional[StrictInt] = None
-    cex_off_display: Optional[StrictBool] = Field(default=None, alias="cexOffDisplay")
-    stock_state: Optional[StrictBool] = Field(default=None, alias="stockState")
-    listing_time: Optional[StrictInt] = Field(default=None, alias="listingTime")
-    mul_point: Optional[StrictInt] = Field(default=None, alias="mulPoint")
+    offsell: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [False]}
+    )
+    price_high24h: Optional[StrictStr] = Field(
+        default=None,
+        alias="priceHigh24h",
+        json_schema_extra={"examples": ["0.00088873864475645879"]},
+    )
+    price_low24h: Optional[StrictStr] = Field(
+        default=None,
+        alias="priceLow24h",
+        json_schema_extra={"examples": ["0.0008020805165487083"]},
+    )
+    count24h: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["166"]}
+    )
+    online_tge: Optional[StrictBool] = Field(
+        default=None, alias="onlineTge", json_schema_extra={"examples": [False]}
+    )
+    online_airdrop: Optional[StrictBool] = Field(
+        default=None, alias="onlineAirdrop", json_schema_extra={"examples": [False]}
+    )
+    score: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
+    cex_off_display: Optional[StrictBool] = Field(
+        default=None, alias="cexOffDisplay", json_schema_extra={"examples": [False]}
+    )
+    stock_state: Optional[StrictBool] = Field(
+        default=None, alias="stockState", json_schema_extra={"examples": [False]}
+    )
+    listing_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="listingTime",
+        json_schema_extra={"examples": [1746686700000]},
+    )
+    mul_point: Optional[StrictInt] = Field(
+        default=None, alias="mulPoint", json_schema_extra={"examples": [1]}
+    )
     bn_exclusive_state: Optional[StrictBool] = Field(
-        default=None, alias="bnExclusiveState"
+        default=None, alias="bnExclusiveState", json_schema_extra={"examples": [False]}
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

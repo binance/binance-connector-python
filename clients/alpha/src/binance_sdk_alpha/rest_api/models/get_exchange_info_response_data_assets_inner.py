@@ -26,7 +26,11 @@ class GetExchangeInfoResponseDataAssetsInner(BaseModel):
     GetExchangeInfoResponseDataAssetsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="Asset symbol.")
+    asset: Optional[StrictStr] = Field(
+        default=None,
+        description="Asset symbol.",
+        json_schema_extra={"examples": ["USDT"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset"]
 

@@ -26,27 +26,92 @@ class KlineStreamResponseK(BaseModel):
     KlineStreamResponseK
     """  # noqa: E501
 
-    t: Optional[StrictInt] = Field(default=None, description="startTime")
-    T: Optional[StrictInt] = Field(default=None, description="endTime", alias="T")
-    s: Optional[StrictStr] = Field(default=None, description="symbol")
-    i: Optional[StrictStr] = Field(default=None, description="interval")
-    f: Optional[StrictInt] = Field(default=None, description="firstTradeId")
-    L: Optional[StrictInt] = Field(default=None, description="lastTradeId", alias="L")
-    o: Optional[StrictStr] = Field(default=None, description="openPrice")
-    c: Optional[StrictStr] = Field(default=None, description="closePrice")
-    h: Optional[StrictStr] = Field(default=None, description="highPrice")
-    l: Optional[StrictStr] = Field(default=None, description="lowPrice")
-    v: Optional[StrictStr] = Field(default=None, description="volume")
-    n: Optional[StrictInt] = Field(default=None, description="tradeNum")
-    x: Optional[StrictBool] = Field(default=None, description="klineComplete")
-    q: Optional[StrictStr] = Field(default=None, description="quoteAssetVolume")
+    t: Optional[StrictInt] = Field(
+        default=None,
+        description="startTime",
+        json_schema_extra={"examples": [1773111000000]},
+    )
+    T: Optional[StrictInt] = Field(
+        default=None,
+        description="endTime",
+        alias="T",
+        json_schema_extra={"examples": [1773111059999]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol",
+        json_schema_extra={"examples": ["ALPHA_116USDT"]},
+    )
+    i: Optional[StrictStr] = Field(
+        default=None, description="interval", json_schema_extra={"examples": ["1m"]}
+    )
+    f: Optional[StrictInt] = Field(
+        default=None,
+        description="firstTradeId",
+        json_schema_extra={"examples": [19912696]},
+    )
+    L: Optional[StrictInt] = Field(
+        default=None,
+        description="lastTradeId",
+        alias="L",
+        json_schema_extra={"examples": [19912765]},
+    )
+    o: Optional[StrictStr] = Field(
+        default=None,
+        description="openPrice",
+        json_schema_extra={"examples": ["8.40000000"]},
+    )
+    c: Optional[StrictStr] = Field(
+        default=None,
+        description="closePrice",
+        json_schema_extra={"examples": ["8.40000000"]},
+    )
+    h: Optional[StrictStr] = Field(
+        default=None,
+        description="highPrice",
+        json_schema_extra={"examples": ["8.40000000"]},
+    )
+    l: Optional[StrictStr] = Field(
+        default=None,
+        description="lowPrice",
+        json_schema_extra={"examples": ["8.40000000"]},
+    )
+    v: Optional[StrictStr] = Field(
+        default=None,
+        description="volume",
+        json_schema_extra={"examples": ["63.64876300"]},
+    )
+    n: Optional[StrictInt] = Field(
+        default=None, description="tradeNum", json_schema_extra={"examples": [218]}
+    )
+    x: Optional[StrictBool] = Field(
+        default=None,
+        description="klineComplete",
+        json_schema_extra={"examples": [False]},
+    )
+    q: Optional[StrictStr] = Field(
+        default=None,
+        description="quoteAssetVolume",
+        json_schema_extra={"examples": ["534.64960920"]},
+    )
     V: Optional[StrictStr] = Field(
-        default=None, description="takerBuyBaseAssetVolume", alias="V"
+        default=None,
+        description="takerBuyBaseAssetVolume",
+        alias="V",
+        json_schema_extra={"examples": ["63.64876300"]},
     )
     Q: Optional[StrictStr] = Field(
-        default=None, description="takerBuyQuoteAssetVolume", alias="Q"
+        default=None,
+        description="takerBuyQuoteAssetVolume",
+        alias="Q",
+        json_schema_extra={"examples": ["534.64960920"]},
     )
-    B: Optional[StrictStr] = Field(default=None, description="ignore", alias="B")
+    B: Optional[StrictStr] = Field(
+        default=None,
+        description="ignore",
+        alias="B",
+        json_schema_extra={"examples": ["0"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "t",

@@ -29,9 +29,20 @@ class KlineStreamResponse(BaseModel):
     KlineStreamResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="eventType")
-    E: Optional[StrictInt] = Field(default=None, description="eventTime", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="symbol")
+    e: Optional[StrictStr] = Field(
+        default=None, description="eventType", json_schema_extra={"examples": ["kline"]}
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="eventTime",
+        alias="E",
+        json_schema_extra={"examples": [1773111055144]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol",
+        json_schema_extra={"examples": ["ALPHA_116USDT"]},
+    )
     k: Optional[KlineStreamResponseK] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "E", "s", "k"]

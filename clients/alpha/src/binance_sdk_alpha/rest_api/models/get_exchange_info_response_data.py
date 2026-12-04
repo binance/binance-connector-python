@@ -33,18 +33,61 @@ class GetExchangeInfoResponseData(BaseModel):
     """  # noqa: E501
 
     timezone: Optional[StrictStr] = Field(
-        default=None, description="Timezone of market data."
+        default=None,
+        description="Timezone of market data.",
+        json_schema_extra={"examples": ["UTC"]},
     )
     assets: Optional[List[GetExchangeInfoResponseDataAssetsInner]] = Field(
-        default=None, description="Supported assets."
+        default=None,
+        description="Supported assets.",
+        json_schema_extra={"examples": [[{"asset": "USDT"}]]},
     )
     symbols: Optional[List[GetExchangeInfoResponseDataSymbolsInner]] = Field(
-        default=None, description="Supported trading symbols."
+        default=None,
+        description="Supported trading symbols.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "ALPHA_105USDT",
+                        "status": "TRADING",
+                        "baseAsset": "ALPHA_105",
+                        "quoteAsset": "USDT",
+                        "pricePrecision": 8,
+                        "quantityPrecision": 8,
+                        "baseAssetPrecision": 8,
+                        "quotePrecision": 8,
+                        "filters": [
+                            {
+                                "filterType": "PRICE_FILTER",
+                                "minPrice": "0.00000001",
+                                "maxPrice": "1000",
+                                "tickSize": "0.00000001",
+                                "stepSize": "0.01000000",
+                                "maxQty": "277778",
+                                "minQty": "0.01000000",
+                                "limit": 200,
+                                "minNotional": "0.1",
+                                "maxNotional": "1000000",
+                                "multiplierDown": "0.20000",
+                                "multiplierUp": "5",
+                                "bidMultiplierUp": "5",
+                                "askMultiplierUp": "5",
+                                "bidMultiplierDown": "0.20000",
+                                "askMultiplierDown": "0.20000",
+                            }
+                        ],
+                        "orderTypes": ["LIMIT"],
+                    }
+                ]
+            ]
+        },
     )
     order_types: Optional[StrictStr] = Field(
         default=None,
         description="Order types metadata returned by backend.",
         alias="orderTypes",
+        json_schema_extra={"examples": [""]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["timezone", "assets", "symbols", "orderTypes"]

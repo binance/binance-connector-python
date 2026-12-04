@@ -30,9 +30,15 @@ class ContractKlineStreamResponse(BaseModel):
     """  # noqa: E501
 
     ca: Optional[StrictStr] = Field(
-        default=None, description="Contract address@Chain ID"
+        default=None,
+        description="Contract address@Chain ID",
+        json_schema_extra={"examples": ["G7vQW...@CT_501"]},
     )
-    e: Optional[StrictStr] = Field(default=None, description="Event type")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type",
+        json_schema_extra={"examples": ["kline"]},
+    )
     k: Optional[ContractKlineStreamResponseK] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["ca", "e", "k"]

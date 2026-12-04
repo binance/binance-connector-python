@@ -28,22 +28,41 @@ class FullDepthResponseData(BaseModel):
     """  # noqa: E501
 
     last_update_id: Optional[StrictInt] = Field(
-        default=None, description="Last order book update ID.", alias="lastUpdateId"
+        default=None,
+        description="Last order book update ID.",
+        alias="lastUpdateId",
+        json_schema_extra={"examples": [47534656223]},
     )
     symbol: Optional[StrictStr] = Field(
-        default=None, description="Trading pair symbol."
+        default=None,
+        description="Trading pair symbol.",
+        json_schema_extra={"examples": ["ALPHA_175USDT"]},
     )
     bids: Optional[
         List[Annotated[List[StrictStr], Field(min_length=2, max_length=2)]]
-    ] = Field(default=None, description="Bid orders. Each entry is [price, quantity].")
+    ] = Field(
+        default=None,
+        description="Bid orders. Each entry is [price, quantity].",
+        json_schema_extra={"examples": [[["0.00040161", "365980.85000000"]]]},
+    )
     asks: Optional[
         List[Annotated[List[StrictStr], Field(min_length=2, max_length=2)]]
-    ] = Field(default=None, description="Ask orders. Each entry is [price, quantity].")
+    ] = Field(
+        default=None,
+        description="Ask orders. Each entry is [price, quantity].",
+        json_schema_extra={"examples": [[["0.00046996", "61994.70000000"]]]},
+    )
     E: Optional[StrictInt] = Field(
-        default=None, description="Event time in milliseconds.", alias="E"
+        default=None,
+        description="Event time in milliseconds.",
+        alias="E",
+        json_schema_extra={"examples": [1775027836086]},
     )
     T: Optional[StrictInt] = Field(
-        default=None, description="Transaction time in milliseconds.", alias="T"
+        default=None,
+        description="Transaction time in milliseconds.",
+        alias="T",
+        json_schema_extra={"examples": [1775027836072]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

@@ -27,26 +27,60 @@ class AllTokens24hTickerStreamResponseDInner(BaseModel):
     """  # noqa: E501
 
     ca: Optional[StrictStr] = Field(
-        default=None, description="Contract address@chain ID"
+        default=None,
+        description="Contract address@chain ID",
+        json_schema_extra={"examples": ["0x8fce...@56"]},
     )
     cnt24: Optional[StrictInt] = Field(
-        default=None, description="Number of trades in the last 24 hours"
+        default=None,
+        description="Number of trades in the last 24 hours",
+        json_schema_extra={"examples": [10426]},
     )
     fdv: Optional[StrictStr] = Field(
-        default=None, description="Fully diluted valuation"
+        default=None,
+        description="Fully diluted valuation",
+        json_schema_extra={"examples": ["72834145.18711072"]},
     )
-    hc: Optional[StrictStr] = Field(default=None, description="Number of holders")
-    liq: Optional[StrictStr] = Field(default=None, description="Liquidity")
-    mc: Optional[StrictStr] = Field(default=None, description="Market cap")
-    p: Optional[StrictStr] = Field(default=None, description="Current price")
+    hc: Optional[StrictStr] = Field(
+        default=None,
+        description="Number of holders",
+        json_schema_extra={"examples": ["6822"]},
+    )
+    liq: Optional[StrictStr] = Field(
+        default=None,
+        description="Liquidity",
+        json_schema_extra={"examples": ["1442996.98151177662835"]},
+    )
+    mc: Optional[StrictStr] = Field(
+        default=None,
+        description="Market cap",
+        json_schema_extra={"examples": ["13542034.24008014"]},
+    )
+    p: Optional[StrictStr] = Field(
+        default=None,
+        description="Current price",
+        json_schema_extra={"examples": ["0.072849536538593663"]},
+    )
     pc24: Optional[StrictStr] = Field(
-        default=None, description="24-hour price change percent"
+        default=None,
+        description="24-hour price change percent",
+        json_schema_extra={"examples": ["-2.32"]},
     )
-    s: Optional[StrictStr] = Field(default=None, description="Token short identifier")
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="Token short identifier",
+        json_schema_extra={"examples": ["1"]},
+    )
     t: Optional[StrictInt] = Field(
-        default=None, description="Event timestamp in milliseconds"
+        default=None,
+        description="Event timestamp in milliseconds",
+        json_schema_extra={"examples": [1771825733000]},
     )
-    vol24: Optional[StrictStr] = Field(default=None, description="24-hour volume")
+    vol24: Optional[StrictStr] = Field(
+        default=None,
+        description="24-hour volume",
+        json_schema_extra={"examples": ["12930712.213702157742688594285"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "ca",

@@ -29,35 +29,87 @@ class GetExchangeInfoResponseDataSymbolsInner(BaseModel):
     GetExchangeInfoResponseDataSymbolsInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="Trading symbol.")
-    status: Optional[StrictStr] = Field(default=None, description="Trading status.")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="Trading symbol.",
+        json_schema_extra={"examples": ["ALPHA_105USDT"]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="Trading status.",
+        json_schema_extra={"examples": ["TRADING"]},
+    )
     base_asset: Optional[StrictStr] = Field(
-        default=None, description="Base asset symbol.", alias="baseAsset"
+        default=None,
+        description="Base asset symbol.",
+        alias="baseAsset",
+        json_schema_extra={"examples": ["ALPHA_105"]},
     )
     quote_asset: Optional[StrictStr] = Field(
-        default=None, description="Quote asset symbol.", alias="quoteAsset"
+        default=None,
+        description="Quote asset symbol.",
+        alias="quoteAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
     price_precision: Optional[StrictInt] = Field(
-        default=None, description="Allowed precision for price.", alias="pricePrecision"
+        default=None,
+        description="Allowed precision for price.",
+        alias="pricePrecision",
+        json_schema_extra={"examples": [8]},
     )
     quantity_precision: Optional[StrictInt] = Field(
         default=None,
         description="Allowed precision for quantity.",
         alias="quantityPrecision",
+        json_schema_extra={"examples": [8]},
     )
     base_asset_precision: Optional[StrictInt] = Field(
-        default=None, description="Base asset precision.", alias="baseAssetPrecision"
+        default=None,
+        description="Base asset precision.",
+        alias="baseAssetPrecision",
+        json_schema_extra={"examples": [8]},
     )
     quote_precision: Optional[StrictInt] = Field(
-        default=None, description="Quote asset precision.", alias="quotePrecision"
+        default=None,
+        description="Quote asset precision.",
+        alias="quotePrecision",
+        json_schema_extra={"examples": [8]},
     )
     filters: Optional[List[GetExchangeInfoResponseDataSymbolsInnerFiltersInner]] = (
-        Field(default=None, description="Trading filters and constraints.")
+        Field(
+            default=None,
+            description="Trading filters and constraints.",
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "filterType": "PRICE_FILTER",
+                            "minPrice": "0.00000001",
+                            "maxPrice": "1000",
+                            "tickSize": "0.00000001",
+                            "stepSize": "0.01000000",
+                            "maxQty": "277778",
+                            "minQty": "0.01000000",
+                            "limit": 200,
+                            "minNotional": "0.1",
+                            "maxNotional": "1000000",
+                            "multiplierDown": "0.20000",
+                            "multiplierUp": "5",
+                            "bidMultiplierUp": "5",
+                            "askMultiplierUp": "5",
+                            "bidMultiplierDown": "0.20000",
+                            "askMultiplierDown": "0.20000",
+                        }
+                    ]
+                ]
+            },
+        )
     )
     order_types: Optional[List[StrictStr]] = Field(
         default=None,
         description="Supported order types for this symbol.",
         alias="orderTypes",
+        json_schema_extra={"examples": [["LIMIT"]]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

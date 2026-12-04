@@ -26,14 +26,44 @@ class TradeStreamResponse(BaseModel):
     TradeStreamResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="eventType")
-    E: Optional[StrictInt] = Field(default=None, description="eventTime", alias="E")
-    T: Optional[StrictInt] = Field(default=None, description="tradeTime", alias="T")
-    s: Optional[StrictStr] = Field(default=None, description="symbol")
-    t: Optional[StrictInt] = Field(default=None, description="tradeId")
-    p: Optional[StrictStr] = Field(default=None, description="fillPrice")
-    q: Optional[StrictStr] = Field(default=None, description="fillQty")
-    m: Optional[StrictBool] = Field(default=None, description="isBuyerMaker")
+    e: Optional[StrictStr] = Field(
+        default=None, description="eventType", json_schema_extra={"examples": ["trade"]}
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="eventTime",
+        alias="E",
+        json_schema_extra={"examples": [1773110023891]},
+    )
+    T: Optional[StrictInt] = Field(
+        default=None,
+        description="tradeTime",
+        alias="T",
+        json_schema_extra={"examples": [1773110023877]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol",
+        json_schema_extra={"examples": ["ALPHA_116USDT"]},
+    )
+    t: Optional[StrictInt] = Field(
+        default=None, description="tradeId", json_schema_extra={"examples": [19911650]}
+    )
+    p: Optional[StrictStr] = Field(
+        default=None,
+        description="fillPrice",
+        json_schema_extra={"examples": ["8.40000000"]},
+    )
+    q: Optional[StrictStr] = Field(
+        default=None,
+        description="fillQty",
+        json_schema_extra={"examples": ["0.97915700"]},
+    )
+    m: Optional[StrictBool] = Field(
+        default=None,
+        description="isBuyerMaker",
+        json_schema_extra={"examples": [False]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "E", "T", "s", "t", "p", "q", "m"]
 

@@ -30,14 +30,39 @@ class AggregatedTradesResponse(BaseModel):
     """  # noqa: E501
 
     code: Optional[StrictStr] = Field(
-        default=None, description='API response code. "000000" indicates success.'
+        default=None,
+        description='API response code. "000000" indicates success.',
+        json_schema_extra={"examples": ["000000"]},
     )
-    message: Optional[StrictStr] = Field(default=None, description="Response message.")
+    message: Optional[StrictStr] = Field(
+        default=None,
+        description="Response message.",
+        json_schema_extra={"examples": [""]},
+    )
     message_detail: Optional[StrictStr] = Field(
-        default=None, description="Detailed response message.", alias="messageDetail"
+        default=None,
+        description="Detailed response message.",
+        alias="messageDetail",
+        json_schema_extra={"examples": [""]},
     )
     data: Optional[List[AggregatedTradesResponseDataInner]] = Field(
-        default=None, description="Array of aggregated trades."
+        default=None,
+        description="Array of aggregated trades.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "a": 58470,
+                        "p": "1.00",
+                        "q": "1.00",
+                        "f": 58470,
+                        "l": 58665,
+                        "T": 1752568680000,
+                        "m": True,
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "message", "messageDetail", "data"]

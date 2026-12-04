@@ -26,20 +26,41 @@ class AggregatedTradesResponseDataInner(BaseModel):
     AggregatedTradesResponseDataInner
     """  # noqa: E501
 
-    a: Optional[StrictInt] = Field(default=None, description="Aggregate trade ID.")
-    p: Optional[StrictStr] = Field(default=None, description="Trade price.")
-    q: Optional[StrictStr] = Field(default=None, description="Trade quantity.")
+    a: Optional[StrictInt] = Field(
+        default=None,
+        description="Aggregate trade ID.",
+        json_schema_extra={"examples": [58470]},
+    )
+    p: Optional[StrictStr] = Field(
+        default=None,
+        description="Trade price.",
+        json_schema_extra={"examples": ["1.00"]},
+    )
+    q: Optional[StrictStr] = Field(
+        default=None,
+        description="Trade quantity.",
+        json_schema_extra={"examples": ["1.00"]},
+    )
     f: Optional[StrictInt] = Field(
-        default=None, description="First trade ID in the aggregation."
+        default=None,
+        description="First trade ID in the aggregation.",
+        json_schema_extra={"examples": [58470]},
     )
     l: Optional[StrictInt] = Field(
-        default=None, description="Last trade ID in the aggregation."
+        default=None,
+        description="Last trade ID in the aggregation.",
+        json_schema_extra={"examples": [58665]},
     )
     T: Optional[StrictInt] = Field(
-        default=None, description="Trade timestamp in milliseconds.", alias="T"
+        default=None,
+        description="Trade timestamp in milliseconds.",
+        alias="T",
+        json_schema_extra={"examples": [1752568680000]},
     )
     m: Optional[StrictBool] = Field(
-        default=None, description="Whether buyer is the market maker (deprecated)."
+        default=None,
+        description="Whether buyer is the market maker (deprecated).",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["a", "p", "q", "f", "l", "T", "m"]

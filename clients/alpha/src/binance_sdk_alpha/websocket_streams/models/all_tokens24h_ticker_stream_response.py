@@ -29,9 +29,33 @@ class AllTokens24hTickerStreamResponse(BaseModel):
     AllTokens24hTickerStreamResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type",
+        json_schema_extra={"examples": ["tickerList"]},
+    )
     d: Optional[List[AllTokens24hTickerStreamResponseDInner]] = Field(
-        default=None, description="Per-token 24-hour ticker metrics"
+        default=None,
+        description="Per-token 24-hour ticker metrics",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "ca": "0x8fce...@56",
+                        "cnt24": 10426,
+                        "fdv": "72834145.18711072",
+                        "hc": "6822",
+                        "liq": "1442996.98151177662835",
+                        "mc": "13542034.24008014",
+                        "p": "0.072849536538593663",
+                        "pc24": "-2.32",
+                        "s": "1",
+                        "t": 1771825733000,
+                        "vol24": "12930712.213702157742688594285",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "d"]

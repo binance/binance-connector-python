@@ -26,20 +26,57 @@ class PartialDepthStreamResponse(BaseModel):
     PartialDepthStreamResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="eventType")
-    E: Optional[StrictInt] = Field(default=None, description="eventTime", alias="E")
-    T: Optional[StrictInt] = Field(
-        default=None, description="transactionTime", alias="T"
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="eventType",
+        json_schema_extra={"examples": ["depthUpdate"]},
     )
-    U: Optional[StrictInt] = Field(default=None, description="firstUpdateId", alias="U")
-    u: Optional[StrictInt] = Field(default=None, description="lastUpdateId")
-    pu: Optional[StrictInt] = Field(default=None, description="previousUpdateId")
-    s: Optional[StrictStr] = Field(default=None, description="symbol")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="eventTime",
+        alias="E",
+        json_schema_extra={"examples": [1773110222878]},
+    )
+    T: Optional[StrictInt] = Field(
+        default=None,
+        description="transactionTime",
+        alias="T",
+        json_schema_extra={"examples": [1773110222767]},
+    )
+    U: Optional[StrictInt] = Field(
+        default=None,
+        description="firstUpdateId",
+        alias="U",
+        json_schema_extra={"examples": [6663367135]},
+    )
+    u: Optional[StrictInt] = Field(
+        default=None,
+        description="lastUpdateId",
+        json_schema_extra={"examples": [6663367147]},
+    )
+    pu: Optional[StrictInt] = Field(
+        default=None,
+        description="previousUpdateId",
+        json_schema_extra={"examples": [6663366971]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol",
+        json_schema_extra={"examples": ["ALPHA_116USDT"]},
+    )
     b: Optional[List[List[StrictStr]]] = Field(
-        default=None, description="bids to be updated"
+        default=None,
+        description="bids to be updated",
+        json_schema_extra={
+            "examples": [[["0.16479999", "0"], ["0.16480000", "18.68000000"]]]
+        },
     )
     a: Optional[List[List[StrictStr]]] = Field(
-        default=None, description="asks to be updated"
+        default=None,
+        description="asks to be updated",
+        json_schema_extra={
+            "examples": [[["0.16490000", "500.00000000"], ["0.16500000", "0"]]]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "E", "T", "U", "u", "pu", "s", "b", "a"]

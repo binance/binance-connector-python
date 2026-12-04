@@ -27,14 +27,25 @@ class KlinesResponse(BaseModel):
     """  # noqa: E501
 
     code: Optional[StrictStr] = Field(
-        default=None, description='API response code. "000000" indicates success.'
+        default=None,
+        description='API response code. "000000" indicates success.',
+        json_schema_extra={"examples": ["000000"]},
     )
-    message: Optional[StrictStr] = Field(default=None, description="Response message.")
+    message: Optional[StrictStr] = Field(
+        default=None,
+        description="Response message.",
+        json_schema_extra={"examples": [""]},
+    )
     message_detail: Optional[StrictStr] = Field(
-        default=None, description="Detailed response message.", alias="messageDetail"
+        default=None,
+        description="Detailed response message.",
+        alias="messageDetail",
+        json_schema_extra={"examples": [""]},
     )
     success: Optional[StrictBool] = Field(
-        default=None, description="Whether request is successful."
+        default=None,
+        description="Whether request is successful.",
+        json_schema_extra={"examples": [True]},
     )
     data: Optional[List[List[Any]]] = Field(default=None, alias="data")
     additional_properties: Dict[str, Any] = {}

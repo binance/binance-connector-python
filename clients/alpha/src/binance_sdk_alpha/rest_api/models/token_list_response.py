@@ -30,17 +30,75 @@ class TokenListResponse(BaseModel):
     """  # noqa: E501
 
     code: Optional[StrictStr] = Field(
-        default=None, description='API response code. "000000" indicates success.'
+        default=None,
+        description='API response code. "000000" indicates success.',
+        json_schema_extra={"examples": ["000000"]},
     )
-    message: Optional[StrictStr] = Field(default=None, description="Response message.")
+    message: Optional[StrictStr] = Field(
+        default=None,
+        description="Response message.",
+        json_schema_extra={"examples": [""]},
+    )
     message_detail: Optional[StrictStr] = Field(
-        default=None, description="Detailed response message.", alias="messageDetail"
+        default=None,
+        description="Detailed response message.",
+        alias="messageDetail",
+        json_schema_extra={"examples": [""]},
     )
     success: Optional[StrictBool] = Field(
-        default=None, description="Whether request is successful."
+        default=None,
+        description="Whether request is successful.",
+        json_schema_extra={"examples": [True]},
     )
     data: Optional[List[TokenListResponseDataInner]] = Field(
-        default=None, description="List of ALPHA tokens and metadata."
+        default=None,
+        description="List of ALPHA tokens and metadata.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "tokenId": "3F350C8B3621770A673159B7A19BC034",
+                        "chainId": "56",
+                        "chainIconUrl": "https://bin.bnbstatic.com/image/admin_mgs_image_upload/20250228/d0216ce4-a3e9-4bda-8937-4a6aa943ccf2.png",
+                        "chainName": "BSC",
+                        "contractAddress": "0xcf640fdf9b3d9e45cbd69fda91d7e22579c14444",
+                        "name": "gorilla",
+                        "symbol": "gorilla",
+                        "iconUrl": "https://bin.bnbstatic.com/images/web3-data/public/token/logos/248b5406f88a4ee28913a29107875339.png",
+                        "price": "0.00080595003978242023",
+                        "percentChange24h": "-7.42",
+                        "volume24h": "14847.711222633409558029675",
+                        "marketCap": "805950.03978242",
+                        "fdv": "805950.03978242",
+                        "liquidity": "263192.72813121626034",
+                        "totalSupply": "1000000000",
+                        "circulatingSupply": "1000000000",
+                        "holders": "7120",
+                        "decimals": 18,
+                        "listingCex": False,
+                        "hotTag": False,
+                        "cexCoinName": "",
+                        "canTransfer": False,
+                        "denomination": 1,
+                        "offline": False,
+                        "tradeDecimal": 8,
+                        "alphaId": "ALPHA_175",
+                        "offsell": False,
+                        "priceHigh24h": "0.00088873864475645879",
+                        "priceLow24h": "0.0008020805165487083",
+                        "count24h": "166",
+                        "onlineTge": False,
+                        "onlineAirdrop": False,
+                        "score": 1,
+                        "cexOffDisplay": False,
+                        "stockState": False,
+                        "listingTime": 1746686700000,
+                        "mulPoint": 1,
+                        "bnExclusiveState": False,
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

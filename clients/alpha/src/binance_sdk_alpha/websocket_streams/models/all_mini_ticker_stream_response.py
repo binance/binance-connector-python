@@ -26,15 +26,52 @@ class AllMiniTickerStreamResponse(BaseModel):
     AllMiniTickerStreamResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="eventType")
-    E: Optional[StrictInt] = Field(default=None, description="eventTime", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="symbol")
-    c: Optional[StrictStr] = Field(default=None, description="closePrice")
-    o: Optional[StrictStr] = Field(default=None, description="openPrice")
-    h: Optional[StrictStr] = Field(default=None, description="highPrice")
-    l: Optional[StrictStr] = Field(default=None, description="lowPrice")
-    v: Optional[StrictStr] = Field(default=None, description="volume")
-    q: Optional[StrictStr] = Field(default=None, description="quoteVolume")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="eventType",
+        json_schema_extra={"examples": ["24hrMiniTicker"]},
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="eventTime",
+        alias="E",
+        json_schema_extra={"examples": [1773109449908]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol",
+        json_schema_extra={"examples": ["ALPHA_116USDT"]},
+    )
+    c: Optional[StrictStr] = Field(
+        default=None,
+        description="closePrice",
+        json_schema_extra={"examples": ["8.40000000"]},
+    )
+    o: Optional[StrictStr] = Field(
+        default=None,
+        description="openPrice",
+        json_schema_extra={"examples": ["8.40000000"]},
+    )
+    h: Optional[StrictStr] = Field(
+        default=None,
+        description="highPrice",
+        json_schema_extra={"examples": ["8.50000000"]},
+    )
+    l: Optional[StrictStr] = Field(
+        default=None,
+        description="lowPrice",
+        json_schema_extra={"examples": ["8.30000000"]},
+    )
+    v: Optional[StrictStr] = Field(
+        default=None,
+        description="volume",
+        json_schema_extra={"examples": ["64739.03978900"]},
+    )
+    q: Optional[StrictStr] = Field(
+        default=None,
+        description="quoteVolume",
+        json_schema_extra={"examples": ["543810.36005090"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "E", "s", "c", "o", "h", "l", "v", "q"]
 

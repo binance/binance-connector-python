@@ -26,14 +26,44 @@ class ContractKlineStreamResponseK(BaseModel):
     Kline payload
     """  # noqa: E501
 
-    o: Optional[StrictStr] = Field(default=None, description="Open price")
-    c: Optional[StrictStr] = Field(default=None, description="Close price")
-    h: Optional[StrictStr] = Field(default=None, description="High price")
-    l: Optional[StrictStr] = Field(default=None, description="Low price")
-    v: Optional[StrictStr] = Field(default=None, description="Volume")
-    ot: Optional[StrictInt] = Field(default=None, description="Kline open time")
-    ct: Optional[StrictInt] = Field(default=None, description="Kline close time")
-    i: Optional[StrictStr] = Field(default=None, description="Interval")
+    o: Optional[StrictStr] = Field(
+        default=None,
+        description="Open price",
+        json_schema_extra={"examples": ["0.15584372258086979622"]},
+    )
+    c: Optional[StrictStr] = Field(
+        default=None,
+        description="Close price",
+        json_schema_extra={"examples": ["0.15584957424118055058"]},
+    )
+    h: Optional[StrictStr] = Field(
+        default=None,
+        description="High price",
+        json_schema_extra={"examples": ["0.15584957424118055058"]},
+    )
+    l: Optional[StrictStr] = Field(
+        default=None,
+        description="Low price",
+        json_schema_extra={"examples": ["0.15584372258086979622"]},
+    )
+    v: Optional[StrictStr] = Field(
+        default=None,
+        description="Volume",
+        json_schema_extra={"examples": ["2.8584092999332775480"]},
+    )
+    ot: Optional[StrictInt] = Field(
+        default=None,
+        description="Kline open time",
+        json_schema_extra={"examples": [1771828655000]},
+    )
+    ct: Optional[StrictInt] = Field(
+        default=None,
+        description="Kline close time",
+        json_schema_extra={"examples": [1771828656000]},
+    )
+    i: Optional[StrictStr] = Field(
+        default=None, description="Interval", json_schema_extra={"examples": ["1s"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["o", "c", "h", "l", "v", "ot", "ct", "i"]
 
