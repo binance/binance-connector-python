@@ -26,18 +26,41 @@ class OldTradesLookupResponseInner(BaseModel):
     OldTradesLookupResponseInner
     """  # noqa: E501
 
-    id: Optional[StrictInt] = Field(default=None, description="Id.")
-    price: Optional[StrictStr] = Field(default=None, description="Price.")
-    qty: Optional[StrictStr] = Field(default=None, description="Qty.")
-    quote_qty: Optional[StrictStr] = Field(
-        default=None, description="Quote Qty.", alias="quoteQty"
+    id: Optional[StrictInt] = Field(
+        default=None, description="Id.", json_schema_extra={"examples": [28457]}
     )
-    time: Optional[StrictInt] = Field(default=None, description="Time.")
+    price: Optional[StrictStr] = Field(
+        default=None,
+        description="Price.",
+        json_schema_extra={"examples": ["4.00000100"]},
+    )
+    qty: Optional[StrictStr] = Field(
+        default=None,
+        description="Qty.",
+        json_schema_extra={"examples": ["12.00000000"]},
+    )
+    quote_qty: Optional[StrictStr] = Field(
+        default=None,
+        description="Quote Qty.",
+        alias="quoteQty",
+        json_schema_extra={"examples": ["8000.00"]},
+    )
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Time.",
+        json_schema_extra={"examples": [1499865549590]},
+    )
     is_buyer_maker: Optional[StrictBool] = Field(
-        default=None, description="Is Buyer Maker.", alias="isBuyerMaker"
+        default=None,
+        description="Is Buyer Maker.",
+        alias="isBuyerMaker",
+        json_schema_extra={"examples": [True]},
     )
     is_rpi_trade: Optional[StrictBool] = Field(
-        default=None, description="Is RPITrade.", alias="isRPITrade"
+        default=None,
+        description="Is RPITrade.",
+        alias="isRPITrade",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

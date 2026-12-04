@@ -29,15 +29,47 @@ class CompositeIndexSymbolInformationStreamsResponse(BaseModel):
     CompositeIndexSymbolInformationStreamsResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type")
-    E: Optional[StrictInt] = Field(default=None, description="Event time", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    p: Optional[StrictStr] = Field(default=None, description="Price")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type",
+        json_schema_extra={"examples": ["compositeIndex"]},
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time",
+        alias="E",
+        json_schema_extra={"examples": [1602310596000]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["DEFIUSDT"]}
+    )
+    p: Optional[StrictStr] = Field(
+        default=None,
+        description="Price",
+        json_schema_extra={"examples": ["554.41604065"]},
+    )
     C: Optional[StrictStr] = Field(
-        default=None, description="Base asset category.", alias="C"
+        default=None,
+        description="Base asset category.",
+        alias="C",
+        json_schema_extra={"examples": ["baseAsset"]},
     )
     c: Optional[List[CompositeIndexSymbolInformationStreamsResponseCInner]] = Field(
-        default=None, description="Composition"
+        default=None,
+        description="Composition",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "b": "BAL",
+                        "q": "USDT",
+                        "w": "1.04884844",
+                        "W": "0.01457800",
+                        "i": "24.33521021",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "E", "s", "p", "C", "c"]

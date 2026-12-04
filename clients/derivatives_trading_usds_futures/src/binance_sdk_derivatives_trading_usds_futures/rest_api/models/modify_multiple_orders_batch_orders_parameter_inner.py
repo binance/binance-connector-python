@@ -35,37 +35,56 @@ class ModifyMultipleOrdersBatchOrdersParameterInner(BaseModel):
     ModifyMultipleOrdersBatchOrdersParameterInner
     """  # noqa: E501
 
-    order_id: Optional[StrictInt] = Field(default=None, alias="orderId")
-    orig_client_order_id: Optional[StrictStr] = Field(
-        default=None, alias="origClientOrderId"
+    order_id: Optional[StrictInt] = Field(
+        default=None, alias="orderId", json_schema_extra={"examples": [20072994037]}
     )
-    symbol: Optional[StrictStr] = None
-    side: Optional[StrictStr] = None
+    orig_client_order_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="origClientOrderId",
+        json_schema_extra={"examples": ["LJ9R4QZDihCaS8UAOOLpgW"]},
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    side: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BUY"]}
+    )
     quantity: Optional[Union[StrictFloat, StrictInt]] = Field(
         default=None,
         description="Order quantity, cannot be sent with closePosition=true",
+        json_schema_extra={"examples": [1]},
     )
-    price: Optional[Union[StrictFloat, StrictInt]] = None
+    price: Optional[Union[StrictFloat, StrictInt]] = Field(
+        default=None, json_schema_extra={"examples": [30005]}
+    )
     price_match: Optional[StrictStr] = Field(
         default=None,
         description="Only avaliable for LIMIT/STOP/TAKE_PROFIT order; Cannot be sent together with `price`.",
         alias="priceMatch",
+        json_schema_extra={"examples": ["OPPONENT"]},
     )
     stop_price: Optional[Union[StrictFloat, StrictInt]] = Field(
         default=None,
         description="stop price, only STOP, STOP_MARKET, TAKE_PROFIT, TAKE_PROFIT_MARKET need",
         alias="stopPrice",
+        json_schema_extra={"examples": [0]},
     )
     modify_id: Optional[StrictInt] = Field(
         default=None,
         description="User-defined modification identifier, returned as-is in the response. Optional; not validated for uniqueness.",
         alias="modifyId",
+        json_schema_extra={"examples": [1]},
     )
     recv_window: Optional[Annotated[int, Field(le=60000, strict=True)]] = Field(
-        default=None, description="Validity window in milliseconds.", alias="recvWindow"
+        default=None,
+        description="Validity window in milliseconds.",
+        alias="recvWindow",
+        json_schema_extra={"examples": [5000]},
     )
     timestamp: Optional[StrictInt] = Field(
-        default=None, description="Unix timestamp in milliseconds."
+        default=None,
+        description="Unix timestamp in milliseconds.",
+        json_schema_extra={"examples": [1770736694138]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

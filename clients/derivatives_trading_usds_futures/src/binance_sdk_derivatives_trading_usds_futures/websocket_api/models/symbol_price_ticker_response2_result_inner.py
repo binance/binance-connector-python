@@ -26,9 +26,17 @@ class SymbolPriceTickerResponse2ResultInner(BaseModel):
     SymbolPriceTickerResponse2ResultInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    price: Optional[StrictStr] = None
-    time: Optional[StrictInt] = Field(default=None, description="Transaction time")
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["6000.01"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Transaction time",
+        json_schema_extra={"examples": [1589437530011]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "price", "time"]
 

@@ -30,6 +30,7 @@ class GetBnbBurnStatusResponse(BaseModel):
         default=None,
         description='"true": Fee Discount On; "false": Fee Discount Off',
         alias="feeBurn",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["feeBurn"]

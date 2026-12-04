@@ -26,9 +26,13 @@ class QuarterlyContractSettlementPriceResponseInner(BaseModel):
     QuarterlyContractSettlementPriceResponseInner
     """  # noqa: E501
 
-    delivery_time: Optional[StrictInt] = Field(default=None, alias="deliveryTime")
+    delivery_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="deliveryTime",
+        json_schema_extra={"examples": [1695945600000]},
+    )
     delivery_price: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, alias="deliveryPrice"
+        default=None, alias="deliveryPrice", json_schema_extra={"examples": [27103]}
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["deliveryTime", "deliveryPrice"]

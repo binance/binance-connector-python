@@ -26,9 +26,23 @@ class ConditionalOrderTriggerRejectOr(BaseModel):
     ConditionalOrderTriggerRejectOr
     """  # noqa: E501
 
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    i: Optional[StrictInt] = Field(default=None, description="Order Id")
-    r: Optional[StrictStr] = Field(default=None, description="Reject Reason")
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["ETHUSDT"]}
+    )
+    i: Optional[StrictInt] = Field(
+        default=None,
+        description="Order Id",
+        json_schema_extra={"examples": [155618472834]},
+    )
+    r: Optional[StrictStr] = Field(
+        default=None,
+        description="Reject Reason",
+        json_schema_extra={
+            "examples": [
+                "Due to the order could not be filled immediately, the FOK order has been rejected. The order will not be recorded in the order history"
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["s", "i", "r"]
 

@@ -26,16 +26,20 @@ class ExchangeInformationResponseAssetsInner(BaseModel):
     assets information
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTC"]}
+    )
     margin_available: Optional[StrictBool] = Field(
         default=None,
         description="whether the asset can be used as margin in Multi-Assets mode",
         alias="marginAvailable",
+        json_schema_extra={"examples": [True]},
     )
     auto_asset_exchange: Optional[StrictStr] = Field(
         default=None,
         description="auto-exchange threshold in Multi-Assets margin mode",
         alias="autoAssetExchange",
+        json_schema_extra={"examples": ["-0.10"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

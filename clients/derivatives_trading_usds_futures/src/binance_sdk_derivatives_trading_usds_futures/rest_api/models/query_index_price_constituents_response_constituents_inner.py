@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Set
 from typing_extensions import Self
@@ -26,10 +26,18 @@ class QueryIndexPriceConstituentsResponseConstituentsInner(BaseModel):
     QueryIndexPriceConstituentsResponseConstituentsInner
     """  # noqa: E501
 
-    exchange: Optional[StrictStr] = None
-    symbol: Optional[StrictStr] = None
-    price: Optional[StrictStr] = None
-    weight: Optional[StrictStr] = None
+    exchange: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["binance"]}
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["94057.03000000"]}
+    )
+    weight: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.51282051"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["exchange", "symbol", "price", "weight"]
 

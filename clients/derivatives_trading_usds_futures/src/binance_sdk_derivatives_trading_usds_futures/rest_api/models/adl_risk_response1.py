@@ -26,11 +26,20 @@ class AdlRiskResponse1(BaseModel):
     AdlRiskResponse1
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    adl_risk: Optional[StrictStr] = Field(
-        default=None, description="ADL Risk rating", alias="adlRisk"
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
     )
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
+    adl_risk: Optional[StrictStr] = Field(
+        default=None,
+        description="ADL Risk rating",
+        alias="adlRisk",
+        json_schema_extra={"examples": ["low"]},
+    )
+    update_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="updateTime",
+        json_schema_extra={"examples": [1597370495002]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "adlRisk", "updateTime"]
 

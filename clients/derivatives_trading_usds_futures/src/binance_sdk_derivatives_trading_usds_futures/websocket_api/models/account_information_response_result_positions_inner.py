@@ -26,59 +26,98 @@ class AccountInformationResponseResultPositionsInner(BaseModel):
     AccountInformationResponseResultPositionsInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol name")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol name",
+        json_schema_extra={"examples": ["BTCUSDT"]},
+    )
     initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="total initial margin required with current mark price",
         alias="initialMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     maint_margin: Optional[StrictStr] = Field(
-        default=None, description="maintenance margin required", alias="maintMargin"
+        default=None,
+        description="maintenance margin required",
+        alias="maintMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     unrealized_profit: Optional[StrictStr] = Field(
-        default=None, description="unrealized profit", alias="unrealizedProfit"
+        default=None,
+        description="unrealized profit",
+        alias="unrealizedProfit",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     position_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="initial margin required for positions with current mark price",
         alias="positionInitialMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     open_order_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="initial margin required for open orders with current mark price",
         alias="openOrderInitialMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     leverage: Optional[StrictStr] = Field(
-        default=None, description="current initial leverage"
+        default=None,
+        description="current initial leverage",
+        json_schema_extra={"examples": ["100"]},
     )
     isolated: Optional[StrictBool] = Field(
-        default=None, description="if the position is isolated"
+        default=None,
+        description="if the position is isolated",
+        json_schema_extra={"examples": [True]},
     )
     entry_price: Optional[StrictStr] = Field(
-        default=None, description="average entry price", alias="entryPrice"
+        default=None,
+        description="average entry price",
+        alias="entryPrice",
+        json_schema_extra={"examples": ["0.00000"]},
     )
     max_notional: Optional[StrictStr] = Field(
         default=None,
         description="maximum available notional with current leverage",
         alias="maxNotional",
+        json_schema_extra={"examples": ["250000"]},
     )
     bid_notional: Optional[StrictStr] = Field(
-        default=None, description="bids notional, ignore", alias="bidNotional"
+        default=None,
+        description="bids notional, ignore",
+        alias="bidNotional",
+        json_schema_extra={"examples": ["0"]},
     )
     ask_notional: Optional[StrictStr] = Field(
-        default=None, description="ask notional, ignore", alias="askNotional"
+        default=None,
+        description="ask notional, ignore",
+        alias="askNotional",
+        json_schema_extra={"examples": ["0"]},
     )
     position_side: Optional[StrictStr] = Field(
-        default=None, description="position side", alias="positionSide"
+        default=None,
+        description="position side",
+        alias="positionSide",
+        json_schema_extra={"examples": ["BOTH"]},
     )
     position_amt: Optional[StrictStr] = Field(
-        default=None, description="position amount", alias="positionAmt"
+        default=None,
+        description="position amount",
+        alias="positionAmt",
+        json_schema_extra={"examples": ["0"]},
     )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="reserved property, please ignore", alias="updateTime"
+        default=None,
+        description="reserved property, please ignore",
+        alias="updateTime",
+        json_schema_extra={"examples": [0]},
     )
     break_even_price: Optional[StrictStr] = Field(
-        default=None, description="average entry price", alias="breakEvenPrice"
+        default=None,
+        description="average entry price",
+        alias="breakEvenPrice",
+        json_schema_extra={"examples": ["0.0"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

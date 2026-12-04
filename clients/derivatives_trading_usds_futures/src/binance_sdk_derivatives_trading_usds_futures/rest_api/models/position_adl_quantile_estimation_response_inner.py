@@ -29,7 +29,9 @@ class PositionAdlQuantileEstimationResponseInner(BaseModel):
     PositionAdlQuantileEstimationResponseInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["ETHUSDT"]}
+    )
     adl_quantile: Optional[PositionAdlQuantileEstimationResponseInnerAdlQuantile] = (
         Field(default=None, alias="adlQuantile")
     )

@@ -26,28 +26,87 @@ class ContinuousContractKlineCandlestickStreamsResponseK(BaseModel):
     Kline payload.
     """  # noqa: E501
 
-    t: Optional[StrictInt] = Field(default=None, description="Kline start time")
-    T: Optional[StrictInt] = Field(
-        default=None, description="Kline close time", alias="T"
+    t: Optional[StrictInt] = Field(
+        default=None,
+        description="Kline start time",
+        json_schema_extra={"examples": [1607443020000]},
     )
-    i: Optional[StrictStr] = Field(default=None, description="Interval")
-    f: Optional[StrictInt] = Field(default=None, description="First updateId")
-    L: Optional[StrictInt] = Field(default=None, description="Last updateId", alias="L")
-    o: Optional[StrictStr] = Field(default=None, description="Open price")
-    c: Optional[StrictStr] = Field(default=None, description="Close price")
-    h: Optional[StrictStr] = Field(default=None, description="High price")
-    l: Optional[StrictStr] = Field(default=None, description="Low price")
-    v: Optional[StrictStr] = Field(default=None, description="volume")
-    n: Optional[StrictInt] = Field(default=None, description="Number of trades")
-    x: Optional[StrictBool] = Field(default=None, description="Is this kline closed?")
-    q: Optional[StrictStr] = Field(default=None, description="Quote asset volume")
+    T: Optional[StrictInt] = Field(
+        default=None,
+        description="Kline close time",
+        alias="T",
+        json_schema_extra={"examples": [1607443079999]},
+    )
+    i: Optional[StrictStr] = Field(
+        default=None, description="Interval", json_schema_extra={"examples": ["1m"]}
+    )
+    f: Optional[StrictInt] = Field(
+        default=None,
+        description="First updateId",
+        json_schema_extra={"examples": [116467658886]},
+    )
+    L: Optional[StrictInt] = Field(
+        default=None,
+        description="Last updateId",
+        alias="L",
+        json_schema_extra={"examples": [116468012423]},
+    )
+    o: Optional[StrictStr] = Field(
+        default=None,
+        description="Open price",
+        json_schema_extra={"examples": ["18787.00"]},
+    )
+    c: Optional[StrictStr] = Field(
+        default=None,
+        description="Close price",
+        json_schema_extra={"examples": ["18804.04"]},
+    )
+    h: Optional[StrictStr] = Field(
+        default=None,
+        description="High price",
+        json_schema_extra={"examples": ["18804.04"]},
+    )
+    l: Optional[StrictStr] = Field(
+        default=None,
+        description="Low price",
+        json_schema_extra={"examples": ["18786.54"]},
+    )
+    v: Optional[StrictStr] = Field(
+        default=None, description="volume", json_schema_extra={"examples": ["197.664"]}
+    )
+    n: Optional[StrictInt] = Field(
+        default=None,
+        description="Number of trades",
+        json_schema_extra={"examples": [543]},
+    )
+    x: Optional[StrictBool] = Field(
+        default=None,
+        description="Is this kline closed?",
+        json_schema_extra={"examples": [False]},
+    )
+    q: Optional[StrictStr] = Field(
+        default=None,
+        description="Quote asset volume",
+        json_schema_extra={"examples": ["3715253.19494"]},
+    )
     V: Optional[StrictStr] = Field(
-        default=None, description="Taker buy volume", alias="V"
+        default=None,
+        description="Taker buy volume",
+        alias="V",
+        json_schema_extra={"examples": ["184.769"]},
     )
     Q: Optional[StrictStr] = Field(
-        default=None, description="Taker buy quote asset volume", alias="Q"
+        default=None,
+        description="Taker buy quote asset volume",
+        alias="Q",
+        json_schema_extra={"examples": ["3472925.84746"]},
     )
-    B: Optional[StrictStr] = Field(default=None, description="Ignore", alias="B")
+    B: Optional[StrictStr] = Field(
+        default=None,
+        description="Ignore",
+        alias="B",
+        json_schema_extra={"examples": ["0"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "t",

@@ -30,14 +30,29 @@ class GetOrderModifyHistoryResponseInner(BaseModel):
     """  # noqa: E501
 
     amendment_id: Optional[StrictInt] = Field(
-        default=None, description="Order modification ID", alias="amendmentId"
+        default=None,
+        description="Order modification ID",
+        alias="amendmentId",
+        json_schema_extra={"examples": [5363]},
     )
-    symbol: Optional[StrictStr] = None
-    pair: Optional[StrictStr] = None
-    order_id: Optional[StrictInt] = Field(default=None, alias="orderId")
-    client_order_id: Optional[StrictStr] = Field(default=None, alias="clientOrderId")
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    pair: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    order_id: Optional[StrictInt] = Field(
+        default=None, alias="orderId", json_schema_extra={"examples": [20072994037]}
+    )
+    client_order_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="clientOrderId",
+        json_schema_extra={"examples": ["LJ9R4QZDihCaS8UAOOLpgW"]},
+    )
     time: Optional[StrictInt] = Field(
-        default=None, description="Order modification time"
+        default=None,
+        description="Order modification time",
+        json_schema_extra={"examples": [1629184560899]},
     )
     amendment: Optional[GetOrderModifyHistoryResponseInnerAmendment] = None
     additional_properties: Dict[str, Any] = {}

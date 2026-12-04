@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Set
 from typing_extensions import Self
@@ -26,8 +26,12 @@ class GetOrderModifyHistoryResponseInnerAmendmentPrice(BaseModel):
     GetOrderModifyHistoryResponseInnerAmendmentPrice
     """  # noqa: E501
 
-    before: Optional[StrictStr] = None
-    after: Optional[StrictStr] = None
+    before: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["30004"]}
+    )
+    after: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["30003.2"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["before", "after"]
 

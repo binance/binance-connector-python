@@ -29,10 +29,25 @@ class ContinuousContractKlineCandlestickStreamsResponse(BaseModel):
     ContinuousContractKlineCandlestickStreamsResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type")
-    E: Optional[StrictInt] = Field(default=None, description="Event time", alias="E")
-    ps: Optional[StrictStr] = Field(default=None, description="Pair")
-    ct: Optional[StrictStr] = Field(default=None, description="Contract type")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type",
+        json_schema_extra={"examples": ["continuous_kline"]},
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time",
+        alias="E",
+        json_schema_extra={"examples": [1607443058651]},
+    )
+    ps: Optional[StrictStr] = Field(
+        default=None, description="Pair", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    ct: Optional[StrictStr] = Field(
+        default=None,
+        description="Contract type",
+        json_schema_extra={"examples": ["PERPETUAL"]},
+    )
     k: Optional[ContinuousContractKlineCandlestickStreamsResponseK] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "E", "ps", "ct", "k"]

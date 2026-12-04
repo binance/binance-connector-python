@@ -28,14 +28,32 @@ class TradingSessionStreamResponse(BaseModel):
 
     e: Optional[StrictStr] = Field(
         default=None,
-        description="Event type, can also be CommodityUpdate, KR_EquityUpdate, HK_EquityUpdate, CN_EquityUpdate or FXUpdate",
+        description="Event type, can also be CommodityUpdate, KR_EquityUpdate, HK_EquityUpdate, CN_EquityUpdate, TW_EquityUpdate or FXUpdate",
+        json_schema_extra={"examples": ["EquityUpdate"]},
     )
-    E: Optional[StrictInt] = Field(default=None, description="Event time", alias="E")
-    t: Optional[StrictInt] = Field(default=None, description="Session start time")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time",
+        alias="E",
+        json_schema_extra={"examples": [1765244143062]},
+    )
+    t: Optional[StrictInt] = Field(
+        default=None,
+        description="Session start time",
+        json_schema_extra={"examples": [1765242000000]},
+    )
     T: Optional[StrictInt] = Field(
-        default=None, description="Session end time", alias="T"
+        default=None,
+        description="Session end time",
+        alias="T",
+        json_schema_extra={"examples": [1765270800000]},
     )
-    S: Optional[StrictStr] = Field(default=None, description="Session type", alias="S")
+    S: Optional[StrictStr] = Field(
+        default=None,
+        description="Session type",
+        alias="S",
+        json_schema_extra={"examples": ["OVERNIGHT"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "E", "t", "T", "S"]
 

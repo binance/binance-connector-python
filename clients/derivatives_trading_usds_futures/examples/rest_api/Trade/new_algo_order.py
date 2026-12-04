@@ -1,54 +1,77 @@
-import os
 import logging
 
+from binance_common.configuration import ConfigurationRestAPI
+from binance_common.constants import DERIVATIVES_TRADING_USDS_FUTURES_REST_API_TESTNET_URL
 from binance_sdk_derivatives_trading_usds_futures.derivatives_trading_usds_futures import (
     DerivativesTradingUsdsFutures,
-    ConfigurationRestAPI,
-    DERIVATIVES_TRADING_USDS_FUTURES_REST_API_PROD_URL,
 )
 from binance_sdk_derivatives_trading_usds_futures.rest_api.models import (
     NewAlgoOrderAlgoTypeEnum,
-)
-from binance_sdk_derivatives_trading_usds_futures.rest_api.models import (
+    NewAlgoOrderClosePositionEnum,
+    NewAlgoOrderReduceOnlyEnum,
     NewAlgoOrderSideEnum,
-)
-from binance_sdk_derivatives_trading_usds_futures.rest_api.models import (
     NewAlgoOrderTypeEnum,
+    NewAlgoOrderWorkingTypeEnum,
 )
 
-# Configure logging
 logging.basicConfig(level=logging.INFO)
 
-# Create configuration for the REST API
-configuration_rest_api = ConfigurationRestAPI(
-    api_key=os.getenv("API_KEY", ""),
-    api_secret=os.getenv("API_SECRET", ""),
-    base_path=os.getenv(
-        "BASE_PATH", DERIVATIVES_TRADING_USDS_FUTURES_REST_API_PROD_URL
-    ),
+configuration = ConfigurationRestAPI(
+    api_key="S3YlXNQKMSRSvuc6vLHTmmH9y7GLk5398yqwL34I6sd8jju24ivs0kBm4fWmLfLB",
+    api_secret="PnDboKsAmqCQlCbLq9sItsWLNXNN9joMUY6DC7MX92FxxYD2qGOT6MaILyIF0Oss",
+    base_path=DERIVATIVES_TRADING_USDS_FUTURES_REST_API_TESTNET_URL,
 )
+client = DerivativesTradingUsdsFutures(config_rest_api=configuration)
 
-# Initialize DerivativesTradingUsdsFutures client
-client = DerivativesTradingUsdsFutures(config_rest_api=configuration_rest_api)
+mark_price = float(
+    client.rest_api.mark_price(symbol="BNBUSDC").data().actual_instance.mark_price
+)
+stop_loss_price = round(mark_price * 0.95, 2)
+take_profit_price = round(mark_price * 1.10, 2)
+logging.info(f"Mark price: {mark_price}, SL: {stop_loss_price}, TP: {take_profit_price}")
 
+stop_loss = client.rest_api.new_algo_order(
+    algo_type=NewAlgoOrderAlgoTypeEnum.CONDITIONAL.value,
+    symbol="BNBUSDC",
+    side=NewAlgoOrderSideEnum.SELL.value,
+    type=NewAlgoOrderTypeEnum.STOP_MARKET.value,
+    quantity=0.1,
+    trigger_price=stop_loss_price,
+    working_type=NewAlgoOrderWorkingTypeEnum.MARK_PRICE.value,
+    reduce_only=NewAlgoOrderReduceOnlyEnum.TRUE.value,
+).data()
+logging.info(f"Stop loss: {stop_loss}")
 
-def new_algo_order():
-    try:
-        response = client.rest_api.new_algo_order(
-            algo_type=NewAlgoOrderAlgoTypeEnum["CONDITIONAL"].value,
-            symbol="BNBUSDT",
-            side=NewAlgoOrderSideEnum["BUY"].value,
-            type=NewAlgoOrderTypeEnum["STOP_MARKET"].value,
-        )
+take_profit = client.rest_api.new_algo_order(
+    algo_type=NewAlgoOrderAlgoTypeEnum.CONDITIONAL.value,
+    symbol="BNBUSDC",
+    side=NewAlgoOrderSideEnum.SELL.value,
+    type=NewAlgoOrderTypeEnum.TAKE_PROFIT_MARKET.value,
+    trigger_price=take_profit_price,
+    working_type=NewAlgoOrderWorkingTypeEnum.MARK_PRICE.value,
+    close_position=NewAlgoOrderClosePositionEnum.TRUE.value,
+).data()
+logging.info(f"Take profit: {take_profit}")
 
-        rate_limits = response.rate_limits
-        logging.info(f"new_algo_order() rate limits: {rate_limits}")
+open_orders = client.rest_api.current_all_algo_open_orders(symbol="BNBUSDC").data()
+logging.info(f"Open algo orders: {open_orders}")
 
-        data = response.data()
-        logging.info(f"new_algo_order() response: {data}")
-    except Exception as e:
-        logging.error(f"new_algo_order() error: {e}")
+cancel = client.rest_api.cancel_algo_order(algo_id=stop_loss.algo_id).data()
+logging.info(f"Cancel: {cancel}")
 
+trailing_stop = client.rest_api.new_algo_order(
+    algo_type=NewAlgoOrderAlgoTypeEnum.CONDITIONAL.value,
+    symbol="BNBUSDC",
+    side=NewAlgoOrderSideEnum.SELL.value,
+    type=NewAlgoOrderTypeEnum.TRAILING_STOP_MARKET.value,
+    quantity=0.1,
+    activate_price=round(mark_price * 1.05, 2),
+    callback_rate=2,
+    reduce_only=NewAlgoOrderReduceOnlyEnum.TRUE.value,
+).data()
+logging.info(f"Trailing stop: {trailing_stop}")
 
-if __name__ == "__main__":
-    new_algo_order()
+open_orders = client.rest_api.current_all_algo_open_orders(symbol="BNBUSDC").data()
+for order in open_orders:
+    result = client.rest_api.cancel_algo_order(algo_id=order.algo_id).data()
+    logging.info(f"Canceled {order.order_type} {order.algo_id}: {result}")

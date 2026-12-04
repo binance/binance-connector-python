@@ -30,6 +30,7 @@ class GetCurrentMultiAssetsModeResponse(BaseModel):
         default=None,
         description='"true": Multi-Assets Mode; "false": Single-Asset Mode',
         alias="multiAssetsMargin",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["multiAssetsMargin"]

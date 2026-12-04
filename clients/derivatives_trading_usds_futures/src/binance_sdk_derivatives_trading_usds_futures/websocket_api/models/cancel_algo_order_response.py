@@ -32,8 +32,12 @@ class CancelAlgoOrderResponse(BaseModel):
     CancelAlgoOrderResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["unique-cancel-request-id-5678"]}
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[CancelAlgoOrderResponseResult] = None
     rate_limits: Optional[List[CancelAlgoOrderResponseRateLimitsInner]] = Field(
         default=None, alias="rateLimits"

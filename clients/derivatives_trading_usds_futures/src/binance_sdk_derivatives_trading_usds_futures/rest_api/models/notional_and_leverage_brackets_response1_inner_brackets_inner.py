@@ -26,27 +26,39 @@ class NotionalAndLeverageBracketsResponse1InnerBracketsInner(BaseModel):
     NotionalAndLeverageBracketsResponse1InnerBracketsInner
     """  # noqa: E501
 
-    bracket: Optional[StrictInt] = Field(default=None, description="Notional bracket")
+    bracket: Optional[StrictInt] = Field(
+        default=None,
+        description="Notional bracket",
+        json_schema_extra={"examples": [1]},
+    )
     initial_leverage: Optional[StrictInt] = Field(
         default=None,
         description="Max initial leverage for this bracket",
         alias="initialLeverage",
+        json_schema_extra={"examples": [75]},
     )
     notional_cap: Optional[StrictInt] = Field(
-        default=None, description="Cap notional of this bracket", alias="notionalCap"
+        default=None,
+        description="Cap notional of this bracket",
+        alias="notionalCap",
+        json_schema_extra={"examples": [10000]},
     )
     notional_floor: Optional[StrictInt] = Field(
         default=None,
         description="Notional threshold of this bracket",
         alias="notionalFloor",
+        json_schema_extra={"examples": [0]},
     )
     maint_margin_ratio: Optional[Union[StrictFloat, StrictInt]] = Field(
         default=None,
         description="Maintenance ratio for this bracket",
         alias="maintMarginRatio",
+        json_schema_extra={"examples": [0.0065]},
     )
     cum: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="Auxiliary number for quick calculation"
+        default=None,
+        description="Auxiliary number for quick calculation",
+        json_schema_extra={"examples": [0]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

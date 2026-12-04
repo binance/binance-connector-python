@@ -26,30 +26,64 @@ class PositionInformationResponseResultInner(BaseModel):
     PositionInformationResponseResultInner
     """  # noqa: E501
 
-    entry_price: Optional[StrictStr] = Field(default=None, alias="entryPrice")
-    break_even_price: Optional[StrictStr] = Field(default=None, alias="breakEvenPrice")
-    margin_type: Optional[StrictStr] = Field(default=None, alias="marginType")
+    entry_price: Optional[StrictStr] = Field(
+        default=None, alias="entryPrice", json_schema_extra={"examples": ["0.00000"]}
+    )
+    break_even_price: Optional[StrictStr] = Field(
+        default=None, alias="breakEvenPrice", json_schema_extra={"examples": ["0.0"]}
+    )
+    margin_type: Optional[StrictStr] = Field(
+        default=None, alias="marginType", json_schema_extra={"examples": ["isolated"]}
+    )
     is_auto_add_margin: Optional[StrictStr] = Field(
-        default=None, alias="isAutoAddMargin"
+        default=None, alias="isAutoAddMargin", json_schema_extra={"examples": ["false"]}
     )
-    isolated_margin: Optional[StrictStr] = Field(default=None, alias="isolatedMargin")
-    leverage: Optional[StrictStr] = None
+    isolated_margin: Optional[StrictStr] = Field(
+        default=None,
+        alias="isolatedMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
+    leverage: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["10"]}
+    )
     liquidation_price: Optional[StrictStr] = Field(
-        default=None, alias="liquidationPrice"
+        default=None, alias="liquidationPrice", json_schema_extra={"examples": ["0"]}
     )
-    mark_price: Optional[StrictStr] = Field(default=None, alias="markPrice")
+    mark_price: Optional[StrictStr] = Field(
+        default=None,
+        alias="markPrice",
+        json_schema_extra={"examples": ["6679.50671178"]},
+    )
     max_notional_value: Optional[StrictStr] = Field(
-        default=None, alias="maxNotionalValue"
+        default=None,
+        alias="maxNotionalValue",
+        json_schema_extra={"examples": ["20000000"]},
     )
-    position_amt: Optional[StrictStr] = Field(default=None, alias="positionAmt")
-    notional: Optional[StrictStr] = None
-    isolated_wallet: Optional[StrictStr] = Field(default=None, alias="isolatedWallet")
-    symbol: Optional[StrictStr] = None
+    position_amt: Optional[StrictStr] = Field(
+        default=None, alias="positionAmt", json_schema_extra={"examples": ["0.000"]}
+    )
+    notional: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    isolated_wallet: Optional[StrictStr] = Field(
+        default=None, alias="isolatedWallet", json_schema_extra={"examples": ["0"]}
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     un_realized_profit: Optional[StrictStr] = Field(
-        default=None, alias="unRealizedProfit"
+        default=None,
+        alias="unRealizedProfit",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
-    position_side: Optional[StrictStr] = Field(default=None, alias="positionSide")
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
+    position_side: Optional[StrictStr] = Field(
+        default=None, alias="positionSide", json_schema_extra={"examples": ["BOTH"]}
+    )
+    update_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="updateTime",
+        json_schema_extra={"examples": [1625474304765]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "entryPrice",

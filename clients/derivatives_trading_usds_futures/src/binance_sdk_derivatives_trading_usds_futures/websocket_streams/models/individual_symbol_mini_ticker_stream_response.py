@@ -26,24 +26,59 @@ class IndividualSymbolMiniTickerStreamResponse(BaseModel):
     IndividualSymbolMiniTickerStreamResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type")
-    E: Optional[StrictInt] = Field(default=None, description="Event time", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    c: Optional[StrictStr] = Field(default=None, description="Close price")
-    o: Optional[StrictStr] = Field(default=None, description="Open price")
-    h: Optional[StrictStr] = Field(default=None, description="High price")
-    l: Optional[StrictStr] = Field(default=None, description="Low price")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type",
+        json_schema_extra={"examples": ["24hrMiniTicker"]},
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time",
+        alias="E",
+        json_schema_extra={"examples": [123456789]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["BNBUSDT"]}
+    )
+    c: Optional[StrictStr] = Field(
+        default=None,
+        description="Close price",
+        json_schema_extra={"examples": ["0.0025"]},
+    )
+    o: Optional[StrictStr] = Field(
+        default=None,
+        description="Open price",
+        json_schema_extra={"examples": ["0.0010"]},
+    )
+    h: Optional[StrictStr] = Field(
+        default=None,
+        description="High price",
+        json_schema_extra={"examples": ["0.0025"]},
+    )
+    l: Optional[StrictStr] = Field(
+        default=None,
+        description="Low price",
+        json_schema_extra={"examples": ["0.0010"]},
+    )
     v: Optional[StrictStr] = Field(
-        default=None, description="Total traded base asset volume"
+        default=None,
+        description="Total traded base asset volume",
+        json_schema_extra={"examples": ["10000"]},
     )
     q: Optional[StrictStr] = Field(
-        default=None, description="Total traded quote asset volume"
+        default=None,
+        description="Total traded quote asset volume",
+        json_schema_extra={"examples": ["18"]},
     )
     ps: Optional[StrictStr] = Field(
-        default=None, description="(After CM migration) Pair symbol"
+        default=None,
+        description="(After CM migration) Pair symbol",
+        json_schema_extra={"examples": ["BTCUSDT"]},
     )
     st: Optional[StrictInt] = Field(
-        default=None, description="(After CM migration) Symbol type: 1 = UM, 2 = CM"
+        default=None,
+        description="(After CM migration) Symbol type: 1 = UM, 2 = CM",
+        json_schema_extra={"examples": [1]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

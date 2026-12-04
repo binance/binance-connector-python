@@ -34,13 +34,61 @@ class FuturesTradingQuantitativeRulesIndicatorsResponseIndicators(BaseModel):
 
     btcusdt: Optional[
         List[FuturesTradingQuantitativeRulesIndicatorsResponseIndicatorsBTCUSDTInner]
-    ] = Field(default=None, alias="BTCUSDT")
+    ] = Field(
+        default=None,
+        alias="BTCUSDT",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "isLocked": True,
+                        "plannedRecoverTime": 1545741270000,
+                        "indicator": "UFR",
+                        "value": 0.05,
+                        "triggerValue": 0.995,
+                    }
+                ]
+            ]
+        },
+    )
     ethusdt: Optional[
         List[FuturesTradingQuantitativeRulesIndicatorsResponseIndicatorsBTCUSDTInner]
-    ] = Field(default=None, alias="ETHUSDT")
+    ] = Field(
+        default=None,
+        alias="ETHUSDT",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "isLocked": True,
+                        "plannedRecoverTime": 1545741270000,
+                        "indicator": "UFR",
+                        "value": 0.05,
+                        "triggerValue": 0.995,
+                    }
+                ]
+            ]
+        },
+    )
     account: Optional[
         List[FuturesTradingQuantitativeRulesIndicatorsResponseIndicatorsACCOUNTInner]
-    ] = Field(default=None, alias="ACCOUNT")
+    ] = Field(
+        default=None,
+        alias="ACCOUNT",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "indicator": "TMV",
+                        "value": 10,
+                        "triggerValue": 1,
+                        "plannedRecoverTime": 1644919865000,
+                        "isLocked": True,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["BTCUSDT", "ETHUSDT", "ACCOUNT"]
 

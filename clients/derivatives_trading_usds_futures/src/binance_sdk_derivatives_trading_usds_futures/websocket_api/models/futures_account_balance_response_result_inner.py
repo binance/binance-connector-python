@@ -27,32 +27,54 @@ class FuturesAccountBalanceResponseResultInner(BaseModel):
     """  # noqa: E501
 
     account_alias: Optional[StrictStr] = Field(
-        default=None, description="unique account code", alias="accountAlias"
+        default=None,
+        description="unique account code",
+        alias="accountAlias",
+        json_schema_extra={"examples": ["SgsR"]},
     )
-    asset: Optional[StrictStr] = Field(default=None, description="asset name")
-    balance: Optional[StrictStr] = Field(default=None, description="wallet balance")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset name", json_schema_extra={"examples": ["USDT"]}
+    )
+    balance: Optional[StrictStr] = Field(
+        default=None,
+        description="wallet balance",
+        json_schema_extra={"examples": ["122607.35137903"]},
+    )
     cross_wallet_balance: Optional[StrictStr] = Field(
-        default=None, description="crossed wallet balance", alias="crossWalletBalance"
+        default=None,
+        description="crossed wallet balance",
+        alias="crossWalletBalance",
+        json_schema_extra={"examples": ["23.72469206"]},
     )
     cross_un_pnl: Optional[StrictStr] = Field(
         default=None,
         description="unrealized profit of crossed positions",
         alias="crossUnPnl",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     available_balance: Optional[StrictStr] = Field(
-        default=None, description="available balance", alias="availableBalance"
+        default=None,
+        description="available balance",
+        alias="availableBalance",
+        json_schema_extra={"examples": ["23.72469206"]},
     )
     max_withdraw_amount: Optional[StrictStr] = Field(
         default=None,
         description="maximum amount for transfer out",
         alias="maxWithdrawAmount",
+        json_schema_extra={"examples": ["23.72469206"]},
     )
     margin_available: Optional[StrictBool] = Field(
         default=None,
         description="whether the asset can be used as margin in Multi-Assets mode",
         alias="marginAvailable",
+        json_schema_extra={"examples": [True]},
     )
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
+    update_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="updateTime",
+        json_schema_extra={"examples": [1617939110373]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "accountAlias",

@@ -26,20 +26,38 @@ class SymbolOrderBookTickerResponse2Inner(BaseModel):
     SymbolOrderBookTickerResponse2Inner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="Symbol.")
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="Symbol.", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     bid_price: Optional[StrictStr] = Field(
-        default=None, description="Bid Price.", alias="bidPrice"
+        default=None,
+        description="Bid Price.",
+        alias="bidPrice",
+        json_schema_extra={"examples": ["4.00000000"]},
     )
     bid_qty: Optional[StrictStr] = Field(
-        default=None, description="Bid Qty.", alias="bidQty"
+        default=None,
+        description="Bid Qty.",
+        alias="bidQty",
+        json_schema_extra={"examples": ["431.00000000"]},
     )
     ask_price: Optional[StrictStr] = Field(
-        default=None, description="Ask Price.", alias="askPrice"
+        default=None,
+        description="Ask Price.",
+        alias="askPrice",
+        json_schema_extra={"examples": ["4.00000200"]},
     )
     ask_qty: Optional[StrictStr] = Field(
-        default=None, description="Ask Qty.", alias="askQty"
+        default=None,
+        description="Ask Qty.",
+        alias="askQty",
+        json_schema_extra={"examples": ["9.00000000"]},
     )
-    time: Optional[StrictInt] = Field(default=None, description="Transaction time")
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Transaction time",
+        json_schema_extra={"examples": [1589437530011]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "symbol",

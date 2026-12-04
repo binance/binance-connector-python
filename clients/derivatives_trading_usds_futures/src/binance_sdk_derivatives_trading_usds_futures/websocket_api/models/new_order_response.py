@@ -32,8 +32,13 @@ class NewOrderResponse(BaseModel):
     NewOrderResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["3f7df6e3-2df4-44b9-9919-d2f38f90a99a"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[NewOrderResponseResult] = None
     rate_limits: Optional[List[ModifyOrderResponseRateLimitsInner]] = Field(
         default=None, alias="rateLimits"

@@ -27,23 +27,32 @@ class LongShortRatioResponseInner(BaseModel):
     """  # noqa: E501
 
     symbol: Optional[StrictStr] = Field(
-        default=None, description="long/short account num ratio of all traders"
+        default=None,
+        description="long/short account num ratio of all traders",
+        json_schema_extra={"examples": ["BTCUSDT"]},
     )
     long_short_ratio: Optional[StrictStr] = Field(
         default=None,
         description="long account num ratio of all traders",
         alias="longShortRatio",
+        json_schema_extra={"examples": ["0.1960"]},
     )
     long_account: Optional[StrictStr] = Field(
         default=None,
         description="short account num ratio of all traders",
         alias="longAccount",
+        json_schema_extra={"examples": ["0.6622"]},
     )
     short_account: Optional[StrictStr] = Field(
-        default=None, description="Short Account.", alias="shortAccount"
+        default=None,
+        description="Short Account.",
+        alias="shortAccount",
+        json_schema_extra={"examples": ["0.3378"]},
     )
     timestamp: Optional[StrictInt] = Field(
-        default=None, description="End time of the period, in milliseconds."
+        default=None,
+        description="End time of the period, in milliseconds.",
+        json_schema_extra={"examples": [1591261042378]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

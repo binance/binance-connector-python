@@ -36,23 +36,100 @@ class ExchangeInformationResponse(BaseModel):
     """  # noqa: E501
 
     exchange_filters: Optional[List[StrictStr]] = Field(
-        default=None, alias="exchangeFilters"
+        default=None, alias="exchangeFilters", json_schema_extra={"examples": [[""]]}
     )
     rate_limits: Optional[List[ExchangeInformationResponseRateLimitsInner]] = Field(
-        default=None, description="Rate Limits.", alias="rateLimits"
+        default=None,
+        description="Rate Limits.",
+        alias="rateLimits",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "interval": "MINUTE",
+                        "intervalNum": 1,
+                        "limit": 2400,
+                        "rateLimitType": "REQUEST_WEIGHT",
+                    }
+                ]
+            ]
+        },
     )
     server_time: Optional[StrictInt] = Field(
         default=None,
         description='Ignore please. If you want to check current server time, please check via "GET /fapi/v1/time"',
         alias="serverTime",
+        json_schema_extra={"examples": [1565613908500]},
     )
     assets: Optional[List[ExchangeInformationResponseAssetsInner]] = Field(
-        default=None, description="assets information"
+        default=None,
+        description="assets information",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "BTC",
+                        "marginAvailable": True,
+                        "autoAssetExchange": "-0.10",
+                    }
+                ]
+            ]
+        },
     )
     symbols: Optional[List[ExchangeInformationResponseSymbolsInner]] = Field(
-        default=None, description="Symbols."
+        default=None,
+        description="Symbols.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "BLZUSDT",
+                        "pair": "BLZUSDT",
+                        "contractType": "PERPETUAL",
+                        "deliveryDate": 4133404800000,
+                        "onboardDate": 1598252400000,
+                        "status": "TRADING",
+                        "maintMarginPercent": "2.5000",
+                        "requiredMarginPercent": "5.0000",
+                        "baseAsset": "BLZ",
+                        "quoteAsset": "USDT",
+                        "marginAsset": "USDT",
+                        "pricePrecision": 5,
+                        "quantityPrecision": 0,
+                        "baseAssetPrecision": 8,
+                        "quotePrecision": 8,
+                        "underlyingType": "COIN",
+                        "underlyingSubType": ["STORAGE"],
+                        "settlePlan": 0,
+                        "triggerProtect": "0.15",
+                        "filters": [
+                            {
+                                "filterType": "PRICE_FILTER",
+                                "maxPrice": "300",
+                                "minPrice": "0.0001",
+                                "tickSize": "0.0001",
+                                "maxQty": "10000000",
+                                "minQty": "1",
+                                "stepSize": "1",
+                                "limit": 200,
+                                "notional": "5.0",
+                                "multiplierUp": "1.1500",
+                                "multiplierDown": "0.8500",
+                                "multiplierDecimal": "4",
+                            }
+                        ],
+                        "orderTypes": ["LIMIT"],
+                        "timeInForce": ["GTC"],
+                        "liquidationFee": "0.010000",
+                        "marketTakeBound": "0.30",
+                    }
+                ]
+            ]
+        },
     )
-    timezone: Optional[StrictStr] = Field(default=None, description="Timezone.")
+    timezone: Optional[StrictStr] = Field(
+        default=None, description="Timezone.", json_schema_extra={"examples": ["UTC"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "exchangeFilters",

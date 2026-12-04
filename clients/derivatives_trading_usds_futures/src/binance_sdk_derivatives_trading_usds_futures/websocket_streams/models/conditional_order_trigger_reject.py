@@ -29,9 +29,17 @@ class ConditionalOrderTriggerReject(BaseModel):
     ConditionalOrderTriggerReject
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1685517224945]},
+    )
     T: Optional[StrictInt] = Field(
-        default=None, description="Message send time", alias="T"
+        default=None,
+        description="Message send time",
+        alias="T",
+        json_schema_extra={"examples": [1685517224955]},
     )
     var_or: Optional[ConditionalOrderTriggerRejectOr] = Field(default=None, alias="or")
     additional_properties: Dict[str, Any] = {}

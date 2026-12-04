@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_derivatives_trading_usds_futures.rest_api.models.query_index_price_constituents_response_constituents_inner import (
     QueryIndexPriceConstituentsResponseConstituentsInner,
@@ -29,11 +29,15 @@ class QueryIndexPriceConstituentsResponse(BaseModel):
     QueryIndexPriceConstituentsResponse
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    time: Optional[StrictInt] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1745401553408]}
+    )
     constituents: Optional[
         List[QueryIndexPriceConstituentsResponseConstituentsInner]
-    ] = None
+    ] = Field(default=None, json_schema_extra={"examples": [[]]})
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "time", "constituents"]
 

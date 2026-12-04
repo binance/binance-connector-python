@@ -1866,7 +1866,7 @@ class MarketDataApi:
                 GET /fapi/v1/tradingSchedule
                 https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data#trading-schedule
 
-                Trading session schedules for the underlying assets of TradFi Perps are provided for a one-week period forward and one-week period backward starting from the day prior to the query time, covering the U.S. equity market, Korean equity market, Hong Kong equity market, China equity market, the commodity market, and the FX market.
+                Trading session schedules for the underlying assets of TradFi Perps are provided for a one-week period forward and one-week period backward starting from the day prior to the query time, covering the U.S. equity market, Korean equity market, Hong Kong equity market, China equity market, Taiwan equity market, the commodity market, and the FX market.
 
         Session types per market:
         - U.S. equity market: "PRE_MARKET", "REGULAR", "AFTER_MARKET", "OVERNIGHT", "NO_TRADING".
@@ -1874,6 +1874,7 @@ class MarketDataApi:
         - Korean equity market: "REGULAR", "NO_TRADING".
         - Hong Kong equity market: "REGULAR", "NO_TRADING".
         - China equity market: "REGULAR", "NO_TRADING".
+        - Taiwan equity market: "REGULAR", "NO_TRADING".
         - FX market: "REGULAR", "NO_TRADING".
 
         Weight(IP): 5

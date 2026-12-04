@@ -26,24 +26,46 @@ class AssetIndexResponse1(BaseModel):
     AssetIndexResponse1
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    time: Optional[StrictInt] = None
-    index: Optional[StrictStr] = None
-    bid_buffer: Optional[StrictStr] = Field(default=None, alias="bidBuffer")
-    ask_buffer: Optional[StrictStr] = Field(default=None, alias="askBuffer")
-    bid_rate: Optional[StrictStr] = Field(default=None, alias="bidRate")
-    ask_rate: Optional[StrictStr] = Field(default=None, alias="askRate")
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["ADAUSD"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1635740268004]}
+    )
+    index: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1.92957370"]}
+    )
+    bid_buffer: Optional[StrictStr] = Field(
+        default=None, alias="bidBuffer", json_schema_extra={"examples": ["0.10000000"]}
+    )
+    ask_buffer: Optional[StrictStr] = Field(
+        default=None, alias="askBuffer", json_schema_extra={"examples": ["0.10000000"]}
+    )
+    bid_rate: Optional[StrictStr] = Field(
+        default=None, alias="bidRate", json_schema_extra={"examples": ["1.73661633"]}
+    )
+    ask_rate: Optional[StrictStr] = Field(
+        default=None, alias="askRate", json_schema_extra={"examples": ["2.12253107"]}
+    )
     auto_exchange_bid_buffer: Optional[StrictStr] = Field(
-        default=None, alias="autoExchangeBidBuffer"
+        default=None,
+        alias="autoExchangeBidBuffer",
+        json_schema_extra={"examples": ["0.05000000"]},
     )
     auto_exchange_ask_buffer: Optional[StrictStr] = Field(
-        default=None, alias="autoExchangeAskBuffer"
+        default=None,
+        alias="autoExchangeAskBuffer",
+        json_schema_extra={"examples": ["0.05000000"]},
     )
     auto_exchange_bid_rate: Optional[StrictStr] = Field(
-        default=None, alias="autoExchangeBidRate"
+        default=None,
+        alias="autoExchangeBidRate",
+        json_schema_extra={"examples": ["1.83309501"]},
     )
     auto_exchange_ask_rate: Optional[StrictStr] = Field(
-        default=None, alias="autoExchangeAskRate"
+        default=None,
+        alias="autoExchangeAskRate",
+        json_schema_extra={"examples": ["2.02605238"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

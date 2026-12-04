@@ -27,7 +27,14 @@ class KeepaliveUserDataStreamResponse(BaseModel):
     """  # noqa: E501
 
     listen_key: Optional[StrictStr] = Field(
-        default=None, description="the listenkey which got extended", alias="listenKey"
+        default=None,
+        description="the listenkey which got extended",
+        alias="listenKey",
+        json_schema_extra={
+            "examples": [
+                "3HBntNTepshgEdjIwSUIBgB9keLyOCg5qv3n6bYAtktG8ejcaW5HXz9Vx1JgIieg"
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["listenKey"]

@@ -26,13 +26,30 @@ class CompositeIndexSymbolInformationStreamsResponseCInner(BaseModel):
     CompositeIndexSymbolInformationStreamsResponseCInner
     """  # noqa: E501
 
-    b: Optional[StrictStr] = Field(default=None, description="Base asset")
-    q: Optional[StrictStr] = Field(default=None, description="Quote asset")
-    w: Optional[StrictStr] = Field(default=None, description="Weight in quantity")
-    W: Optional[StrictStr] = Field(
-        default=None, description="Weight in percentage", alias="W"
+    b: Optional[StrictStr] = Field(
+        default=None, description="Base asset", json_schema_extra={"examples": ["BAL"]}
     )
-    i: Optional[StrictStr] = Field(default=None, description="Index price")
+    q: Optional[StrictStr] = Field(
+        default=None,
+        description="Quote asset",
+        json_schema_extra={"examples": ["USDT"]},
+    )
+    w: Optional[StrictStr] = Field(
+        default=None,
+        description="Weight in quantity",
+        json_schema_extra={"examples": ["1.04884844"]},
+    )
+    W: Optional[StrictStr] = Field(
+        default=None,
+        description="Weight in percentage",
+        alias="W",
+        json_schema_extra={"examples": ["0.01457800"]},
+    )
+    i: Optional[StrictStr] = Field(
+        default=None,
+        description="Index price",
+        json_schema_extra={"examples": ["24.33521021"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["b", "q", "w", "W", "i"]
 

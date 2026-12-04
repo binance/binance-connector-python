@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Set
 from typing_extensions import Self
@@ -26,10 +26,17 @@ class ModifyIsolatedPositionMarginResponse(BaseModel):
     ModifyIsolatedPositionMarginResponse
     """  # noqa: E501
 
-    amount: Optional[Union[StrictFloat, StrictInt]] = None
-    code: Optional[StrictInt] = None
-    msg: Optional[StrictStr] = None
-    type: Optional[StrictInt] = None
+    amount: Optional[Union[StrictFloat, StrictInt]] = Field(
+        default=None, json_schema_extra={"examples": [100]}
+    )
+    code: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
+    msg: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["Successfully modify position margin."]},
+    )
+    type: Optional[StrictInt] = Field(default=None, json_schema_extra={"examples": [1]})
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["amount", "code", "msg", "type"]
 

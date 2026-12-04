@@ -26,9 +26,15 @@ class TradingScheduleResponseMarketSchedulesKREQUITYSessionsInner(BaseModel):
     TradingScheduleResponseMarketSchedulesKREQUITYSessionsInner
     """  # noqa: E501
 
-    start_time: Optional[StrictInt] = Field(default=None, alias="startTime")
-    end_time: Optional[StrictInt] = Field(default=None, alias="endTime")
-    type: Optional[StrictStr] = None
+    start_time: Optional[StrictInt] = Field(
+        default=None, alias="startTime", json_schema_extra={"examples": [1779958800000]}
+    )
+    end_time: Optional[StrictInt] = Field(
+        default=None, alias="endTime", json_schema_extra={"examples": [1780009200000]}
+    )
+    type: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["NO_TRADING"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["startTime", "endTime", "type"]
 

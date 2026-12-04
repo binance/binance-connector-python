@@ -34,38 +34,56 @@ class PlaceMultipleOrdersBatchOrdersParameterInner(BaseModel):
     PlaceMultipleOrdersBatchOrdersParameterInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    side: Optional[StrictStr] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    side: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BUY"]}
+    )
     position_side: Optional[StrictStr] = Field(
         default=None,
         description="Default `BOTH` for One-way Mode; `LONG` or `SHORT` for Hedge Mode.",
         alias="positionSide",
+        json_schema_extra={"examples": ["BOTH"]},
     )
-    type: Optional[StrictStr] = None
-    time_in_force: Optional[StrictStr] = Field(default=None, alias="timeInForce")
-    quantity: Optional[Union[StrictFloat, StrictInt]] = None
-    reduce_only: Optional[StrictStr] = Field(default="FALSE", alias="reduceOnly")
-    price: Optional[Union[StrictFloat, StrictInt]] = None
+    type: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["LIMIT"]}
+    )
+    time_in_force: Optional[StrictStr] = Field(
+        default=None, alias="timeInForce", json_schema_extra={"examples": ["GTC"]}
+    )
+    quantity: Optional[Union[StrictFloat, StrictInt]] = Field(
+        default=None, json_schema_extra={"examples": [0.001]}
+    )
+    reduce_only: Optional[StrictStr] = Field(
+        default="FALSE", alias="reduceOnly", json_schema_extra={"examples": ["TRUE"]}
+    )
+    price: Optional[Union[StrictFloat, StrictInt]] = Field(
+        default=None, json_schema_extra={"examples": [10001]}
+    )
     new_client_order_id: Optional[StrictStr] = Field(
-        default=None, alias="newClientOrderId"
+        default=None, alias="newClientOrderId", json_schema_extra={"examples": ["1"]}
     )
     new_order_resp_type: Optional[StrictStr] = Field(
-        default="ACK", alias="newOrderRespType"
+        default="ACK", alias="newOrderRespType", json_schema_extra={"examples": ["ACK"]}
     )
     price_match: Optional[StrictStr] = Field(
         default=None,
         description="only avaliable for LIMIT/STOP/TAKE_PROFIT order; Can't be passed together with price",
         alias="priceMatch",
+        json_schema_extra={"examples": ["OPPONENT"]},
     )
     self_trade_prevention_mode: Optional[StrictStr] = Field(
         default=None,
         description="EXPIRE_TAKER: expire taker order when STP triggers/ EXPIRE_MAKER: expire taker order when STP triggers/ EXPIRE_BOTH: expire both orders when STP triggers; default NONE",
         alias="selfTradePreventionMode",
+        json_schema_extra={"examples": ["NONE"]},
     )
     good_till_date: Optional[StrictInt] = Field(
         default=None,
         description="Auto-cancel time for `GTD` orders.",
         alias="goodTillDate",
+        json_schema_extra={"examples": [1693207680000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

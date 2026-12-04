@@ -32,8 +32,13 @@ class NewAlgoOrderResponse(BaseModel):
     NewAlgoOrderResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["06c9dbd8-ccbf-4ecf-a29c-fe31495ac73f"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[NewAlgoOrderResponseResult] = None
     rate_limits: Optional[List[CancelOrderResponseRateLimitsInner]] = Field(
         default=None, alias="rateLimits"

@@ -26,10 +26,20 @@ class CancelAlgoOrderResponse(BaseModel):
     CancelAlgoOrderResponse
     """  # noqa: E501
 
-    algo_id: Optional[StrictInt] = Field(default=None, alias="algoId")
-    client_algo_id: Optional[StrictStr] = Field(default=None, alias="clientAlgoId")
-    code: Optional[StrictStr] = None
-    msg: Optional[StrictStr] = None
+    algo_id: Optional[StrictInt] = Field(
+        default=None, alias="algoId", json_schema_extra={"examples": [2146760]}
+    )
+    client_algo_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="clientAlgoId",
+        json_schema_extra={"examples": ["6B2I9XVcJpCjqPAJ4YoFX7"]},
+    )
+    code: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["200"]}
+    )
+    msg: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["algoId", "clientAlgoId", "code", "msg"]
 

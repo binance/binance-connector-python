@@ -32,8 +32,13 @@ class OrderBookResponse(BaseModel):
     OrderBookResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["51e2affb-0aba-4821-ba75-f2625006eb43"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[OrderBookResponseResult] = None
     bids: Optional[List[List[str]]] = Field(default=None, alias="bids")
 

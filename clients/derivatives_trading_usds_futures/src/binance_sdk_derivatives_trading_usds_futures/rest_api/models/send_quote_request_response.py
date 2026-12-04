@@ -26,12 +26,28 @@ class SendQuoteRequestResponse(BaseModel):
     SendQuoteRequestResponse
     """  # noqa: E501
 
-    quote_id: Optional[StrictStr] = Field(default=None, alias="quoteId")
-    ratio: Optional[StrictStr] = None
-    inverse_ratio: Optional[StrictStr] = Field(default=None, alias="inverseRatio")
-    valid_timestamp: Optional[StrictInt] = Field(default=None, alias="validTimestamp")
-    to_amount: Optional[StrictStr] = Field(default=None, alias="toAmount")
-    from_amount: Optional[StrictStr] = Field(default=None, alias="fromAmount")
+    quote_id: Optional[StrictStr] = Field(
+        default=None, alias="quoteId", json_schema_extra={"examples": ["12415572564"]}
+    )
+    ratio: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["38163.7"]}
+    )
+    inverse_ratio: Optional[StrictStr] = Field(
+        default=None,
+        alias="inverseRatio",
+        json_schema_extra={"examples": ["0.0000262"]},
+    )
+    valid_timestamp: Optional[StrictInt] = Field(
+        default=None,
+        alias="validTimestamp",
+        json_schema_extra={"examples": [1623319461670]},
+    )
+    to_amount: Optional[StrictStr] = Field(
+        default=None, alias="toAmount", json_schema_extra={"examples": ["3816.37"]}
+    )
+    from_amount: Optional[StrictStr] = Field(
+        default=None, alias="fromAmount", json_schema_extra={"examples": ["0.1"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "quoteId",

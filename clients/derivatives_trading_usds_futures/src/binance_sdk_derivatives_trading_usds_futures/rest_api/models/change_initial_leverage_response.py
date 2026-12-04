@@ -26,11 +26,18 @@ class ChangeInitialLeverageResponse(BaseModel):
     ChangeInitialLeverageResponse
     """  # noqa: E501
 
-    leverage: Optional[StrictInt] = Field(default=None, description="Leverage.")
-    max_notional_value: Optional[StrictStr] = Field(
-        default=None, description="Max Notional Value.", alias="maxNotionalValue"
+    leverage: Optional[StrictInt] = Field(
+        default=None, description="Leverage.", json_schema_extra={"examples": [21]}
     )
-    symbol: Optional[StrictStr] = Field(default=None, description="Symbol.")
+    max_notional_value: Optional[StrictStr] = Field(
+        default=None,
+        description="Max Notional Value.",
+        alias="maxNotionalValue",
+        json_schema_extra={"examples": ["1000000"]},
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="Symbol.", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["leverage", "maxNotionalValue", "symbol"]
 

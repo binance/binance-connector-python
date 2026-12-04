@@ -26,31 +26,61 @@ class PartialBookDepthStreamsResponse(BaseModel):
     PartialBookDepthStreamsResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type")
-    E: Optional[StrictInt] = Field(default=None, description="Event time", alias="E")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type",
+        json_schema_extra={"examples": ["depthUpdate"]},
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time",
+        alias="E",
+        json_schema_extra={"examples": [1571889248277]},
+    )
     T: Optional[StrictInt] = Field(
-        default=None, description="Transaction time", alias="T"
+        default=None,
+        description="Transaction time",
+        alias="T",
+        json_schema_extra={"examples": [1571889248276]},
     )
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     U: Optional[StrictInt] = Field(
-        default=None, description="First update ID in event", alias="U"
+        default=None,
+        description="First update ID in event",
+        alias="U",
+        json_schema_extra={"examples": [390497796]},
     )
-    u: Optional[StrictInt] = Field(default=None, description="Final update ID in event")
+    u: Optional[StrictInt] = Field(
+        default=None,
+        description="Final update ID in event",
+        json_schema_extra={"examples": [390497878]},
+    )
     pu: Optional[StrictInt] = Field(
         default=None,
         description="Final update Id in last stream(ie `u` in last stream)",
+        json_schema_extra={"examples": [390497794]},
     )
     b: Optional[List[List[StrictStr]]] = Field(
-        default=None, description="Bids to be updated"
+        default=None,
+        description="Bids to be updated",
+        json_schema_extra={"examples": [[["7403.89"]]]},
     )
     a: Optional[List[List[StrictStr]]] = Field(
-        default=None, description="Asks to be updated"
+        default=None,
+        description="Asks to be updated",
+        json_schema_extra={"examples": [[["7405.96"]]]},
     )
     ps: Optional[StrictStr] = Field(
-        default=None, description="(After CM migration) Pair symbol"
+        default=None,
+        description="(After CM migration) Pair symbol",
+        json_schema_extra={"examples": ["BTCUSDT"]},
     )
     st: Optional[StrictInt] = Field(
-        default=None, description="(After CM migration) Symbol type: 1 = UM, 2 = CM"
+        default=None,
+        description="(After CM migration) Symbol type: 1 = UM, 2 = CM",
+        json_schema_extra={"examples": [1]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

@@ -26,12 +26,20 @@ class OrderBookResponseResult(BaseModel):
     OrderBookResponseResult
     """  # noqa: E501
 
-    last_update_id: Optional[StrictInt] = Field(default=None, alias="lastUpdateId")
+    last_update_id: Optional[StrictInt] = Field(
+        default=None, alias="lastUpdateId", json_schema_extra={"examples": [1027024]}
+    )
     E: Optional[StrictInt] = Field(
-        default=None, description="Message output time", alias="E"
+        default=None,
+        description="Message output time",
+        alias="E",
+        json_schema_extra={"examples": [1589436922972]},
     )
     T: Optional[StrictInt] = Field(
-        default=None, description="Transaction time", alias="T"
+        default=None,
+        description="Transaction time",
+        alias="T",
+        json_schema_extra={"examples": [1589436922959]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["lastUpdateId", "E", "T"]

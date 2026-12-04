@@ -27,10 +27,19 @@ class OpenInterestResponse(BaseModel):
     """  # noqa: E501
 
     open_interest: Optional[StrictStr] = Field(
-        default=None, description="Open Interest.", alias="openInterest"
+        default=None,
+        description="Open Interest.",
+        alias="openInterest",
+        json_schema_extra={"examples": ["10659.509"]},
     )
-    symbol: Optional[StrictStr] = Field(default=None, description="Symbol.")
-    time: Optional[StrictInt] = Field(default=None, description="Transaction time")
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="Symbol.", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Transaction time",
+        json_schema_extra={"examples": [1589437530011]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["openInterest", "symbol", "time"]
 

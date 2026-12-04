@@ -27,36 +27,67 @@ class ExchangeInformationResponseSymbolsInnerFiltersInner(BaseModel):
     """  # noqa: E501
 
     filter_type: Optional[StrictStr] = Field(
-        default=None, description="Filter Type.", alias="filterType"
+        default=None,
+        description="Filter Type.",
+        alias="filterType",
+        json_schema_extra={"examples": ["PRICE_FILTER"]},
     )
     max_price: Optional[StrictStr] = Field(
-        default=None, description="Max Price.", alias="maxPrice"
+        default=None,
+        description="Max Price.",
+        alias="maxPrice",
+        json_schema_extra={"examples": ["300"]},
     )
     min_price: Optional[StrictStr] = Field(
-        default=None, description="Min Price.", alias="minPrice"
+        default=None,
+        description="Min Price.",
+        alias="minPrice",
+        json_schema_extra={"examples": ["0.0001"]},
     )
     tick_size: Optional[StrictStr] = Field(
-        default=None, description="Tick Size.", alias="tickSize"
+        default=None,
+        description="Tick Size.",
+        alias="tickSize",
+        json_schema_extra={"examples": ["0.0001"]},
     )
     max_qty: Optional[StrictStr] = Field(
-        default=None, description="Max Qty.", alias="maxQty"
+        default=None,
+        description="Max Qty.",
+        alias="maxQty",
+        json_schema_extra={"examples": ["10000000"]},
     )
     min_qty: Optional[StrictStr] = Field(
-        default=None, description="Min Qty.", alias="minQty"
+        default=None,
+        description="Min Qty.",
+        alias="minQty",
+        json_schema_extra={"examples": ["1"]},
     )
     step_size: Optional[StrictStr] = Field(
-        default=None, description="Step Size.", alias="stepSize"
+        default=None,
+        description="Step Size.",
+        alias="stepSize",
+        json_schema_extra={"examples": ["1"]},
     )
-    limit: Optional[StrictInt] = Field(default=None, description="Limit.")
-    notional: Optional[StrictStr] = None
+    limit: Optional[StrictInt] = Field(
+        default=None, description="Limit.", json_schema_extra={"examples": [200]}
+    )
+    notional: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["5.0"]}
+    )
     multiplier_up: Optional[StrictStr] = Field(
-        default=None, description="Multiplier Up.", alias="multiplierUp"
+        default=None,
+        description="Multiplier Up.",
+        alias="multiplierUp",
+        json_schema_extra={"examples": ["1.1500"]},
     )
     multiplier_down: Optional[StrictStr] = Field(
-        default=None, description="Multiplier Down.", alias="multiplierDown"
+        default=None,
+        description="Multiplier Down.",
+        alias="multiplierDown",
+        json_schema_extra={"examples": ["0.8500"]},
     )
     multiplier_decimal: Optional[StrictStr] = Field(
-        default=None, alias="multiplierDecimal"
+        default=None, alias="multiplierDecimal", json_schema_extra={"examples": ["4"]}
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

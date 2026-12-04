@@ -26,17 +26,35 @@ class BasisResponseInner(BaseModel):
     BasisResponseInner
     """  # noqa: E501
 
-    index_price: Optional[StrictStr] = Field(default=None, alias="indexPrice")
-    contract_type: Optional[StrictStr] = Field(default=None, alias="contractType")
-    basis_rate: Optional[StrictStr] = Field(default=None, alias="basisRate")
-    futures_price: Optional[StrictStr] = Field(default=None, alias="futuresPrice")
-    annualized_basis_rate: Optional[StrictStr] = Field(
-        default=None, alias="annualizedBasisRate"
+    index_price: Optional[StrictStr] = Field(
+        default=None,
+        alias="indexPrice",
+        json_schema_extra={"examples": ["34400.15945055"]},
     )
-    basis: Optional[StrictStr] = None
-    pair: Optional[StrictStr] = None
+    contract_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="contractType",
+        json_schema_extra={"examples": ["PERPETUAL"]},
+    )
+    basis_rate: Optional[StrictStr] = Field(
+        default=None, alias="basisRate", json_schema_extra={"examples": ["0.0004"]}
+    )
+    futures_price: Optional[StrictStr] = Field(
+        default=None, alias="futuresPrice", json_schema_extra={"examples": ["34414.10"]}
+    )
+    annualized_basis_rate: Optional[StrictStr] = Field(
+        default=None, alias="annualizedBasisRate", json_schema_extra={"examples": [""]}
+    )
+    basis: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["13.94054945"]}
+    )
+    pair: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     timestamp: Optional[StrictInt] = Field(
-        default=None, description="Start time of the period, in milliseconds."
+        default=None,
+        description="Start time of the period, in milliseconds.",
+        json_schema_extra={"examples": [1698742800000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

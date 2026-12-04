@@ -29,9 +29,16 @@ class CloseUserDataStreamResponse(BaseModel):
     CloseUserDataStreamResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
-    result: Optional[Dict[str, Any]] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["819e1b1b-8c06-485b-a13e-131326c69599"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
+    result: Optional[Dict[str, Any]] = Field(
+        default=None, json_schema_extra={"examples": [{}]}
+    )
     rate_limits: Optional[List[SymbolOrderBookTickerResponse1RateLimitsInner]] = Field(
         default=None, alias="rateLimits"
     )

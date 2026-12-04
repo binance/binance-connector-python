@@ -29,18 +29,65 @@ class ContractInfoStreamResponse(BaseModel):
     ContractInfoStreamResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type.")
-    E: Optional[StrictInt] = Field(default=None, description="Event time.", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol.")
-    ct: Optional[StrictStr] = Field(default=None, description="Contract type.")
-    dt: Optional[StrictInt] = Field(default=None, description="Delivery date time.")
-    ot: Optional[StrictInt] = Field(default=None, description="Onboard date time.")
-    cs: Optional[StrictStr] = Field(default=None, description="Contract status.")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type.",
+        json_schema_extra={"examples": ["contractInfo"]},
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time.",
+        alias="E",
+        json_schema_extra={"examples": [1669356423908]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="Symbol.",
+        json_schema_extra={"examples": ["IOTAUSDT"]},
+    )
+    ct: Optional[StrictStr] = Field(
+        default=None,
+        description="Contract type.",
+        json_schema_extra={"examples": ["PERPETUAL"]},
+    )
+    dt: Optional[StrictInt] = Field(
+        default=None,
+        description="Delivery date time.",
+        json_schema_extra={"examples": [4133404800000]},
+    )
+    ot: Optional[StrictInt] = Field(
+        default=None,
+        description="Onboard date time.",
+        json_schema_extra={"examples": [1569398400000]},
+    )
+    cs: Optional[StrictStr] = Field(
+        default=None,
+        description="Contract status.",
+        json_schema_extra={"examples": ["TRADING"]},
+    )
     bks: Optional[List[ContractInfoStreamResponseBksInner]] = Field(
-        default=None, description="Notional bracket updates."
+        default=None,
+        description="Notional bracket updates.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "bs": 1,
+                        "bnf": 0,
+                        "bnc": 5000,
+                        "mmr": 0.01,
+                        "cf": 0,
+                        "mi": 21,
+                        "ma": 50,
+                    }
+                ]
+            ]
+        },
     )
     st: Optional[StrictInt] = Field(
-        default=None, description="(After CM migration) Symbol type: 1 = UM, 2 = CM"
+        default=None,
+        description="(After CM migration) Symbol type: 1 = UM, 2 = CM",
+        json_schema_extra={"examples": [1]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

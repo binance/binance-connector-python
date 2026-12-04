@@ -26,56 +26,90 @@ class AccountInformationV2ResponsePositionsInner(BaseModel):
     positions of all symbols in the market are returned
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="Symbol.")
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="Symbol.", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     initial_margin: Optional[StrictStr] = Field(
-        default=None, description="Initial margin requirement.", alias="initialMargin"
+        default=None,
+        description="Initial margin requirement.",
+        alias="initialMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     maint_margin: Optional[StrictStr] = Field(
-        default=None, description="Maintenance margin requirement.", alias="maintMargin"
+        default=None,
+        description="Maintenance margin requirement.",
+        alias="maintMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     unrealized_profit: Optional[StrictStr] = Field(
-        default=None, description="Unrealized profit.", alias="unrealizedProfit"
+        default=None,
+        description="Unrealized profit.",
+        alias="unrealizedProfit",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     position_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="Initial margin required for positions.",
         alias="positionInitialMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     open_order_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="Initial margin required for open orders.",
         alias="openOrderInitialMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     leverage: Optional[StrictStr] = Field(
-        default=None, description="Current initial leverage."
+        default=None,
+        description="Current initial leverage.",
+        json_schema_extra={"examples": ["100"]},
     )
     isolated: Optional[StrictBool] = Field(
-        default=None, description="Whether the position uses isolated margin mode."
+        default=None,
+        description="Whether the position uses isolated margin mode.",
+        json_schema_extra={"examples": [True]},
     )
     entry_price: Optional[StrictStr] = Field(
-        default=None, description="Average entry price.", alias="entryPrice"
+        default=None,
+        description="Average entry price.",
+        alias="entryPrice",
+        json_schema_extra={"examples": ["0.00000"]},
     )
     max_notional: Optional[StrictStr] = Field(
         default=None,
         description="Maximum available notional under current leverage.",
         alias="maxNotional",
+        json_schema_extra={"examples": ["250000"]},
     )
     bid_notional: Optional[StrictStr] = Field(
-        default=None, description="Bid notional (ignore).", alias="bidNotional"
+        default=None,
+        description="Bid notional (ignore).",
+        alias="bidNotional",
+        json_schema_extra={"examples": ["0"]},
     )
     ask_notional: Optional[StrictStr] = Field(
-        default=None, description="Ask notional (ignore).", alias="askNotional"
+        default=None,
+        description="Ask notional (ignore).",
+        alias="askNotional",
+        json_schema_extra={"examples": ["0"]},
     )
     position_side: Optional[StrictStr] = Field(
-        default=None, description="Position side.", alias="positionSide"
+        default=None,
+        description="Position side.",
+        alias="positionSide",
+        json_schema_extra={"examples": ["BOTH"]},
     )
     position_amt: Optional[StrictStr] = Field(
-        default=None, description="Position quantity.", alias="positionAmt"
+        default=None,
+        description="Position quantity.",
+        alias="positionAmt",
+        json_schema_extra={"examples": ["0"]},
     )
     update_time: Optional[StrictInt] = Field(
         default=None,
         description="Last update time in milliseconds.",
         alias="updateTime",
+        json_schema_extra={"examples": [0]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

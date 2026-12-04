@@ -26,24 +26,31 @@ class TopTraderLongShortRatioAccountsResponseInner(BaseModel):
     TopTraderLongShortRatioAccountsResponseInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     long_short_ratio: Optional[StrictStr] = Field(
         default=None,
         description="long/short account num ratio of top traders",
         alias="longShortRatio",
+        json_schema_extra={"examples": ["1.8105"]},
     )
     long_account: Optional[StrictStr] = Field(
         default=None,
         description="long account num ratio of top traders",
         alias="longAccount",
+        json_schema_extra={"examples": ["0.6442"]},
     )
     short_account: Optional[StrictStr] = Field(
         default=None,
         description="long account num ratio of top traders",
         alias="shortAccount",
+        json_schema_extra={"examples": ["0.3558"]},
     )
     timestamp: Optional[StrictInt] = Field(
-        default=None, description="End time of the period, in milliseconds."
+        default=None,
+        description="End time of the period, in milliseconds.",
+        json_schema_extra={"examples": [1591261042378]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

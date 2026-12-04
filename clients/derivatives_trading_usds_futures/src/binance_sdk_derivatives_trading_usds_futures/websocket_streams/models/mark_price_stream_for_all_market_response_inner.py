@@ -26,25 +26,56 @@ class MarkPriceStreamForAllMarketResponseInner(BaseModel):
     MarkPriceStreamForAllMarketResponseInner
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type")
-    E: Optional[StrictInt] = Field(default=None, description="Event time", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    p: Optional[StrictStr] = Field(default=None, description="Mark price")
-    i: Optional[StrictStr] = Field(default=None, description="Index price")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type",
+        json_schema_extra={"examples": ["markPriceUpdate"]},
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time",
+        alias="E",
+        json_schema_extra={"examples": [1562305380000]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    p: Optional[StrictStr] = Field(
+        default=None,
+        description="Mark price",
+        json_schema_extra={"examples": ["11185.87786614"]},
+    )
+    i: Optional[StrictStr] = Field(
+        default=None,
+        description="Index price",
+        json_schema_extra={"examples": ["11784.62659091"]},
+    )
     P: Optional[StrictStr] = Field(
         default=None,
         description="Estimated Settle Price, only useful in the last hour before the settlement starts",
         alias="P",
+        json_schema_extra={"examples": ["11784.25641265"]},
     )
-    r: Optional[StrictStr] = Field(default=None, description="Funding rate")
+    r: Optional[StrictStr] = Field(
+        default=None,
+        description="Funding rate",
+        json_schema_extra={"examples": ["0.00030000"]},
+    )
     ap: Optional[StrictStr] = Field(
-        default=None, description="Mark price moving average"
+        default=None,
+        description="Mark price moving average",
+        json_schema_extra={"examples": ["11185.87786614"]},
     )
     T: Optional[StrictInt] = Field(
-        default=None, description="Next funding time", alias="T"
+        default=None,
+        description="Next funding time",
+        alias="T",
+        json_schema_extra={"examples": [1562306400000]},
     )
     st: Optional[StrictInt] = Field(
-        default=None, description="(After CM migration) Symbol type: 1 = UM, 2 = CM"
+        default=None,
+        description="(After CM migration) Symbol type: 1 = UM, 2 = CM",
+        json_schema_extra={"examples": [1]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

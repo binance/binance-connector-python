@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_derivatives_trading_usds_futures.rest_api.models.query_insurance_fund_balance_snapshot_response1_assets_inner import (
     QueryInsuranceFundBalanceSnapshotResponse1AssetsInner,
@@ -29,8 +29,12 @@ class QueryInsuranceFundBalanceSnapshotResponse1(BaseModel):
     QueryInsuranceFundBalanceSnapshotResponse1
     """  # noqa: E501
 
-    symbols: Optional[List[StrictStr]] = None
-    assets: Optional[List[QueryInsuranceFundBalanceSnapshotResponse1AssetsInner]] = None
+    symbols: Optional[List[StrictStr]] = Field(
+        default=None, json_schema_extra={"examples": [[]]}
+    )
+    assets: Optional[List[QueryInsuranceFundBalanceSnapshotResponse1AssetsInner]] = (
+        Field(default=None, json_schema_extra={"examples": [[]]})
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbols", "assets"]
 

@@ -1,5 +1,35 @@
 # Changelog
 
+## 19.0.0 - 2026-12-04
+
+### Changed (7)
+
+- Updated `binance-common` library to version `4.11.0`
+
+#### REST API
+
+- Fixed `send_request()` and `send_signed_request()` raising `TypeError: 'function' object is not subscriptable`
+- Added example values to the REST API model fields
+- Modified response for `trading_schedule()` (`GET /fapi/v1/tradingSchedule`):
+  - `marketSchedules`: property `TW_EQUITY` added
+
+- Modified response field `marketSchedules`:
+  - property `TW_EQUITY` added
+  - affected events:
+    - `tradingScheduleResponse`
+
+#### WebSocket API
+
+- Added example values to the WebSocket API model fields
+- Modified parameter `timeInForce`:
+  - enum added: `GTX`, `GTD`
+  - affected methods:
+    - `new_algo_order()` (`algoOrder.place` method)
+
+#### WebSocket Streams
+
+- Added example values to the WebSocket Streams model fields
+
 ## 18.4.1 - 2026-11-24
 
 ### Changed (1)

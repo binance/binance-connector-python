@@ -56,6 +56,9 @@ class TradingScheduleResponseMarketSchedules(BaseModel):
     cn_equity: Optional[TradingScheduleResponseMarketSchedulesHKEQUITY] = Field(
         default=None, alias="CN_EQUITY"
     )
+    tw_equity: Optional[TradingScheduleResponseMarketSchedulesHKEQUITY] = Field(
+        default=None, alias="TW_EQUITY"
+    )
     FX: Optional[TradingScheduleResponseMarketSchedulesFX] = Field(
         default=None, alias="FX"
     )
@@ -66,6 +69,7 @@ class TradingScheduleResponseMarketSchedules(BaseModel):
         "KR_EQUITY",
         "HK_EQUITY",
         "CN_EQUITY",
+        "TW_EQUITY",
         "FX",
     ]
 
@@ -130,6 +134,9 @@ class TradingScheduleResponseMarketSchedules(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of cn_equity
         if self.cn_equity:
             _dict["CN_EQUITY"] = self.cn_equity.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of tw_equity
+        if self.tw_equity:
+            _dict["TW_EQUITY"] = self.tw_equity.to_dict()
         # override the default output from pydantic by calling `to_dict()` of FX
         if self.FX:
             _dict["FX"] = self.FX.to_dict()
@@ -184,6 +191,13 @@ class TradingScheduleResponseMarketSchedules(BaseModel):
                         obj["CN_EQUITY"]
                     )
                     if obj.get("CN_EQUITY") not in (None, {})
+                    else None
+                ),
+                "TW_EQUITY": (
+                    TradingScheduleResponseMarketSchedulesHKEQUITY.from_dict(
+                        obj["TW_EQUITY"]
+                    )
+                    if obj.get("TW_EQUITY") not in (None, {})
                     else None
                 ),
                 "FX": (

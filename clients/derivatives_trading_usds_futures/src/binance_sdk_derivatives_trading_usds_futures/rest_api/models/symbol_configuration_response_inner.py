@@ -26,14 +26,22 @@ class SymbolConfigurationResponseInner(BaseModel):
     SymbolConfigurationResponseInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    margin_type: Optional[StrictStr] = Field(default=None, alias="marginType")
-    is_auto_add_margin: Optional[StrictBool] = Field(
-        default=None, alias="isAutoAddMargin"
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
     )
-    leverage: Optional[StrictInt] = None
+    margin_type: Optional[StrictStr] = Field(
+        default=None, alias="marginType", json_schema_extra={"examples": ["CROSSED"]}
+    )
+    is_auto_add_margin: Optional[StrictBool] = Field(
+        default=None, alias="isAutoAddMargin", json_schema_extra={"examples": [False]}
+    )
+    leverage: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [21]}
+    )
     max_notional_value: Optional[StrictStr] = Field(
-        default=None, alias="maxNotionalValue"
+        default=None,
+        alias="maxNotionalValue",
+        json_schema_extra={"examples": ["1000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

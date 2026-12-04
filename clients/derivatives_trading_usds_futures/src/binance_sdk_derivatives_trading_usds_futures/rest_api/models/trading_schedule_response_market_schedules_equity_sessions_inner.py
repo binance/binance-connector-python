@@ -26,9 +26,15 @@ class TradingScheduleResponseMarketSchedulesEQUITYSessionsInner(BaseModel):
     TradingScheduleResponseMarketSchedulesEQUITYSessionsInner
     """  # noqa: E501
 
-    start_time: Optional[StrictInt] = Field(default=None, alias="startTime")
-    end_time: Optional[StrictInt] = Field(default=None, alias="endTime")
-    type: Optional[StrictStr] = None
+    start_time: Optional[StrictInt] = Field(
+        default=None, alias="startTime", json_schema_extra={"examples": [1761177600000]}
+    )
+    end_time: Optional[StrictInt] = Field(
+        default=None, alias="endTime", json_schema_extra={"examples": [1761206400000]}
+    )
+    type: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["OVERNIGHT"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["startTime", "endTime", "type"]
 

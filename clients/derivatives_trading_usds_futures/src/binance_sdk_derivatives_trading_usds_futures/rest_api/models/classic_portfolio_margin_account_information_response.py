@@ -30,12 +30,16 @@ class ClassicPortfolioMarginAccountInformationResponse(BaseModel):
         default=None,
         description="Classic Portfolio margin maximum virtual amount for transfer out in USD",
         alias="maxWithdrawAmountUSD",
+        json_schema_extra={"examples": ["1627523.32459208"]},
     )
-    asset: Optional[StrictStr] = Field(default=None, description="asset name")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset name", json_schema_extra={"examples": ["BTC"]}
+    )
     max_withdraw_amount: Optional[StrictStr] = Field(
         default=None,
         description="maximum amount for transfer out",
         alias="maxWithdrawAmount",
+        json_schema_extra={"examples": ["27.43689636"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

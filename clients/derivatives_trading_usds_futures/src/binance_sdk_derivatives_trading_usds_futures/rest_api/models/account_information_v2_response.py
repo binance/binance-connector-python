@@ -33,94 +33,171 @@ class AccountInformationV2Response(BaseModel):
     """  # noqa: E501
 
     fee_tier: Optional[StrictInt] = Field(
-        default=None, description="Account commission tier.", alias="feeTier"
+        default=None,
+        description="Account commission tier.",
+        alias="feeTier",
+        json_schema_extra={"examples": [0]},
     )
     fee_burn: Optional[StrictBool] = Field(
-        default=None, description="Whether fee discount is enabled.", alias="feeBurn"
+        default=None,
+        description="Whether fee discount is enabled.",
+        alias="feeBurn",
+        json_schema_extra={"examples": [True]},
     )
     can_trade: Optional[StrictBool] = Field(
-        default=None, description="Whether trading is enabled.", alias="canTrade"
+        default=None,
+        description="Whether trading is enabled.",
+        alias="canTrade",
+        json_schema_extra={"examples": [True]},
     )
     can_deposit: Optional[StrictBool] = Field(
-        default=None, description="Whether transfer-in is enabled.", alias="canDeposit"
+        default=None,
+        description="Whether transfer-in is enabled.",
+        alias="canDeposit",
+        json_schema_extra={"examples": [True]},
     )
     can_withdraw: Optional[StrictBool] = Field(
         default=None,
         description="Whether transfer-out is enabled.",
         alias="canWithdraw",
+        json_schema_extra={"examples": [True]},
     )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="Reserved field, ignore.", alias="updateTime"
+        default=None,
+        description="Reserved field, ignore.",
+        alias="updateTime",
+        json_schema_extra={"examples": [0]},
     )
     multi_assets_margin: Optional[StrictBool] = Field(
         default=None,
         description="Whether multi-assets mode is enabled.",
         alias="multiAssetsMargin",
+        json_schema_extra={"examples": [True]},
     )
     trade_group_id: Optional[StrictInt] = Field(
-        default=None, description="Trade group identifier.", alias="tradeGroupId"
+        default=None,
+        description="Trade group identifier.",
+        alias="tradeGroupId",
+        json_schema_extra={"examples": [-1]},
     )
     total_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="Total initial margin requirement. USDT only in single-asset mode; the sum of USD value of all cross positions/open order initial margin in multi-assets mode.",
         alias="totalInitialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_maint_margin: Optional[StrictStr] = Field(
         default=None,
         description="Total maintenance margin requirement. USDT only in single-asset mode; the sum of USD value of all cross positions maintenance margin in multi-assets mode.",
         alias="totalMaintMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_wallet_balance: Optional[StrictStr] = Field(
         default=None,
         description="Total wallet balance. USDT only in single-asset mode; USD-denominated in multi-assets mode.",
         alias="totalWalletBalance",
+        json_schema_extra={"examples": ["126.72469206"]},
     )
     total_unrealized_profit: Optional[StrictStr] = Field(
         default=None,
         description="Total unrealized profit. USDT only in single-asset mode; USD-denominated in multi-assets mode.",
         alias="totalUnrealizedProfit",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_margin_balance: Optional[StrictStr] = Field(
         default=None,
         description="Total margin balance. USDT only in single-asset mode; USD-denominated in multi-assets mode.",
         alias="totalMarginBalance",
+        json_schema_extra={"examples": ["126.72469206"]},
     )
     total_position_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="Initial margin required for positions. USDT only in single-asset mode; the sum of USD value of all cross positions initial margin in multi-assets mode.",
         alias="totalPositionInitialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_open_order_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="Initial margin required for open orders. USDT only in single-asset mode; USD-denominated in multi-assets mode.",
         alias="totalOpenOrderInitialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_cross_wallet_balance: Optional[StrictStr] = Field(
         default=None,
         description="Cross wallet balance. USDT only in single-asset mode; USD-denominated in multi-assets mode.",
         alias="totalCrossWalletBalance",
+        json_schema_extra={"examples": ["126.72469206"]},
     )
     total_cross_un_pnl: Optional[StrictStr] = Field(
         default=None,
         description="Unrealized PnL for cross positions. USDT only in single-asset mode; USD-denominated in multi-assets mode.",
         alias="totalCrossUnPnl",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     available_balance: Optional[StrictStr] = Field(
         default=None,
         description="Available balance. USDT only in single-asset mode; USD-denominated in multi-assets mode.",
         alias="availableBalance",
+        json_schema_extra={"examples": ["126.72469206"]},
     )
     max_withdraw_amount: Optional[StrictStr] = Field(
         default=None,
         description="Maximum transferable/withdrawable amount. USDT only in single-asset mode; a maximum virtual USD amount in multi-assets mode.",
         alias="maxWithdrawAmount",
+        json_schema_extra={"examples": ["126.72469206"]},
     )
     assets: Optional[List[AccountInformationV2ResponseAssetsInner]] = Field(
-        default=None, description="Asset-level account details."
+        default=None,
+        description="Asset-level account details.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "USDT",
+                        "walletBalance": "23.72469206",
+                        "unrealizedProfit": "0.00000000",
+                        "marginBalance": "23.72469206",
+                        "maintMargin": "0.00000000",
+                        "initialMargin": "0.00000000",
+                        "positionInitialMargin": "0.00000000",
+                        "openOrderInitialMargin": "0.00000000",
+                        "crossWalletBalance": "23.72469206",
+                        "crossUnPnl": "0.00000000",
+                        "availableBalance": "126.72469206",
+                        "maxWithdrawAmount": "23.72469206",
+                        "marginAvailable": True,
+                        "updateTime": 1625474304765,
+                    }
+                ]
+            ]
+        },
     )
     positions: Optional[List[AccountInformationV2ResponsePositionsInner]] = Field(
         default=None,
         description="Position details for symbols. One-way mode returns BOTH; hedge mode returns LONG/SHORT.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "BTCUSDT",
+                        "initialMargin": "0",
+                        "maintMargin": "0",
+                        "unrealizedProfit": "0.00000000",
+                        "positionInitialMargin": "0",
+                        "openOrderInitialMargin": "0",
+                        "leverage": "100",
+                        "isolated": True,
+                        "entryPrice": "0.00000",
+                        "maxNotional": "250000",
+                        "bidNotional": "0",
+                        "askNotional": "0",
+                        "positionSide": "BOTH",
+                        "positionAmt": "0",
+                        "updateTime": 0,
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

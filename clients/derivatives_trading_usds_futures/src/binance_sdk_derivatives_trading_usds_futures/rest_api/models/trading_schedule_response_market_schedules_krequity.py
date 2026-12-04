@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_derivatives_trading_usds_futures.rest_api.models.trading_schedule_response_market_schedules_krequity_sessions_inner import (
     TradingScheduleResponseMarketSchedulesKREQUITYSessionsInner,
@@ -31,7 +31,7 @@ class TradingScheduleResponseMarketSchedulesKREQUITY(BaseModel):
 
     sessions: Optional[
         List[TradingScheduleResponseMarketSchedulesKREQUITYSessionsInner]
-    ] = None
+    ] = Field(default=None, json_schema_extra={"examples": [[]]})
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["sessions"]
 

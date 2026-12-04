@@ -26,59 +26,86 @@ class AccountInformationResponseResultAssetsInner(BaseModel):
     AccountInformationResponseResultAssetsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset name")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset name", json_schema_extra={"examples": ["USDT"]}
+    )
     wallet_balance: Optional[StrictStr] = Field(
-        default=None, description="wallet balance", alias="walletBalance"
+        default=None,
+        description="wallet balance",
+        alias="walletBalance",
+        json_schema_extra={"examples": ["23.72469206"]},
     )
     unrealized_profit: Optional[StrictStr] = Field(
-        default=None, description="unrealized profit", alias="unrealizedProfit"
+        default=None,
+        description="unrealized profit",
+        alias="unrealizedProfit",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     margin_balance: Optional[StrictStr] = Field(
-        default=None, description="margin balance", alias="marginBalance"
+        default=None,
+        description="margin balance",
+        alias="marginBalance",
+        json_schema_extra={"examples": ["23.72469206"]},
     )
     maint_margin: Optional[StrictStr] = Field(
-        default=None, description="maintenance margin required", alias="maintMargin"
+        default=None,
+        description="maintenance margin required",
+        alias="maintMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="total initial margin required with current mark price",
         alias="initialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     position_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="initial margin required for positions with current mark price",
         alias="positionInitialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     open_order_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="initial margin required for open orders with current mark price",
         alias="openOrderInitialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     cross_wallet_balance: Optional[StrictStr] = Field(
-        default=None, description="crossed wallet balance", alias="crossWalletBalance"
+        default=None,
+        description="crossed wallet balance",
+        alias="crossWalletBalance",
+        json_schema_extra={"examples": ["23.72469206"]},
     )
     cross_un_pnl: Optional[StrictStr] = Field(
         default=None,
         description="unrealized profit of crossed positions",
         alias="crossUnPnl",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     available_balance: Optional[StrictStr] = Field(
         default=None,
         description="available balance, only for USDT asset",
         alias="availableBalance",
+        json_schema_extra={"examples": ["126.72469206"]},
     )
     max_withdraw_amount: Optional[StrictStr] = Field(
         default=None,
         description="maximum amount for transfer out, only for USDT asset",
         alias="maxWithdrawAmount",
+        json_schema_extra={"examples": ["23.72469206"]},
     )
     margin_available: Optional[StrictBool] = Field(
         default=None,
         description="whether the asset can be used as margin in Multi-Assets mode",
         alias="marginAvailable",
+        json_schema_extra={"examples": [True]},
     )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="reserved property, please ignore", alias="updateTime"
+        default=None,
+        description="reserved property, please ignore",
+        alias="updateTime",
+        json_schema_extra={"examples": [1625474304765]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

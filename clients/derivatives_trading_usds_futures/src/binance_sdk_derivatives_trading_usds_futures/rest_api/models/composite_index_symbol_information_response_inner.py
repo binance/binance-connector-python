@@ -29,12 +29,22 @@ class CompositeIndexSymbolInformationResponseInner(BaseModel):
     CompositeIndexSymbolInformationResponseInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    time: Optional[StrictInt] = Field(default=None, description="Current time")
-    component: Optional[StrictStr] = Field(default=None, description="Component asset")
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["DEFIUSDT"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Current time",
+        json_schema_extra={"examples": [1589437530011]},
+    )
+    component: Optional[StrictStr] = Field(
+        default=None,
+        description="Component asset",
+        json_schema_extra={"examples": ["baseAsset"]},
+    )
     base_asset_list: Optional[
         List[CompositeIndexSymbolInformationResponseInnerBaseAssetListInner]
-    ] = Field(default=None, alias="baseAssetList")
+    ] = Field(default=None, alias="baseAssetList", json_schema_extra={"examples": [[]]})
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "time", "component", "baseAssetList"]
 

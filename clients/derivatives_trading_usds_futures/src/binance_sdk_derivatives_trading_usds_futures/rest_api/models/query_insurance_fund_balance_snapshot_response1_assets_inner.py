@@ -26,9 +26,19 @@ class QueryInsuranceFundBalanceSnapshotResponse1AssetsInner(BaseModel):
     QueryInsuranceFundBalanceSnapshotResponse1AssetsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    margin_balance: Optional[StrictStr] = Field(default=None, alias="marginBalance")
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDC"]}
+    )
+    margin_balance: Optional[StrictStr] = Field(
+        default=None,
+        alias="marginBalance",
+        json_schema_extra={"examples": ["299999998.6497832"]},
+    )
+    update_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="updateTime",
+        json_schema_extra={"examples": [1745366402000]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "marginBalance", "updateTime"]
 

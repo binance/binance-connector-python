@@ -27,21 +27,33 @@ class GetFuturesTransactionHistoryDownloadLinkByIdResponse(BaseModel):
     """  # noqa: E501
 
     download_id: Optional[StrictStr] = Field(
-        default=None, description="Download Id.", alias="downloadId"
+        default=None,
+        description="Download Id.",
+        alias="downloadId",
+        json_schema_extra={"examples": ["545923594199212032"]},
     )
     status: Optional[StrictStr] = Field(
-        default=None, description="Enum：completed，processing"
+        default=None,
+        description="Enum：completed，processing",
+        json_schema_extra={"examples": ["processing"]},
     )
     url: Optional[StrictStr] = Field(
-        default=None, description="The link is mapped to download id"
+        default=None,
+        description="The link is mapped to download id",
+        json_schema_extra={"examples": ["www.binance.com"]},
     )
-    notified: Optional[StrictBool] = Field(default=None, description="ignore")
+    notified: Optional[StrictBool] = Field(
+        default=None, description="ignore", json_schema_extra={"examples": [False]}
+    )
     expiration_timestamp: Optional[StrictInt] = Field(
         default=None,
         description="The link would expire after this timestamp",
         alias="expirationTimestamp",
+        json_schema_extra={"examples": [1645009771000]},
     )
-    is_expired: Optional[StrictStr] = Field(default=None, alias="isExpired")
+    is_expired: Optional[StrictStr] = Field(
+        default=None, alias="isExpired", json_schema_extra={"examples": ["null"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "downloadId",

@@ -26,7 +26,13 @@ class StartUserDataStreamResponseResult(BaseModel):
     StartUserDataStreamResponseResult
     """  # noqa: E501
 
-    listen_key: Optional[StrictStr] = Field(default=None, alias="listenKey")
+    listen_key: Optional[StrictStr] = Field(
+        default=None,
+        alias="listenKey",
+        json_schema_extra={
+            "examples": ["xs0mRXdAKlIPDRFrlPcw0qI41Eh3ixNntmymGyhrhgqo7L6FuLaWArTD7RLP"]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["listenKey"]
 

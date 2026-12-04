@@ -29,7 +29,11 @@ class TradingScheduleResponse(BaseModel):
     TradingScheduleResponse
     """  # noqa: E501
 
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
+    update_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="updateTime",
+        json_schema_extra={"examples": [1761286643918]},
+    )
     market_schedules: Optional[TradingScheduleResponseMarketSchedules] = Field(
         default=None, alias="marketSchedules"
     )

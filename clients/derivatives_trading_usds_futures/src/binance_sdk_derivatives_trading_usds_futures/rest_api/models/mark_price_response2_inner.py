@@ -26,30 +26,50 @@ class MarkPriceResponse2Inner(BaseModel):
     MarkPriceResponse2Inner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="Symbol.")
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="Symbol.", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     mark_price: Optional[StrictStr] = Field(
-        default=None, description="mark price", alias="markPrice"
+        default=None,
+        description="mark price",
+        alias="markPrice",
+        json_schema_extra={"examples": ["11793.63104562"]},
     )
     index_price: Optional[StrictStr] = Field(
-        default=None, description="index price", alias="indexPrice"
+        default=None,
+        description="index price",
+        alias="indexPrice",
+        json_schema_extra={"examples": ["11781.80495970"]},
     )
     estimated_settle_price: Optional[StrictStr] = Field(
         default=None,
         description="Estimated Settle Price, only useful in the last hour before the settlement starts.",
         alias="estimatedSettlePrice",
+        json_schema_extra={"examples": ["11781.16138815"]},
     )
     last_funding_rate: Optional[StrictStr] = Field(
         default=None,
         description="This is the Latest funding rate",
         alias="lastFundingRate",
+        json_schema_extra={"examples": ["0.00038246"]},
     )
     interest_rate: Optional[StrictStr] = Field(
-        default=None, description="Interest Rate.", alias="interestRate"
+        default=None,
+        description="Interest Rate.",
+        alias="interestRate",
+        json_schema_extra={"examples": ["0.00010000"]},
     )
     next_funding_time: Optional[StrictInt] = Field(
-        default=None, description="Next Funding Time.", alias="nextFundingTime"
+        default=None,
+        description="Next Funding Time.",
+        alias="nextFundingTime",
+        json_schema_extra={"examples": [1597392000000]},
     )
-    time: Optional[StrictInt] = Field(default=None, description="Time.")
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Time.",
+        json_schema_extra={"examples": [1597370495002]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "symbol",

@@ -26,15 +26,39 @@ class OrderStatusResponse(BaseModel):
     OrderStatusResponse
     """  # noqa: E501
 
-    order_id: Optional[StrictInt] = Field(default=None, alias="orderId")
-    order_status: Optional[StrictStr] = Field(default=None, alias="orderStatus")
-    from_asset: Optional[StrictStr] = Field(default=None, alias="fromAsset")
-    from_amount: Optional[StrictStr] = Field(default=None, alias="fromAmount")
-    to_asset: Optional[StrictStr] = Field(default=None, alias="toAsset")
-    to_amount: Optional[StrictStr] = Field(default=None, alias="toAmount")
-    ratio: Optional[StrictStr] = None
-    inverse_ratio: Optional[StrictStr] = Field(default=None, alias="inverseRatio")
-    create_time: Optional[StrictInt] = Field(default=None, alias="createTime")
+    order_id: Optional[StrictInt] = Field(
+        default=None,
+        alias="orderId",
+        json_schema_extra={"examples": [933256278426274400]},
+    )
+    order_status: Optional[StrictStr] = Field(
+        default=None, alias="orderStatus", json_schema_extra={"examples": ["SUCCESS"]}
+    )
+    from_asset: Optional[StrictStr] = Field(
+        default=None, alias="fromAsset", json_schema_extra={"examples": ["BTC"]}
+    )
+    from_amount: Optional[StrictStr] = Field(
+        default=None, alias="fromAmount", json_schema_extra={"examples": ["0.00054414"]}
+    )
+    to_asset: Optional[StrictStr] = Field(
+        default=None, alias="toAsset", json_schema_extra={"examples": ["USDT"]}
+    )
+    to_amount: Optional[StrictStr] = Field(
+        default=None, alias="toAmount", json_schema_extra={"examples": ["20"]}
+    )
+    ratio: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["36755"]}
+    )
+    inverse_ratio: Optional[StrictStr] = Field(
+        default=None,
+        alias="inverseRatio",
+        json_schema_extra={"examples": ["0.00002721"]},
+    )
+    create_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="createTime",
+        json_schema_extra={"examples": [1623381330472]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "orderId",

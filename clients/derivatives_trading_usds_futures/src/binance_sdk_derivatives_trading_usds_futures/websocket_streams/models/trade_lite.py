@@ -26,26 +26,66 @@ class TradeLite(BaseModel):
     TradeLite
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1721895408092]},
+    )
     T: Optional[StrictInt] = Field(
-        default=None, description="Transaction Time", alias="T"
+        default=None,
+        description="Transaction Time",
+        alias="T",
+        json_schema_extra={"examples": [1721895408214]},
     )
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    q: Optional[StrictStr] = Field(default=None, description="Original Quantity")
-    p: Optional[StrictStr] = Field(default=None, description="Original Price")
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    q: Optional[StrictStr] = Field(
+        default=None,
+        description="Original Quantity",
+        json_schema_extra={"examples": ["0.001"]},
+    )
+    p: Optional[StrictStr] = Field(
+        default=None,
+        description="Original Price",
+        json_schema_extra={"examples": ["0"]},
+    )
     m: Optional[StrictBool] = Field(
-        default=None, description="Is this trade the maker side?"
+        default=None,
+        description="Is this trade the maker side?",
+        json_schema_extra={"examples": [False]},
     )
-    c: Optional[StrictStr] = Field(default=None, description="Client Order Id")
-    S: Optional[StrictStr] = Field(default=None, description="Side", alias="S")
+    c: Optional[StrictStr] = Field(
+        default=None,
+        description="Client Order Id",
+        json_schema_extra={"examples": ["z8hcUoOsqEdKMeKPSABslD"]},
+    )
+    S: Optional[StrictStr] = Field(
+        default=None,
+        description="Side",
+        alias="S",
+        json_schema_extra={"examples": ["BUY"]},
+    )
     L: Optional[StrictStr] = Field(
-        default=None, description="Last Filled Price", alias="L"
+        default=None,
+        description="Last Filled Price",
+        alias="L",
+        json_schema_extra={"examples": ["64089.20"]},
     )
     l: Optional[StrictStr] = Field(
-        default=None, description="Order Last Filled Quantity"
+        default=None,
+        description="Order Last Filled Quantity",
+        json_schema_extra={"examples": ["0.040"]},
     )
-    t: Optional[StrictInt] = Field(default=None, description="Trade Id")
-    i: Optional[StrictInt] = Field(default=None, description="Order Id")
+    t: Optional[StrictInt] = Field(
+        default=None,
+        description="Trade Id",
+        json_schema_extra={"examples": [109100866]},
+    )
+    i: Optional[StrictInt] = Field(
+        default=None, description="Order Id", json_schema_extra={"examples": [8886774]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "E",

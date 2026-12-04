@@ -26,27 +26,52 @@ class AccountInformationV2ResponseResultPositionsInner(BaseModel):
     AccountInformationV2ResponseResultPositionsInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     position_side: Optional[StrictStr] = Field(
-        default=None, description="position side", alias="positionSide"
+        default=None,
+        description="position side",
+        alias="positionSide",
+        json_schema_extra={"examples": ["BOTH"]},
     )
-    position_amt: Optional[StrictStr] = Field(default=None, alias="positionAmt")
+    position_amt: Optional[StrictStr] = Field(
+        default=None, alias="positionAmt", json_schema_extra={"examples": ["1.000"]}
+    )
     unrealized_profit: Optional[StrictStr] = Field(
-        default=None, description="unrealized profit", alias="unrealizedProfit"
+        default=None,
+        description="unrealized profit",
+        alias="unrealizedProfit",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
-    isolated_margin: Optional[StrictStr] = Field(default=None, alias="isolatedMargin")
-    notional: Optional[StrictStr] = None
-    isolated_wallet: Optional[StrictStr] = Field(default=None, alias="isolatedWallet")
+    isolated_margin: Optional[StrictStr] = Field(
+        default=None,
+        alias="isolatedMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
+    notional: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    isolated_wallet: Optional[StrictStr] = Field(
+        default=None, alias="isolatedWallet", json_schema_extra={"examples": ["0"]}
+    )
     initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="total initial margin required with current mark price",
         alias="initialMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     maint_margin: Optional[StrictStr] = Field(
-        default=None, description="maintenance margin required", alias="maintMargin"
+        default=None,
+        description="maintenance margin required",
+        alias="maintMargin",
+        json_schema_extra={"examples": ["0"]},
     )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="last update time", alias="updateTime"
+        default=None,
+        description="last update time",
+        alias="updateTime",
+        json_schema_extra={"examples": [0]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

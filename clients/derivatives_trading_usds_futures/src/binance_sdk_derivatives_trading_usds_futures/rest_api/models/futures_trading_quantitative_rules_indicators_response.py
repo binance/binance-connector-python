@@ -33,7 +33,10 @@ class FuturesTradingQuantitativeRulesIndicatorsResponse(BaseModel):
         FuturesTradingQuantitativeRulesIndicatorsResponseIndicators
     ] = None
     update_time: Optional[StrictInt] = Field(
-        default=None, description="Update Time.", alias="updateTime"
+        default=None,
+        description="Update Time.",
+        alias="updateTime",
+        json_schema_extra={"examples": [1644913304748]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["indicators", "updateTime"]

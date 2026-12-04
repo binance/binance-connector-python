@@ -26,7 +26,11 @@ class AccountConfigUpdateAi(BaseModel):
     User's Account Configuration
     """  # noqa: E501
 
-    j: Optional[StrictBool] = Field(default=None, description="Multi-Assets Mode")
+    j: Optional[StrictBool] = Field(
+        default=None,
+        description="Multi-Assets Mode",
+        json_schema_extra={"examples": [True]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["j"]
 

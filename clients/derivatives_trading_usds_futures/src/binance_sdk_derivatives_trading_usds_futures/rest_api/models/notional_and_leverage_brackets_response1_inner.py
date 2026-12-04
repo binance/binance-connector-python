@@ -29,14 +29,17 @@ class NotionalAndLeverageBracketsResponse1Inner(BaseModel):
     NotionalAndLeverageBracketsResponse1Inner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["ETHUSDT"]}
+    )
     notional_coef: Optional[Union[StrictFloat, StrictInt]] = Field(
         default=None,
         description="user symbol bracket multiplier, only appears when user's symbol bracket is adjusted",
         alias="notionalCoef",
+        json_schema_extra={"examples": [1.5]},
     )
     brackets: Optional[List[NotionalAndLeverageBracketsResponse1InnerBracketsInner]] = (
-        None
+        Field(default=None, json_schema_extra={"examples": [[]]})
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "notionalCoef", "brackets"]

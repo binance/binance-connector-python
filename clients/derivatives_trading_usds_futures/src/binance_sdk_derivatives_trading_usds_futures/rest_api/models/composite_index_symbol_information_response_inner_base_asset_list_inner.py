@@ -27,16 +27,28 @@ class CompositeIndexSymbolInformationResponseInnerBaseAssetListInner(BaseModel):
     """  # noqa: E501
 
     base_asset: Optional[StrictStr] = Field(
-        default=None, description="Base Asset.", alias="baseAsset"
+        default=None,
+        description="Base Asset.",
+        alias="baseAsset",
+        json_schema_extra={"examples": ["BAL"]},
     )
     quote_asset: Optional[StrictStr] = Field(
-        default=None, description="Quote Asset.", alias="quoteAsset"
+        default=None,
+        description="Quote Asset.",
+        alias="quoteAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
     weight_in_quantity: Optional[StrictStr] = Field(
-        default=None, description="Weight In Quantity.", alias="weightInQuantity"
+        default=None,
+        description="Weight In Quantity.",
+        alias="weightInQuantity",
+        json_schema_extra={"examples": ["1.04406228"]},
     )
     weight_in_percentage: Optional[StrictStr] = Field(
-        default=None, description="Weight In Percentage.", alias="weightInPercentage"
+        default=None,
+        description="Weight In Percentage.",
+        alias="weightInPercentage",
+        json_schema_extra={"examples": ["0.02783900"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

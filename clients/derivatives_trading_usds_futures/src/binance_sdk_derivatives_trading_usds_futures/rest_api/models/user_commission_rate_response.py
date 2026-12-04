@@ -26,15 +26,26 @@ class UserCommissionRateResponse(BaseModel):
     UserCommissionRateResponse
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     maker_commission_rate: Optional[StrictStr] = Field(
-        default=None, description="0.02%", alias="makerCommissionRate"
+        default=None,
+        description="0.02%",
+        alias="makerCommissionRate",
+        json_schema_extra={"examples": ["0.0002"]},
     )
     taker_commission_rate: Optional[StrictStr] = Field(
-        default=None, description="0.04%", alias="takerCommissionRate"
+        default=None,
+        description="0.04%",
+        alias="takerCommissionRate",
+        json_schema_extra={"examples": ["0.0004"]},
     )
     rpi_commission_rate: Optional[StrictStr] = Field(
-        default=None, description="0.005%", alias="rpiCommissionRate"
+        default=None,
+        description="0.005%",
+        alias="rpiCommissionRate",
+        json_schema_extra={"examples": ["0.00005"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

@@ -31,16 +31,28 @@ class FuturesTradingQuantitativeRulesIndicatorsResponseIndicatorsACCOUNTInner(
     indicator: Optional[StrictStr] = Field(
         default=None,
         description="Too many violations under multiple symbols trigger account violation",
+        json_schema_extra={"examples": ["TMV"]},
     )
-    value: Optional[StrictInt] = Field(default=None, description="Current value")
+    value: Optional[StrictInt] = Field(
+        default=None, description="Current value", json_schema_extra={"examples": [10]}
+    )
     trigger_value: Optional[StrictInt] = Field(
-        default=None, description="Trigger value", alias="triggerValue"
+        default=None,
+        description="Trigger value",
+        alias="triggerValue",
+        json_schema_extra={"examples": [1]},
     )
     planned_recover_time: Optional[StrictInt] = Field(
-        default=None, description="Planned Recover Time.", alias="plannedRecoverTime"
+        default=None,
+        description="Planned Recover Time.",
+        alias="plannedRecoverTime",
+        json_schema_extra={"examples": [1644919865000]},
     )
     is_locked: Optional[StrictBool] = Field(
-        default=None, description="Is Locked.", alias="isLocked"
+        default=None,
+        description="Is Locked.",
+        alias="isLocked",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

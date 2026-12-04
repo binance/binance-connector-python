@@ -29,71 +29,149 @@ class ExchangeInformationResponseSymbolsInner(BaseModel):
     symbols.
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="Symbol.")
-    pair: Optional[StrictStr] = Field(default=None, description="Pair.")
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="Symbol.", json_schema_extra={"examples": ["BLZUSDT"]}
+    )
+    pair: Optional[StrictStr] = Field(
+        default=None, description="Pair.", json_schema_extra={"examples": ["BLZUSDT"]}
+    )
     contract_type: Optional[StrictStr] = Field(
-        default=None, description="Contract Type.", alias="contractType"
+        default=None,
+        description="Contract Type.",
+        alias="contractType",
+        json_schema_extra={"examples": ["PERPETUAL"]},
     )
     delivery_date: Optional[StrictInt] = Field(
-        default=None, description="Delivery Date.", alias="deliveryDate"
+        default=None,
+        description="Delivery Date.",
+        alias="deliveryDate",
+        json_schema_extra={"examples": [4133404800000]},
     )
     onboard_date: Optional[StrictInt] = Field(
-        default=None, description="Onboard Date.", alias="onboardDate"
+        default=None,
+        description="Onboard Date.",
+        alias="onboardDate",
+        json_schema_extra={"examples": [1598252400000]},
     )
-    status: Optional[StrictStr] = Field(default=None, description="Status.")
+    status: Optional[StrictStr] = Field(
+        default=None, description="Status.", json_schema_extra={"examples": ["TRADING"]}
+    )
     maint_margin_percent: Optional[StrictStr] = Field(
-        default=None, description="ignore", alias="maintMarginPercent"
+        default=None,
+        description="ignore",
+        alias="maintMarginPercent",
+        json_schema_extra={"examples": ["2.5000"]},
     )
     required_margin_percent: Optional[StrictStr] = Field(
-        default=None, description="ignore", alias="requiredMarginPercent"
+        default=None,
+        description="ignore",
+        alias="requiredMarginPercent",
+        json_schema_extra={"examples": ["5.0000"]},
     )
     base_asset: Optional[StrictStr] = Field(
-        default=None, description="Base Asset.", alias="baseAsset"
+        default=None,
+        description="Base Asset.",
+        alias="baseAsset",
+        json_schema_extra={"examples": ["BLZ"]},
     )
     quote_asset: Optional[StrictStr] = Field(
-        default=None, description="Quote Asset.", alias="quoteAsset"
+        default=None,
+        description="Quote Asset.",
+        alias="quoteAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
     margin_asset: Optional[StrictStr] = Field(
-        default=None, description="Margin Asset.", alias="marginAsset"
+        default=None,
+        description="Margin Asset.",
+        alias="marginAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
     price_precision: Optional[StrictInt] = Field(
         default=None,
         description="please do not use it as tickSize",
         alias="pricePrecision",
+        json_schema_extra={"examples": [5]},
     )
     quantity_precision: Optional[StrictInt] = Field(
         default=None,
         description="please do not use it as stepSize",
         alias="quantityPrecision",
+        json_schema_extra={"examples": [0]},
     )
     base_asset_precision: Optional[StrictInt] = Field(
-        default=None, description="Base Asset Precision.", alias="baseAssetPrecision"
+        default=None,
+        description="Base Asset Precision.",
+        alias="baseAssetPrecision",
+        json_schema_extra={"examples": [8]},
     )
     quote_precision: Optional[StrictInt] = Field(
-        default=None, description="Quote Precision.", alias="quotePrecision"
+        default=None,
+        description="Quote Precision.",
+        alias="quotePrecision",
+        json_schema_extra={"examples": [8]},
     )
-    underlying_type: Optional[StrictStr] = Field(default=None, alias="underlyingType")
+    underlying_type: Optional[StrictStr] = Field(
+        default=None, alias="underlyingType", json_schema_extra={"examples": ["COIN"]}
+    )
     underlying_sub_type: Optional[List[StrictStr]] = Field(
-        default=None, alias="underlyingSubType"
+        default=None,
+        alias="underlyingSubType",
+        json_schema_extra={"examples": [["STORAGE"]]},
     )
-    settle_plan: Optional[StrictInt] = Field(default=None, alias="settlePlan")
+    settle_plan: Optional[StrictInt] = Field(
+        default=None, alias="settlePlan", json_schema_extra={"examples": [0]}
+    )
     trigger_protect: Optional[StrictStr] = Field(
         default=None,
         description='threshold for algo order with "priceProtect"',
         alias="triggerProtect",
+        json_schema_extra={"examples": ["0.15"]},
     )
-    filters: Optional[List[ExchangeInformationResponseSymbolsInnerFiltersInner]] = None
-    order_types: Optional[List[StrictStr]] = Field(default=None, alias="orderTypes")
+    filters: Optional[List[ExchangeInformationResponseSymbolsInnerFiltersInner]] = (
+        Field(
+            default=None,
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "filterType": "PRICE_FILTER",
+                            "maxPrice": "300",
+                            "minPrice": "0.0001",
+                            "tickSize": "0.0001",
+                            "maxQty": "10000000",
+                            "minQty": "1",
+                            "stepSize": "1",
+                            "limit": 200,
+                            "notional": "5.0",
+                            "multiplierUp": "1.1500",
+                            "multiplierDown": "0.8500",
+                            "multiplierDecimal": "4",
+                        }
+                    ]
+                ]
+            },
+        )
+    )
+    order_types: Optional[List[StrictStr]] = Field(
+        default=None, alias="orderTypes", json_schema_extra={"examples": [["LIMIT"]]}
+    )
     time_in_force: Optional[List[StrictStr]] = Field(
-        default=None, description="Time In Force.", alias="timeInForce"
+        default=None,
+        description="Time In Force.",
+        alias="timeInForce",
+        json_schema_extra={"examples": [["GTC"]]},
     )
     liquidation_fee: Optional[StrictStr] = Field(
-        default=None, description="liquidation fee rate", alias="liquidationFee"
+        default=None,
+        description="liquidation fee rate",
+        alias="liquidationFee",
+        json_schema_extra={"examples": ["0.010000"]},
     )
     market_take_bound: Optional[StrictStr] = Field(
         default=None,
         description="the max price difference rate( from mark price) a market order can make",
         alias="marketTakeBound",
+        json_schema_extra={"examples": ["0.30"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

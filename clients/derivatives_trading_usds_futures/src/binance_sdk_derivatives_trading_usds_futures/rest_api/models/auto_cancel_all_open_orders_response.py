@@ -26,8 +26,12 @@ class AutoCancelAllOpenOrdersResponse(BaseModel):
     AutoCancelAllOpenOrdersResponse
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    countdown_time: Optional[StrictStr] = Field(default=None, alias="countdownTime")
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    countdown_time: Optional[StrictStr] = Field(
+        default=None, alias="countdownTime", json_schema_extra={"examples": ["100000"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "countdownTime"]
 

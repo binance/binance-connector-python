@@ -33,78 +33,106 @@ class AccountInformationResponseResult(BaseModel):
     """  # noqa: E501
 
     fee_tier: Optional[StrictInt] = Field(
-        default=None, description="account commission tier", alias="feeTier"
+        default=None,
+        description="account commission tier",
+        alias="feeTier",
+        json_schema_extra={"examples": [0]},
     )
     can_trade: Optional[StrictBool] = Field(
-        default=None, description="if can trade", alias="canTrade"
+        default=None,
+        description="if can trade",
+        alias="canTrade",
+        json_schema_extra={"examples": [True]},
     )
     can_deposit: Optional[StrictBool] = Field(
-        default=None, description="if can transfer in asset", alias="canDeposit"
+        default=None,
+        description="if can transfer in asset",
+        alias="canDeposit",
+        json_schema_extra={"examples": [True]},
     )
     can_withdraw: Optional[StrictBool] = Field(
-        default=None, description="if can transfer out asset", alias="canWithdraw"
+        default=None,
+        description="if can transfer out asset",
+        alias="canWithdraw",
+        json_schema_extra={"examples": [True]},
     )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="reserved property, please ignore", alias="updateTime"
+        default=None,
+        description="reserved property, please ignore",
+        alias="updateTime",
+        json_schema_extra={"examples": [0]},
     )
     multi_assets_margin: Optional[StrictBool] = Field(
-        default=None, alias="multiAssetsMargin"
+        default=None, alias="multiAssetsMargin", json_schema_extra={"examples": [True]}
     )
-    trade_group_id: Optional[StrictInt] = Field(default=None, alias="tradeGroupId")
+    trade_group_id: Optional[StrictInt] = Field(
+        default=None, alias="tradeGroupId", json_schema_extra={"examples": [-1]}
+    )
     total_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="total initial margin required with current mark price (useless with isolated positions), only for USDT asset",
         alias="totalInitialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_maint_margin: Optional[StrictStr] = Field(
         default=None,
         description="the sum of USD value of all cross positions maintenance margin",
         alias="totalMaintMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_wallet_balance: Optional[StrictStr] = Field(
         default=None,
         description="total wallet balance, only for USDT asset",
         alias="totalWalletBalance",
+        json_schema_extra={"examples": ["126.72469206"]},
     )
     total_unrealized_profit: Optional[StrictStr] = Field(
         default=None,
         description="total unrealized profit, only for USDT asset",
         alias="totalUnrealizedProfit",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_margin_balance: Optional[StrictStr] = Field(
         default=None,
         description="total margin balance, only for USDT asset",
         alias="totalMarginBalance",
+        json_schema_extra={"examples": ["126.72469206"]},
     )
     total_position_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="initial margin required for positions with current mark price, only for USDT asset",
         alias="totalPositionInitialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_open_order_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="initial margin required for open orders with current mark price, only for USDT asset",
         alias="totalOpenOrderInitialMargin",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_cross_wallet_balance: Optional[StrictStr] = Field(
         default=None,
         description="crossed wallet balance, only for USDT asset",
         alias="totalCrossWalletBalance",
+        json_schema_extra={"examples": ["126.72469206"]},
     )
     total_cross_un_pnl: Optional[StrictStr] = Field(
         default=None,
         description="unrealized profit of crossed positions, only for USDT asset",
         alias="totalCrossUnPnl",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     available_balance: Optional[StrictStr] = Field(
         default=None,
         description="available balance, only for USDT asset",
         alias="availableBalance",
+        json_schema_extra={"examples": ["126.72469206"]},
     )
     max_withdraw_amount: Optional[StrictStr] = Field(
         default=None,
         description="maximum amount for transfer out, only for USDT asset",
         alias="maxWithdrawAmount",
+        json_schema_extra={"examples": ["126.72469206"]},
     )
     assets: Optional[List[AccountInformationResponseResultAssetsInner]] = Field(
         default=None, alias="assets"

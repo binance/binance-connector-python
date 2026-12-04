@@ -26,13 +26,25 @@ class ExchangeInformationResponseRateLimitsInner(BaseModel):
     API
     """  # noqa: E501
 
-    interval: Optional[StrictStr] = Field(default=None, description="Interval.")
-    interval_num: Optional[StrictInt] = Field(
-        default=None, description="Interval Num.", alias="intervalNum"
+    interval: Optional[StrictStr] = Field(
+        default=None,
+        description="Interval.",
+        json_schema_extra={"examples": ["MINUTE"]},
     )
-    limit: Optional[StrictInt] = Field(default=None, description="Limit.")
+    interval_num: Optional[StrictInt] = Field(
+        default=None,
+        description="Interval Num.",
+        alias="intervalNum",
+        json_schema_extra={"examples": [1]},
+    )
+    limit: Optional[StrictInt] = Field(
+        default=None, description="Limit.", json_schema_extra={"examples": [2400]}
+    )
     rate_limit_type: Optional[StrictStr] = Field(
-        default=None, description="Rate Limit Type.", alias="rateLimitType"
+        default=None,
+        description="Rate Limit Type.",
+        alias="rateLimitType",
+        json_schema_extra={"examples": ["REQUEST_WEIGHT"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

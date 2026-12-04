@@ -32,8 +32,13 @@ class PositionInformationV2Response(BaseModel):
     PositionInformationV2Response
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["605a6d20-6588-4cb9-afa0-b0ab087507ba"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[List[PositionInformationV2ResponseResultInner]] = Field(
         default=None, alias="result"
     )

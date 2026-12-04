@@ -26,25 +26,70 @@ class AssetIndexResponseInner(BaseModel):
     AssetIndexResponseInner
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type.")
-    E: Optional[StrictInt] = Field(default=None, description="Event time.", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Asset index symbol.")
-    i: Optional[StrictStr] = Field(default=None, description="Index price.")
-    b: Optional[StrictStr] = Field(default=None, description="Bid buffer.")
-    a: Optional[StrictStr] = Field(default=None, description="Ask buffer.")
-    B: Optional[StrictStr] = Field(default=None, description="Bid rate.", alias="B")
-    A: Optional[StrictStr] = Field(default=None, description="Ask rate.", alias="A")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type.",
+        json_schema_extra={"examples": ["assetIndexUpdate"]},
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time.",
+        alias="E",
+        json_schema_extra={"examples": [1686749230000]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="Asset index symbol.",
+        json_schema_extra={"examples": ["ADAUSD"]},
+    )
+    i: Optional[StrictStr] = Field(
+        default=None,
+        description="Index price.",
+        json_schema_extra={"examples": ["0.27462452"]},
+    )
+    b: Optional[StrictStr] = Field(
+        default=None,
+        description="Bid buffer.",
+        json_schema_extra={"examples": ["0.10000000"]},
+    )
+    a: Optional[StrictStr] = Field(
+        default=None,
+        description="Ask buffer.",
+        json_schema_extra={"examples": ["0.10000000"]},
+    )
+    B: Optional[StrictStr] = Field(
+        default=None,
+        description="Bid rate.",
+        alias="B",
+        json_schema_extra={"examples": ["0.24716207"]},
+    )
+    A: Optional[StrictStr] = Field(
+        default=None,
+        description="Ask rate.",
+        alias="A",
+        json_schema_extra={"examples": ["0.30208698"]},
+    )
     q: Optional[StrictStr] = Field(
-        default=None, description="Auto exchange bid buffer."
+        default=None,
+        description="Auto exchange bid buffer.",
+        json_schema_extra={"examples": ["0.05000000"]},
     )
     g: Optional[StrictStr] = Field(
-        default=None, description="Auto exchange ask buffer."
+        default=None,
+        description="Auto exchange ask buffer.",
+        json_schema_extra={"examples": ["0.05000000"]},
     )
     Q: Optional[StrictStr] = Field(
-        default=None, description="Auto exchange bid rate.", alias="Q"
+        default=None,
+        description="Auto exchange bid rate.",
+        alias="Q",
+        json_schema_extra={"examples": ["0.26089330"]},
     )
     G: Optional[StrictStr] = Field(
-        default=None, description="Auto exchange ask rate.", alias="G"
+        default=None,
+        description="Auto exchange ask rate.",
+        alias="G",
+        json_schema_extra={"examples": ["0.28835575"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

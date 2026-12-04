@@ -26,10 +26,18 @@ class QueryUserRateLimitResponseInner(BaseModel):
     QueryUserRateLimitResponseInner
     """  # noqa: E501
 
-    rate_limit_type: Optional[StrictStr] = Field(default=None, alias="rateLimitType")
-    interval: Optional[StrictStr] = None
-    interval_num: Optional[StrictInt] = Field(default=None, alias="intervalNum")
-    limit: Optional[StrictInt] = None
+    rate_limit_type: Optional[StrictStr] = Field(
+        default=None, alias="rateLimitType", json_schema_extra={"examples": ["ORDERS"]}
+    )
+    interval: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["SECOND"]}
+    )
+    interval_num: Optional[StrictInt] = Field(
+        default=None, alias="intervalNum", json_schema_extra={"examples": [10]}
+    )
+    limit: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [10000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "rateLimitType",

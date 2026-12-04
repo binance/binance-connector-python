@@ -26,11 +26,19 @@ class TakerBuySellVolumeResponseInner(BaseModel):
     TakerBuySellVolumeResponseInner
     """  # noqa: E501
 
-    buy_sell_ratio: Optional[StrictStr] = Field(default=None, alias="buySellRatio")
-    buy_vol: Optional[StrictStr] = Field(default=None, alias="buyVol")
-    sell_vol: Optional[StrictStr] = Field(default=None, alias="sellVol")
+    buy_sell_ratio: Optional[StrictStr] = Field(
+        default=None, alias="buySellRatio", json_schema_extra={"examples": ["1.5586"]}
+    )
+    buy_vol: Optional[StrictStr] = Field(
+        default=None, alias="buyVol", json_schema_extra={"examples": ["387.3300"]}
+    )
+    sell_vol: Optional[StrictStr] = Field(
+        default=None, alias="sellVol", json_schema_extra={"examples": ["248.5030"]}
+    )
     timestamp: Optional[StrictInt] = Field(
-        default=None, description="Start time of the period, in milliseconds."
+        default=None,
+        description="Start time of the period, in milliseconds.",
+        json_schema_extra={"examples": [1591261042378]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

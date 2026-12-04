@@ -26,16 +26,36 @@ class GetPositionMarginChangeHistoryResponseInner(BaseModel):
     GetPositionMarginChangeHistoryResponseInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="Symbol.")
-    type: Optional[StrictInt] = Field(default=None, description="Type.")
-    delta_type: Optional[StrictStr] = Field(
-        default=None, description="Delta Type.", alias="deltaType"
+    symbol: Optional[StrictStr] = Field(
+        default=None, description="Symbol.", json_schema_extra={"examples": ["BTCUSDT"]}
     )
-    amount: Optional[StrictStr] = Field(default=None, description="Amount.")
-    asset: Optional[StrictStr] = Field(default=None, description="Asset.")
-    time: Optional[StrictInt] = Field(default=None, description="Time.")
+    type: Optional[StrictInt] = Field(
+        default=None, description="Type.", json_schema_extra={"examples": [1]}
+    )
+    delta_type: Optional[StrictStr] = Field(
+        default=None,
+        description="Delta Type.",
+        alias="deltaType",
+        json_schema_extra={"examples": ["USER_ADJUST"]},
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Amount.",
+        json_schema_extra={"examples": ["23.36332311"]},
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, description="Asset.", json_schema_extra={"examples": ["USDT"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Time.",
+        json_schema_extra={"examples": [1578047897183]},
+    )
     position_side: Optional[StrictStr] = Field(
-        default=None, description="Position Side.", alias="positionSide"
+        default=None,
+        description="Position Side.",
+        alias="positionSide",
+        json_schema_extra={"examples": ["BOTH"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
