@@ -26,13 +26,26 @@ class GetSpotRebateHistoryRecordsResponseDataDataInner(BaseModel):
     GetSpotRebateHistoryRecordsResponseDataDataInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="Rebate asset.")
-    type: Optional[StrictInt] = Field(
-        default=None, description="1 is commission rebate, 2 is referral kickback"
+    asset: Optional[StrictStr] = Field(
+        default=None,
+        description="Rebate asset.",
+        json_schema_extra={"examples": ["USDT"]},
     )
-    amount: Optional[StrictStr] = Field(default=None, description="Rebate amount.")
+    type: Optional[StrictInt] = Field(
+        default=None,
+        description="1 is commission rebate, 2 is referral kickback",
+        json_schema_extra={"examples": [1]},
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Rebate amount.",
+        json_schema_extra={"examples": ["0.0001126"]},
+    )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="Update timestamp.", alias="updateTime"
+        default=None,
+        description="Update timestamp.",
+        alias="updateTime",
+        json_schema_extra={"examples": [1637651320000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "type", "amount", "updateTime"]

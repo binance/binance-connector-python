@@ -29,15 +29,38 @@ class GetSpotRebateHistoryRecordsResponseData(BaseModel):
     GetSpotRebateHistoryRecordsResponseData
     """  # noqa: E501
 
-    page: Optional[StrictInt] = Field(default=None, description="Current page number.")
+    page: Optional[StrictInt] = Field(
+        default=None,
+        description="Current page number.",
+        json_schema_extra={"examples": [1]},
+    )
     total_records: Optional[StrictInt] = Field(
-        default=None, description="Total number of records.", alias="totalRecords"
+        default=None,
+        description="Total number of records.",
+        alias="totalRecords",
+        json_schema_extra={"examples": [2]},
     )
     total_page_num: Optional[StrictInt] = Field(
-        default=None, description="Total number of pages.", alias="totalPageNum"
+        default=None,
+        description="Total number of pages.",
+        alias="totalPageNum",
+        json_schema_extra={"examples": [1]},
     )
     data: Optional[List[GetSpotRebateHistoryRecordsResponseDataDataInner]] = Field(
-        default=None, description="Rebate records."
+        default=None,
+        description="Rebate records.",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "USDT",
+                        "type": 1,
+                        "amount": "0.0001126",
+                        "updateTime": 1637651320000,
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["page", "totalRecords", "totalPageNum", "data"]

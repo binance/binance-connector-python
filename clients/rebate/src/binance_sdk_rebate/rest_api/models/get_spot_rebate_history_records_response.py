@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_rebate.rest_api.models.get_spot_rebate_history_records_response_data import (
     GetSpotRebateHistoryRecordsResponseData,
@@ -29,9 +29,15 @@ class GetSpotRebateHistoryRecordsResponse(BaseModel):
     GetSpotRebateHistoryRecordsResponse
     """  # noqa: E501
 
-    status: Optional[StrictStr] = None
-    type: Optional[StrictStr] = None
-    code: Optional[StrictStr] = None
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["OK"]}
+    )
+    type: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["GENERAL"]}
+    )
+    code: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["000000000"]}
+    )
     data: Optional[GetSpotRebateHistoryRecordsResponseData] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["status", "type", "code", "data"]
