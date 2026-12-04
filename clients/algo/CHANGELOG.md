@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.1 - 2026-12-04
+
+### Changed (1)
+
+- Fixed the release of version `4.0.0`, which could not be published to PyPI because a previous, yanked release already used that version number. This version contains all the changes listed under `4.0.0`.
+
 ## 4.0.0 - 2026-12-04
 
 ### Changed (3)

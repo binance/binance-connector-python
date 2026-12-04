@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "binance-sdk-algo"
-version = "4.0.0"
+version = "4.0.1"
 description = "Official Binance Algo SDK - A lightweight library that provides a convenient interface to Binance's Algo REST API"
 authors = ["Binance"]
 license = "MIT"
