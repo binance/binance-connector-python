@@ -29,36 +29,64 @@ class GetFlexibleProductPositionResponseRowsInner(BaseModel):
     GetFlexibleProductPositionResponseRowsInner
     """  # noqa: E501
 
-    total_amount: Optional[StrictStr] = Field(default=None, alias="totalAmount")
+    total_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="totalAmount",
+        json_schema_extra={"examples": ["75.46000000"]},
+    )
     tier_annual_percentage_rate: Optional[
         GetFlexibleProductPositionResponseRowsInnerTierAnnualPercentageRate
     ] = Field(default=None, alias="tierAnnualPercentageRate")
     latest_annual_percentage_rate: Optional[StrictStr] = Field(
-        default=None, alias="latestAnnualPercentageRate"
+        default=None,
+        alias="latestAnnualPercentageRate",
+        json_schema_extra={"examples": ["0.02599895"]},
     )
     yesterday_airdrop_percentage_rate: Optional[StrictStr] = Field(
-        default=None, alias="yesterdayAirdropPercentageRate"
+        default=None,
+        alias="yesterdayAirdropPercentageRate",
+        json_schema_extra={"examples": ["0.02599895"]},
     )
-    asset: Optional[StrictStr] = None
-    air_drop_asset: Optional[StrictStr] = Field(default=None, alias="airDropAsset")
-    can_redeem: Optional[StrictBool] = Field(default=None, alias="canRedeem")
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
+    )
+    air_drop_asset: Optional[StrictStr] = Field(
+        default=None, alias="airDropAsset", json_schema_extra={"examples": ["BETH"]}
+    )
+    can_redeem: Optional[StrictBool] = Field(
+        default=None, alias="canRedeem", json_schema_extra={"examples": [True]}
+    )
     collateral_amount: Optional[StrictStr] = Field(
-        default=None, alias="collateralAmount"
+        default=None,
+        alias="collateralAmount",
+        json_schema_extra={"examples": ["232.23123213"]},
     )
-    product_id: Optional[StrictStr] = Field(default=None, alias="productId")
+    product_id: Optional[StrictStr] = Field(
+        default=None, alias="productId", json_schema_extra={"examples": ["USDT001"]}
+    )
     yesterday_real_time_rewards: Optional[StrictStr] = Field(
-        default=None, alias="yesterdayRealTimeRewards"
+        default=None,
+        alias="yesterdayRealTimeRewards",
+        json_schema_extra={"examples": ["0.10293829"]},
     )
     cumulative_bonus_rewards: Optional[StrictStr] = Field(
-        default=None, alias="cumulativeBonusRewards"
+        default=None,
+        alias="cumulativeBonusRewards",
+        json_schema_extra={"examples": ["0.22759183"]},
     )
     cumulative_real_time_rewards: Optional[StrictStr] = Field(
-        default=None, alias="cumulativeRealTimeRewards"
+        default=None,
+        alias="cumulativeRealTimeRewards",
+        json_schema_extra={"examples": ["0.22759183"]},
     )
     cumulative_total_rewards: Optional[StrictStr] = Field(
-        default=None, alias="cumulativeTotalRewards"
+        default=None,
+        alias="cumulativeTotalRewards",
+        json_schema_extra={"examples": ["0.45459183"]},
     )
-    auto_subscribe: Optional[StrictBool] = Field(default=None, alias="autoSubscribe")
+    auto_subscribe: Optional[StrictBool] = Field(
+        default=None, alias="autoSubscribe", json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "totalAmount",

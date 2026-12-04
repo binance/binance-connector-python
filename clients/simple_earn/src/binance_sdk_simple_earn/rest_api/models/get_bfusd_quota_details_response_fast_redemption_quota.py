@@ -26,10 +26,18 @@ class GetBfusdQuotaDetailsResponseFastRedemptionQuota(BaseModel):
     GetBfusdQuotaDetailsResponseFastRedemptionQuota
     """  # noqa: E501
 
-    left_quota: Optional[StrictStr] = Field(default=None, alias="leftQuota")
-    minimum: Optional[StrictStr] = None
-    fee: Optional[StrictStr] = None
-    free_quota: Optional[StrictStr] = Field(default=None, alias="freeQuota")
+    left_quota: Optional[StrictStr] = Field(
+        default=None, alias="leftQuota", json_schema_extra={"examples": ["2"]}
+    )
+    minimum: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.1"]}
+    )
+    fee: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.001"]}
+    )
+    free_quota: Optional[StrictStr] = Field(
+        default=None, alias="freeQuota", json_schema_extra={"examples": ["100"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["leftQuota", "minimum", "fee", "freeQuota"]
 

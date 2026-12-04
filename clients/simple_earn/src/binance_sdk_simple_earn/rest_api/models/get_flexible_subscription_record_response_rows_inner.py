@@ -26,16 +26,49 @@ class GetFlexibleSubscriptionRecordResponseRowsInner(BaseModel):
     GetFlexibleSubscriptionRecordResponseRowsInner
     """  # noqa: E501
 
-    amount: Optional[StrictStr] = None
-    asset: Optional[StrictStr] = None
-    time: Optional[StrictInt] = None
-    purchase_id: Optional[StrictInt] = Field(default=None, alias="purchaseId")
-    product_id: Optional[StrictStr] = Field(default=None, alias="productId")
-    type: Optional[StrictStr] = None
-    source_account: Optional[StrictStr] = Field(default=None, alias="sourceAccount")
-    amt_from_spot: Optional[StrictStr] = Field(default=None, alias="amtFromSpot")
-    amt_from_funding: Optional[StrictStr] = Field(default=None, alias="amtFromFunding")
-    status: Optional[StrictStr] = None
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["100.00000000"]}
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1575018510000]}
+    )
+    purchase_id: Optional[StrictInt] = Field(
+        default=None, alias="purchaseId", json_schema_extra={"examples": [26055]}
+    )
+    product_id: Optional[StrictStr] = Field(
+        default=None, alias="productId", json_schema_extra={"examples": ["USDT001"]}
+    )
+    type: Optional[StrictStr] = Field(
+        default=None,
+        description="AUTO for auto subscribe, NORMAL for normal subscription, CONVERT for Locked to Flexible, LOAN for flexible loan collateral, AI for Auto Invest subscribe, TRANSFER for Locked Savings to Flexible",
+        json_schema_extra={"examples": ["AUTO"]},
+    )
+    source_account: Optional[StrictStr] = Field(
+        default=None,
+        description="SPOT, FUNDING, SPOTANDFUNDING",
+        alias="sourceAccount",
+        json_schema_extra={"examples": ["SPOT"]},
+    )
+    amt_from_spot: Optional[StrictStr] = Field(
+        default=None,
+        description="Display if sourceAccount is SPOTANDFUNDING",
+        alias="amtFromSpot",
+        json_schema_extra={"examples": ["30"]},
+    )
+    amt_from_funding: Optional[StrictStr] = Field(
+        default=None,
+        description="Display if sourceAccount is SPOTANDFUNDING",
+        alias="amtFromFunding",
+        json_schema_extra={"examples": ["70"]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="PURCHASING/SUCCESS/FAILED",
+        json_schema_extra={"examples": ["SUCCESS"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "amount",

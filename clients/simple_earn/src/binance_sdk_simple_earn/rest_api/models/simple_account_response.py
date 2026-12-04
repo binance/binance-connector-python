@@ -27,22 +27,34 @@ class SimpleAccountResponse(BaseModel):
     """  # noqa: E501
 
     total_amount_in_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalAmountInBTC"
+        default=None,
+        alias="totalAmountInBTC",
+        json_schema_extra={"examples": ["0.01067982"]},
     )
     total_amount_in_usdt: Optional[StrictStr] = Field(
-        default=None, alias="totalAmountInUSDT"
+        default=None,
+        alias="totalAmountInUSDT",
+        json_schema_extra={"examples": ["77.13289230"]},
     )
     total_flexible_amount_in_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalFlexibleAmountInBTC"
+        default=None,
+        alias="totalFlexibleAmountInBTC",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_flexible_amount_in_usdt: Optional[StrictStr] = Field(
-        default=None, alias="totalFlexibleAmountInUSDT"
+        default=None,
+        alias="totalFlexibleAmountInUSDT",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     total_locked_in_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalLockedInBTC"
+        default=None,
+        alias="totalLockedInBTC",
+        json_schema_extra={"examples": ["0.01067982"]},
     )
     total_locked_in_usdt: Optional[StrictStr] = Field(
-        default=None, alias="totalLockedInUSDT"
+        default=None,
+        alias="totalLockedInUSDT",
+        json_schema_extra={"examples": ["77.13289230"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

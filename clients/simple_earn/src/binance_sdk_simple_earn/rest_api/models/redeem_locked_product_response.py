@@ -26,8 +26,12 @@ class RedeemLockedProductResponse(BaseModel):
     RedeemLockedProductResponse
     """  # noqa: E501
 
-    redeem_id: Optional[StrictInt] = Field(default=None, alias="redeemId")
-    success: Optional[StrictBool] = None
+    redeem_id: Optional[StrictInt] = Field(
+        default=None, alias="redeemId", json_schema_extra={"examples": [40607]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["redeemId", "success"]
 

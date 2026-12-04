@@ -29,28 +29,52 @@ class GetSimpleEarnFlexibleProductListResponseRowsInner(BaseModel):
     GetSimpleEarnFlexibleProductListResponseRowsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTC"]}
+    )
     latest_annual_percentage_rate: Optional[StrictStr] = Field(
-        default=None, alias="latestAnnualPercentageRate"
+        default=None,
+        alias="latestAnnualPercentageRate",
+        json_schema_extra={"examples": ["0.05000000"]},
     )
     tier_annual_percentage_rate: Optional[
         GetFlexibleProductPositionResponseRowsInnerTierAnnualPercentageRate
     ] = Field(default=None, alias="tierAnnualPercentageRate")
     air_drop_percentage_rate: Optional[StrictStr] = Field(
-        default=None, alias="airDropPercentageRate"
+        default=None,
+        alias="airDropPercentageRate",
+        json_schema_extra={"examples": ["0.05000000"]},
     )
-    can_purchase: Optional[StrictBool] = Field(default=None, alias="canPurchase")
-    can_redeem: Optional[StrictBool] = Field(default=None, alias="canRedeem")
-    is_sold_out: Optional[StrictBool] = Field(default=None, alias="isSoldOut")
-    hot: Optional[StrictBool] = None
+    can_purchase: Optional[StrictBool] = Field(
+        default=None, alias="canPurchase", json_schema_extra={"examples": [True]}
+    )
+    can_redeem: Optional[StrictBool] = Field(
+        default=None, alias="canRedeem", json_schema_extra={"examples": [True]}
+    )
+    is_sold_out: Optional[StrictBool] = Field(
+        default=None, alias="isSoldOut", json_schema_extra={"examples": [True]}
+    )
+    hot: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     min_purchase_amount: Optional[StrictStr] = Field(
-        default=None, alias="minPurchaseAmount"
+        default=None,
+        alias="minPurchaseAmount",
+        json_schema_extra={"examples": ["0.01000000"]},
     )
-    product_id: Optional[StrictStr] = Field(default=None, alias="productId")
+    product_id: Optional[StrictStr] = Field(
+        default=None, alias="productId", json_schema_extra={"examples": ["BTC001"]}
+    )
     subscription_start_time: Optional[StrictInt] = Field(
-        default=None, alias="subscriptionStartTime"
+        default=None,
+        alias="subscriptionStartTime",
+        json_schema_extra={"examples": [1646182276000]},
     )
-    status: Optional[StrictStr] = None
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="PREHEATING,PURCHASING,END",
+        json_schema_extra={"examples": ["PURCHASING"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "asset",

@@ -26,27 +26,55 @@ class GetLockedSubscriptionPreviewResponseInner(BaseModel):
     GetLockedSubscriptionPreviewResponseInner
     """  # noqa: E501
 
-    reward_asset: Optional[StrictStr] = Field(default=None, alias="rewardAsset")
-    total_reward_amt: Optional[StrictStr] = Field(default=None, alias="totalRewardAmt")
+    reward_asset: Optional[StrictStr] = Field(
+        default=None, alias="rewardAsset", json_schema_extra={"examples": ["AXS"]}
+    )
+    total_reward_amt: Optional[StrictStr] = Field(
+        default=None,
+        alias="totalRewardAmt",
+        json_schema_extra={"examples": ["5.17181528"]},
+    )
     extra_reward_asset: Optional[StrictStr] = Field(
-        default=None, alias="extraRewardAsset"
+        default=None, alias="extraRewardAsset", json_schema_extra={"examples": ["BNB"]}
     )
     est_total_extra_reward_amt: Optional[StrictStr] = Field(
-        default=None, alias="estTotalExtraRewardAmt"
+        default=None,
+        alias="estTotalExtraRewardAmt",
+        json_schema_extra={"examples": ["5.17181528"]},
     )
     boost_reward_asset: Optional[StrictStr] = Field(
-        default=None, alias="boostRewardAsset"
+        default=None, alias="boostRewardAsset", json_schema_extra={"examples": ["AXS"]}
     )
     est_daily_reward_amt: Optional[StrictStr] = Field(
-        default=None, alias="estDailyRewardAmt"
+        default=None,
+        alias="estDailyRewardAmt",
+        json_schema_extra={"examples": ["1.20928901"]},
     )
-    next_pay: Optional[StrictStr] = Field(default=None, alias="nextPay")
-    next_pay_date: Optional[StrictInt] = Field(default=None, alias="nextPayDate")
-    value_date: Optional[StrictInt] = Field(default=None, alias="valueDate")
-    rewards_end_date: Optional[StrictInt] = Field(default=None, alias="rewardsEndDate")
-    deliver_date: Optional[StrictInt] = Field(default=None, alias="deliverDate")
+    next_pay: Optional[StrictStr] = Field(
+        default=None, alias="nextPay", json_schema_extra={"examples": ["1.29295383"]}
+    )
+    next_pay_date: Optional[StrictInt] = Field(
+        default=None,
+        alias="nextPayDate",
+        json_schema_extra={"examples": [1646697600000]},
+    )
+    value_date: Optional[StrictInt] = Field(
+        default=None, alias="valueDate", json_schema_extra={"examples": [1646697600000]}
+    )
+    rewards_end_date: Optional[StrictInt] = Field(
+        default=None,
+        alias="rewardsEndDate",
+        json_schema_extra={"examples": [1651449600000]},
+    )
+    deliver_date: Optional[StrictInt] = Field(
+        default=None,
+        alias="deliverDate",
+        json_schema_extra={"examples": [1651536000000]},
+    )
     next_subscription_date: Optional[StrictInt] = Field(
-        default=None, alias="nextSubscriptionDate"
+        default=None,
+        alias="nextSubscriptionDate",
+        json_schema_extra={"examples": [1651536000000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

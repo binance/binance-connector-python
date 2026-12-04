@@ -26,9 +26,15 @@ class GetBfusdAccountResponse(BaseModel):
     GetBfusdAccountResponse
     """  # noqa: E501
 
-    bfusd_amount: Optional[StrictStr] = Field(default=None, alias="bfusdAmount")
-    usdt_profit: Optional[StrictStr] = Field(default=None, alias="usdtProfit")
-    bfusd_profit: Optional[StrictStr] = Field(default=None, alias="bfusdProfit")
+    bfusd_amount: Optional[StrictStr] = Field(
+        default=None, alias="bfusdAmount", json_schema_extra={"examples": ["100"]}
+    )
+    usdt_profit: Optional[StrictStr] = Field(
+        default=None, alias="usdtProfit", json_schema_extra={"examples": ["11.00"]}
+    )
+    bfusd_profit: Optional[StrictStr] = Field(
+        default=None, alias="bfusdProfit", json_schema_extra={"examples": ["1.81"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["bfusdAmount", "usdtProfit", "bfusdProfit"]
 

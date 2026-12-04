@@ -26,11 +26,21 @@ class GetFlexibleRewardsHistoryResponseRowsInner(BaseModel):
     GetFlexibleRewardsHistoryResponseRowsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    rewards: Optional[StrictStr] = None
-    project_id: Optional[StrictStr] = Field(default=None, alias="projectId")
-    type: Optional[StrictStr] = None
-    time: Optional[StrictInt] = None
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BUSD"]}
+    )
+    rewards: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00006408"]}
+    )
+    project_id: Optional[StrictStr] = Field(
+        default=None, alias="projectId", json_schema_extra={"examples": ["USDT001"]}
+    )
+    type: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BONUS"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1577233578000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "asset",

@@ -26,17 +26,31 @@ class GetFlexibleSubscriptionPreviewResponse(BaseModel):
     GetFlexibleSubscriptionPreviewResponse
     """  # noqa: E501
 
-    total_amount: Optional[StrictStr] = Field(default=None, alias="totalAmount")
-    reward_asset: Optional[StrictStr] = Field(default=None, alias="rewardAsset")
-    air_drop_asset: Optional[StrictStr] = Field(default=None, alias="airDropAsset")
+    total_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="totalAmount",
+        json_schema_extra={"examples": ["1232.32230982"]},
+    )
+    reward_asset: Optional[StrictStr] = Field(
+        default=None, alias="rewardAsset", json_schema_extra={"examples": ["BUSD"]}
+    )
+    air_drop_asset: Optional[StrictStr] = Field(
+        default=None, alias="airDropAsset", json_schema_extra={"examples": ["BETH"]}
+    )
     est_daily_bonus_rewards: Optional[StrictStr] = Field(
-        default=None, alias="estDailyBonusRewards"
+        default=None,
+        alias="estDailyBonusRewards",
+        json_schema_extra={"examples": ["0.22759183"]},
     )
     est_daily_real_time_rewards: Optional[StrictStr] = Field(
-        default=None, alias="estDailyRealTimeRewards"
+        default=None,
+        alias="estDailyRealTimeRewards",
+        json_schema_extra={"examples": ["0.22759183"]},
     )
     est_daily_airdrop_rewards: Optional[StrictStr] = Field(
-        default=None, alias="estDailyAirdropRewards"
+        default=None,
+        alias="estDailyAirdropRewards",
+        json_schema_extra={"examples": ["0.22759183"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

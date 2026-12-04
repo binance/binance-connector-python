@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_simple_earn.rest_api.models.get_flexible_redemption_record_response_rows_inner import (
     GetFlexibleRedemptionRecordResponseRowsInner,
@@ -29,8 +29,27 @@ class GetFlexibleRedemptionRecordResponse(BaseModel):
     GetFlexibleRedemptionRecordResponse
     """  # noqa: E501
 
-    rows: Optional[List[GetFlexibleRedemptionRecordResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[GetFlexibleRedemptionRecordResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "amount": "10.54000000",
+                        "asset": "USDT",
+                        "time": 1577257222000,
+                        "projectId": "USDT001",
+                        "redeemId": 40607,
+                        "destAccount": "SPOT",
+                        "status": "PAID",
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

@@ -26,25 +26,49 @@ class GetSimpleEarnLockedProductListResponseRowsInnerDetail(BaseModel):
     GetSimpleEarnLockedProductListResponseRowsInnerDetail
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    reward_asset: Optional[StrictStr] = Field(default=None, alias="rewardAsset")
-    duration: Optional[StrictInt] = None
-    renewable: Optional[StrictBool] = None
-    is_sold_out: Optional[StrictBool] = Field(default=None, alias="isSoldOut")
-    apr: Optional[StrictStr] = None
-    status: Optional[StrictStr] = None
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["AXS"]}
+    )
+    reward_asset: Optional[StrictStr] = Field(
+        default=None, alias="rewardAsset", json_schema_extra={"examples": ["AXS"]}
+    )
+    duration: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [90]}
+    )
+    renewable: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    is_sold_out: Optional[StrictBool] = Field(
+        default=None, alias="isSoldOut", json_schema_extra={"examples": [True]}
+    )
+    apr: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1.2069"]}
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["CREATED"]}
+    )
     subscription_start_time: Optional[StrictInt] = Field(
-        default=None, alias="subscriptionStartTime"
+        default=None,
+        alias="subscriptionStartTime",
+        json_schema_extra={"examples": [1646182276000]},
     )
     extra_reward_asset: Optional[StrictStr] = Field(
-        default=None, alias="extraRewardAsset"
+        default=None, alias="extraRewardAsset", json_schema_extra={"examples": ["BNB"]}
     )
-    extra_reward_apr: Optional[StrictStr] = Field(default=None, alias="extraRewardAPR")
+    extra_reward_apr: Optional[StrictStr] = Field(
+        default=None, alias="extraRewardAPR", json_schema_extra={"examples": ["0.23"]}
+    )
     boost_reward_asset: Optional[StrictStr] = Field(
-        default=None, alias="boostRewardAsset"
+        default=None, alias="boostRewardAsset", json_schema_extra={"examples": ["AXS"]}
     )
-    boost_apr: Optional[StrictStr] = Field(default=None, alias="boostApr")
-    boost_end_time: Optional[StrictInt] = Field(default=None, alias="boostEndTime")
+    boost_apr: Optional[StrictStr] = Field(
+        default=None, alias="boostApr", json_schema_extra={"examples": ["0.0121"]}
+    )
+    boost_end_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="boostEndTime",
+        json_schema_extra={"examples": [1646182276000]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "asset",

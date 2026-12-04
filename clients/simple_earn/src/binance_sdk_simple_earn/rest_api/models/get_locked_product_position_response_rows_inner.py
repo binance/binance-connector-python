@@ -26,55 +26,184 @@ class GetLockedProductPositionResponseRowsInner(BaseModel):
     GetLockedProductPositionResponseRowsInner
     """  # noqa: E501
 
-    position_id: Optional[StrictInt] = Field(default=None, alias="positionId")
+    position_id: Optional[StrictInt] = Field(
+        default=None,
+        description="Locked position ID",
+        alias="positionId",
+        json_schema_extra={"examples": [123123]},
+    )
     parent_position_id: Optional[StrictInt] = Field(
-        default=None, alias="parentPositionId"
+        default=None,
+        description="Parent position ID",
+        alias="parentPositionId",
+        json_schema_extra={"examples": [123122]},
     )
-    project_id: Optional[StrictStr] = Field(default=None, alias="projectId")
-    asset: Optional[StrictStr] = None
-    amount: Optional[StrictStr] = None
-    purchase_time: Optional[StrictInt] = Field(default=None, alias="purchaseTime")
-    duration: Optional[StrictStr] = None
-    accrual_days: Optional[StrictStr] = Field(default=None, alias="accrualDays")
-    reward_asset: Optional[StrictStr] = Field(default=None, alias="rewardAsset")
-    apy: Optional[StrictStr] = Field(default=None, alias="APY")
-    reward_amt: Optional[StrictStr] = Field(default=None, alias="rewardAmt")
+    project_id: Optional[StrictStr] = Field(
+        default=None,
+        description="Locked project ID",
+        alias="projectId",
+        json_schema_extra={"examples": ["Axs*90"]},
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None,
+        description="Locked asset",
+        json_schema_extra={"examples": ["AXS"]},
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Locked Amount",
+        json_schema_extra={"examples": ["122.09202928"]},
+    )
+    purchase_time: Optional[StrictInt] = Field(
+        default=None,
+        description="Subscription time",
+        alias="purchaseTime",
+        json_schema_extra={"examples": [1646182276000]},
+    )
+    duration: Optional[StrictStr] = Field(
+        default=None,
+        description="Lock period(days)",
+        json_schema_extra={"examples": ["60"]},
+    )
+    accrual_days: Optional[StrictStr] = Field(
+        default=None,
+        description="Accrue days",
+        alias="accrualDays",
+        json_schema_extra={"examples": ["4"]},
+    )
+    reward_asset: Optional[StrictStr] = Field(
+        default=None,
+        description="Earned asset",
+        alias="rewardAsset",
+        json_schema_extra={"examples": ["AXS"]},
+    )
+    apy: Optional[StrictStr] = Field(
+        default=None, alias="APY", json_schema_extra={"examples": ["0.2032"]}
+    )
+    reward_amt: Optional[StrictStr] = Field(
+        default=None,
+        description="Earned amount",
+        alias="rewardAmt",
+        json_schema_extra={"examples": ["5.17181528"]},
+    )
     extra_reward_asset: Optional[StrictStr] = Field(
-        default=None, alias="extraRewardAsset"
+        default=None,
+        description="Rewards assets of extra staking type",
+        alias="extraRewardAsset",
+        json_schema_extra={"examples": ["BNB"]},
     )
-    extra_reward_apr: Optional[StrictStr] = Field(default=None, alias="extraRewardAPR")
+    extra_reward_apr: Optional[StrictStr] = Field(
+        default=None,
+        description="APR of extra staking type",
+        alias="extraRewardAPR",
+        json_schema_extra={"examples": ["0.0203"]},
+    )
     est_extra_reward_amt: Optional[StrictStr] = Field(
-        default=None, alias="estExtraRewardAmt"
+        default=None,
+        description="Rewards of extra staking type, distribute when order expires",
+        alias="estExtraRewardAmt",
+        json_schema_extra={"examples": ["5.17181528"]},
     )
     boost_reward_asset: Optional[StrictStr] = Field(
-        default=None, alias="boostRewardAsset"
+        default=None, alias="boostRewardAsset", json_schema_extra={"examples": ["AXS"]}
     )
-    boost_apr: Optional[StrictStr] = Field(default=None, alias="boostApr")
+    boost_apr: Optional[StrictStr] = Field(
+        default=None, alias="boostApr", json_schema_extra={"examples": ["0.0121"]}
+    )
     total_boost_reward_amt: Optional[StrictStr] = Field(
-        default=None, alias="totalBoostRewardAmt"
+        default=None,
+        alias="totalBoostRewardAmt",
+        json_schema_extra={"examples": ["3.98201829"]},
     )
-    next_pay: Optional[StrictStr] = Field(default=None, alias="nextPay")
-    next_pay_date: Optional[StrictInt] = Field(default=None, alias="nextPayDate")
-    pay_period: Optional[StrictStr] = Field(default=None, alias="payPeriod")
+    next_pay: Optional[StrictStr] = Field(
+        default=None,
+        description="Next estimated rewards payment",
+        alias="nextPay",
+        json_schema_extra={"examples": ["1.29295383"]},
+    )
+    next_pay_date: Optional[StrictInt] = Field(
+        default=None,
+        description="Next rewards payment date",
+        alias="nextPayDate",
+        json_schema_extra={"examples": [1646697600000]},
+    )
+    pay_period: Optional[StrictStr] = Field(
+        default=None,
+        description="Payment cycle",
+        alias="payPeriod",
+        json_schema_extra={"examples": ["1"]},
+    )
     redeem_amount_early: Optional[StrictStr] = Field(
-        default=None, alias="redeemAmountEarly"
+        default=None,
+        description="Early redemption amount",
+        alias="redeemAmountEarly",
+        json_schema_extra={"examples": ["2802.24068892"]},
     )
-    rewards_end_date: Optional[StrictInt] = Field(default=None, alias="rewardsEndDate")
-    deliver_date: Optional[StrictInt] = Field(default=None, alias="deliverDate")
-    redeem_period: Optional[StrictStr] = Field(default=None, alias="redeemPeriod")
-    redeeming_amt: Optional[StrictStr] = Field(default=None, alias="redeemingAmt")
-    redeem_to: Optional[StrictStr] = Field(default=None, alias="redeemTo")
+    rewards_end_date: Optional[StrictInt] = Field(
+        default=None,
+        description="Rewards accrual end date",
+        alias="rewardsEndDate",
+        json_schema_extra={"examples": [1651449600000]},
+    )
+    deliver_date: Optional[StrictInt] = Field(
+        default=None,
+        description="Redemption arrival time",
+        alias="deliverDate",
+        json_schema_extra={"examples": [1651536000000]},
+    )
+    redeem_period: Optional[StrictStr] = Field(
+        default=None,
+        description="Redemption interval",
+        alias="redeemPeriod",
+        json_schema_extra={"examples": ["1"]},
+    )
+    redeeming_amt: Optional[StrictStr] = Field(
+        default=None,
+        description="Amount under redemption",
+        alias="redeemingAmt",
+        json_schema_extra={"examples": ["232.2323"]},
+    )
+    redeem_to: Optional[StrictStr] = Field(
+        default=None,
+        description="Redeem to Flexible product or Spot wallet",
+        alias="redeemTo",
+        json_schema_extra={"examples": ["FLEXIBLE"]},
+    )
     partial_amt_deliver_date: Optional[StrictInt] = Field(
-        default=None, alias="partialAmtDeliverDate"
+        default=None,
+        description="Arrival time of partial redemption amount of order",
+        alias="partialAmtDeliverDate",
+        json_schema_extra={"examples": [1651536000000]},
     )
-    can_redeem_early: Optional[StrictBool] = Field(default=None, alias="canRedeemEarly")
+    can_redeem_early: Optional[StrictBool] = Field(
+        default=None,
+        description="When it is true, early redemption can be operated",
+        alias="canRedeemEarly",
+        json_schema_extra={"examples": [True]},
+    )
     can_fast_redemption: Optional[StrictBool] = Field(
-        default=None, alias="canFastRedemption"
+        default=None,
+        description="When it is true, fast redemption can be operated",
+        alias="canFastRedemption",
+        json_schema_extra={"examples": [True]},
     )
-    auto_subscribe: Optional[StrictBool] = Field(default=None, alias="autoSubscribe")
-    type: Optional[StrictStr] = None
-    status: Optional[StrictStr] = None
-    can_re_stake: Optional[StrictBool] = Field(default=None, alias="canReStake")
+    auto_subscribe: Optional[StrictBool] = Field(
+        default=None,
+        description="When it is true, auto staking can be operated",
+        alias="autoSubscribe",
+        json_schema_extra={"examples": [True]},
+    )
+    type: Optional[StrictStr] = Field(
+        default=None,
+        description="Order type is auto subscribe or normal",
+        json_schema_extra={"examples": ["AUTO"]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["HOLDING"]}
+    )
+    can_re_stake: Optional[StrictBool] = Field(
+        default=None, alias="canReStake", json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "positionId",

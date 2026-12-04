@@ -1,5 +1,30 @@
 # Changelog
 
+## 10.0.0 - 2026-12-04
+
+### Changed (5)
+
+- Updated `binance-common` library to version `4.11.0`
+
+#### REST API
+
+- Fixed `send_request()` and `send_signed_request()` raising `TypeError: 'function' object is not subscriptable`
+- Modified response for `get_rwusd_rate_history()` (`GET /sapi/v1/rwusd/history/rateHistory`):
+  - `rows` now uses the new `GetRwusdRateHistoryResponseRowsInner` model instead of `GetBfusdRateHistoryResponseRowsInner` (same fields)
+- Added descriptions to response fields
+  - affected methods:
+    - `get_bfusd_quota_details()` (`GET /sapi/v1/bfusd/quota`)
+    - `get_bfusd_rate_history()` (`GET /sapi/v1/bfusd/history/rateHistory`)
+    - `get_bfusd_redemption_history()` (`GET /sapi/v1/bfusd/history/redemptionHistory`)
+    - `get_flexible_redemption_record()` (`GET /sapi/v1/simple-earn/flexible/history/redemptionRecord`)
+    - `get_flexible_subscription_record()` (`GET /sapi/v1/simple-earn/flexible/history/subscriptionRecord`)
+    - `get_locked_product_position()` (`GET /sapi/v1/simple-earn/locked/position`)
+    - `get_locked_redemption_record()` (`GET /sapi/v1/simple-earn/locked/history/redemptionRecord`)
+    - `get_locked_subscription_record()` (`GET /sapi/v1/simple-earn/locked/history/subscriptionRecord`)
+    - `get_rwusd_redemption_history()` (`GET /sapi/v1/rwusd/history/redemptionHistory`)
+    - `get_simple_earn_flexible_product_list()` (`GET /sapi/v1/simple-earn/flexible/list`)
+- Added example values to the REST API model fields
+
 ## 9.10.0 - 2026-11-17
 
 ### Changed (1)

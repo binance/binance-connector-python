@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_simple_earn.rest_api.models.get_locked_product_position_response_rows_inner import (
     GetLockedProductPositionResponseRowsInner,
@@ -29,8 +29,53 @@ class GetLockedProductPositionResponse(BaseModel):
     GetLockedProductPositionResponse
     """  # noqa: E501
 
-    rows: Optional[List[GetLockedProductPositionResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[GetLockedProductPositionResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "positionId": 123123,
+                        "parentPositionId": 123122,
+                        "projectId": "Axs*90",
+                        "asset": "AXS",
+                        "amount": "122.09202928",
+                        "purchaseTime": 1646182276000,
+                        "duration": "60",
+                        "accrualDays": "4",
+                        "rewardAsset": "AXS",
+                        "APY": "0.2032",
+                        "rewardAmt": "5.17181528",
+                        "extraRewardAsset": "BNB",
+                        "extraRewardAPR": "0.0203",
+                        "estExtraRewardAmt": "5.17181528",
+                        "boostRewardAsset": "AXS",
+                        "boostApr": "0.0121",
+                        "totalBoostRewardAmt": "3.98201829",
+                        "nextPay": "1.29295383",
+                        "nextPayDate": 1646697600000,
+                        "payPeriod": "1",
+                        "redeemAmountEarly": "2802.24068892",
+                        "rewardsEndDate": 1651449600000,
+                        "deliverDate": 1651536000000,
+                        "redeemPeriod": "1",
+                        "redeemingAmt": "232.2323",
+                        "redeemTo": "FLEXIBLE",
+                        "partialAmtDeliverDate": 1651536000000,
+                        "canRedeemEarly": True,
+                        "canFastRedemption": True,
+                        "autoSubscribe": True,
+                        "type": "AUTO",
+                        "status": "HOLDING",
+                        "canReStake": True,
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

@@ -26,9 +26,15 @@ class GetRwusdQuotaDetailsResponseSubscriptionQuota(BaseModel):
     GetRwusdQuotaDetailsResponseSubscriptionQuota
     """  # noqa: E501
 
-    assets: Optional[List[StrictStr]] = None
-    left_quota: Optional[StrictStr] = Field(default=None, alias="leftQuota")
-    minimum: Optional[StrictStr] = None
+    assets: Optional[List[StrictStr]] = Field(
+        default=None, json_schema_extra={"examples": [["USDT"]]}
+    )
+    left_quota: Optional[StrictStr] = Field(
+        default=None, alias="leftQuota", json_schema_extra={"examples": ["1000"]}
+    )
+    minimum: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.10000000"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["assets", "leftQuota", "minimum"]
 

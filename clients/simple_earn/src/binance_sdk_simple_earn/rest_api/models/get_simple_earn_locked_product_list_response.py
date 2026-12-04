@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_simple_earn.rest_api.models.get_simple_earn_locked_product_list_response_rows_inner import (
     GetSimpleEarnLockedProductListResponseRowsInner,
@@ -29,8 +29,37 @@ class GetSimpleEarnLockedProductListResponse(BaseModel):
     GetSimpleEarnLockedProductListResponse
     """  # noqa: E501
 
-    rows: Optional[List[GetSimpleEarnLockedProductListResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[GetSimpleEarnLockedProductListResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "projectId": "Axs*90",
+                        "detail": {
+                            "asset": "AXS",
+                            "rewardAsset": "AXS",
+                            "duration": 90,
+                            "renewable": True,
+                            "isSoldOut": True,
+                            "apr": "1.2069",
+                            "status": "CREATED",
+                            "subscriptionStartTime": 1646182276000,
+                            "extraRewardAsset": "BNB",
+                            "extraRewardAPR": "0.23",
+                            "boostRewardAsset": "AXS",
+                            "boostApr": "0.0121",
+                            "boostEndTime": 1646182276000,
+                        },
+                        "quota": {"totalPersonalQuota": "2", "minimum": "0.001"},
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

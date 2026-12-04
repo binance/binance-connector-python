@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_simple_earn.rest_api.models.get_locked_subscription_record_response_rows_inner import (
     GetLockedSubscriptionRecordResponseRowsInner,
@@ -29,8 +29,32 @@ class GetLockedSubscriptionRecordResponse(BaseModel):
     GetLockedSubscriptionRecordResponse
     """  # noqa: E501
 
-    rows: Optional[List[GetLockedSubscriptionRecordResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[GetLockedSubscriptionRecordResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "positionId": 123123,
+                        "purchaseId": "26055",
+                        "projectId": "Axs*90",
+                        "time": 1575018510000,
+                        "asset": "BNB",
+                        "amount": "21312.23223",
+                        "lockPeriod": "30",
+                        "type": "AUTO",
+                        "sourceAccount": "SPOT",
+                        "amtFromSpot": "30",
+                        "amtFromFunding": "70",
+                        "status": "SUCCESS",
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

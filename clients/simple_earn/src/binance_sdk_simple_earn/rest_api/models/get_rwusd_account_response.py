@@ -26,8 +26,12 @@ class GetRwusdAccountResponse(BaseModel):
     GetRwusdAccountResponse
     """  # noqa: E501
 
-    rwusd_amount: Optional[StrictStr] = Field(default=None, alias="rwusdAmount")
-    total_profit: Optional[StrictStr] = Field(default=None, alias="totalProfit")
+    rwusd_amount: Optional[StrictStr] = Field(
+        default=None, alias="rwusdAmount", json_schema_extra={"examples": ["100"]}
+    )
+    total_profit: Optional[StrictStr] = Field(
+        default=None, alias="totalProfit", json_schema_extra={"examples": ["12.81"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rwusdAmount", "totalProfit"]
 

@@ -27,7 +27,9 @@ class GetFlexiblePersonalLeftQuotaResponse(BaseModel):
     """  # noqa: E501
 
     left_personal_quota: Optional[StrictStr] = Field(
-        default=None, alias="leftPersonalQuota"
+        default=None,
+        alias="leftPersonalQuota",
+        json_schema_extra={"examples": ["1000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["leftPersonalQuota"]

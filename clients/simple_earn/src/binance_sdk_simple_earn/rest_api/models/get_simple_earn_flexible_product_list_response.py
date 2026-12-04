@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_simple_earn.rest_api.models.get_simple_earn_flexible_product_list_response_rows_inner import (
     GetSimpleEarnFlexibleProductListResponseRowsInner,
@@ -29,8 +29,32 @@ class GetSimpleEarnFlexibleProductListResponse(BaseModel):
     GetSimpleEarnFlexibleProductListResponse
     """  # noqa: E501
 
-    rows: Optional[List[GetSimpleEarnFlexibleProductListResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[GetSimpleEarnFlexibleProductListResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "BTC",
+                        "latestAnnualPercentageRate": "0.05000000",
+                        "tierAnnualPercentageRate": {"0-5BTC": 0.05, "5-10BTC": 0.03},
+                        "airDropPercentageRate": "0.05000000",
+                        "canPurchase": True,
+                        "canRedeem": True,
+                        "isSoldOut": True,
+                        "hot": True,
+                        "minPurchaseAmount": "0.01000000",
+                        "productId": "BTC001",
+                        "subscriptionStartTime": 1646182276000,
+                        "status": "PURCHASING",
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

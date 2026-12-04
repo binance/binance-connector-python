@@ -26,11 +26,19 @@ class GetRwusdRewardsHistoryResponseRowsInner(BaseModel):
     GetRwusdRewardsHistoryResponseRowsInner
     """  # noqa: E501
 
-    time: Optional[StrictInt] = None
-    rewards_amount: Optional[StrictStr] = Field(default=None, alias="rewardsAmount")
-    rwusd_position: Optional[StrictStr] = Field(default=None, alias="rwusdPosition")
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1575018510000]}
+    )
+    rewards_amount: Optional[StrictStr] = Field(
+        default=None, alias="rewardsAmount", json_schema_extra={"examples": ["1"]}
+    )
+    rwusd_position: Optional[StrictStr] = Field(
+        default=None, alias="rwusdPosition", json_schema_extra={"examples": ["100"]}
+    )
     annual_percentage_rate: Optional[StrictStr] = Field(
-        default=None, alias="annualPercentageRate"
+        default=None,
+        alias="annualPercentageRate",
+        json_schema_extra={"examples": ["0.0418"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

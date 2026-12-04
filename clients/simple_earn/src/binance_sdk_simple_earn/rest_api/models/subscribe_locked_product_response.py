@@ -26,9 +26,15 @@ class SubscribeLockedProductResponse(BaseModel):
     SubscribeLockedProductResponse
     """  # noqa: E501
 
-    purchase_id: Optional[StrictInt] = Field(default=None, alias="purchaseId")
-    position_id: Optional[StrictStr] = Field(default=None, alias="positionId")
-    success: Optional[StrictBool] = None
+    purchase_id: Optional[StrictInt] = Field(
+        default=None, alias="purchaseId", json_schema_extra={"examples": [40607]}
+    )
+    position_id: Optional[StrictStr] = Field(
+        default=None, alias="positionId", json_schema_extra={"examples": ["12345"]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["purchaseId", "positionId", "success"]
 

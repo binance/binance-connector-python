@@ -26,12 +26,20 @@ class GetRateHistoryResponseRowsInner(BaseModel):
     GetRateHistoryResponseRowsInner
     """  # noqa: E501
 
-    product_id: Optional[StrictStr] = Field(default=None, alias="productId")
-    asset: Optional[StrictStr] = None
-    annual_percentage_rate: Optional[StrictStr] = Field(
-        default=None, alias="annualPercentageRate"
+    product_id: Optional[StrictStr] = Field(
+        default=None, alias="productId", json_schema_extra={"examples": ["BUSD001"]}
     )
-    time: Optional[StrictInt] = None
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BUSD"]}
+    )
+    annual_percentage_rate: Optional[StrictStr] = Field(
+        default=None,
+        alias="annualPercentageRate",
+        json_schema_extra={"examples": ["0.00006408"]},
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1577233578000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "productId",

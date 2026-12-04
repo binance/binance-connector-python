@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_simple_earn.rest_api.models.get_flexible_product_position_response_rows_inner import (
     GetFlexibleProductPositionResponseRowsInner,
@@ -29,8 +29,34 @@ class GetFlexibleProductPositionResponse(BaseModel):
     GetFlexibleProductPositionResponse
     """  # noqa: E501
 
-    rows: Optional[List[GetFlexibleProductPositionResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[GetFlexibleProductPositionResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "totalAmount": "75.46000000",
+                        "tierAnnualPercentageRate": {"0-5BTC": 0.05, "5-10BTC": 0.03},
+                        "latestAnnualPercentageRate": "0.02599895",
+                        "yesterdayAirdropPercentageRate": "0.02599895",
+                        "asset": "USDT",
+                        "airDropAsset": "BETH",
+                        "canRedeem": True,
+                        "collateralAmount": "232.23123213",
+                        "productId": "USDT001",
+                        "yesterdayRealTimeRewards": "0.10293829",
+                        "cumulativeBonusRewards": "0.22759183",
+                        "cumulativeRealTimeRewards": "0.22759183",
+                        "cumulativeTotalRewards": "0.45459183",
+                        "autoSubscribe": True,
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

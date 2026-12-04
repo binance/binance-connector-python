@@ -27,10 +27,10 @@ class GetFlexibleProductPositionResponseRowsInnerTierAnnualPercentageRate(BaseMo
     """  # noqa: E501
 
     var_0_5_btc: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, alias="0-5BTC"
+        default=None, alias="0-5BTC", json_schema_extra={"examples": [0.05]}
     )
     var_5_10_btc: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, alias="5-10BTC"
+        default=None, alias="5-10BTC", json_schema_extra={"examples": [0.03]}
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["0-5BTC", "5-10BTC"]

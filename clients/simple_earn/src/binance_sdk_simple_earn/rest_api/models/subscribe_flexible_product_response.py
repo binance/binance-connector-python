@@ -26,8 +26,12 @@ class SubscribeFlexibleProductResponse(BaseModel):
     SubscribeFlexibleProductResponse
     """  # noqa: E501
 
-    purchase_id: Optional[StrictInt] = Field(default=None, alias="purchaseId")
-    success: Optional[StrictBool] = None
+    purchase_id: Optional[StrictInt] = Field(
+        default=None, alias="purchaseId", json_schema_extra={"examples": [40607]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["purchaseId", "success"]
 

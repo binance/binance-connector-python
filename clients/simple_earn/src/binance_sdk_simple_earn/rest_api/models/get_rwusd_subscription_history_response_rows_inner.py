@@ -26,12 +26,24 @@ class GetRwusdSubscriptionHistoryResponseRowsInner(BaseModel):
     GetRwusdSubscriptionHistoryResponseRowsInner
     """  # noqa: E501
 
-    time: Optional[StrictInt] = None
-    asset: Optional[StrictStr] = None
-    amount: Optional[StrictStr] = None
-    receive_asset: Optional[StrictStr] = Field(default=None, alias="receiveAsset")
-    receive_amount: Optional[StrictStr] = Field(default=None, alias="receiveAmount")
-    status: Optional[StrictStr] = None
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1575018510000]}
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDC"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["100"]}
+    )
+    receive_asset: Optional[StrictStr] = Field(
+        default=None, alias="receiveAsset", json_schema_extra={"examples": ["RWUSD"]}
+    )
+    receive_amount: Optional[StrictStr] = Field(
+        default=None, alias="receiveAmount", json_schema_extra={"examples": ["100"]}
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["SUCCESS"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "time",

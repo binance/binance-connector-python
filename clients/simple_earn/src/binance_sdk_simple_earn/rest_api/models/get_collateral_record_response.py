@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_simple_earn.rest_api.models.get_collateral_record_response_rows_inner import (
     GetCollateralRecordResponseRowsInner,
@@ -29,8 +29,27 @@ class GetCollateralRecordResponse(BaseModel):
     GetCollateralRecordResponse
     """  # noqa: E501
 
-    rows: Optional[List[GetCollateralRecordResponseRowsInner]] = None
-    total: Optional[StrictStr] = None
+    rows: Optional[List[GetCollateralRecordResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "amount": "100.00000000",
+                        "productId": "BUSD001",
+                        "asset": "USDT",
+                        "createTime": 1575018510000,
+                        "type": "REPAY",
+                        "productName": "USDT",
+                        "orderId": 26055,
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

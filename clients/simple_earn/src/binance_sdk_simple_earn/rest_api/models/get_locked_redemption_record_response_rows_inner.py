@@ -26,26 +26,65 @@ class GetLockedRedemptionRecordResponseRowsInner(BaseModel):
     GetLockedRedemptionRecordResponseRowsInner
     """  # noqa: E501
 
-    position_id: Optional[StrictInt] = Field(default=None, alias="positionId")
-    redeem_id: Optional[StrictInt] = Field(default=None, alias="redeemId")
-    time: Optional[StrictInt] = None
-    asset: Optional[StrictStr] = None
-    lock_period: Optional[StrictStr] = Field(default=None, alias="lockPeriod")
-    amount: Optional[StrictStr] = None
-    original_amount: Optional[StrictStr] = Field(default=None, alias="originalAmount")
-    type: Optional[StrictStr] = None
-    deliver_date: Optional[StrictInt] = Field(default=None, alias="deliverDate")
-    loss_amount: Optional[StrictStr] = Field(default=None, alias="lossAmount")
-    is_complete: Optional[StrictBool] = Field(default=None, alias="isComplete")
-    reward_asset: Optional[StrictStr] = Field(default=None, alias="rewardAsset")
-    reward_amt: Optional[StrictStr] = Field(default=None, alias="rewardAmt")
+    position_id: Optional[StrictInt] = Field(
+        default=None, alias="positionId", json_schema_extra={"examples": [123123]}
+    )
+    redeem_id: Optional[StrictInt] = Field(
+        default=None, alias="redeemId", json_schema_extra={"examples": [40607]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1575018510000]}
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BNB"]}
+    )
+    lock_period: Optional[StrictStr] = Field(
+        default=None, alias="lockPeriod", json_schema_extra={"examples": ["30"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["21312.23223"]}
+    )
+    original_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="originalAmount",
+        json_schema_extra={"examples": ["21312.23223"]},
+    )
+    type: Optional[StrictStr] = Field(
+        default=None,
+        description="MATURE for redeem to Spot Wallet, NEW_TRANSFERRED for redeem to Flexible product, AHEAD for early redemption",
+        json_schema_extra={"examples": ["MATURE"]},
+    )
+    deliver_date: Optional[StrictInt] = Field(
+        default=None,
+        alias="deliverDate",
+        json_schema_extra={"examples": [1575018510000]},
+    )
+    loss_amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Loss of profit on early redemption",
+        alias="lossAmount",
+        json_schema_extra={"examples": ["0.00001232"]},
+    )
+    is_complete: Optional[StrictBool] = Field(
+        default=None, alias="isComplete", json_schema_extra={"examples": [True]}
+    )
+    reward_asset: Optional[StrictStr] = Field(
+        default=None, alias="rewardAsset", json_schema_extra={"examples": ["AXS"]}
+    )
+    reward_amt: Optional[StrictStr] = Field(
+        default=None, alias="rewardAmt", json_schema_extra={"examples": ["5.17181528"]}
+    )
     extra_reward_asset: Optional[StrictStr] = Field(
-        default=None, alias="extraRewardAsset"
+        default=None, alias="extraRewardAsset", json_schema_extra={"examples": ["BNB"]}
     )
     est_extra_reward_amt: Optional[StrictStr] = Field(
-        default=None, alias="estExtraRewardAmt"
+        default=None,
+        alias="estExtraRewardAmt",
+        json_schema_extra={"examples": ["5.17181528"]},
     )
-    status: Optional[StrictStr] = None
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["PAID"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "positionId",

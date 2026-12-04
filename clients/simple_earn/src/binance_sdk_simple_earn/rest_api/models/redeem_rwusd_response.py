@@ -26,10 +26,22 @@ class RedeemRwusdResponse(BaseModel):
     RedeemRwusdResponse
     """  # noqa: E501
 
-    success: Optional[StrictBool] = None
-    receive_amount: Optional[StrictStr] = Field(default=None, alias="receiveAmount")
-    fee: Optional[StrictStr] = None
-    arrival_time: Optional[StrictInt] = Field(default=None, alias="arrivalTime")
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    receive_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="receiveAmount",
+        json_schema_extra={"examples": ["0.23092091"]},
+    )
+    fee: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00000012"]}
+    )
+    arrival_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="arrivalTime",
+        json_schema_extra={"examples": [1575018510000]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "success",

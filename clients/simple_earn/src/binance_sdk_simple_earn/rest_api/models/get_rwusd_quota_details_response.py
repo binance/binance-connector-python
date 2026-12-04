@@ -45,9 +45,11 @@ class GetRwusdQuotaDetailsResponse(BaseModel):
         GetRwusdQuotaDetailsResponseStandardRedemptionQuota
     ] = Field(default=None, alias="standardRedemptionQuota")
     subscribe_enable: Optional[StrictBool] = Field(
-        default=None, alias="subscribeEnable"
+        default=None, alias="subscribeEnable", json_schema_extra={"examples": [True]}
     )
-    redeem_enable: Optional[StrictBool] = Field(default=None, alias="redeemEnable")
+    redeem_enable: Optional[StrictBool] = Field(
+        default=None, alias="redeemEnable", json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "subscriptionQuota",

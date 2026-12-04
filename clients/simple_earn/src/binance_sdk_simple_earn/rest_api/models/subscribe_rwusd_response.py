@@ -26,8 +26,14 @@ class SubscribeRwusdResponse(BaseModel):
     SubscribeRwusdResponse
     """  # noqa: E501
 
-    success: Optional[StrictBool] = None
-    rwusd_amount: Optional[StrictStr] = Field(default=None, alias="rwusdAmount")
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    rwusd_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="rwusdAmount",
+        json_schema_extra={"examples": ["0.22091092"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["success", "rwusdAmount"]
 

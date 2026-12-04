@@ -27,9 +27,14 @@ class GetBfusdRateHistoryResponseRowsInner(BaseModel):
     """  # noqa: E501
 
     annual_percentage_rate: Optional[StrictStr] = Field(
-        default=None, alias="annualPercentageRate"
+        default=None,
+        description="BFUSD APR",
+        alias="annualPercentageRate",
+        json_schema_extra={"examples": ["0.0418"]},
     )
-    time: Optional[StrictInt] = None
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1577233578000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["annualPercentageRate", "time"]
 

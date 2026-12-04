@@ -32,7 +32,9 @@ class GetSimpleEarnLockedProductListResponseRowsInner(BaseModel):
     GetSimpleEarnLockedProductListResponseRowsInner
     """  # noqa: E501
 
-    project_id: Optional[StrictStr] = Field(default=None, alias="projectId")
+    project_id: Optional[StrictStr] = Field(
+        default=None, alias="projectId", json_schema_extra={"examples": ["Axs*90"]}
+    )
     detail: Optional[GetSimpleEarnLockedProductListResponseRowsInnerDetail] = None
     quota: Optional[GetSimpleEarnLockedProductListResponseRowsInnerQuota] = None
     additional_properties: Dict[str, Any] = {}

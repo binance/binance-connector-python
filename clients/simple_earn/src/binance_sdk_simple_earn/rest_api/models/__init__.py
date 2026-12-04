@@ -141,6 +141,9 @@ from .get_rwusd_quota_details_response_subscription_quota import (
 from .get_rwusd_rate_history_response import (
     GetRwusdRateHistoryResponse as GetRwusdRateHistoryResponse,
 )
+from .get_rwusd_rate_history_response_rows_inner import (
+    GetRwusdRateHistoryResponseRowsInner as GetRwusdRateHistoryResponseRowsInner,
+)
 from .get_rwusd_redemption_history_response import (
     GetRwusdRedemptionHistoryResponse as GetRwusdRedemptionHistoryResponse,
 )

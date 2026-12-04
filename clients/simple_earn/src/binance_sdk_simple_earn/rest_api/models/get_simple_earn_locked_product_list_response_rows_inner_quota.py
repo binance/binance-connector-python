@@ -27,9 +27,11 @@ class GetSimpleEarnLockedProductListResponseRowsInnerQuota(BaseModel):
     """  # noqa: E501
 
     total_personal_quota: Optional[StrictStr] = Field(
-        default=None, alias="totalPersonalQuota"
+        default=None, alias="totalPersonalQuota", json_schema_extra={"examples": ["2"]}
     )
-    minimum: Optional[StrictStr] = None
+    minimum: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.001"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["totalPersonalQuota", "minimum"]
 

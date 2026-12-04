@@ -26,13 +26,29 @@ class GetCollateralRecordResponseRowsInner(BaseModel):
     GetCollateralRecordResponseRowsInner
     """  # noqa: E501
 
-    amount: Optional[StrictStr] = None
-    product_id: Optional[StrictStr] = Field(default=None, alias="productId")
-    asset: Optional[StrictStr] = None
-    create_time: Optional[StrictInt] = Field(default=None, alias="createTime")
-    type: Optional[StrictStr] = None
-    product_name: Optional[StrictStr] = Field(default=None, alias="productName")
-    order_id: Optional[StrictInt] = Field(default=None, alias="orderId")
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["100.00000000"]}
+    )
+    product_id: Optional[StrictStr] = Field(
+        default=None, alias="productId", json_schema_extra={"examples": ["BUSD001"]}
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
+    )
+    create_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="createTime",
+        json_schema_extra={"examples": [1575018510000]},
+    )
+    type: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["REPAY"]}
+    )
+    product_name: Optional[StrictStr] = Field(
+        default=None, alias="productName", json_schema_extra={"examples": ["USDT"]}
+    )
+    order_id: Optional[StrictInt] = Field(
+        default=None, alias="orderId", json_schema_extra={"examples": [26055]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "amount",

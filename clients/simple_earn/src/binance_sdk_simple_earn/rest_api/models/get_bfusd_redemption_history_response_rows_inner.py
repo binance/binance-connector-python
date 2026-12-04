@@ -26,14 +26,34 @@ class GetBfusdRedemptionHistoryResponseRowsInner(BaseModel):
     GetBfusdRedemptionHistoryResponseRowsInner
     """  # noqa: E501
 
-    time: Optional[StrictInt] = None
-    asset: Optional[StrictStr] = None
-    amount: Optional[StrictStr] = None
-    receive_asset: Optional[StrictStr] = Field(default=None, alias="receiveAsset")
-    receive_amount: Optional[StrictStr] = Field(default=None, alias="receiveAmount")
-    fee: Optional[StrictStr] = None
-    arrival_time: Optional[StrictInt] = Field(default=None, alias="arrivalTime")
-    status: Optional[StrictStr] = None
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1575018510000]}
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BFUSD"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["51"]}
+    )
+    receive_asset: Optional[StrictStr] = Field(
+        default=None, alias="receiveAsset", json_schema_extra={"examples": ["USDT"]}
+    )
+    receive_amount: Optional[StrictStr] = Field(
+        default=None, alias="receiveAmount", json_schema_extra={"examples": ["50"]}
+    )
+    fee: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1"]}
+    )
+    arrival_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="arrivalTime",
+        json_schema_extra={"examples": [1575018510000]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="PENDING, SUCCESS",
+        json_schema_extra={"examples": ["SUCCESS"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "time",

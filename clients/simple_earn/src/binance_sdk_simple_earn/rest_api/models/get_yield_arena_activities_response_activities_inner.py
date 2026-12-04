@@ -27,44 +27,60 @@ class GetYieldArenaActivitiesResponseActivitiesInner(BaseModel):
     """  # noqa: E501
 
     activity_id: Optional[StrictInt] = Field(
-        default=None, description="Activity ID.", alias="activityId"
+        default=None,
+        description="Activity ID.",
+        alias="activityId",
+        json_schema_extra={"examples": [10001]},
     )
     activity_type: Optional[StrictStr] = Field(
         default=None,
         description="Activity category: `AIRDROP`, `LEADERBOARD`, or `EVENT`.",
         alias="activityType",
+        json_schema_extra={"examples": ["AIRDROP"]},
     )
     title: Optional[StrictStr] = Field(
-        default=None, description="Activity title, localized via the `lang` header."
+        default=None,
+        description="Activity title, localized via the `lang` header.",
+        json_schema_extra={"examples": ["Hold FDUSD & Earn BNB Airdrop"]},
     )
     description: Optional[StrictStr] = Field(
         default=None,
         description="Activity description, localized via the `lang` header.",
+        json_schema_extra={
+            "examples": ["Subscribe to FDUSD Flexible and earn bonus BNB airdrop."]
+        },
     )
     reward_pool_in_usd: Optional[StrictStr] = Field(
         default=None,
         description="USD value of the reward pool.",
         alias="rewardPoolInUsd",
+        json_schema_extra={"examples": ["50000"]},
     )
     reward_token: Optional[List[StrictStr]] = Field(
         default=None,
         description='Reward token symbols (e.g. `["BNB"]`); may be empty.',
         alias="rewardToken",
+        json_schema_extra={"examples": [["BNB"]]},
     )
     redirect_url: Optional[StrictStr] = Field(
         default=None,
         description="Web URL to the activity landing page.",
         alias="redirectUrl",
+        json_schema_extra={
+            "examples": ["https://www.binance.com/en/earn/arena/airdrop-123"]
+        },
     )
     start_time: Optional[StrictInt] = Field(
         default=None,
         description="Activity start time in milliseconds; may be null for activities that are immediately effective.",
         alias="startTime",
+        json_schema_extra={"examples": [1713052800000]},
     )
     end_time: Optional[StrictInt] = Field(
         default=None,
         description="Activity end time in milliseconds; may be null for activities with no fixed end.",
         alias="endTime",
+        json_schema_extra={"examples": [1713657600000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

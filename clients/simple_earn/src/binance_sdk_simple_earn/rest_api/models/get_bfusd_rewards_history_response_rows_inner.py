@@ -26,12 +26,22 @@ class GetBfusdRewardsHistoryResponseRowsInner(BaseModel):
     GetBfusdRewardsHistoryResponseRowsInner
     """  # noqa: E501
 
-    time: Optional[StrictInt] = None
-    reward_asset: Optional[StrictStr] = Field(default=None, alias="rewardAsset")
-    rewards_amount: Optional[StrictStr] = Field(default=None, alias="rewardsAmount")
-    bfusd_position: Optional[StrictStr] = Field(default=None, alias="BFUSDPosition")
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1575018510000]}
+    )
+    reward_asset: Optional[StrictStr] = Field(
+        default=None, alias="rewardAsset", json_schema_extra={"examples": ["BFUSD"]}
+    )
+    rewards_amount: Optional[StrictStr] = Field(
+        default=None, alias="rewardsAmount", json_schema_extra={"examples": ["1"]}
+    )
+    bfusd_position: Optional[StrictStr] = Field(
+        default=None, alias="BFUSDPosition", json_schema_extra={"examples": ["100"]}
+    )
     annual_percentage_rate: Optional[StrictStr] = Field(
-        default=None, alias="annualPercentageRate"
+        default=None,
+        alias="annualPercentageRate",
+        json_schema_extra={"examples": ["0.0418"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

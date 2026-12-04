@@ -26,7 +26,12 @@ class GetBfusdQuotaDetailsResponseSubscriptionQuota(BaseModel):
     GetBfusdQuotaDetailsResponseSubscriptionQuota
     """  # noqa: E501
 
-    left_quota: Optional[StrictStr] = Field(default=None, alias="leftQuota")
+    left_quota: Optional[StrictStr] = Field(
+        default=None,
+        description="Maximum purchase limit in USDT",
+        alias="leftQuota",
+        json_schema_extra={"examples": ["1000"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["leftQuota"]
 

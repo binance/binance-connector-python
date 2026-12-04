@@ -26,13 +26,32 @@ class GetFlexibleRedemptionRecordResponseRowsInner(BaseModel):
     GetFlexibleRedemptionRecordResponseRowsInner
     """  # noqa: E501
 
-    amount: Optional[StrictStr] = None
-    asset: Optional[StrictStr] = None
-    time: Optional[StrictInt] = None
-    project_id: Optional[StrictStr] = Field(default=None, alias="projectId")
-    redeem_id: Optional[StrictInt] = Field(default=None, alias="redeemId")
-    dest_account: Optional[StrictStr] = Field(default=None, alias="destAccount")
-    status: Optional[StrictStr] = None
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["10.54000000"]}
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1577257222000]}
+    )
+    project_id: Optional[StrictStr] = Field(
+        default=None, alias="projectId", json_schema_extra={"examples": ["USDT001"]}
+    )
+    redeem_id: Optional[StrictInt] = Field(
+        default=None, alias="redeemId", json_schema_extra={"examples": [40607]}
+    )
+    dest_account: Optional[StrictStr] = Field(
+        default=None,
+        description="SPOT, FUNDING",
+        alias="destAccount",
+        json_schema_extra={"examples": ["SPOT"]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="CREATED,PAID,FAILED",
+        json_schema_extra={"examples": ["PAID"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "amount",

@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_simple_earn.rest_api.models.get_yield_arena_activities_response_activities_inner import (
     GetYieldArenaActivitiesResponseActivitiesInner,
@@ -29,7 +29,26 @@ class GetYieldArenaActivitiesResponse(BaseModel):
     GetYieldArenaActivitiesResponse
     """  # noqa: E501
 
-    activities: Optional[List[GetYieldArenaActivitiesResponseActivitiesInner]] = None
+    activities: Optional[List[GetYieldArenaActivitiesResponseActivitiesInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "activityId": 10001,
+                        "activityType": "AIRDROP",
+                        "title": "Hold FDUSD & Earn BNB Airdrop",
+                        "description": "Subscribe to FDUSD Flexible and earn bonus BNB airdrop.",
+                        "rewardPoolInUsd": "50000",
+                        "rewardToken": ["BNB"],
+                        "redirectUrl": "https://www.binance.com/en/earn/arena/airdrop-123",
+                        "startTime": 1713052800000,
+                        "endTime": 1713657600000,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["activities"]
 

@@ -15,10 +15,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from binance_sdk_simple_earn.rest_api.models.get_bfusd_rate_history_response_rows_inner import (
-    GetBfusdRateHistoryResponseRowsInner,
+from binance_sdk_simple_earn.rest_api.models.get_rwusd_rate_history_response_rows_inner import (
+    GetRwusdRateHistoryResponseRowsInner,
 )
 from typing import Set
 from typing_extensions import Self
@@ -29,8 +29,15 @@ class GetRwusdRateHistoryResponse(BaseModel):
     GetRwusdRateHistoryResponse
     """  # noqa: E501
 
-    rows: Optional[List[GetBfusdRateHistoryResponseRowsInner]] = None
-    total: Optional[StrictStr] = None
+    rows: Optional[List[GetRwusdRateHistoryResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [[{"annualPercentageRate": "0.0418", "time": 1577233578000}]]
+        },
+    )
+    total: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 
@@ -107,7 +114,7 @@ class GetRwusdRateHistoryResponse(BaseModel):
             {
                 "rows": (
                     [
-                        GetBfusdRateHistoryResponseRowsInner.from_dict(_item)
+                        GetRwusdRateHistoryResponseRowsInner.from_dict(_item)
                         for _item in obj["rows"]
                     ]
                     if obj.get("rows") is not None
