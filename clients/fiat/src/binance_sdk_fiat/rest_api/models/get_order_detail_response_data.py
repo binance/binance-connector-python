@@ -26,14 +26,47 @@ class GetOrderDetailResponseData(BaseModel):
     GetOrderDetailResponseData
     """  # noqa: E501
 
-    order_id: Optional[StrictStr] = Field(default=None, alias="orderId")
-    order_status: Optional[StrictStr] = Field(default=None, alias="orderStatus")
-    amount: Optional[StrictStr] = None
-    fee: Optional[StrictStr] = None
-    fiat_currency: Optional[StrictStr] = Field(default=None, alias="fiatCurrency")
-    error_code: Optional[StrictStr] = Field(default=None, alias="errorCode")
-    error_message: Optional[StrictStr] = Field(default=None, alias="errorMessage")
-    ext: Optional[Dict[str, Any]] = None
+    order_id: Optional[StrictStr] = Field(
+        default=None,
+        description="Order id",
+        alias="orderId",
+        json_schema_extra={"examples": ["036752*678"]},
+    )
+    order_status: Optional[StrictStr] = Field(
+        default=None,
+        description="Order status",
+        alias="orderStatus",
+        json_schema_extra={"examples": ["ORDER_INITIAL"]},
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Order amount",
+        json_schema_extra={"examples": ["4.33"]},
+    )
+    fee: Optional[StrictStr] = Field(
+        default=None, description="Trade fee", json_schema_extra={"examples": ["0.43"]}
+    )
+    fiat_currency: Optional[StrictStr] = Field(
+        default=None,
+        description="Fiat token",
+        alias="fiatCurrency",
+        json_schema_extra={"examples": ["***"]},
+    )
+    error_code: Optional[StrictStr] = Field(
+        default=None,
+        description="Error code if any",
+        alias="errorCode",
+        json_schema_extra={"examples": [""]},
+    )
+    error_message: Optional[StrictStr] = Field(
+        default=None,
+        description="Error message if any",
+        alias="errorMessage",
+        json_schema_extra={"examples": [""]},
+    )
+    ext: Optional[Dict[str, Any]] = Field(
+        default=None, description="Extra info", json_schema_extra={"examples": [{}]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "orderId",

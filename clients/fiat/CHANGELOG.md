@@ -1,5 +1,24 @@
 # Changelog
 
+## 7.0.0 - 2026-12-04
+
+### Changed (5)
+
+- Updated `binance-common` library to version `4.11.0`
+
+#### REST API
+
+- Fixed `send_request()` and `send_signed_request()` raising `TypeError: 'function' object is not subscriptable`
+- Modified response for `fiat_withdraw()` (`POST /sapi/v2/fiat/withdraw`):
+  - `data` now uses the new `FiatWithdrawResponseData` model instead of `DepositResponseData` (same fields)
+- Added descriptions to response fields
+  - affected methods:
+    - `deposit()` (`POST /sapi/v1/fiat/deposit`)
+    - `get_fiat_deposit_withdraw_history()` (`GET /sapi/v1/fiat/orders`)
+    - `get_fiat_payments_history()` (`GET /sapi/v1/fiat/payments`)
+    - `get_order_detail()` (`GET /sapi/v1/fiat/get-order-detail`)
+- Added example values to the REST API model fields
+
 ## 6.10.0 - 2026-11-17
 
 ### Changed (1)

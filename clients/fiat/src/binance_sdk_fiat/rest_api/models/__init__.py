@@ -14,6 +14,9 @@ from .fiat_withdraw_request_account_info import (
     FiatWithdrawRequestAccountInfo as FiatWithdrawRequestAccountInfo,
 )
 from .fiat_withdraw_response import FiatWithdrawResponse as FiatWithdrawResponse
+from .fiat_withdraw_response_data import (
+    FiatWithdrawResponseData as FiatWithdrawResponseData,
+)
 from .get_fiat_deposit_withdraw_history_response import (
     GetFiatDepositWithdrawHistoryResponse as GetFiatDepositWithdrawHistoryResponse,
 )

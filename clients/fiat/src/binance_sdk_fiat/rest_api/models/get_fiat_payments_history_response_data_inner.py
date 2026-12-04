@@ -26,17 +26,67 @@ class GetFiatPaymentsHistoryResponseDataInner(BaseModel):
     GetFiatPaymentsHistoryResponseDataInner
     """  # noqa: E501
 
-    order_no: Optional[StrictStr] = Field(default=None, alias="orderNo")
-    source_amount: Optional[StrictStr] = Field(default=None, alias="sourceAmount")
-    fiat_currency: Optional[StrictStr] = Field(default=None, alias="fiatCurrency")
-    obtain_amount: Optional[StrictStr] = Field(default=None, alias="obtainAmount")
-    crypto_currency: Optional[StrictStr] = Field(default=None, alias="cryptoCurrency")
-    total_fee: Optional[StrictStr] = Field(default=None, alias="totalFee")
-    price: Optional[StrictStr] = None
-    status: Optional[StrictStr] = None
-    payment_method: Optional[StrictStr] = Field(default=None, alias="paymentMethod")
-    create_time: Optional[StrictInt] = Field(default=None, alias="createTime")
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
+    order_no: Optional[StrictStr] = Field(
+        default=None,
+        alias="orderNo",
+        json_schema_extra={"examples": ["353fca443f06466db0c4dc89f94f027a"]},
+    )
+    source_amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Fiat trade amount",
+        alias="sourceAmount",
+        json_schema_extra={"examples": ["20.0"]},
+    )
+    fiat_currency: Optional[StrictStr] = Field(
+        default=None,
+        description="Fiat token",
+        alias="fiatCurrency",
+        json_schema_extra={"examples": ["EUR"]},
+    )
+    obtain_amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Crypto trade amount",
+        alias="obtainAmount",
+        json_schema_extra={"examples": ["4.462"]},
+    )
+    crypto_currency: Optional[StrictStr] = Field(
+        default=None,
+        description="Crypto token",
+        alias="cryptoCurrency",
+        json_schema_extra={"examples": ["LUNA"]},
+    )
+    total_fee: Optional[StrictStr] = Field(
+        default=None,
+        description="Trade fee",
+        alias="totalFee",
+        json_schema_extra={"examples": ["0.2"]},
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, description="Price", json_schema_extra={"examples": ["4.437472"]}
+    )
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="Processing, Completed, Failed, Refunded",
+        json_schema_extra={"examples": ["Failed"]},
+    )
+    payment_method: Optional[StrictStr] = Field(
+        default=None,
+        description="Payment method",
+        alias="paymentMethod",
+        json_schema_extra={"examples": ["Credit Card"]},
+    )
+    create_time: Optional[StrictInt] = Field(
+        default=None,
+        description="Order create time",
+        alias="createTime",
+        json_schema_extra={"examples": [1624529919000]},
+    )
+    update_time: Optional[StrictInt] = Field(
+        default=None,
+        description="Order update time",
+        alias="updateTime",
+        json_schema_extra={"examples": [1624529919000]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "orderNo",

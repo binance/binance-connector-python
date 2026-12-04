@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_fiat.rest_api.models.get_fiat_deposit_withdraw_history_response_data_inner import (
     GetFiatDepositWithdrawHistoryResponseDataInner,
@@ -29,11 +29,38 @@ class GetFiatDepositWithdrawHistoryResponse(BaseModel):
     GetFiatDepositWithdrawHistoryResponse
     """  # noqa: E501
 
-    code: Optional[StrictStr] = None
-    message: Optional[StrictStr] = None
-    data: Optional[List[GetFiatDepositWithdrawHistoryResponseDataInner]] = None
-    total: Optional[StrictInt] = None
-    success: Optional[StrictBool] = None
+    code: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["000000"]}
+    )
+    message: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
+    )
+    data: Optional[List[GetFiatDepositWithdrawHistoryResponseDataInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "orderNo": "7d76d611-0568-4f43-afb6-24cac7767365",
+                        "fiatCurrency": "BRL",
+                        "indicatedAmount": "10.00",
+                        "amount": "10.00",
+                        "totalFee": "0.00",
+                        "method": "BankAccount",
+                        "status": "Expired",
+                        "createTime": 1626144956000,
+                        "updateTime": 1626400907000,
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "message", "data", "total", "success"]
 

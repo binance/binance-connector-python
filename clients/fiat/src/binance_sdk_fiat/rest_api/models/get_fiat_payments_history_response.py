@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_fiat.rest_api.models.get_fiat_payments_history_response_data_inner import (
     GetFiatPaymentsHistoryResponseDataInner,
@@ -29,11 +29,40 @@ class GetFiatPaymentsHistoryResponse(BaseModel):
     GetFiatPaymentsHistoryResponse
     """  # noqa: E501
 
-    code: Optional[StrictStr] = None
-    message: Optional[StrictStr] = None
-    data: Optional[List[GetFiatPaymentsHistoryResponseDataInner]] = None
-    total: Optional[StrictInt] = None
-    success: Optional[StrictBool] = None
+    code: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["000000"]}
+    )
+    message: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
+    )
+    data: Optional[List[GetFiatPaymentsHistoryResponseDataInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "orderNo": "353fca443f06466db0c4dc89f94f027a",
+                        "sourceAmount": "20.0",
+                        "fiatCurrency": "EUR",
+                        "obtainAmount": "4.462",
+                        "cryptoCurrency": "LUNA",
+                        "totalFee": "0.2",
+                        "price": "4.437472",
+                        "status": "Failed",
+                        "paymentMethod": "Credit Card",
+                        "createTime": 1624529919000,
+                        "updateTime": 1624529919000,
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "message", "data", "total", "success"]
 

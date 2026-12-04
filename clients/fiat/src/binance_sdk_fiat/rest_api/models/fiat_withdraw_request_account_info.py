@@ -29,20 +29,24 @@ class FiatWithdrawRequestAccountInfo(BaseModel):
     account_number: StrictStr = Field(
         description="Your destination bank account number is required to receive the withdrawal. In Argentina, this will be your CBU/CVU; in Mexico, it will be your CLABE.",
         alias="accountNumber",
+        json_schema_extra={"examples": ["1056894222"]},
     )
     agency: Optional[StrictStr] = Field(
         default=None,
         description="Bank agency code. If contains a hyphen (e.g. `123-4`), enter `123` only.",
+        json_schema_extra={"examples": ["1234"]},
     )
     bank_code_for_pix: Optional[StrictStr] = Field(
         default=None,
         description="Bank code used for PIX routing.",
         alias="bankCodeForPix",
+        json_schema_extra={"examples": ["222"]},
     )
     account_type: Optional[StrictStr] = Field(
         default=None,
         description="Account type, e.g. `current` (Checking Account), `saving` (Savings Account), etc.",
         alias="accountType",
+        json_schema_extra={"examples": ["current"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

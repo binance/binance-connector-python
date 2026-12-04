@@ -26,18 +26,56 @@ class GetFiatDepositWithdrawHistoryResponseDataInner(BaseModel):
     GetFiatDepositWithdrawHistoryResponseDataInner
     """  # noqa: E501
 
-    order_no: Optional[StrictStr] = Field(default=None, alias="orderNo")
-    fiat_currency: Optional[StrictStr] = Field(default=None, alias="fiatCurrency")
-    indicated_amount: Optional[StrictStr] = Field(default=None, alias="indicatedAmount")
-    amount: Optional[StrictStr] = None
-    total_fee: Optional[StrictStr] = Field(default=None, alias="totalFee")
-    method: Optional[StrictStr] = None
+    order_no: Optional[StrictStr] = Field(
+        default=None,
+        alias="orderNo",
+        json_schema_extra={"examples": ["7d76d611-0568-4f43-afb6-24cac7767365"]},
+    )
+    fiat_currency: Optional[StrictStr] = Field(
+        default=None,
+        description="Fiat token",
+        alias="fiatCurrency",
+        json_schema_extra={"examples": ["BRL"]},
+    )
+    indicated_amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Trade amount",
+        alias="indicatedAmount",
+        json_schema_extra={"examples": ["10.00"]},
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Actual amount (after fee deduction)",
+        json_schema_extra={"examples": ["10.00"]},
+    )
+    total_fee: Optional[StrictStr] = Field(
+        default=None,
+        description="Trade fee",
+        alias="totalFee",
+        json_schema_extra={"examples": ["0.00"]},
+    )
+    method: Optional[StrictStr] = Field(
+        default=None,
+        description="Trade method",
+        json_schema_extra={"examples": ["BankAccount"]},
+    )
     status: Optional[StrictStr] = Field(
         default=None,
         description="Processing, Failed, Successful, Finished, Refunding, Refunded, Refund Failed, Order Partial Credit Stopped",
+        json_schema_extra={"examples": ["Expired"]},
     )
-    create_time: Optional[StrictInt] = Field(default=None, alias="createTime")
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
+    create_time: Optional[StrictInt] = Field(
+        default=None,
+        description="Order create time",
+        alias="createTime",
+        json_schema_extra={"examples": [1626144956000]},
+    )
+    update_time: Optional[StrictInt] = Field(
+        default=None,
+        description="Order update time",
+        alias="updateTime",
+        json_schema_extra={"examples": [1626400907000]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "orderNo",

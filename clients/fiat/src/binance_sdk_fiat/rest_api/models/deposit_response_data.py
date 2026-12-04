@@ -26,7 +26,12 @@ class DepositResponseData(BaseModel):
     DepositResponseData
     """  # noqa: E501
 
-    order_id: Optional[StrictStr] = Field(default=None, alias="orderId")
+    order_id: Optional[StrictStr] = Field(
+        default=None,
+        description="deposit order id",
+        alias="orderId",
+        json_schema_extra={"examples": ["04595xxxxxxxxx37"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["orderId"]
 

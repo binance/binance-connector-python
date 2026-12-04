@@ -15,9 +15,11 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from binance_sdk_fiat.rest_api.models.deposit_response_data import DepositResponseData
+from binance_sdk_fiat.rest_api.models.fiat_withdraw_response_data import (
+    FiatWithdrawResponseData,
+)
 from typing import Set
 from typing_extensions import Self
 
@@ -27,9 +29,13 @@ class FiatWithdrawResponse(BaseModel):
     FiatWithdrawResponse
     """  # noqa: E501
 
-    code: Optional[StrictStr] = None
-    message: Optional[StrictStr] = None
-    data: Optional[DepositResponseData] = None
+    code: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["000000"]}
+    )
+    message: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
+    )
+    data: Optional[FiatWithdrawResponseData] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "message", "data"]
 
@@ -103,7 +109,7 @@ class FiatWithdrawResponse(BaseModel):
                 "code": obj.get("code"),
                 "message": obj.get("message"),
                 "data": (
-                    DepositResponseData.from_dict(obj["data"])
+                    FiatWithdrawResponseData.from_dict(obj["data"])
                     if obj.get("data") is not None
                     else None
                 ),
