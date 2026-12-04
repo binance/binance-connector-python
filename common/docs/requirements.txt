@@ -1,0 +1,3 @@
+sphinx>=8.2,<10
+furo>=2025.7.19
+myst-parser>=4.0
