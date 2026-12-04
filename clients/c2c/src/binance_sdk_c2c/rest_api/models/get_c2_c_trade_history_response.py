@@ -30,15 +30,54 @@ class GetC2CTradeHistoryResponse(BaseModel):
     """  # noqa: E501
 
     code: Optional[StrictStr] = Field(
-        default=None, description='API response code. "000000" indicates success.'
+        default=None,
+        description='API response code. "000000" indicates success.',
+        json_schema_extra={"examples": ["000000"]},
     )
-    message: Optional[StrictStr] = Field(default=None, description="Response message.")
-    data: Optional[List[GetC2CTradeHistoryResponseDataInner]] = None
+    message: Optional[StrictStr] = Field(
+        default=None,
+        description="Response message.",
+        json_schema_extra={"examples": ["success"]},
+    )
+    data: Optional[List[GetC2CTradeHistoryResponseDataInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "orderNumber": "20219644646554779648",
+                        "advNo": "11218246497340923904",
+                        "tradeType": "SELL",
+                        "asset": "BUSD",
+                        "fiat": "CNY",
+                        "fiatSymbol": "￥",
+                        "amount": "5000.00000000",
+                        "totalPrice": "33400.00000000",
+                        "unitPrice": "6.68",
+                        "orderStatus": "COMPLETED",
+                        "createTime": 1619361369000,
+                        "commission": "0",
+                        "counterPartNickName": "阿涛❤***",
+                        "payMethodName": "BANK",
+                        "additionalKycVerify": 0,
+                        "takerCommissionRate": "0",
+                        "takerCommission": "0",
+                        "takerAmount": "343.4",
+                        "advertisementRole": "TAKER",
+                    }
+                ]
+            ]
+        },
+    )
     total: Optional[StrictInt] = Field(
-        default=None, description="Total number of records"
+        default=None,
+        description="Total number of records",
+        json_schema_extra={"examples": [1]},
     )
     success: Optional[StrictBool] = Field(
-        default=None, description="Whether request is successful"
+        default=None,
+        description="Whether request is successful",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "message", "data", "total", "success"]

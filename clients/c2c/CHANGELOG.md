@@ -1,5 +1,19 @@
 # Changelog
 
+## 6.0.0 - 2026-12-04
+
+### Changed (4)
+
+- Updated `binance-common` library to version `4.11.0`
+
+#### REST API
+
+- Fixed `send_request()` and `send_signed_request()` raising `TypeError: 'function' object is not subscriptable`
+- Added descriptions to response fields
+  - affected methods:
+    - `get_c2_c_trade_history()` (`GET /sapi/v1/c2c/orderMatch/listUserOrderHistory`)
+- Added example values to the REST API model fields
+
 ## 5.10.0 - 2026-11-17
 
 ### Changed (1)

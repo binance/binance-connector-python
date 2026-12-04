@@ -26,54 +26,114 @@ class GetC2CTradeHistoryResponseDataInner(BaseModel):
     GetC2CTradeHistoryResponseDataInner
     """  # noqa: E501
 
-    order_number: Optional[StrictStr] = Field(default=None, alias="orderNumber")
-    adv_no: Optional[StrictStr] = Field(default=None, alias="advNo")
-    trade_type: Optional[StrictStr] = Field(default=None, alias="tradeType")
-    asset: Optional[StrictStr] = None
-    fiat: Optional[StrictStr] = None
-    fiat_symbol: Optional[StrictStr] = Field(default=None, alias="fiatSymbol")
+    order_number: Optional[StrictStr] = Field(
+        default=None,
+        description="Order Number",
+        alias="orderNumber",
+        json_schema_extra={"examples": ["20219644646554779648"]},
+    )
+    adv_no: Optional[StrictStr] = Field(
+        default=None,
+        description="Adv Number",
+        alias="advNo",
+        json_schema_extra={"examples": ["11218246497340923904"]},
+    )
+    trade_type: Optional[StrictStr] = Field(
+        default=None,
+        description='"BUY" or "SELL"',
+        alias="tradeType",
+        json_schema_extra={"examples": ["SELL"]},
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None,
+        description="Crypto asset",
+        json_schema_extra={"examples": ["BUSD"]},
+    )
+    fiat: Optional[StrictStr] = Field(
+        default=None,
+        description="Fiat currency",
+        json_schema_extra={"examples": ["CNY"]},
+    )
+    fiat_symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="Fiat currency symbol",
+        alias="fiatSymbol",
+        json_schema_extra={"examples": ["￥"]},
+    )
     amount: Optional[StrictStr] = Field(
-        default=None, description="Quantity (in Crypto)"
+        default=None,
+        description="Quantity (in Crypto)",
+        json_schema_extra={"examples": ["5000.00000000"]},
     )
     total_price: Optional[StrictStr] = Field(
-        default=None, description="Total order amount in fiat", alias="totalPrice"
+        default=None,
+        description="Total order amount in fiat",
+        alias="totalPrice",
+        json_schema_extra={"examples": ["33400.00000000"]},
     )
     unit_price: Optional[StrictStr] = Field(
-        default=None, description="Unit Price (in Fiat)", alias="unitPrice"
+        default=None,
+        description="Unit Price (in Fiat)",
+        alias="unitPrice",
+        json_schema_extra={"examples": ["6.68"]},
     )
-    order_status: Optional[StrictStr] = Field(default=None, alias="orderStatus")
+    order_status: Optional[StrictStr] = Field(
+        default=None,
+        description="PENDING, TRADING, BUYER_PAYED, DISTRIBUTING, COMPLETED, IN_APPEAL, CANCELLED, CANCELLED_BY_SYSTEM",
+        alias="orderStatus",
+        json_schema_extra={"examples": ["COMPLETED"]},
+    )
     create_time: Optional[StrictInt] = Field(
         default=None,
         description="Order creation timestamp in milliseconds",
         alias="createTime",
+        json_schema_extra={"examples": [1619361369000]},
     )
     commission: Optional[StrictStr] = Field(
-        default=None, description="Transaction Fee (in Crypto)"
+        default=None,
+        description="Transaction Fee (in Crypto)",
+        json_schema_extra={"examples": ["0"]},
     )
     counter_part_nick_name: Optional[StrictStr] = Field(
-        default=None, description="Counterparty nickname", alias="counterPartNickName"
+        default=None,
+        description="Counterparty nickname",
+        alias="counterPartNickName",
+        json_schema_extra={"examples": ["阿涛❤***"]},
     )
     pay_method_name: Optional[StrictStr] = Field(
         default=None,
         description="Identifier of the payment method",
         alias="payMethodName",
+        json_schema_extra={"examples": ["BANK"]},
     )
     additional_kyc_verify: Optional[StrictInt] = Field(
         default=None,
         description="KYC verification status. 0: not required, 1: not verified, 2: verified",
         alias="additionalKycVerify",
+        json_schema_extra={"examples": [0]},
     )
     taker_commission_rate: Optional[StrictStr] = Field(
-        default=None, description="Taker commission rate", alias="takerCommissionRate"
+        default=None,
+        description="Taker commission rate",
+        alias="takerCommissionRate",
+        json_schema_extra={"examples": ["0"]},
     )
     taker_commission: Optional[StrictStr] = Field(
-        default=None, description="Taker commission amount", alias="takerCommission"
+        default=None,
+        description="Taker commission amount",
+        alias="takerCommission",
+        json_schema_extra={"examples": ["0"]},
     )
     taker_amount: Optional[StrictStr] = Field(
-        default=None, description="Taker trade amount", alias="takerAmount"
+        default=None,
+        description="Taker trade amount",
+        alias="takerAmount",
+        json_schema_extra={"examples": ["343.4"]},
     )
     advertisement_role: Optional[StrictStr] = Field(
-        default=None, alias="advertisementRole"
+        default=None,
+        alias="advertisementRole",
+        json_schema_extra={"examples": ["TAKER"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
