@@ -30,12 +30,19 @@ class GetPayTradeHistoryResponseDataInnerReceiverInfoExtend(BaseModel):
         default=None,
         description="Bank name or digital wallet name.",
         alias="institutionName",
+        json_schema_extra={"examples": [""]},
     )
     card_number: Optional[StrictStr] = Field(
-        default=None, description="Card number.", alias="cardNumber"
+        default=None,
+        description="Card number.",
+        alias="cardNumber",
+        json_schema_extra={"examples": [""]},
     )
     digital_wallet_id: Optional[StrictStr] = Field(
-        default=None, description="Digital wallet ID.", alias="digitalWalletId"
+        default=None,
+        description="Digital wallet ID.",
+        alias="digitalWalletId",
+        json_schema_extra={"examples": [""]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

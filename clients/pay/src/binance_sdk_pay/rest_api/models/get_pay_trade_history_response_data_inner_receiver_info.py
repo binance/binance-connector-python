@@ -30,27 +30,49 @@ class GetPayTradeHistoryResponseDataInnerReceiverInfo(BaseModel):
     """  # noqa: E501
 
     name: Optional[StrictStr] = Field(
-        default=None, description="Nickname or merchant name."
+        default=None,
+        description="Nickname or merchant name.",
+        json_schema_extra={"examples": ["Alan"]},
     )
     type: Optional[StrictStr] = Field(
         default=None,
         description="Account type: USER for personal, MERCHANT for merchant.",
+        json_schema_extra={"examples": ["MERCHANT"]},
     )
-    email: Optional[StrictStr] = Field(default=None, description="Email.")
+    email: Optional[StrictStr] = Field(
+        default=None,
+        description="Email.",
+        json_schema_extra={"examples": ["alan@binance.com"]},
+    )
     binance_id: Optional[StrictStr] = Field(
-        default=None, description="Binance UID.", alias="binanceId"
+        default=None,
+        description="Binance UID.",
+        alias="binanceId",
+        json_schema_extra={"examples": ["34355667"]},
     )
     account_id: Optional[StrictStr] = Field(
-        default=None, description="Binance Pay ID.", alias="accountId"
+        default=None,
+        description="Binance Pay ID.",
+        alias="accountId",
+        json_schema_extra={"examples": ["21326891"]},
     )
     country_code: Optional[StrictStr] = Field(
-        default=None, description="International area code.", alias="countryCode"
+        default=None,
+        description="International area code.",
+        alias="countryCode",
+        json_schema_extra={"examples": ["1"]},
     )
     phone_number: Optional[StrictStr] = Field(
-        default=None, description="Phone number.", alias="phoneNumber"
+        default=None,
+        description="Phone number.",
+        alias="phoneNumber",
+        json_schema_extra={"examples": ["8057651210"]},
     )
     mobile_code: Optional[StrictStr] = Field(
-        default=None, description="Country code.", alias="mobileCode"
+        default=None,
+        description="Country code.",
+        alias="mobileCode",
+        json_schema_extra={"examples": ["US"]},
     )
     extend: Optional[GetPayTradeHistoryResponseDataInnerReceiverInfoExtend] = None
     additional_properties: Dict[str, Any] = {}

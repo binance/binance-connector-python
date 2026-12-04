@@ -26,12 +26,19 @@ class GetPayTradeHistoryResponseDataInnerFundsDetailInner(BaseModel):
     GetPayTradeHistoryResponseDataInnerFundsDetailInner
     """  # noqa: E501
 
-    currency: Optional[StrictStr] = Field(default=None, description="Asset.")
-    amount: Optional[StrictStr] = Field(default=None, description="Asset amount.")
+    currency: Optional[StrictStr] = Field(
+        default=None, description="Asset.", json_schema_extra={"examples": ["USDT"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Asset amount.",
+        json_schema_extra={"examples": ["1.2"]},
+    )
     wallet_asset_cost: Optional[Dict[str, StrictStr]] = Field(
         default=None,
         description='Asset cost details per wallet type. Keys are wallet type IDs (e.g. "1", "2"), values are cost amounts.',
         alias="walletAssetCost",
+        json_schema_extra={"examples": [{"1": "0.6", "2": "0.6"}]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["currency", "amount", "walletAssetCost"]

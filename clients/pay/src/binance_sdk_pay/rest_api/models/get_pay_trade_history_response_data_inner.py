@@ -39,31 +39,60 @@ class GetPayTradeHistoryResponseDataInner(BaseModel):
         default=None,
         description="Order type. Enum: PAY, PAY_REFUND, C2C, CRYPTO_BOX, CRYPTO_BOX_RF, C2C_HOLDING, C2C_HOLDING_RF, PAYOUT, REMITTANCE.",
         alias="orderType",
+        json_schema_extra={"examples": ["C2C"]},
     )
     transaction_id: Optional[StrictStr] = Field(
-        default=None, description="Transaction ID.", alias="transactionId"
+        default=None,
+        description="Transaction ID.",
+        alias="transactionId",
+        json_schema_extra={"examples": ["M_P_71505104267788288"]},
     )
     transaction_time: Optional[StrictInt] = Field(
-        default=None, description="Trade timestamp.", alias="transactionTime"
+        default=None,
+        description="Trade timestamp.",
+        alias="transactionTime",
+        json_schema_extra={"examples": [1610090460133]},
     )
     amount: Optional[StrictStr] = Field(
         default=None,
         description="Order amount (up to 8 decimal places). Positive means income; negative means expenditure.",
+        json_schema_extra={"examples": ["23.72469206"]},
     )
-    currency: Optional[StrictStr] = Field(default=None, description="Order asset.")
+    currency: Optional[StrictStr] = Field(
+        default=None,
+        description="Order asset.",
+        json_schema_extra={"examples": ["BNB"]},
+    )
     wallet_type: Optional[StrictInt] = Field(
         default=None,
         description="Main wallet type: 1=funding wallet, 2=spot wallet, 3=fiat wallet, 4 or 6=card payment, 5=earn wallet.",
         alias="walletType",
+        json_schema_extra={"examples": [1]},
     )
     wallet_types: Optional[List[StrictInt]] = Field(
         default=None,
         description="Array format of wallet types. Multiple values may appear for combined payments.",
         alias="walletTypes",
+        json_schema_extra={"examples": [[1]]},
     )
     funds_detail: Optional[
         List[GetPayTradeHistoryResponseDataInnerFundsDetailInner]
-    ] = Field(default=None, description="Funds usage details.", alias="fundsDetail")
+    ] = Field(
+        default=None,
+        description="Funds usage details.",
+        alias="fundsDetail",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "currency": "USDT",
+                        "amount": "1.2",
+                        "walletAssetCost": {"1": "0.6", "2": "0.6"},
+                    }
+                ]
+            ]
+        },
+    )
     payer_info: Optional[GetPayTradeHistoryResponseDataInnerPayerInfo] = Field(
         default=None, alias="payerInfo"
     )

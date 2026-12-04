@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_pay.rest_api.models.get_pay_trade_history_response_data_inner import (
     GetPayTradeHistoryResponseDataInner,
@@ -29,10 +29,60 @@ class GetPayTradeHistoryResponse(BaseModel):
     GetPayTradeHistoryResponse
     """  # noqa: E501
 
-    code: Optional[StrictStr] = None
-    message: Optional[StrictStr] = None
-    data: Optional[List[GetPayTradeHistoryResponseDataInner]] = None
-    success: Optional[StrictBool] = None
+    code: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["000000"]}
+    )
+    message: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
+    )
+    data: Optional[List[GetPayTradeHistoryResponseDataInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "orderType": "C2C",
+                        "transactionId": "M_P_71505104267788288",
+                        "transactionTime": 1610090460133,
+                        "amount": "23.72469206",
+                        "currency": "BNB",
+                        "walletType": 1,
+                        "walletTypes": [1],
+                        "fundsDetail": [
+                            {
+                                "currency": "USDT",
+                                "amount": "1.2",
+                                "walletAssetCost": {"1": "0.6", "2": "0.6"},
+                            }
+                        ],
+                        "payerInfo": {
+                            "name": "Jack",
+                            "type": "USER",
+                            "binanceId": "12345678",
+                        },
+                        "receiverInfo": {
+                            "name": "Alan",
+                            "type": "MERCHANT",
+                            "email": "alan@binance.com",
+                            "binanceId": "34355667",
+                            "accountId": "21326891",
+                            "countryCode": "1",
+                            "phoneNumber": "8057651210",
+                            "mobileCode": "US",
+                            "extend": {
+                                "institutionName": "",
+                                "cardNumber": "",
+                                "digitalWalletId": "",
+                            },
+                        },
+                    }
+                ]
+            ]
+        },
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "message", "data", "success"]
 

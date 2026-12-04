@@ -27,14 +27,20 @@ class GetPayTradeHistoryResponseDataInnerPayerInfo(BaseModel):
     """  # noqa: E501
 
     name: Optional[StrictStr] = Field(
-        default=None, description="Nickname or merchant name."
+        default=None,
+        description="Nickname or merchant name.",
+        json_schema_extra={"examples": ["Jack"]},
     )
     type: Optional[StrictStr] = Field(
         default=None,
         description="Account type: USER for personal, MERCHANT for merchant.",
+        json_schema_extra={"examples": ["USER"]},
     )
     binance_id: Optional[StrictStr] = Field(
-        default=None, description="Binance UID.", alias="binanceId"
+        default=None,
+        description="Binance UID.",
+        alias="binanceId",
+        json_schema_extra={"examples": ["12345678"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["name", "type", "binanceId"]
