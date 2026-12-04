@@ -27,7 +27,10 @@ class GetDeltaModeStatusResponse(BaseModel):
     """  # noqa: E501
 
     delta_enabled: Optional[StrictBool] = Field(
-        default=None, description="delta Enabled.", alias="deltaEnabled"
+        default=None,
+        description="delta Enabled.",
+        alias="deltaEnabled",
+        json_schema_extra={"examples": [False]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["deltaEnabled"]

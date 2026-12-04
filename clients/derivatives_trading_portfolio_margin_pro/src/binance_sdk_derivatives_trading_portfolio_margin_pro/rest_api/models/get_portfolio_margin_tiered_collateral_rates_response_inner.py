@@ -29,10 +29,27 @@ class GetPortfolioMarginTieredCollateralRatesResponseInner(BaseModel):
     GetPortfolioMarginTieredCollateralRatesResponseInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["BNB"]}
+    )
     collateral_info: Optional[
         List[GetPortfolioMarginTieredCollateralRatesResponseInnerCollateralInfoInner]
-    ] = Field(default=None, alias="collateralInfo")
+    ] = Field(
+        default=None,
+        alias="collateralInfo",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "tierFloor": "0.0000",
+                        "tierCap": "1000.0000",
+                        "collateralRate": "1.0000",
+                        "cum": "0.0000",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "collateralInfo"]
 

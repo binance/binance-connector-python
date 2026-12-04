@@ -26,23 +26,46 @@ class PmProAccountUpdate(BaseModel):
     Pushed every 5 seconds with account asset status.
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
-    u: Optional[StrictStr] = Field(default=None, description="uniMMR level")
-    eq: Optional[StrictStr] = Field(default=None, description="Account equity in USD")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1564745798939]},
+    )
+    u: Optional[StrictStr] = Field(
+        default=None,
+        description="uniMMR level",
+        json_schema_extra={"examples": ["1.99999999"]},
+    )
+    eq: Optional[StrictStr] = Field(
+        default=None,
+        description="Account equity in USD",
+        json_schema_extra={"examples": ["30.23416728"]},
+    )
     ae: Optional[StrictStr] = Field(
-        default=None, description="Actual equity without collateral rate in USD"
+        default=None,
+        description="Actual equity without collateral rate in USD",
+        json_schema_extra={"examples": ["30.23416728"]},
     )
     im: Optional[StrictStr] = Field(
-        default=None, description="Total initial margin in USD"
+        default=None,
+        description="Total initial margin in USD",
+        json_schema_extra={"examples": ["20.6783833"]},
     )
     mm: Optional[StrictStr] = Field(
-        default=None, description="Total maintenance margin in USD"
+        default=None,
+        description="Total maintenance margin in USD",
+        json_schema_extra={"examples": ["15.11708371"]},
     )
     avb: Optional[StrictStr] = Field(
-        default=None, description="Total available balance in USD"
+        default=None,
+        description="Total available balance in USD",
+        json_schema_extra={"examples": ["3.98972738"]},
     )
     vmw: Optional[StrictStr] = Field(
-        default=None, description="Virtual maxWithdraw amount in USD"
+        default=None,
+        description="Virtual maxWithdraw amount in USD",
+        json_schema_extra={"examples": ["3.98972738"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["E", "u", "eq", "ae", "im", "mm", "avb", "vmw"]

@@ -30,37 +30,61 @@ class GetPortfolioMarginProSpanAccountInfoResponse(BaseModel):
     """  # noqa: E501
 
     uni_mmr: Optional[StrictStr] = Field(
-        default=None, description="uni MMR.", alias="uniMMR"
+        default=None,
+        description="uni MMR.",
+        alias="uniMMR",
+        json_schema_extra={"examples": ["5167.92171923"]},
     )
     account_equity: Optional[StrictStr] = Field(
-        default=None, description="Account equity, unit：USD", alias="accountEquity"
+        default=None,
+        description="Account equity, unit：USD",
+        alias="accountEquity",
+        json_schema_extra={"examples": ["122607.35137903"]},
     )
     actual_equity: Optional[StrictStr] = Field(
-        default=None, description="Actual equity, unit：USD", alias="actualEquity"
+        default=None,
+        description="Actual equity, unit：USD",
+        alias="actualEquity",
+        json_schema_extra={"examples": ["142607.35137903"]},
     )
     account_maint_margin: Optional[StrictStr] = Field(
         default=None,
         description="Account maintenance margin, unit：USD",
         alias="accountMaintMargin",
+        json_schema_extra={"examples": ["23.72469206"]},
     )
     risk_unit_mm_list: Optional[
         List[GetPortfolioMarginProSpanAccountInfoResponseRiskUnitMMListInner]
-    ] = Field(default=None, alias="riskUnitMMList")
+    ] = Field(
+        default=None,
+        alias="riskUnitMMList",
+        json_schema_extra={
+            "examples": [[{"asset": "BTC", "uniMaintainUsd": "23.72469206"}]]
+        },
+    )
     margin_mm: Optional[StrictStr] = Field(
-        default=None, description="margin MM.", alias="marginMM"
+        default=None,
+        description="margin MM.",
+        alias="marginMM",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     other_mm: Optional[StrictStr] = Field(
-        default=None, description="other MM.", alias="otherMM"
+        default=None,
+        description="other MM.",
+        alias="otherMM",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     account_status: Optional[StrictStr] = Field(
         default=None,
         description='Classic Portfolio margin account status:"NORMAL", "MARGIN_CALL", "SUPPLY_MARGIN", "REDUCE_ONLY", "ACTIVE_LIQUIDATION", "FORCE_LIQUIDATION", "BANKRUPTED"',
         alias="accountStatus",
+        json_schema_extra={"examples": ["NORMAL"]},
     )
     account_type: Optional[StrictStr] = Field(
         default=None,
         description="PM_1 for classic PM, PM_2 for PM, PM_3 for PM Pro(SPAN)",
         alias="accountType",
+        json_schema_extra={"examples": ["PM_3"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

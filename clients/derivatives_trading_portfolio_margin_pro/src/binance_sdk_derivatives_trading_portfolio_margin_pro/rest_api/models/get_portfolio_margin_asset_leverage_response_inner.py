@@ -26,8 +26,12 @@ class GetPortfolioMarginAssetLeverageResponseInner(BaseModel):
     GetPortfolioMarginAssetLeverageResponseInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
-    leverage: Optional[StrictInt] = Field(default=None, description="leverage.")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["USDC"]}
+    )
+    leverage: Optional[StrictInt] = Field(
+        default=None, description="leverage.", json_schema_extra={"examples": [10]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "leverage"]
 

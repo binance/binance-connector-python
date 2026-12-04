@@ -30,6 +30,7 @@ class GetAutoRepayFuturesStatusResponse(BaseModel):
         default=None,
         description='"true" for turn on the auto-repay futures; "false" for turn off the auto-repay futures',
         alias="autoRepay",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["autoRepay"]

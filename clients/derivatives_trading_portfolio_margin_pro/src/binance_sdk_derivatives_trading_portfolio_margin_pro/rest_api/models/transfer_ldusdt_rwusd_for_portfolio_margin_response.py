@@ -26,7 +26,9 @@ class TransferLdusdtRwusdForPortfolioMarginResponse(BaseModel):
     TransferLdusdtRwusdForPortfolioMarginResponse
     """  # noqa: E501
 
-    msg: Optional[StrictStr] = Field(default=None, description="msg.")
+    msg: Optional[StrictStr] = Field(
+        default=None, description="msg.", json_schema_extra={"examples": ["success"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["msg"]
 

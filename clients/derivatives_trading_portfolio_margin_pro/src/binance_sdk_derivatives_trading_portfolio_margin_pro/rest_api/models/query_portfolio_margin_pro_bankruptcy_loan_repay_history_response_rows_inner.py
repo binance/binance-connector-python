@@ -26,10 +26,19 @@ class QueryPortfolioMarginProBankruptcyLoanRepayHistoryResponseRowsInner(BaseMod
     QueryPortfolioMarginProBankruptcyLoanRepayHistoryResponseRowsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
-    amount: Optional[StrictStr] = Field(default=None, description="amount.")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["USDT"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="amount.",
+        json_schema_extra={"examples": ["404.80294503"]},
+    )
     repay_time: Optional[StrictInt] = Field(
-        default=None, description="repay Time.", alias="repayTime"
+        default=None,
+        description="repay Time.",
+        alias="repayTime",
+        json_schema_extra={"examples": [1731336427804]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "amount", "repayTime"]

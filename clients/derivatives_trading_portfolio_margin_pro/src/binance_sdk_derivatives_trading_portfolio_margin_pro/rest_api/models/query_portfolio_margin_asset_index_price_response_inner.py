@@ -26,11 +26,20 @@ class QueryPortfolioMarginAssetIndexPriceResponseInner(BaseModel):
     QueryPortfolioMarginAssetIndexPriceResponseInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
-    asset_index_price: Optional[StrictStr] = Field(
-        default=None, description="in USD", alias="assetIndexPrice"
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["BTC"]}
     )
-    time: Optional[StrictInt] = Field(default=None, description="time.")
+    asset_index_price: Optional[StrictStr] = Field(
+        default=None,
+        description="in USD",
+        alias="assetIndexPrice",
+        json_schema_extra={"examples": ["28251.9136906"]},
+    )
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="time.",
+        json_schema_extra={"examples": [1683518338121]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "assetIndexPrice", "time"]
 

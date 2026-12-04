@@ -26,9 +26,13 @@ class QueryPortfolioMarginProBankruptcyLoanAmountResponse(BaseModel):
     QueryPortfolioMarginProBankruptcyLoanAmountResponse
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["BUSD"]}
+    )
     amount: Optional[StrictStr] = Field(
-        default=None, description="portfolio margin bankruptcy loan amount in BUSD"
+        default=None,
+        description="portfolio margin bankruptcy loan amount in BUSD",
+        json_schema_extra={"examples": ["579.45"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "amount"]

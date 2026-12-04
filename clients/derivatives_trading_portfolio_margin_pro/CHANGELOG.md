@@ -1,5 +1,20 @@
 # Changelog
 
+## 11.0.0 - 2026-12-04
+
+### Changed (4)
+
+- Updated `binance-common` library to version `4.11.0`
+
+#### REST API
+
+- Fixed `send_request()` and `send_signed_request()` raising `TypeError: 'function' object is not subscriptable`
+- Added example values to the REST API model fields
+
+#### WebSocket Streams
+
+- Added example values to the WebSocket Streams model fields
+
 ## 10.0.0 - 2026-11-18
 
 ### Added (1)

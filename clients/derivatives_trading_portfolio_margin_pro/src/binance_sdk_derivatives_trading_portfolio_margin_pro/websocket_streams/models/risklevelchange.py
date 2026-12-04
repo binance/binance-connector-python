@@ -26,20 +26,36 @@ class Risklevelchange(BaseModel):
     Risklevelchange
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
-    u: Optional[StrictStr] = Field(default=None, description="uniMMR level")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1587727187525]},
+    )
+    u: Optional[StrictStr] = Field(
+        default=None,
+        description="uniMMR level",
+        json_schema_extra={"examples": ["1.99999999"]},
+    )
     s: Optional[StrictStr] = Field(
         default=None,
         description="Risk level: NORMAL, MARGIN_CALL, REDUCE_ONLY, FORCE_LIQUIDATION",
+        json_schema_extra={"examples": ["MARGIN_CALL"]},
     )
     eq: Optional[StrictStr] = Field(
-        default=None, description="Account equity in USD value"
+        default=None,
+        description="Account equity in USD value",
+        json_schema_extra={"examples": ["30.23416728"]},
     )
     ae: Optional[StrictStr] = Field(
-        default=None, description="Actual equity without collateral rate in USD value"
+        default=None,
+        description="Actual equity without collateral rate in USD value",
+        json_schema_extra={"examples": ["30.23416728"]},
     )
     m: Optional[StrictStr] = Field(
-        default=None, description="Total maintenance margin in USD value"
+        default=None,
+        description="Total maintenance margin in USD value",
+        json_schema_extra={"examples": ["15.11708371"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["E", "u", "s", "eq", "ae", "m"]

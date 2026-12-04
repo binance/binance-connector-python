@@ -26,9 +26,14 @@ class PortfolioMarginCollateralRateResponseInner(BaseModel):
     PortfolioMarginCollateralRateResponseInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["USDC"]}
+    )
     collateral_rate: Optional[StrictStr] = Field(
-        default=None, description="collateral Rate.", alias="collateralRate"
+        default=None,
+        description="collateral Rate.",
+        alias="collateralRate",
+        json_schema_extra={"examples": ["1.0000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "collateralRate"]

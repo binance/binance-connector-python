@@ -29,16 +29,27 @@ class GetPortfolioMarginTieredCollateralRatesResponseInnerCollateralInfoInner(
     """  # noqa: E501
 
     tier_floor: Optional[StrictStr] = Field(
-        default=None, description="tier Floor.", alias="tierFloor"
+        default=None,
+        description="tier Floor.",
+        alias="tierFloor",
+        json_schema_extra={"examples": ["0.0000"]},
     )
     tier_cap: Optional[StrictStr] = Field(
-        default=None, description="tier Cap.", alias="tierCap"
+        default=None,
+        description="tier Cap.",
+        alias="tierCap",
+        json_schema_extra={"examples": ["1000.0000"]},
     )
     collateral_rate: Optional[StrictStr] = Field(
-        default=None, description="collateral Rate.", alias="collateralRate"
+        default=None,
+        description="collateral Rate.",
+        alias="collateralRate",
+        json_schema_extra={"examples": ["1.0000"]},
     )
     cum: Optional[StrictStr] = Field(
-        default=None, description="account equity quick addition number."
+        default=None,
+        description="account equity quick addition number.",
+        json_schema_extra={"examples": ["0.0000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

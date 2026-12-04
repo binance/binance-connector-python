@@ -30,6 +30,7 @@ class GetMarginCallLevelResponse(BaseModel):
         default=None,
         description="The margin call level value. Empty object returned if not set.",
         alias="marginCallLevel",
+        json_schema_extra={"examples": ["1.67354637"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["marginCallLevel"]

@@ -27,7 +27,10 @@ class PortfolioMarginProBankruptcyLoanRepayResponse(BaseModel):
     """  # noqa: E501
 
     tran_id: Optional[StrictInt] = Field(
-        default=None, description="tran Id.", alias="tranId"
+        default=None,
+        description="tran Id.",
+        alias="tranId",
+        json_schema_extra={"examples": [58203331886213500]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["tranId"]

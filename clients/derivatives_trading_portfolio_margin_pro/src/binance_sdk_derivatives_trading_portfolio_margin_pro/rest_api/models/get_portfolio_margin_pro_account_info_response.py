@@ -30,37 +30,49 @@ class GetPortfolioMarginProAccountInfoResponse(BaseModel):
         default=None,
         description="Classic Portfolio margin account maintenance margin rate",
         alias="uniMMR",
+        json_schema_extra={"examples": ["5167.92171923"]},
     )
     account_equity: Optional[StrictStr] = Field(
-        default=None, description="Account equity, unit：USD", alias="accountEquity"
+        default=None,
+        description="Account equity, unit：USD",
+        alias="accountEquity",
+        json_schema_extra={"examples": ["122607.35137903"]},
     )
     actual_equity: Optional[StrictStr] = Field(
-        default=None, description="Actual equity, unit：USD", alias="actualEquity"
+        default=None,
+        description="Actual equity, unit：USD",
+        alias="actualEquity",
+        json_schema_extra={"examples": ["142607.35137903"]},
     )
     account_maint_margin: Optional[StrictStr] = Field(
         default=None,
         description="Classic Portfolio margin account maintenance margin, unit：USD",
         alias="accountMaintMargin",
+        json_schema_extra={"examples": ["23.72469206"]},
     )
     account_initial_margin: Optional[StrictStr] = Field(
         default=None,
         description="Ignored for PM PRO and PM PRO SPAN",
         alias="accountInitialMargin",
+        json_schema_extra={"examples": ["47.44938412"]},
     )
     total_available_balance: Optional[StrictStr] = Field(
         default=None,
         description="Ignored for PM PRO and PM PRO SPAN",
         alias="totalAvailableBalance",
+        json_schema_extra={"examples": ["122,559.90199491"]},
     )
     account_status: Optional[StrictStr] = Field(
         default=None,
         description='Classic Portfolio margin account status:"NORMAL", "MARGIN_CALL", "SUPPLY_MARGIN", "REDUCE_ONLY", "ACTIVE_LIQUIDATION", "FORCE_LIQUIDATION", "BANKRUPTED"',
         alias="accountStatus",
+        json_schema_extra={"examples": ["NORMAL"]},
     )
     account_type: Optional[StrictStr] = Field(
         default=None,
         description="PM_1 for PM PRO, PM_2 for PM, PM_3 for PM PRO SPAN",
         alias="accountType",
+        json_schema_extra={"examples": ["PM_1"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

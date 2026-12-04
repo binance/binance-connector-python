@@ -26,8 +26,12 @@ class GetTransferableEarnAssetBalanceForPortfolioMarginResponse(BaseModel):
     GetTransferableEarnAssetBalanceForPortfolioMarginResponse
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
-    amount: Optional[StrictStr] = Field(default=None, description="amount.")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["LDUSDT"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, description="amount.", json_schema_extra={"examples": ["0.55"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "amount"]
 

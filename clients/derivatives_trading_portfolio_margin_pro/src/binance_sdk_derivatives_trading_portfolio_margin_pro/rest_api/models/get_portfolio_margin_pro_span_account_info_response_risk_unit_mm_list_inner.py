@@ -26,9 +26,14 @@ class GetPortfolioMarginProSpanAccountInfoResponseRiskUnitMMListInner(BaseModel)
     GetPortfolioMarginProSpanAccountInfoResponseRiskUnitMMListInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset.")
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset.", json_schema_extra={"examples": ["BTC"]}
+    )
     uni_maintain_usd: Optional[StrictStr] = Field(
-        default=None, description="uni Maintain Usd.", alias="uniMaintainUsd"
+        default=None,
+        description="uni Maintain Usd.",
+        alias="uniMaintainUsd",
+        json_schema_extra={"examples": ["23.72469206"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "uniMaintainUsd"]
