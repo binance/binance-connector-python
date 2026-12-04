@@ -27,19 +27,38 @@ class ComAnnouncementEnResponse(BaseModel):
     """  # noqa: E501
 
     catalog_id: Optional[StrictInt] = Field(
-        default=None, description="Catalog ID", alias="catalogId"
+        default=None,
+        description="Catalog ID",
+        alias="catalogId",
+        json_schema_extra={"examples": [161]},
     )
     catalog_name: Optional[StrictStr] = Field(
-        default=None, description="Catalog Name", alias="catalogName"
+        default=None,
+        description="Catalog Name",
+        alias="catalogName",
+        json_schema_extra={"examples": ["Delisting"]},
     )
     publish_date: Optional[StrictInt] = Field(
         default=None,
         description="Publish timestamp (milliseconds)",
         alias="publishDate",
+        json_schema_extra={"examples": [1753257631403]},
     )
-    title: Optional[StrictStr] = Field(default=None, description="Announcement title")
-    body: Optional[StrictStr] = Field(default=None, description="Announcement body")
-    disclaimer: Optional[StrictStr] = Field(default=None, description="Disclaimer")
+    title: Optional[StrictStr] = Field(
+        default=None,
+        description="Announcement title",
+        json_schema_extra={"examples": ["Notice of..."]},
+    )
+    body: Optional[StrictStr] = Field(
+        default=None,
+        description="Announcement body",
+        json_schema_extra={"examples": ["This is..."]},
+    )
+    disclaimer: Optional[StrictStr] = Field(
+        default=None,
+        description="Disclaimer",
+        json_schema_extra={"examples": ["Trade on-the-go..."]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "catalog_id",

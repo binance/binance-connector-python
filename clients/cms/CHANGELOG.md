@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.0 - 2026-12-04
+
+### Changed (2)
+
+- Updated `binance-common` library to version `4.11.0`
+
+#### WebSocket Streams
+
+- Added example values to the WebSocket Streams model fields
+
 ## 1.4.0 - 2026-11-17
 
 ### Changed (1)
