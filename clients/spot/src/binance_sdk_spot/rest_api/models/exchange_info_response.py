@@ -38,8 +38,14 @@ class ExchangeInfoResponse(BaseModel):
     ExchangeInfoResponse
     """  # noqa: E501
 
-    timezone: Optional[StrictStr] = None
-    server_time: Optional[StrictInt] = Field(default=None, alias="serverTime")
+    timezone: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["UTC"]}
+    )
+    server_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="serverTime",
+        json_schema_extra={"examples": [1565246363776]},
+    )
     rate_limits: Optional[List[MyFiltersResponseRateLimitsInner]] = Field(
         default=None, alias="rateLimits"
     )

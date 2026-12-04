@@ -26,18 +26,49 @@ class MiniTickerResponse(BaseModel):
     MiniTickerResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type")
-    E: Optional[StrictInt] = Field(default=None, description="Event time", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    c: Optional[StrictStr] = Field(default=None, description="Close price")
-    o: Optional[StrictStr] = Field(default=None, description="Open price")
-    h: Optional[StrictStr] = Field(default=None, description="High price")
-    l: Optional[StrictStr] = Field(default=None, description="Low price")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type",
+        json_schema_extra={"examples": ["24hrMiniTicker"]},
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time",
+        alias="E",
+        json_schema_extra={"examples": [1672515782136]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["BNBBTC"]}
+    )
+    c: Optional[StrictStr] = Field(
+        default=None,
+        description="Close price",
+        json_schema_extra={"examples": ["0.0025"]},
+    )
+    o: Optional[StrictStr] = Field(
+        default=None,
+        description="Open price",
+        json_schema_extra={"examples": ["0.0010"]},
+    )
+    h: Optional[StrictStr] = Field(
+        default=None,
+        description="High price",
+        json_schema_extra={"examples": ["0.0025"]},
+    )
+    l: Optional[StrictStr] = Field(
+        default=None,
+        description="Low price",
+        json_schema_extra={"examples": ["0.0010"]},
+    )
     v: Optional[StrictStr] = Field(
-        default=None, description="Total traded base asset volume"
+        default=None,
+        description="Total traded base asset volume",
+        json_schema_extra={"examples": ["10000"]},
     )
     q: Optional[StrictStr] = Field(
-        default=None, description="Total traded quote asset volume"
+        default=None,
+        description="Total traded quote asset volume",
+        json_schema_extra={"examples": ["18"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "E", "s", "c", "o", "h", "l", "v", "q"]

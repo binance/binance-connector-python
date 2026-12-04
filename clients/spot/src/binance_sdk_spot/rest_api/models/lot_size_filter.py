@@ -26,11 +26,23 @@ class LotSizeFilter(BaseModel):
     LotSizeFilter
     """  # noqa: E501
 
-    filter_type: Optional[StrictStr] = Field(default=None, alias="filterType")
-    qty_exponent: Optional[StrictInt] = Field(default=None, alias="qtyExponent")
-    min_qty: Optional[StrictStr] = Field(default=None, alias="minQty")
-    max_qty: Optional[StrictStr] = Field(default=None, alias="maxQty")
-    step_size: Optional[StrictStr] = Field(default=None, alias="stepSize")
+    filter_type: Optional[StrictStr] = Field(
+        default=None, alias="filterType", json_schema_extra={"examples": ["LOT_SIZE"]}
+    )
+    qty_exponent: Optional[StrictInt] = Field(
+        default=None, alias="qtyExponent", json_schema_extra={"examples": [8]}
+    )
+    min_qty: Optional[StrictStr] = Field(
+        default=None, alias="minQty", json_schema_extra={"examples": ["0.00010000"]}
+    )
+    max_qty: Optional[StrictStr] = Field(
+        default=None,
+        alias="maxQty",
+        json_schema_extra={"examples": ["100000.00000000"]},
+    )
+    step_size: Optional[StrictStr] = Field(
+        default=None, alias="stepSize", json_schema_extra={"examples": ["0.00010000"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "filterType",

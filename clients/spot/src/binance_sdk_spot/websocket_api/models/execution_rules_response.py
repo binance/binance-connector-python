@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_spot.websocket_api.models.execution_rules_response_result import (
     ExecutionRulesResponseResult,
@@ -29,8 +29,13 @@ class ExecutionRulesResponse(BaseModel):
     ExecutionRulesResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["5162affb-0aba-4821-b475-f2625006eb43"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[ExecutionRulesResponseResult] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "status", "result"]

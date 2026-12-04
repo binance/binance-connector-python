@@ -32,8 +32,13 @@ class OrderCancelResponse(BaseModel):
     OrderCancelResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["5633b6a2-90a9-4192-83e7-925c90b6a2fd"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[OrderCancelResponseResult] = None
     rate_limits: Optional[List[PingResponseRateLimitsInner]] = Field(
         default=None, alias="rateLimits"

@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Set
 from typing_extensions import Self
@@ -26,10 +26,18 @@ class AccountCommissionResponseStandardCommission(BaseModel):
     Commission rates on trades from the order.
     """  # noqa: E501
 
-    maker: Optional[StrictStr] = None
-    taker: Optional[StrictStr] = None
-    buyer: Optional[StrictStr] = None
-    seller: Optional[StrictStr] = None
+    maker: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00000010"]}
+    )
+    taker: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00000020"]}
+    )
+    buyer: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00000030"]}
+    )
+    seller: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00000040"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["maker", "taker", "buyer", "seller"]
 

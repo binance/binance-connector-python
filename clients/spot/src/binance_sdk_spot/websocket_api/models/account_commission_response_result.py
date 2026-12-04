@@ -38,7 +38,9 @@ class AccountCommissionResponseResult(BaseModel):
     AccountCommissionResponseResult
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     standard_commission: Optional[AccountCommissionResponseResultStandardCommission] = (
         Field(default=None, alias="standardCommission")
     )

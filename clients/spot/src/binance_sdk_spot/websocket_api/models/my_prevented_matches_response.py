@@ -32,8 +32,13 @@ class MyPreventedMatchesResponse(BaseModel):
     MyPreventedMatchesResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["g4ce6a53-a39d-4f71-823b-4ab5r391d6y8"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[List[MyPreventedMatchesResponseResultInner]] = Field(
         default=None, alias="result"
     )

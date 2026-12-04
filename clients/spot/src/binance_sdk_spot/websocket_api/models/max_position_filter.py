@@ -26,9 +26,19 @@ class MaxPositionFilter(BaseModel):
     MaxPositionFilter
     """  # noqa: E501
 
-    filter_type: Optional[StrictStr] = Field(default=None, alias="filterType")
-    qty_exponent: Optional[StrictInt] = Field(default=None, alias="qtyExponent")
-    max_position: Optional[StrictStr] = Field(default=None, alias="maxPosition")
+    filter_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="filterType",
+        json_schema_extra={"examples": ["MAX_POSITION"]},
+    )
+    qty_exponent: Optional[StrictInt] = Field(
+        default=None, alias="qtyExponent", json_schema_extra={"examples": [8]}
+    )
+    max_position: Optional[StrictStr] = Field(
+        default=None,
+        alias="maxPosition",
+        json_schema_extra={"examples": ["100.00000000"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["filterType", "qtyExponent", "maxPosition"]
 

@@ -26,7 +26,11 @@ class TimeResponse(BaseModel):
     TimeResponse
     """  # noqa: E501
 
-    server_time: Optional[StrictInt] = Field(default=None, alias="serverTime")
+    server_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="serverTime",
+        json_schema_extra={"examples": [1499827319559]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["serverTime"]
 

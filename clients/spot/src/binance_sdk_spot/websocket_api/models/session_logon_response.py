@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_spot.websocket_api.models.session_logon_response_result import (
     SessionLogonResponseResult,
@@ -29,8 +29,13 @@ class SessionLogonResponse(BaseModel):
     SessionLogonResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["c174a2b1-3f51-4580-b200-8528bd237cb7"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[SessionLogonResponseResult] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["id", "status", "result"]

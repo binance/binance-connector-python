@@ -26,12 +26,36 @@ class BookTickerResponse(BaseModel):
     BookTickerResponse
     """  # noqa: E501
 
-    u: Optional[StrictInt] = Field(default=None, description="Order book updateId")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    b: Optional[StrictStr] = Field(default=None, description="Best bid price")
-    B: Optional[StrictStr] = Field(default=None, description="Best bid qty", alias="B")
-    a: Optional[StrictStr] = Field(default=None, description="Best ask price")
-    A: Optional[StrictStr] = Field(default=None, description="Best ask qty", alias="A")
+    u: Optional[StrictInt] = Field(
+        default=None,
+        description="Order book updateId",
+        json_schema_extra={"examples": [400900217]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["BNBUSDT"]}
+    )
+    b: Optional[StrictStr] = Field(
+        default=None,
+        description="Best bid price",
+        json_schema_extra={"examples": ["25.35190000"]},
+    )
+    B: Optional[StrictStr] = Field(
+        default=None,
+        description="Best bid qty",
+        alias="B",
+        json_schema_extra={"examples": ["31.21000000"]},
+    )
+    a: Optional[StrictStr] = Field(
+        default=None,
+        description="Best ask price",
+        json_schema_extra={"examples": ["25.36520000"]},
+    )
+    A: Optional[StrictStr] = Field(
+        default=None,
+        description="Best ask qty",
+        alias="A",
+        json_schema_extra={"examples": ["40.66000000"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["u", "s", "b", "B", "a", "A"]
 

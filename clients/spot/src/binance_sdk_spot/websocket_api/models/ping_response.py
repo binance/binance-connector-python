@@ -29,9 +29,16 @@ class PingResponse(BaseModel):
     PingResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
-    result: Optional[Dict[str, Any]] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["922bcc6e-9de8-440d-9e84-7c80933a8d0d"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
+    result: Optional[Dict[str, Any]] = Field(
+        default=None, json_schema_extra={"examples": [{}]}
+    )
     rate_limits: Optional[List[PingResponseRateLimitsInner]] = Field(
         default=None, alias="rateLimits"
     )

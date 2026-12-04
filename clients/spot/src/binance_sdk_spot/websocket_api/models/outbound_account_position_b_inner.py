@@ -26,9 +26,17 @@ class OutboundAccountPositionBInner(BaseModel):
     OutboundAccountPositionBInner
     """  # noqa: E501
 
-    a: Optional[StrictStr] = Field(default=None, description="Asset")
-    f: Optional[StrictStr] = Field(default=None, description="Free")
-    l: Optional[StrictStr] = Field(default=None, description="Locked")
+    a: Optional[StrictStr] = Field(
+        default=None, description="Asset", json_schema_extra={"examples": ["ETH"]}
+    )
+    f: Optional[StrictStr] = Field(
+        default=None,
+        description="Free",
+        json_schema_extra={"examples": ["10000.000000"]},
+    )
+    l: Optional[StrictStr] = Field(
+        default=None, description="Locked", json_schema_extra={"examples": ["0.000000"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["a", "f", "l"]
 

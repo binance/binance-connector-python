@@ -26,22 +26,31 @@ class ReferencePriceCalculationResponseResult(BaseModel):
     ReferencePriceCalculationResponseResult
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    calculation_type: Optional[StrictStr] = Field(default=None, alias="calculationType")
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BAZUSD"]}
+    )
+    calculation_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="calculationType",
+        json_schema_extra={"examples": ["ARITHMETIC_MEAN"]},
+    )
     bucket_count: Optional[StrictInt] = Field(
         default=None,
         description="If the reference price is being calculated by the matching engine as an arithmetic mean",
         alias="bucketCount",
+        json_schema_extra={"examples": [10]},
     )
     bucket_width_ms: Optional[StrictInt] = Field(
         default=None,
         description="If the reference price is being calculated by the matching engine as an arithmetic mean",
         alias="bucketWidthMs",
+        json_schema_extra={"examples": [1000]},
     )
     external_calculation_id: Optional[StrictInt] = Field(
         default=None,
         description="If the reference price is being calculated outside the matching engine",
         alias="externalCalculationId",
+        json_schema_extra={"examples": [42]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

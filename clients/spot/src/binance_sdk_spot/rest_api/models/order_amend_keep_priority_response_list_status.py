@@ -29,16 +29,44 @@ class OrderAmendKeepPriorityResponseListStatus(BaseModel):
     OrderAmendKeepPriorityResponseListStatus
     """  # noqa: E501
 
-    order_list_id: Optional[StrictInt] = Field(default=None, alias="orderListId")
-    contingency_type: Optional[StrictStr] = Field(default=None, alias="contingencyType")
+    order_list_id: Optional[StrictInt] = Field(
+        default=None, alias="orderListId", json_schema_extra={"examples": [1]}
+    )
+    contingency_type: Optional[StrictStr] = Field(
+        default=None, alias="contingencyType", json_schema_extra={"examples": ["OTO"]}
+    )
     list_order_status: Optional[StrictStr] = Field(
-        default=None, alias="listOrderStatus"
+        default=None,
+        alias="listOrderStatus",
+        json_schema_extra={"examples": ["EXECUTING"]},
     )
     list_client_order_id: Optional[StrictStr] = Field(
-        default=None, alias="listClientOrderId"
+        default=None,
+        alias="listClientOrderId",
+        json_schema_extra={"examples": ["AT7FTxZXylVSwRoZs52mt3"]},
     )
-    symbol: Optional[StrictStr] = None
-    orders: Optional[List[OrderAmendKeepPriorityResponseListStatusOrdersInner]] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    orders: Optional[List[OrderAmendKeepPriorityResponseListStatusOrdersInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "BTCUSDT",
+                        "orderId": 8,
+                        "clientOrderId": "GkwwHZUUbFtZOoH1YsZk9Q",
+                    },
+                    {
+                        "symbol": "BTCUSDT",
+                        "orderId": 9,
+                        "clientOrderId": "UQ1Np3bmQ71jJzsSDW9Vpi",
+                    },
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "orderListId",

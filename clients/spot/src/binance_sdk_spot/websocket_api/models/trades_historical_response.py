@@ -32,8 +32,13 @@ class TradesHistoricalResponse(BaseModel):
     TradesHistoricalResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["cffc9c7d-4efc-4ce0-b587-6b87448f052a"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[List[TradesHistoricalResponseResultInner]] = Field(
         default=None, alias="result"
     )

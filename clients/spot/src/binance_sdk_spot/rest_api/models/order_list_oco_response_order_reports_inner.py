@@ -26,30 +26,72 @@ class OrderListOcoResponseOrderReportsInner(BaseModel):
     OrderListOcoResponseOrderReportsInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    order_id: Optional[StrictInt] = Field(default=None, alias="orderId")
-    order_list_id: Optional[StrictInt] = Field(default=None, alias="orderListId")
-    client_order_id: Optional[StrictStr] = Field(default=None, alias="clientOrderId")
-    transact_time: Optional[StrictInt] = Field(default=None, alias="transactTime")
-    price: Optional[StrictStr] = None
-    orig_qty: Optional[StrictStr] = Field(default=None, alias="origQty")
-    executed_qty: Optional[StrictStr] = Field(default=None, alias="executedQty")
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["LTCBTC"]}
+    )
+    order_id: Optional[StrictInt] = Field(
+        default=None, alias="orderId", json_schema_extra={"examples": [10]}
+    )
+    order_list_id: Optional[StrictInt] = Field(
+        default=None, alias="orderListId", json_schema_extra={"examples": [1]}
+    )
+    client_order_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="clientOrderId",
+        json_schema_extra={"examples": ["44nZvqpemY7sVYgPYbvPih"]},
+    )
+    transact_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="transactTime",
+        json_schema_extra={"examples": [1710485608839]},
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1.00000000"]}
+    )
+    orig_qty: Optional[StrictStr] = Field(
+        default=None, alias="origQty", json_schema_extra={"examples": ["5.00000000"]}
+    )
+    executed_qty: Optional[StrictStr] = Field(
+        default=None,
+        alias="executedQty",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
     orig_quote_order_qty: Optional[StrictStr] = Field(
-        default=None, alias="origQuoteOrderQty"
+        default=None,
+        alias="origQuoteOrderQty",
+        json_schema_extra={"examples": ["0.000000"]},
     )
     cummulative_quote_qty: Optional[StrictStr] = Field(
-        default=None, alias="cummulativeQuoteQty"
+        default=None,
+        alias="cummulativeQuoteQty",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
-    status: Optional[StrictStr] = None
-    time_in_force: Optional[StrictStr] = Field(default=None, alias="timeInForce")
-    type: Optional[StrictStr] = None
-    side: Optional[StrictStr] = None
-    working_time: Optional[StrictInt] = Field(default=None, alias="workingTime")
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["NEW"]}
+    )
+    time_in_force: Optional[StrictStr] = Field(
+        default=None, alias="timeInForce", json_schema_extra={"examples": ["GTC"]}
+    )
+    type: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["STOP_LOSS_LIMIT"]}
+    )
+    side: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["SELL"]}
+    )
+    working_time: Optional[StrictInt] = Field(
+        default=None, alias="workingTime", json_schema_extra={"examples": [-1]}
+    )
     self_trade_prevention_mode: Optional[StrictStr] = Field(
-        default=None, alias="selfTradePreventionMode"
+        default=None,
+        alias="selfTradePreventionMode",
+        json_schema_extra={"examples": ["NONE"]},
     )
-    stop_price: Optional[StrictStr] = Field(default=None, alias="stopPrice")
-    iceberg_qty: Optional[StrictStr] = Field(default=None, alias="icebergQty")
+    stop_price: Optional[StrictStr] = Field(
+        default=None, alias="stopPrice", json_schema_extra={"examples": ["1.00000000"]}
+    )
+    iceberg_qty: Optional[StrictStr] = Field(
+        default=None, alias="icebergQty", json_schema_extra={"examples": ["1.00000000"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "symbol",

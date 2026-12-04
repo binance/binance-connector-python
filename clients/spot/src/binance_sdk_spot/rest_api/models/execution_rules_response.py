@@ -30,7 +30,26 @@ class ExecutionRulesResponse(BaseModel):
     """  # noqa: E501
 
     symbol_rules: Optional[List[ExecutionRulesResponseSymbolRulesInner]] = Field(
-        default=None, alias="symbolRules"
+        default=None,
+        alias="symbolRules",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "BAZUSD",
+                        "rules": [
+                            {
+                                "ruleType": "PRICE_RANGE",
+                                "bidLimitMultUp": "1.0001",
+                                "bidLimitMultDown": "0.9999",
+                                "askLimitMultUp": "1.0001",
+                                "askLimitMultDown": "0.9999",
+                            }
+                        ],
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbolRules"]

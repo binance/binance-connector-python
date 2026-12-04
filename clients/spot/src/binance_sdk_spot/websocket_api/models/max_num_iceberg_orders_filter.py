@@ -26,9 +26,13 @@ class MaxNumIcebergOrdersFilter(BaseModel):
     MaxNumIcebergOrdersFilter
     """  # noqa: E501
 
-    filter_type: Optional[StrictStr] = Field(default=None, alias="filterType")
+    filter_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="filterType",
+        json_schema_extra={"examples": ["MAX_NUM_ICEBERG_ORDERS"]},
+    )
     max_num_iceberg_orders: Optional[StrictInt] = Field(
-        default=None, alias="maxNumIcebergOrders"
+        default=None, alias="maxNumIcebergOrders", json_schema_extra={"examples": [5]}
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["filterType", "maxNumIcebergOrders"]

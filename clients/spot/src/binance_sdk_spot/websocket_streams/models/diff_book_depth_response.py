@@ -27,18 +27,44 @@ class DiffBookDepthResponse(BaseModel):
     DiffBookDepthResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type")
-    E: Optional[StrictInt] = Field(default=None, description="Event time", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    U: Optional[StrictInt] = Field(
-        default=None, description="First update ID in event", alias="U"
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type",
+        json_schema_extra={"examples": ["depthUpdate"]},
     )
-    u: Optional[StrictInt] = Field(default=None, description="Final update ID in event")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time",
+        alias="E",
+        json_schema_extra={"examples": [1672515782136]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["BNBBTC"]}
+    )
+    U: Optional[StrictInt] = Field(
+        default=None,
+        description="First update ID in event",
+        alias="U",
+        json_schema_extra={"examples": [157]},
+    )
+    u: Optional[StrictInt] = Field(
+        default=None,
+        description="Final update ID in event",
+        json_schema_extra={"examples": [160]},
+    )
     b: Optional[List[Annotated[List[StrictStr], Field(min_length=2, max_length=2)]]] = (
-        Field(default=None, description="Bids to be updated")
+        Field(
+            default=None,
+            description="Bids to be updated",
+            json_schema_extra={"examples": [[["0.0024", "10"]]]},
+        )
     )
     a: Optional[List[Annotated[List[StrictStr], Field(min_length=2, max_length=2)]]] = (
-        Field(default=None, description="Asks to be updated")
+        Field(
+            default=None,
+            description="Asks to be updated",
+            json_schema_extra={"examples": [[["0.0026", "100"]]]},
+        )
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "E", "s", "U", "u", "b", "a"]

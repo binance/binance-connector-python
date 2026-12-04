@@ -26,20 +26,48 @@ class MyAllocationsResponseResultInner(BaseModel):
     MyAllocationsResponseResultInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    allocation_id: Optional[StrictInt] = Field(default=None, alias="allocationId")
-    allocation_type: Optional[StrictStr] = Field(default=None, alias="allocationType")
-    order_id: Optional[StrictInt] = Field(default=None, alias="orderId")
-    order_list_id: Optional[StrictInt] = Field(default=None, alias="orderListId")
-    price: Optional[StrictStr] = None
-    qty: Optional[StrictStr] = None
-    quote_qty: Optional[StrictStr] = Field(default=None, alias="quoteQty")
-    commission: Optional[StrictStr] = None
-    commission_asset: Optional[StrictStr] = Field(default=None, alias="commissionAsset")
-    time: Optional[StrictInt] = None
-    is_buyer: Optional[StrictBool] = Field(default=None, alias="isBuyer")
-    is_maker: Optional[StrictBool] = Field(default=None, alias="isMaker")
-    is_allocator: Optional[StrictBool] = Field(default=None, alias="isAllocator")
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    allocation_id: Optional[StrictInt] = Field(
+        default=None, alias="allocationId", json_schema_extra={"examples": [0]}
+    )
+    allocation_type: Optional[StrictStr] = Field(
+        default=None, alias="allocationType", json_schema_extra={"examples": ["SOR"]}
+    )
+    order_id: Optional[StrictInt] = Field(
+        default=None, alias="orderId", json_schema_extra={"examples": [500]}
+    )
+    order_list_id: Optional[StrictInt] = Field(
+        default=None, alias="orderListId", json_schema_extra={"examples": [-1]}
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1.00000000"]}
+    )
+    qty: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.10000000"]}
+    )
+    quote_qty: Optional[StrictStr] = Field(
+        default=None, alias="quoteQty", json_schema_extra={"examples": ["0.10000000"]}
+    )
+    commission: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00000000"]}
+    )
+    commission_asset: Optional[StrictStr] = Field(
+        default=None, alias="commissionAsset", json_schema_extra={"examples": ["BTC"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1687319487614]}
+    )
+    is_buyer: Optional[StrictBool] = Field(
+        default=None, alias="isBuyer", json_schema_extra={"examples": [False]}
+    )
+    is_maker: Optional[StrictBool] = Field(
+        default=None, alias="isMaker", json_schema_extra={"examples": [False]}
+    )
+    is_allocator: Optional[StrictBool] = Field(
+        default=None, alias="isAllocator", json_schema_extra={"examples": [False]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "symbol",

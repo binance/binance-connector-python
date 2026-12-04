@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_spot.rest_api.models.execution_rules_response_symbol_rules_inner_rules_inner import (
     ExecutionRulesResponseSymbolRulesInnerRulesInner,
@@ -29,8 +29,25 @@ class ExecutionRulesResponseSymbolRulesInner(BaseModel):
     ExecutionRulesResponseSymbolRulesInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    rules: Optional[List[ExecutionRulesResponseSymbolRulesInnerRulesInner]] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BAZUSD"]}
+    )
+    rules: Optional[List[ExecutionRulesResponseSymbolRulesInnerRulesInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "ruleType": "PRICE_RANGE",
+                        "bidLimitMultUp": "1.0001",
+                        "bidLimitMultDown": "0.9999",
+                        "askLimitMultUp": "1.0001",
+                        "askLimitMultDown": "0.9999",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "rules"]
 

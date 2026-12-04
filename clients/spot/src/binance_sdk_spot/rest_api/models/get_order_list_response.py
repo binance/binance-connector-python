@@ -29,18 +29,54 @@ class GetOrderListResponse(BaseModel):
     GetOrderListResponse
     """  # noqa: E501
 
-    order_list_id: Optional[StrictInt] = Field(default=None, alias="orderListId")
-    contingency_type: Optional[StrictStr] = Field(default=None, alias="contingencyType")
-    list_status_type: Optional[StrictStr] = Field(default=None, alias="listStatusType")
+    order_list_id: Optional[StrictInt] = Field(
+        default=None, alias="orderListId", json_schema_extra={"examples": [27]}
+    )
+    contingency_type: Optional[StrictStr] = Field(
+        default=None, alias="contingencyType", json_schema_extra={"examples": ["OCO"]}
+    )
+    list_status_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="listStatusType",
+        json_schema_extra={"examples": ["EXEC_STARTED"]},
+    )
     list_order_status: Optional[StrictStr] = Field(
-        default=None, alias="listOrderStatus"
+        default=None,
+        alias="listOrderStatus",
+        json_schema_extra={"examples": ["EXECUTING"]},
     )
     list_client_order_id: Optional[StrictStr] = Field(
-        default=None, alias="listClientOrderId"
+        default=None,
+        alias="listClientOrderId",
+        json_schema_extra={"examples": ["h2USkA5YQpaXHPIrkd96xE"]},
     )
-    transaction_time: Optional[StrictInt] = Field(default=None, alias="transactionTime")
-    symbol: Optional[StrictStr] = None
-    orders: Optional[List[GetOrderListResponseOrdersInner]] = None
+    transaction_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="transactionTime",
+        json_schema_extra={"examples": [1565245656253]},
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["LTCBTC"]}
+    )
+    orders: Optional[List[GetOrderListResponseOrdersInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "LTCBTC",
+                        "orderId": 4,
+                        "clientOrderId": "qD1gy3kc3Gx0rihm9Y3xwS",
+                    },
+                    {
+                        "symbol": "LTCBTC",
+                        "orderId": 5,
+                        "clientOrderId": "ARzZ9I00CPM8i3NhmU9Ega",
+                    },
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "orderListId",

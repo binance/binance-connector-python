@@ -27,15 +27,18 @@ class AccountCommissionResponseResultDiscount(BaseModel):
     """  # noqa: E501
 
     enabled_for_account: Optional[StrictBool] = Field(
-        default=None, alias="enabledForAccount"
+        default=None, alias="enabledForAccount", json_schema_extra={"examples": [True]}
     )
     enabled_for_symbol: Optional[StrictBool] = Field(
-        default=None, alias="enabledForSymbol"
+        default=None, alias="enabledForSymbol", json_schema_extra={"examples": [True]}
     )
-    discount_asset: Optional[StrictStr] = Field(default=None, alias="discountAsset")
+    discount_asset: Optional[StrictStr] = Field(
+        default=None, alias="discountAsset", json_schema_extra={"examples": ["BNB"]}
+    )
     discount: Optional[StrictStr] = Field(
         default=None,
         description="Multiplier applied to the standard commission when paying commission in BNB (e.g. 0.75 = 75% of the standard commission is charged).",
+        json_schema_extra={"examples": ["0.75000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

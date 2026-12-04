@@ -27,13 +27,17 @@ class OrderTestResponseDiscount(BaseModel):
     """  # noqa: E501
 
     enabled_for_account: Optional[StrictBool] = Field(
-        default=None, alias="enabledForAccount"
+        default=None, alias="enabledForAccount", json_schema_extra={"examples": [True]}
     )
     enabled_for_symbol: Optional[StrictBool] = Field(
-        default=None, alias="enabledForSymbol"
+        default=None, alias="enabledForSymbol", json_schema_extra={"examples": [True]}
     )
-    discount_asset: Optional[StrictStr] = Field(default=None, alias="discountAsset")
-    discount: Optional[StrictStr] = None
+    discount_asset: Optional[StrictStr] = Field(
+        default=None, alias="discountAsset", json_schema_extra={"examples": ["BNB"]}
+    )
+    discount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.25000000"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "enabledForAccount",

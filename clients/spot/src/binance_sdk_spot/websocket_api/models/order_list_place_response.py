@@ -32,8 +32,13 @@ class OrderListPlaceResponse(BaseModel):
     OrderListPlaceResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["57833dc0-e3f2-43fb-ba20-46480973b0aa"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[OrderListPlaceResponseResult] = None
     rate_limits: Optional[List[PingResponseRateLimitsInner]] = Field(
         default=None, alias="rateLimits"

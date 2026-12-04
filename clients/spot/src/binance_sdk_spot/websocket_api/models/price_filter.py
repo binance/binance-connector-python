@@ -26,11 +26,25 @@ class PriceFilter(BaseModel):
     PriceFilter
     """  # noqa: E501
 
-    filter_type: Optional[StrictStr] = Field(default=None, alias="filterType")
-    price_exponent: Optional[StrictInt] = Field(default=None, alias="priceExponent")
-    min_price: Optional[StrictStr] = Field(default=None, alias="minPrice")
-    max_price: Optional[StrictStr] = Field(default=None, alias="maxPrice")
-    tick_size: Optional[StrictStr] = Field(default=None, alias="tickSize")
+    filter_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="filterType",
+        json_schema_extra={"examples": ["PRICE_FILTER"]},
+    )
+    price_exponent: Optional[StrictInt] = Field(
+        default=None, alias="priceExponent", json_schema_extra={"examples": [8]}
+    )
+    min_price: Optional[StrictStr] = Field(
+        default=None, alias="minPrice", json_schema_extra={"examples": ["0.00000100"]}
+    )
+    max_price: Optional[StrictStr] = Field(
+        default=None,
+        alias="maxPrice",
+        json_schema_extra={"examples": ["100000.00000000"]},
+    )
+    tick_size: Optional[StrictStr] = Field(
+        default=None, alias="tickSize", json_schema_extra={"examples": ["0.00000100"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "filterType",

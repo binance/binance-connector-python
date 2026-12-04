@@ -26,10 +26,18 @@ class MaxAssetFilter(BaseModel):
     MaxAssetFilter
     """  # noqa: E501
 
-    filter_type: Optional[StrictStr] = Field(default=None, alias="filterType")
-    qty_exponent: Optional[StrictInt] = Field(default=None, alias="qtyExponent")
-    limit: Optional[StrictStr] = None
-    asset: Optional[StrictStr] = None
+    filter_type: Optional[StrictStr] = Field(
+        default=None, alias="filterType", json_schema_extra={"examples": ["MAX_ASSET"]}
+    )
+    qty_exponent: Optional[StrictInt] = Field(
+        default=None, alias="qtyExponent", json_schema_extra={"examples": [8]}
+    )
+    limit: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1000000.00000000"]}
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["JPY"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["filterType", "qtyExponent", "limit", "asset"]
 

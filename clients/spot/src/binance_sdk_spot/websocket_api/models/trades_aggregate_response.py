@@ -32,8 +32,13 @@ class TradesAggregateResponse(BaseModel):
     TradesAggregateResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["189da436-d4bd-48ca-9f95-9f613d621717"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[List[TradesAggregateResponseResultInner]] = Field(
         default=None, alias="result"
     )

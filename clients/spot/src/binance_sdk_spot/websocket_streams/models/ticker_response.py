@@ -26,48 +26,128 @@ class TickerResponse(BaseModel):
     TickerResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type")
-    E: Optional[StrictInt] = Field(default=None, description="Event time", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    p: Optional[StrictStr] = Field(default=None, description="Price change")
-    P: Optional[StrictStr] = Field(
-        default=None, description="Price change percent", alias="P"
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type",
+        json_schema_extra={"examples": ["24hrTicker"]},
     )
-    w: Optional[StrictStr] = Field(default=None, description="Weighted average price")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time",
+        alias="E",
+        json_schema_extra={"examples": [1672515782136]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["BNBBTC"]}
+    )
+    p: Optional[StrictStr] = Field(
+        default=None,
+        description="Price change",
+        json_schema_extra={"examples": ["0.0015"]},
+    )
+    P: Optional[StrictStr] = Field(
+        default=None,
+        description="Price change percent",
+        alias="P",
+        json_schema_extra={"examples": ["250.00"]},
+    )
+    w: Optional[StrictStr] = Field(
+        default=None,
+        description="Weighted average price",
+        json_schema_extra={"examples": ["0.0018"]},
+    )
     x: Optional[StrictStr] = Field(
         default=None,
         description="First trade(F)-1 price (first trade before the 24hr rolling window)",
+        json_schema_extra={"examples": ["0.0009"]},
     )
-    c: Optional[StrictStr] = Field(default=None, description="Last price")
-    Q: Optional[StrictStr] = Field(default=None, description="Last quantity", alias="Q")
-    b: Optional[StrictStr] = Field(default=None, description="Best bid price")
+    c: Optional[StrictStr] = Field(
+        default=None,
+        description="Last price",
+        json_schema_extra={"examples": ["0.0025"]},
+    )
+    Q: Optional[StrictStr] = Field(
+        default=None,
+        description="Last quantity",
+        alias="Q",
+        json_schema_extra={"examples": ["10"]},
+    )
+    b: Optional[StrictStr] = Field(
+        default=None,
+        description="Best bid price",
+        json_schema_extra={"examples": ["0.0024"]},
+    )
     B: Optional[StrictStr] = Field(
-        default=None, description="Best bid quantity", alias="B"
+        default=None,
+        description="Best bid quantity",
+        alias="B",
+        json_schema_extra={"examples": ["10"]},
     )
-    a: Optional[StrictStr] = Field(default=None, description="Best ask price")
+    a: Optional[StrictStr] = Field(
+        default=None,
+        description="Best ask price",
+        json_schema_extra={"examples": ["0.0026"]},
+    )
     A: Optional[StrictStr] = Field(
-        default=None, description="Best ask quantity", alias="A"
+        default=None,
+        description="Best ask quantity",
+        alias="A",
+        json_schema_extra={"examples": ["100"]},
     )
-    o: Optional[StrictStr] = Field(default=None, description="Open price")
-    h: Optional[StrictStr] = Field(default=None, description="High price")
-    l: Optional[StrictStr] = Field(default=None, description="Low price")
+    o: Optional[StrictStr] = Field(
+        default=None,
+        description="Open price",
+        json_schema_extra={"examples": ["0.0010"]},
+    )
+    h: Optional[StrictStr] = Field(
+        default=None,
+        description="High price",
+        json_schema_extra={"examples": ["0.0025"]},
+    )
+    l: Optional[StrictStr] = Field(
+        default=None,
+        description="Low price",
+        json_schema_extra={"examples": ["0.0010"]},
+    )
     v: Optional[StrictStr] = Field(
-        default=None, description="Total traded base asset volume"
+        default=None,
+        description="Total traded base asset volume",
+        json_schema_extra={"examples": ["10000"]},
     )
     q: Optional[StrictStr] = Field(
-        default=None, description="Total traded quote asset volume"
+        default=None,
+        description="Total traded quote asset volume",
+        json_schema_extra={"examples": ["18"]},
     )
     O: Optional[StrictInt] = Field(
-        default=None, description="Statistics open time", alias="O"
+        default=None,
+        description="Statistics open time",
+        alias="O",
+        json_schema_extra={"examples": [0]},
     )
     C: Optional[StrictInt] = Field(
-        default=None, description="Statistics close time", alias="C"
+        default=None,
+        description="Statistics close time",
+        alias="C",
+        json_schema_extra={"examples": [1675216573749]},
     )
     F: Optional[StrictInt] = Field(
-        default=None, description="First trade ID", alias="F"
+        default=None,
+        description="First trade ID",
+        alias="F",
+        json_schema_extra={"examples": [0]},
     )
-    L: Optional[StrictInt] = Field(default=None, description="Last trade Id", alias="L")
-    n: Optional[StrictInt] = Field(default=None, description="Total number of trades")
+    L: Optional[StrictInt] = Field(
+        default=None,
+        description="Last trade Id",
+        alias="L",
+        json_schema_extra={"examples": [18150]},
+    )
+    n: Optional[StrictInt] = Field(
+        default=None,
+        description="Total number of trades",
+        json_schema_extra={"examples": [18151]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "e",

@@ -32,8 +32,13 @@ class OrderListPlaceOcoResponse(BaseModel):
     OrderListPlaceOcoResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["56374a46-3261-486b-a211-99ed972eb648"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[OrderListPlaceOcoResponseResult] = None
     rate_limits: Optional[List[PingResponseRateLimitsInner]] = Field(
         default=None, alias="rateLimits"

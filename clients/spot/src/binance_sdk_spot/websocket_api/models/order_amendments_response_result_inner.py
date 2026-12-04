@@ -26,18 +26,34 @@ class OrderAmendmentsResponseResultInner(BaseModel):
     OrderAmendmentsResponseResultInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    order_id: Optional[StrictInt] = Field(default=None, alias="orderId")
-    execution_id: Optional[StrictInt] = Field(default=None, alias="executionId")
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    order_id: Optional[StrictInt] = Field(
+        default=None, alias="orderId", json_schema_extra={"examples": [23]}
+    )
+    execution_id: Optional[StrictInt] = Field(
+        default=None, alias="executionId", json_schema_extra={"examples": [60]}
+    )
     orig_client_order_id: Optional[StrictStr] = Field(
-        default=None, alias="origClientOrderId"
+        default=None,
+        alias="origClientOrderId",
+        json_schema_extra={"examples": ["my_pending_order"]},
     )
     new_client_order_id: Optional[StrictStr] = Field(
-        default=None, alias="newClientOrderId"
+        default=None,
+        alias="newClientOrderId",
+        json_schema_extra={"examples": ["xbxXh5SSwaHS7oUEOCI88B"]},
     )
-    orig_qty: Optional[StrictStr] = Field(default=None, alias="origQty")
-    new_qty: Optional[StrictStr] = Field(default=None, alias="newQty")
-    time: Optional[StrictInt] = None
+    orig_qty: Optional[StrictStr] = Field(
+        default=None, alias="origQty", json_schema_extra={"examples": ["7.00000000"]}
+    )
+    new_qty: Optional[StrictStr] = Field(
+        default=None, alias="newQty", json_schema_extra={"examples": ["5.00000000"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1741924229819]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "symbol",

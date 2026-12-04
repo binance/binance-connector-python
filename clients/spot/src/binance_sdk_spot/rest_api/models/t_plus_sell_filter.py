@@ -26,8 +26,14 @@ class TPlusSellFilter(BaseModel):
     TPlusSellFilter
     """  # noqa: E501
 
-    filter_type: Optional[StrictStr] = Field(default=None, alias="filterType")
-    end_time: Optional[StrictInt] = Field(default=None, alias="endTime")
+    filter_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="filterType",
+        json_schema_extra={"examples": ["T_PLUS_SELL"]},
+    )
+    end_time: Optional[StrictInt] = Field(
+        default=None, alias="endTime", json_schema_extra={"examples": [1741672924895]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["filterType", "endTime"]
 

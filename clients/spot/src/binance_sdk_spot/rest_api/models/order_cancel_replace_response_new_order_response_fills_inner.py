@@ -26,11 +26,21 @@ class OrderCancelReplaceResponseNewOrderResponseFillsInner(BaseModel):
     OrderCancelReplaceResponseNewOrderResponseFillsInner
     """  # noqa: E501
 
-    price: Optional[StrictStr] = None
-    qty: Optional[StrictStr] = None
-    commission: Optional[StrictStr] = None
-    commission_asset: Optional[StrictStr] = Field(default=None, alias="commissionAsset")
-    trade_id: Optional[StrictInt] = Field(default=None, alias="tradeId")
+    price: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["4000.00000000"]}
+    )
+    qty: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1.00000000"]}
+    )
+    commission: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["4.00000000"]}
+    )
+    commission_asset: Optional[StrictStr] = Field(
+        default=None, alias="commissionAsset", json_schema_extra={"examples": ["USDT"]}
+    )
+    trade_id: Optional[StrictInt] = Field(
+        default=None, alias="tradeId", json_schema_extra={"examples": [12345]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "price",

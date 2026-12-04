@@ -29,15 +29,25 @@ class OrderAmendKeepPriorityResponseResultListStatus(BaseModel):
     OrderAmendKeepPriorityResponseResultListStatus
     """  # noqa: E501
 
-    order_list_id: Optional[StrictInt] = Field(default=None, alias="orderListId")
-    contingency_type: Optional[StrictStr] = Field(default=None, alias="contingencyType")
+    order_list_id: Optional[StrictInt] = Field(
+        default=None, alias="orderListId", json_schema_extra={"examples": [4]}
+    )
+    contingency_type: Optional[StrictStr] = Field(
+        default=None, alias="contingencyType", json_schema_extra={"examples": ["OTO"]}
+    )
     list_order_status: Optional[StrictStr] = Field(
-        default=None, alias="listOrderStatus"
+        default=None,
+        alias="listOrderStatus",
+        json_schema_extra={"examples": ["EXECUTING"]},
     )
     list_client_order_id: Optional[StrictStr] = Field(
-        default=None, alias="listClientOrderId"
+        default=None,
+        alias="listClientOrderId",
+        json_schema_extra={"examples": ["8nOGLLawudj1QoOiwbroRH"]},
     )
-    symbol: Optional[StrictStr] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     orders: Optional[
         List[OrderAmendKeepPriorityResponseResultListStatusOrdersInner]
     ] = Field(default=None, alias="orders")

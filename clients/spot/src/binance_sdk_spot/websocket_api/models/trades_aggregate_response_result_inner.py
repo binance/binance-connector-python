@@ -26,17 +26,47 @@ class TradesAggregateResponseResultInner(BaseModel):
     TradesAggregateResponseResultInner
     """  # noqa: E501
 
-    a: Optional[StrictInt] = Field(default=None, description="Aggregate tradeId")
-    p: Optional[StrictStr] = Field(default=None, description="Price")
-    q: Optional[StrictStr] = Field(default=None, description="Quantity")
-    f: Optional[StrictInt] = Field(default=None, description="First tradeId")
-    l: Optional[StrictInt] = Field(default=None, description="Last tradeId")
-    T: Optional[StrictInt] = Field(default=None, description="Timestamp", alias="T")
+    a: Optional[StrictInt] = Field(
+        default=None,
+        description="Aggregate tradeId",
+        json_schema_extra={"examples": [50000000]},
+    )
+    p: Optional[StrictStr] = Field(
+        default=None,
+        description="Price",
+        json_schema_extra={"examples": ["0.00274100"]},
+    )
+    q: Optional[StrictStr] = Field(
+        default=None,
+        description="Quantity",
+        json_schema_extra={"examples": ["57.19000000"]},
+    )
+    f: Optional[StrictInt] = Field(
+        default=None,
+        description="First tradeId",
+        json_schema_extra={"examples": [59120167]},
+    )
+    l: Optional[StrictInt] = Field(
+        default=None,
+        description="Last tradeId",
+        json_schema_extra={"examples": [59120170]},
+    )
+    T: Optional[StrictInt] = Field(
+        default=None,
+        description="Timestamp",
+        alias="T",
+        json_schema_extra={"examples": [1565877971222]},
+    )
     m: Optional[StrictBool] = Field(
-        default=None, description="Was the buyer the maker?"
+        default=None,
+        description="Was the buyer the maker?",
+        json_schema_extra={"examples": [True]},
     )
     M: Optional[StrictBool] = Field(
-        default=None, description="Was the trade the best price match?", alias="M"
+        default=None,
+        description="Was the trade the best price match?",
+        alias="M",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["a", "p", "q", "f", "l", "T", "m", "M"]

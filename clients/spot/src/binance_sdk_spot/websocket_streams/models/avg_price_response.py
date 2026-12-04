@@ -26,13 +26,35 @@ class AvgPriceResponse(BaseModel):
     AvgPriceResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type")
-    E: Optional[StrictInt] = Field(default=None, description="Event time", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    i: Optional[StrictStr] = Field(default=None, description="Average price interval")
-    w: Optional[StrictStr] = Field(default=None, description="Average price")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type",
+        json_schema_extra={"examples": ["avgPrice"]},
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time",
+        alias="E",
+        json_schema_extra={"examples": [1693907033000]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    i: Optional[StrictStr] = Field(
+        default=None,
+        description="Average price interval",
+        json_schema_extra={"examples": ["5m"]},
+    )
+    w: Optional[StrictStr] = Field(
+        default=None,
+        description="Average price",
+        json_schema_extra={"examples": ["25776.86000000"]},
+    )
     T: Optional[StrictInt] = Field(
-        default=None, description="Last trade time", alias="T"
+        default=None,
+        description="Last trade time",
+        alias="T",
+        json_schema_extra={"examples": [1693907032213]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "E", "s", "i", "w", "T"]

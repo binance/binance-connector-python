@@ -32,8 +32,13 @@ class MyTradesResponse(BaseModel):
     MyTradesResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["f4ce6a53-a29d-4f70-823b-4ab59391d6e8"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[List[MyTradesResponseResultInner]] = Field(
         default=None, alias="result"
     )

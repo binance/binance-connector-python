@@ -26,11 +26,25 @@ class MinNotionalFilter(BaseModel):
     MinNotionalFilter
     """  # noqa: E501
 
-    filter_type: Optional[StrictStr] = Field(default=None, alias="filterType")
-    price_exponent: Optional[StrictInt] = Field(default=None, alias="priceExponent")
-    min_notional: Optional[StrictStr] = Field(default=None, alias="minNotional")
-    apply_to_market: Optional[StrictBool] = Field(default=None, alias="applyToMarket")
-    avg_price_mins: Optional[StrictInt] = Field(default=None, alias="avgPriceMins")
+    filter_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="filterType",
+        json_schema_extra={"examples": ["MIN_NOTIONAL"]},
+    )
+    price_exponent: Optional[StrictInt] = Field(
+        default=None, alias="priceExponent", json_schema_extra={"examples": [8]}
+    )
+    min_notional: Optional[StrictStr] = Field(
+        default=None,
+        alias="minNotional",
+        json_schema_extra={"examples": ["10.00000000"]},
+    )
+    apply_to_market: Optional[StrictBool] = Field(
+        default=None, alias="applyToMarket", json_schema_extra={"examples": [True]}
+    )
+    avg_price_mins: Optional[StrictInt] = Field(
+        default=None, alias="avgPriceMins", json_schema_extra={"examples": [5]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "filterType",

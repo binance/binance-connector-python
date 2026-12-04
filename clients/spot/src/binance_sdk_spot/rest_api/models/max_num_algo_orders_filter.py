@@ -26,9 +26,13 @@ class MaxNumAlgoOrdersFilter(BaseModel):
     MaxNumAlgoOrdersFilter
     """  # noqa: E501
 
-    filter_type: Optional[StrictStr] = Field(default=None, alias="filterType")
+    filter_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="filterType",
+        json_schema_extra={"examples": ["MAX_NUM_ALGO_ORDERS"]},
+    )
     max_num_algo_orders: Optional[StrictInt] = Field(
-        default=None, alias="maxNumAlgoOrders"
+        default=None, alias="maxNumAlgoOrders", json_schema_extra={"examples": [10]}
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["filterType", "maxNumAlgoOrders"]

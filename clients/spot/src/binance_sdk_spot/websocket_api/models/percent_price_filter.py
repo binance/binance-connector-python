@@ -26,13 +26,23 @@ class PercentPriceFilter(BaseModel):
     PercentPriceFilter
     """  # noqa: E501
 
-    filter_type: Optional[StrictStr] = Field(default=None, alias="filterType")
-    multiplier_exponent: Optional[StrictInt] = Field(
-        default=None, alias="multiplierExponent"
+    filter_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="filterType",
+        json_schema_extra={"examples": ["PERCENT_PRICE"]},
     )
-    multiplier_up: Optional[StrictStr] = Field(default=None, alias="multiplierUp")
-    multiplier_down: Optional[StrictStr] = Field(default=None, alias="multiplierDown")
-    avg_price_mins: Optional[StrictInt] = Field(default=None, alias="avgPriceMins")
+    multiplier_exponent: Optional[StrictInt] = Field(
+        default=None, alias="multiplierExponent", json_schema_extra={"examples": [4]}
+    )
+    multiplier_up: Optional[StrictStr] = Field(
+        default=None, alias="multiplierUp", json_schema_extra={"examples": ["1.3000"]}
+    )
+    multiplier_down: Optional[StrictStr] = Field(
+        default=None, alias="multiplierDown", json_schema_extra={"examples": ["0.7000"]}
+    )
+    avg_price_mins: Optional[StrictInt] = Field(
+        default=None, alias="avgPriceMins", json_schema_extra={"examples": [5]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "filterType",

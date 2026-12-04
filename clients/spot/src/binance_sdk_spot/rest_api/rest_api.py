@@ -234,7 +234,7 @@ class SpotRestAPI:
         Returns:
             ApiResponse[T]: The API response, where T is the expected response type.
         """
-        return send_request[T](
+        return send_request(
             self._session,
             self.configuration,
             method,
@@ -265,7 +265,7 @@ class SpotRestAPI:
         Returns:
             ApiResponse[T]: The API response, where T is the expected response type.
         """
-        return send_request[T](
+        return send_request(
             self._session,
             self.configuration,
             method,

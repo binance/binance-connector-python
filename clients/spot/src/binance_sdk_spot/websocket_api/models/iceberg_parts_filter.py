@@ -26,8 +26,14 @@ class IcebergPartsFilter(BaseModel):
     IcebergPartsFilter
     """  # noqa: E501
 
-    filter_type: Optional[StrictStr] = Field(default=None, alias="filterType")
-    limit: Optional[StrictInt] = None
+    filter_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="filterType",
+        json_schema_extra={"examples": ["ICEBERG_PARTS"]},
+    )
+    limit: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [10]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["filterType", "limit"]
 

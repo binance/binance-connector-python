@@ -26,138 +26,308 @@ class ExecutionReport(BaseModel):
     ExecutionReport
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event time", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    c: Optional[StrictStr] = Field(default=None, description="Client order ID")
-    S: Optional[StrictStr] = Field(default=None, description="Side", alias="S")
-    o: Optional[StrictStr] = Field(default=None, description="Order type")
-    f: Optional[StrictStr] = Field(default=None, description="Time in force")
-    q: Optional[StrictStr] = Field(default=None, description="Order quantity")
-    p: Optional[StrictStr] = Field(default=None, description="Order price")
-    P: Optional[StrictStr] = Field(default=None, description="Stop price", alias="P")
-    F: Optional[StrictStr] = Field(
-        default=None, description="Iceberg quantity", alias="F"
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time",
+        alias="E",
+        json_schema_extra={"examples": [1499405658658]},
     )
-    g: Optional[StrictInt] = Field(default=None, description="OrderListId")
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["ETHBTC"]}
+    )
+    c: Optional[StrictStr] = Field(
+        default=None,
+        description="Client order ID",
+        json_schema_extra={"examples": ["mUvoqJxFIILMdfAW5iGSOW"]},
+    )
+    S: Optional[StrictStr] = Field(
+        default=None,
+        description="Side",
+        alias="S",
+        json_schema_extra={"examples": ["BUY"]},
+    )
+    o: Optional[StrictStr] = Field(
+        default=None,
+        description="Order type",
+        json_schema_extra={"examples": ["LIMIT"]},
+    )
+    f: Optional[StrictStr] = Field(
+        default=None,
+        description="Time in force",
+        json_schema_extra={"examples": ["GTC"]},
+    )
+    q: Optional[StrictStr] = Field(
+        default=None,
+        description="Order quantity",
+        json_schema_extra={"examples": ["1.00000000"]},
+    )
+    p: Optional[StrictStr] = Field(
+        default=None,
+        description="Order price",
+        json_schema_extra={"examples": ["0.10264410"]},
+    )
+    P: Optional[StrictStr] = Field(
+        default=None,
+        description="Stop price",
+        alias="P",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
+    F: Optional[StrictStr] = Field(
+        default=None,
+        description="Iceberg quantity",
+        alias="F",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
+    g: Optional[StrictInt] = Field(
+        default=None, description="OrderListId", json_schema_extra={"examples": [-1]}
+    )
     C: Optional[StrictStr] = Field(
         default=None,
         description="Original client order ID; This is the ID of the order being canceled",
         alias="C",
+        json_schema_extra={"examples": [""]},
     )
-    x: Optional[StrictStr] = Field(default=None, description="Current execution type")
+    x: Optional[StrictStr] = Field(
+        default=None,
+        description="Current execution type",
+        json_schema_extra={"examples": ["NEW"]},
+    )
     X: Optional[StrictStr] = Field(
-        default=None, description="Current order status", alias="X"
+        default=None,
+        description="Current order status",
+        alias="X",
+        json_schema_extra={"examples": ["NEW"]},
     )
     r: Optional[StrictStr] = Field(
         default=None,
         description="Order reject reason; Please see Order Reject Reason for more information.",
+        json_schema_extra={"examples": ["NONE"]},
     )
-    i: Optional[StrictInt] = Field(default=None, description="Order ID")
-    l: Optional[StrictStr] = Field(default=None, description="Last executed quantity")
+    i: Optional[StrictInt] = Field(
+        default=None, description="Order ID", json_schema_extra={"examples": [4293153]}
+    )
+    l: Optional[StrictStr] = Field(
+        default=None,
+        description="Last executed quantity",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
     z: Optional[StrictStr] = Field(
-        default=None, description="Cumulative filled quantity"
+        default=None,
+        description="Cumulative filled quantity",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     L: Optional[StrictStr] = Field(
-        default=None, description="Last executed price", alias="L"
+        default=None,
+        description="Last executed price",
+        alias="L",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
-    n: Optional[StrictStr] = Field(default=None, description="Commission amount")
+    n: Optional[StrictStr] = Field(
+        default=None,
+        description="Commission amount",
+        json_schema_extra={"examples": ["0"]},
+    )
     N: Optional[StrictStr] = Field(
-        default=None, description="Commission asset", alias="N"
+        default=None,
+        description="Commission asset",
+        alias="N",
+        json_schema_extra={"examples": ["N"]},
     )
     T: Optional[StrictInt] = Field(
-        default=None, description="Transaction time", alias="T"
+        default=None,
+        description="Transaction time",
+        alias="T",
+        json_schema_extra={"examples": [1499405658657]},
     )
-    t: Optional[StrictInt] = Field(default=None, description="Trade ID")
+    t: Optional[StrictInt] = Field(
+        default=None, description="Trade ID", json_schema_extra={"examples": [-1]}
+    )
     v: Optional[StrictInt] = Field(
         default=None,
         description="Prevented Match Id; This is only visible if the order expired due to STP",
+        json_schema_extra={"examples": [3]},
     )
-    I: Optional[StrictInt] = Field(default=None, description="Execution Id", alias="I")
+    I: Optional[StrictInt] = Field(
+        default=None,
+        description="Execution Id",
+        alias="I",
+        json_schema_extra={"examples": [8641984]},
+    )
     w: Optional[StrictBool] = Field(
-        default=None, description="Is the order on the book?"
+        default=None,
+        description="Is the order on the book?",
+        json_schema_extra={"examples": [True]},
     )
     m: Optional[StrictBool] = Field(
-        default=None, description="Is this trade the maker side?"
+        default=None,
+        description="Is this trade the maker side?",
+        json_schema_extra={"examples": [False]},
     )
-    M: Optional[StrictBool] = Field(default=None, description="Ignore", alias="M")
+    M: Optional[StrictBool] = Field(
+        default=None,
+        description="Ignore",
+        alias="M",
+        json_schema_extra={"examples": [False]},
+    )
     O: Optional[StrictInt] = Field(
-        default=None, description="Order creation time", alias="O"
+        default=None,
+        description="Order creation time",
+        alias="O",
+        json_schema_extra={"examples": [1499405658657]},
     )
     Z: Optional[StrictStr] = Field(
         default=None,
         description="Cumulative quote asset transacted quantity",
         alias="Z",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     Y: Optional[StrictStr] = Field(
         default=None,
         description="Last quote asset transacted quantity (i.e. lastPrice * lastQty)",
         alias="Y",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     Q: Optional[StrictStr] = Field(
-        default=None, description="Quote Order Quantity", alias="Q"
+        default=None,
+        description="Quote Order Quantity",
+        alias="Q",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
     W: Optional[StrictInt] = Field(
         default=None,
         description="Working Time; This is only visible if the order has been placed on the book.",
         alias="W",
+        json_schema_extra={"examples": [1499405658657]},
     )
     V: Optional[StrictStr] = Field(
-        default=None, description="SelfTradePreventionMode", alias="V"
+        default=None,
+        description="SelfTradePreventionMode",
+        alias="V",
+        json_schema_extra={"examples": ["NONE"]},
     )
-    d: Optional[StrictInt] = Field(default=None, description="Trailing Delta")
-    D: Optional[StrictInt] = Field(default=None, description="Trailing Time", alias="D")
-    j: Optional[StrictInt] = Field(default=None, description="Strategy Id")
-    J: Optional[StrictInt] = Field(default=None, description="Strategy Type", alias="J")
+    d: Optional[StrictInt] = Field(
+        default=None, description="Trailing Delta", json_schema_extra={"examples": [4]}
+    )
+    D: Optional[StrictInt] = Field(
+        default=None,
+        description="Trailing Time",
+        alias="D",
+        json_schema_extra={"examples": [1668680518494]},
+    )
+    j: Optional[StrictInt] = Field(
+        default=None, description="Strategy Id", json_schema_extra={"examples": [1]}
+    )
+    J: Optional[StrictInt] = Field(
+        default=None,
+        description="Strategy Type",
+        alias="J",
+        json_schema_extra={"examples": [1000000]},
+    )
     A: Optional[StrictStr] = Field(
-        default=None, description="Prevented Quantity", alias="A"
+        default=None,
+        description="Prevented Quantity",
+        alias="A",
+        json_schema_extra={"examples": ["3.000000"]},
     )
     B: Optional[StrictStr] = Field(
-        default=None, description="Last Prevented Quantity", alias="B"
+        default=None,
+        description="Last Prevented Quantity",
+        alias="B",
+        json_schema_extra={"examples": ["3.000000"]},
     )
-    u: Optional[StrictInt] = Field(default=None, description="Trade Group Id")
+    u: Optional[StrictInt] = Field(
+        default=None, description="Trade Group Id", json_schema_extra={"examples": [1]}
+    )
     U: Optional[StrictInt] = Field(
-        default=None, description="Counter Order Id", alias="U"
+        default=None,
+        description="Counter Order Id",
+        alias="U",
+        json_schema_extra={"examples": [37]},
     )
     Cs: Optional[StrictStr] = Field(
-        default=None, description="Counter Symbol", alias="Cs"
+        default=None,
+        description="Counter Symbol",
+        alias="Cs",
+        json_schema_extra={"examples": ["BTCUSDT"]},
     )
     pl: Optional[StrictStr] = Field(
-        default=None, description="Prevented Execution Quantity"
+        default=None,
+        description="Prevented Execution Quantity",
+        json_schema_extra={"examples": ["2.123456"]},
     )
     pL: Optional[StrictStr] = Field(
-        default=None, description="Prevented Execution Price", alias="pL"
+        default=None,
+        description="Prevented Execution Price",
+        alias="pL",
+        json_schema_extra={"examples": ["0.10000001"]},
     )
     pY: Optional[StrictStr] = Field(
-        default=None, description="Prevented Execution Quote Qty", alias="pY"
+        default=None,
+        description="Prevented Execution Quote Qty",
+        alias="pY",
+        json_schema_extra={"examples": ["0.21234562"]},
     )
     Qq: Optional[StrictStr] = Field(
         default=None,
         description="Quote Notional Limit. Appears only if the order was placed with a quote notional limit.",
         alias="Qq",
+        json_schema_extra={"examples": ["90.00000000"]},
     )
     eV: Optional[StrictStr] = Field(
         default=None,
         description="Effective Self Trade Prevention Mode. Appears on prevented-match reports when the applied STP mode differs from the order's `selfTradePreventionMode`. Values: `EXPIRE_MAKER`, `EXPIRE_BOTH`, `DECREMENT`.",
         alias="eV",
+        json_schema_extra={"examples": ["DECREMENT"]},
     )
-    b: Optional[StrictStr] = Field(default=None, description="Match Type")
-    a: Optional[StrictInt] = Field(default=None, description="Allocation ID")
-    k: Optional[StrictStr] = Field(default=None, description="Working Floor")
-    uS: Optional[StrictBool] = Field(default=None, description="UsedSor", alias="uS")
+    b: Optional[StrictStr] = Field(
+        default=None,
+        description="Match Type",
+        json_schema_extra={"examples": ["ONE_PARTY_TRADE_REPORT"]},
+    )
+    a: Optional[StrictInt] = Field(
+        default=None,
+        description="Allocation ID",
+        json_schema_extra={"examples": [1234]},
+    )
+    k: Optional[StrictStr] = Field(
+        default=None,
+        description="Working Floor",
+        json_schema_extra={"examples": ["SOR"]},
+    )
+    uS: Optional[StrictBool] = Field(
+        default=None,
+        description="UsedSor",
+        alias="uS",
+        json_schema_extra={"examples": [True]},
+    )
     gP: Optional[StrictStr] = Field(
-        default=None, description="Pegged Price Type", alias="gP"
+        default=None,
+        description="Pegged Price Type",
+        alias="gP",
+        json_schema_extra={"examples": ["PRIMARY_PEG"]},
     )
     g_ot: Optional[StrictStr] = Field(
-        default=None, description="Pegged Offset Type", alias="gOT"
+        default=None,
+        description="Pegged Offset Type",
+        alias="gOT",
+        json_schema_extra={"examples": ["PRICE_LEVEL"]},
     )
     g_ov: Optional[StrictInt] = Field(
-        default=None, description="Pegged Offset Value", alias="gOV"
+        default=None,
+        description="Pegged Offset Value",
+        alias="gOV",
+        json_schema_extra={"examples": [5]},
     )
-    gp: Optional[StrictStr] = Field(default=None, description="Pegged Price")
+    gp: Optional[StrictStr] = Field(
+        default=None,
+        description="Pegged Price",
+        json_schema_extra={"examples": ["1.00000000"]},
+    )
     eR: Optional[StrictStr] = Field(
         default=None,
         description="Expiry Reason. Appears when the order has expired.",
         alias="eR",
+        json_schema_extra={"examples": ["INSUFFICIENT_LIQUIDITY"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

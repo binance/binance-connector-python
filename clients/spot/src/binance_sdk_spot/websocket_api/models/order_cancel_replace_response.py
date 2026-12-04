@@ -32,8 +32,13 @@ class OrderCancelReplaceResponse(BaseModel):
     If both cancel and placement succeed, you get the following response with `"status": 200`:
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["99de1036-b5e2-4e0f-9b5c-13d751c93a1a"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[OrderCancelReplaceResponseResult] = None
     rate_limits: Optional[List[PingResponseRateLimitsInner]] = Field(
         default=None, alias="rateLimits"

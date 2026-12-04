@@ -26,11 +26,25 @@ class ExternalLockUpdate(BaseModel):
     ExternalLockUpdate
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
-    a: Optional[StrictStr] = Field(default=None, description="Asset")
-    d: Optional[StrictStr] = Field(default=None, description="Delta")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1581557507324]},
+    )
+    a: Optional[StrictStr] = Field(
+        default=None, description="Asset", json_schema_extra={"examples": ["NEO"]}
+    )
+    d: Optional[StrictStr] = Field(
+        default=None,
+        description="Delta",
+        json_schema_extra={"examples": ["10.00000000"]},
+    )
     T: Optional[StrictInt] = Field(
-        default=None, description="Transaction Time", alias="T"
+        default=None,
+        description="Transaction Time",
+        alias="T",
+        json_schema_extra={"examples": [1581557507268]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["E", "a", "d", "T"]

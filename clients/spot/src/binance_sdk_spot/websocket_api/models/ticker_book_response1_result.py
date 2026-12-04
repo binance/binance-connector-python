@@ -26,18 +26,32 @@ class TickerBookResponse1Result(BaseModel):
     TickerBookResponse1Result
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BNBBTC"]}
+    )
     bid_price: Optional[StrictStr] = Field(
-        default=None, description="best bid price.", alias="bidPrice"
+        default=None,
+        description="best bid price.",
+        alias="bidPrice",
+        json_schema_extra={"examples": ["0.01358000"]},
     )
     bid_qty: Optional[StrictStr] = Field(
-        default=None, description="bid/ask qty.", alias="bidQty"
+        default=None,
+        description="bid/ask qty.",
+        alias="bidQty",
+        json_schema_extra={"examples": ["12.53400000"]},
     )
     ask_price: Optional[StrictStr] = Field(
-        default=None, description="best ask price.", alias="askPrice"
+        default=None,
+        description="best ask price.",
+        alias="askPrice",
+        json_schema_extra={"examples": ["0.01358100"]},
     )
     ask_qty: Optional[StrictStr] = Field(
-        default=None, description="bid/ask qty.", alias="askQty"
+        default=None,
+        description="bid/ask qty.",
+        alias="askQty",
+        json_schema_extra={"examples": ["17.83700000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

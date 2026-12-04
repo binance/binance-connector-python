@@ -32,20 +32,98 @@ class OrderListOpoResponse(BaseModel):
     OrderListOpoResponse
     """  # noqa: E501
 
-    order_list_id: Optional[StrictInt] = Field(default=None, alias="orderListId")
-    contingency_type: Optional[StrictStr] = Field(default=None, alias="contingencyType")
-    list_status_type: Optional[StrictStr] = Field(default=None, alias="listStatusType")
+    order_list_id: Optional[StrictInt] = Field(
+        default=None, alias="orderListId", json_schema_extra={"examples": [0]}
+    )
+    contingency_type: Optional[StrictStr] = Field(
+        default=None, alias="contingencyType", json_schema_extra={"examples": ["OTO"]}
+    )
+    list_status_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="listStatusType",
+        json_schema_extra={"examples": ["EXEC_STARTED"]},
+    )
     list_order_status: Optional[StrictStr] = Field(
-        default=None, alias="listOrderStatus"
+        default=None,
+        alias="listOrderStatus",
+        json_schema_extra={"examples": ["EXECUTING"]},
     )
     list_client_order_id: Optional[StrictStr] = Field(
-        default=None, alias="listClientOrderId"
+        default=None,
+        alias="listClientOrderId",
+        json_schema_extra={"examples": ["H94qCqO27P74OEiO4X8HOG"]},
     )
-    transaction_time: Optional[StrictInt] = Field(default=None, alias="transactionTime")
-    symbol: Optional[StrictStr] = None
-    orders: Optional[List[OrderListOpoResponseOrdersInner]] = None
+    transaction_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="transactionTime",
+        json_schema_extra={"examples": [1762998011671]},
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    orders: Optional[List[OrderListOpoResponseOrdersInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "BTCUSDT",
+                        "orderId": 2,
+                        "clientOrderId": "JX6xfdjo0wysiGumfHNmPu",
+                    },
+                    {
+                        "symbol": "BTCUSDT",
+                        "orderId": 3,
+                        "clientOrderId": "2ZJCY0IjOhuYIMLGN8kU8S",
+                    },
+                ]
+            ]
+        },
+    )
     order_reports: Optional[List[OrderListOpoResponseOrderReportsInner]] = Field(
-        default=None, alias="orderReports"
+        default=None,
+        alias="orderReports",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "BTCUSDT",
+                        "orderId": 2,
+                        "orderListId": 0,
+                        "clientOrderId": "JX6xfdjo0wysiGumfHNmPu",
+                        "transactTime": 1762998011671,
+                        "price": "102264.00000000",
+                        "origQty": "0.00060000",
+                        "executedQty": "0.00000000",
+                        "origQuoteOrderQty": "0.00000000",
+                        "cummulativeQuoteQty": "0.00000000",
+                        "status": "NEW",
+                        "timeInForce": "GTC",
+                        "type": "LIMIT",
+                        "side": "BUY",
+                        "workingTime": 1762998011671,
+                        "selfTradePreventionMode": "NONE",
+                    },
+                    {
+                        "symbol": "BTCUSDT",
+                        "orderId": 3,
+                        "orderListId": 0,
+                        "clientOrderId": "2ZJCY0IjOhuYIMLGN8kU8S",
+                        "transactTime": 1762998011671,
+                        "price": "0.00000000",
+                        "executedQty": "0.00000000",
+                        "origQuoteOrderQty": "0.00000000",
+                        "cummulativeQuoteQty": "0.00000000",
+                        "status": "PENDING_NEW",
+                        "timeInForce": "GTC",
+                        "type": "MARKET",
+                        "side": "SELL",
+                        "workingTime": -1,
+                        "selfTradePreventionMode": "NONE",
+                    },
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

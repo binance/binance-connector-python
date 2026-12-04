@@ -26,8 +26,14 @@ class MaxNumOrdersFilter(BaseModel):
     MaxNumOrdersFilter
     """  # noqa: E501
 
-    filter_type: Optional[StrictStr] = Field(default=None, alias="filterType")
-    max_num_orders: Optional[StrictInt] = Field(default=None, alias="maxNumOrders")
+    filter_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="filterType",
+        json_schema_extra={"examples": ["MAX_NUM_ORDERS"]},
+    )
+    max_num_orders: Optional[StrictInt] = Field(
+        default=None, alias="maxNumOrders", json_schema_extra={"examples": [200]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["filterType", "maxNumOrders"]
 

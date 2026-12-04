@@ -26,13 +26,29 @@ class SorOrderResponseFillsInner(BaseModel):
     SorOrderResponseFillsInner
     """  # noqa: E501
 
-    match_type: Optional[StrictStr] = Field(default=None, alias="matchType")
-    price: Optional[StrictStr] = None
-    qty: Optional[StrictStr] = None
-    commission: Optional[StrictStr] = None
-    commission_asset: Optional[StrictStr] = Field(default=None, alias="commissionAsset")
-    trade_id: Optional[StrictInt] = Field(default=None, alias="tradeId")
-    alloc_id: Optional[StrictInt] = Field(default=None, alias="allocId")
+    match_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="matchType",
+        json_schema_extra={"examples": ["ONE_PARTY_TRADE_REPORT"]},
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["28000.00000000"]}
+    )
+    qty: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.50000000"]}
+    )
+    commission: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00000000"]}
+    )
+    commission_asset: Optional[StrictStr] = Field(
+        default=None, alias="commissionAsset", json_schema_extra={"examples": ["BTC"]}
+    )
+    trade_id: Optional[StrictInt] = Field(
+        default=None, alias="tradeId", json_schema_extra={"examples": [-1]}
+    )
+    alloc_id: Optional[StrictInt] = Field(
+        default=None, alias="allocId", json_schema_extra={"examples": [0]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "matchType",

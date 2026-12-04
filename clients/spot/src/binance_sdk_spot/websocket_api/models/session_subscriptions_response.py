@@ -15,12 +15,11 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_spot.websocket_api.models.session_subscriptions_response_result_inner import (
     SessionSubscriptionsResponseResultInner,
 )
-from pydantic import Field
 from typing import Set
 from typing_extensions import Self
 
@@ -30,8 +29,13 @@ class SessionSubscriptionsResponse(BaseModel):
     SessionSubscriptionsResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["d3df5a22-88ea-4fe0-9f4e-0fcea5d418b7"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[List[SessionSubscriptionsResponseResultInner]] = Field(
         default=None, alias="result"
     )

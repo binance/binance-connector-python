@@ -32,28 +32,72 @@ class GetAccountResponse(BaseModel):
     GetAccountResponse
     """  # noqa: E501
 
-    maker_commission: Optional[StrictInt] = Field(default=None, alias="makerCommission")
-    taker_commission: Optional[StrictInt] = Field(default=None, alias="takerCommission")
-    buyer_commission: Optional[StrictInt] = Field(default=None, alias="buyerCommission")
+    maker_commission: Optional[StrictInt] = Field(
+        default=None, alias="makerCommission", json_schema_extra={"examples": [15]}
+    )
+    taker_commission: Optional[StrictInt] = Field(
+        default=None, alias="takerCommission", json_schema_extra={"examples": [15]}
+    )
+    buyer_commission: Optional[StrictInt] = Field(
+        default=None, alias="buyerCommission", json_schema_extra={"examples": [0]}
+    )
     seller_commission: Optional[StrictInt] = Field(
-        default=None, alias="sellerCommission"
+        default=None, alias="sellerCommission", json_schema_extra={"examples": [0]}
     )
     commission_rates: Optional[GetAccountResponseCommissionRates] = Field(
         default=None, alias="commissionRates"
     )
-    can_trade: Optional[StrictBool] = Field(default=None, alias="canTrade")
-    can_withdraw: Optional[StrictBool] = Field(default=None, alias="canWithdraw")
-    can_deposit: Optional[StrictBool] = Field(default=None, alias="canDeposit")
-    brokered: Optional[StrictBool] = None
-    require_self_trade_prevention: Optional[StrictBool] = Field(
-        default=None, alias="requireSelfTradePrevention"
+    can_trade: Optional[StrictBool] = Field(
+        default=None, alias="canTrade", json_schema_extra={"examples": [True]}
     )
-    prevent_sor: Optional[StrictBool] = Field(default=None, alias="preventSor")
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
-    account_type: Optional[StrictStr] = Field(default=None, alias="accountType")
-    balances: Optional[List[GetAccountResponseBalancesInner]] = None
-    permissions: Optional[List[StrictStr]] = None
-    uid: Optional[StrictInt] = None
+    can_withdraw: Optional[StrictBool] = Field(
+        default=None, alias="canWithdraw", json_schema_extra={"examples": [True]}
+    )
+    can_deposit: Optional[StrictBool] = Field(
+        default=None, alias="canDeposit", json_schema_extra={"examples": [True]}
+    )
+    brokered: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [False]}
+    )
+    require_self_trade_prevention: Optional[StrictBool] = Field(
+        default=None,
+        alias="requireSelfTradePrevention",
+        json_schema_extra={"examples": [False]},
+    )
+    prevent_sor: Optional[StrictBool] = Field(
+        default=None, alias="preventSor", json_schema_extra={"examples": [False]}
+    )
+    update_time: Optional[StrictInt] = Field(
+        default=None, alias="updateTime", json_schema_extra={"examples": [123456789]}
+    )
+    account_type: Optional[StrictStr] = Field(
+        default=None, alias="accountType", json_schema_extra={"examples": ["SPOT"]}
+    )
+    balances: Optional[List[GetAccountResponseBalancesInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "BTC",
+                        "free": "4723846.89208129",
+                        "locked": "0.00000000",
+                    },
+                    {
+                        "asset": "LTC",
+                        "free": "4763368.68006011",
+                        "locked": "0.00000000",
+                    },
+                ]
+            ]
+        },
+    )
+    permissions: Optional[List[StrictStr]] = Field(
+        default=None, json_schema_extra={"examples": [["SPOT"]]}
+    )
+    uid: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [354937868]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "makerCommission",

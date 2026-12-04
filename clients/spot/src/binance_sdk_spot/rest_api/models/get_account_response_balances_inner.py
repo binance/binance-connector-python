@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Set
 from typing_extensions import Self
@@ -26,9 +26,15 @@ class GetAccountResponseBalancesInner(BaseModel):
     GetAccountResponseBalancesInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    free: Optional[StrictStr] = None
-    locked: Optional[StrictStr] = None
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTC"]}
+    )
+    free: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["4723846.89208129"]}
+    )
+    locked: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00000000"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "free", "locked"]
 

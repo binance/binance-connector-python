@@ -26,7 +26,9 @@ class ExchangeInfoResponseSorsInner(BaseModel):
     ExchangeInfoResponseSorsInner
     """  # noqa: E501
 
-    base_asset: Optional[StrictStr] = Field(default=None, alias="baseAsset")
+    base_asset: Optional[StrictStr] = Field(
+        default=None, alias="baseAsset", json_schema_extra={"examples": ["BTC"]}
+    )
     symbols: Optional[List[str]] = Field(default=None, alias="symbols")
 
     additional_properties: Dict[str, Any] = {}

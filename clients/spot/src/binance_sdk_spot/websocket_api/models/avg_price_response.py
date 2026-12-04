@@ -32,8 +32,13 @@ class AvgPriceResponse(BaseModel):
     AvgPriceResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["ddbfb65f-9ebf-42ec-8240-8f0f91de0867"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[AvgPriceResponseResult] = None
     rate_limits: Optional[List[AvgPriceResponseRateLimitsInner]] = Field(
         default=None, alias="rateLimits"

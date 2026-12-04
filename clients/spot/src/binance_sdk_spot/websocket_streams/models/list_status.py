@@ -29,23 +29,63 @@ class ListStatus(BaseModel):
     ListStatus
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    g: Optional[StrictInt] = Field(default=None, description="OrderListId")
-    c: Optional[StrictStr] = Field(default=None, description="Contingency Type")
-    l: Optional[StrictStr] = Field(default=None, description="List Status Type")
-    L: Optional[StrictStr] = Field(
-        default=None, description="List Order Status", alias="L"
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1564035303637]},
     )
-    r: Optional[StrictStr] = Field(default=None, description="List Reject Reason")
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["ETHBTC"]}
+    )
+    g: Optional[StrictInt] = Field(
+        default=None, description="OrderListId", json_schema_extra={"examples": [2]}
+    )
+    c: Optional[StrictStr] = Field(
+        default=None,
+        description="Contingency Type",
+        json_schema_extra={"examples": ["OCO"]},
+    )
+    l: Optional[StrictStr] = Field(
+        default=None,
+        description="List Status Type",
+        json_schema_extra={"examples": ["EXEC_STARTED"]},
+    )
+    L: Optional[StrictStr] = Field(
+        default=None,
+        description="List Order Status",
+        alias="L",
+        json_schema_extra={"examples": ["EXECUTING"]},
+    )
+    r: Optional[StrictStr] = Field(
+        default=None,
+        description="List Reject Reason",
+        json_schema_extra={"examples": ["NONE"]},
+    )
     C: Optional[StrictStr] = Field(
-        default=None, description="List Client Order ID", alias="C"
+        default=None,
+        description="List Client Order ID",
+        alias="C",
+        json_schema_extra={"examples": ["F4QN4G8DlFATFlIUQ0cjdD"]},
     )
     T: Optional[StrictInt] = Field(
-        default=None, description="Transaction Time", alias="T"
+        default=None,
+        description="Transaction Time",
+        alias="T",
+        json_schema_extra={"examples": [1564035303625]},
     )
     O: Optional[List[ListStatusOInner]] = Field(
-        default=None, description="An array of objects", alias="O"
+        default=None,
+        description="An array of objects",
+        alias="O",
+        json_schema_extra={
+            "examples": [
+                [
+                    {"s": "ETHBTC", "i": 17, "c": "AJYsMjErWJesZvqlJCTUgL"},
+                    {"s": "ETHBTC", "i": 18, "c": "bfYPSQdLoqAJeNrOr9adzq"},
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

@@ -32,8 +32,13 @@ class Ticker24hrResponse1(BaseModel):
     Ticker24hrResponse1
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["9fa2a91b-3fca-4ed7-a9ad-58e3b67483de"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[Ticker24hrResponse1Result] = None
     rate_limits: Optional[List[Ticker24hrResponse1RateLimitsInner]] = Field(
         default=None, alias="rateLimits"

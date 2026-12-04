@@ -32,8 +32,14 @@ class OrderAmendKeepPriorityResponseResult(BaseModel):
     OrderAmendKeepPriorityResponseResult
     """  # noqa: E501
 
-    transact_time: Optional[StrictInt] = Field(default=None, alias="transactTime")
-    execution_id: Optional[StrictInt] = Field(default=None, alias="executionId")
+    transact_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="transactTime",
+        json_schema_extra={"examples": [1741923284382]},
+    )
+    execution_id: Optional[StrictInt] = Field(
+        default=None, alias="executionId", json_schema_extra={"examples": [16]}
+    )
     amended_order: Optional[OrderAmendKeepPriorityResponseResultAmendedOrder] = Field(
         default=None, alias="amendedOrder"
     )

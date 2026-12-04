@@ -32,8 +32,13 @@ class AccountCommissionResponse(BaseModel):
     AccountCommissionResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["d3df8a61-98ea-4fe0-8f4e-0fcea5d418b0"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[AccountCommissionResponseResult] = None
     rate_limits: Optional[List[AccountCommissionResponseRateLimitsInner]] = Field(
         default=None, alias="rateLimits"

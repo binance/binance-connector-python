@@ -26,10 +26,26 @@ class BalanceUpdate(BaseModel):
     BalanceUpdate
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
-    a: Optional[StrictStr] = Field(default=None, description="Asset")
-    d: Optional[StrictStr] = Field(default=None, description="Balance Delta")
-    T: Optional[StrictInt] = Field(default=None, description="Clear Time", alias="T")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1573200697110]},
+    )
+    a: Optional[StrictStr] = Field(
+        default=None, description="Asset", json_schema_extra={"examples": ["BTC"]}
+    )
+    d: Optional[StrictStr] = Field(
+        default=None,
+        description="Balance Delta",
+        json_schema_extra={"examples": ["100.00000000"]},
+    )
+    T: Optional[StrictInt] = Field(
+        default=None,
+        description="Clear Time",
+        alias="T",
+        json_schema_extra={"examples": [1573200697068]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["E", "a", "d", "T"]
 

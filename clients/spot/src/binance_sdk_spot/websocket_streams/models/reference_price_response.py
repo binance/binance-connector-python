@@ -26,13 +26,23 @@ class ReferencePriceResponse(BaseModel):
     ReferencePriceResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type",
+        json_schema_extra={"examples": ["referencePrice"]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["BAZUSD"]}
+    )
     r: Optional[StrictStr] = Field(
-        default=None, description="Reference price (null if no reference price)"
+        default=None,
+        description="Reference price (null if no reference price)",
+        json_schema_extra={"examples": ["1.00"]},
     )
     t: Optional[StrictInt] = Field(
-        default=None, description="Engine timestamp when reference price was valid"
+        default=None,
+        description="Engine timestamp when reference price was valid",
+        json_schema_extra={"examples": [1770313263917]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "s", "r", "t"]

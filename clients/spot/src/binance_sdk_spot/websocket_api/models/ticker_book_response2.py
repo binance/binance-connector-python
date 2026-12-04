@@ -32,8 +32,13 @@ class TickerBookResponse2(BaseModel):
     TickerBookResponse2
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["057deb3a-2990-41d1-b58b-98ea0f09e1b4"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[List[TickerBookResponse2ResultInner]] = Field(
         default=None, alias="result"
     )

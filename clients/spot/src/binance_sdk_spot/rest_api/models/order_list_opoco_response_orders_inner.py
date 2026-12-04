@@ -26,9 +26,17 @@ class OrderListOpocoResponseOrdersInner(BaseModel):
     OrderListOpocoResponseOrdersInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    order_id: Optional[StrictInt] = Field(default=None, alias="orderId")
-    client_order_id: Optional[StrictStr] = Field(default=None, alias="clientOrderId")
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    order_id: Optional[StrictInt] = Field(
+        default=None, alias="orderId", json_schema_extra={"examples": [9]}
+    )
+    client_order_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="clientOrderId",
+        json_schema_extra={"examples": ["OLSBhMWaIlLSzZ9Zm7fnKB"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "orderId", "clientOrderId"]
 

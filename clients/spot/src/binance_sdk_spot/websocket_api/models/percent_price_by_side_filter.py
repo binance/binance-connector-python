@@ -26,23 +26,37 @@ class PercentPriceBySideFilter(BaseModel):
     PercentPriceBySideFilter
     """  # noqa: E501
 
-    filter_type: Optional[StrictStr] = Field(default=None, alias="filterType")
+    filter_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="filterType",
+        json_schema_extra={"examples": ["PERCENT_PRICE_BY_SIDE"]},
+    )
     multiplier_exponent: Optional[StrictInt] = Field(
-        default=None, alias="multiplierExponent"
+        default=None, alias="multiplierExponent", json_schema_extra={"examples": [4]}
     )
     bid_multiplier_up: Optional[StrictStr] = Field(
-        default=None, alias="bidMultiplierUp"
+        default=None,
+        alias="bidMultiplierUp",
+        json_schema_extra={"examples": ["1.2000"]},
     )
     bid_multiplier_down: Optional[StrictStr] = Field(
-        default=None, alias="bidMultiplierDown"
+        default=None,
+        alias="bidMultiplierDown",
+        json_schema_extra={"examples": ["0.8000"]},
     )
     ask_multiplier_up: Optional[StrictStr] = Field(
-        default=None, alias="askMultiplierUp"
+        default=None,
+        alias="askMultiplierUp",
+        json_schema_extra={"examples": ["1.2000"]},
     )
     ask_multiplier_down: Optional[StrictStr] = Field(
-        default=None, alias="askMultiplierDown"
+        default=None,
+        alias="askMultiplierDown",
+        json_schema_extra={"examples": ["0.8000"]},
     )
-    avg_price_mins: Optional[StrictInt] = Field(default=None, alias="avgPriceMins")
+    avg_price_mins: Optional[StrictInt] = Field(
+        default=None, alias="avgPriceMins", json_schema_extra={"examples": [5]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "filterType",

@@ -30,21 +30,32 @@ class SessionStatusResponseResult(BaseModel):
         default=None,
         description="`null` if the connection is not authenticated.",
         alias="apiKey",
+        json_schema_extra={"examples": ["YOUR_API_KEY"]},
     )
     authorized_since: Optional[StrictInt] = Field(
         default=None,
         description="`null` if the connection is not authenticated.",
         alias="authorizedSince",
+        json_schema_extra={"examples": [1649729878532]},
     )
-    connected_since: Optional[StrictInt] = Field(default=None, alias="connectedSince")
+    connected_since: Optional[StrictInt] = Field(
+        default=None,
+        alias="connectedSince",
+        json_schema_extra={"examples": [1649729873021]},
+    )
     return_rate_limits: Optional[StrictBool] = Field(
-        default=None, alias="returnRateLimits"
+        default=None, alias="returnRateLimits", json_schema_extra={"examples": [False]}
     )
-    server_time: Optional[StrictInt] = Field(default=None, alias="serverTime")
+    server_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="serverTime",
+        json_schema_extra={"examples": [1649730611671]},
+    )
     user_data_stream: Optional[StrictBool] = Field(
         default=None,
         description="Is User Data Stream subscription active?",
         alias="userDataStream",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

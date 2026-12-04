@@ -32,8 +32,13 @@ class OrderAmendmentsResponse(BaseModel):
     OrderAmendmentsResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["6f5ebe91-01d9-43ac-be99-57cf062e0e30"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[List[OrderAmendmentsResponseResultInner]] = Field(
         default=None, alias="result"
     )

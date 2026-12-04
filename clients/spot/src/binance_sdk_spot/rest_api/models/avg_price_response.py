@@ -27,11 +27,20 @@ class AvgPriceResponse(BaseModel):
     """  # noqa: E501
 
     mins: Optional[StrictInt] = Field(
-        default=None, description="Average price interval (in minutes)"
+        default=None,
+        description="Average price interval (in minutes)",
+        json_schema_extra={"examples": [5]},
     )
-    price: Optional[StrictStr] = Field(default=None, description="Average price")
+    price: Optional[StrictStr] = Field(
+        default=None,
+        description="Average price",
+        json_schema_extra={"examples": ["9.35751834"]},
+    )
     close_time: Optional[StrictInt] = Field(
-        default=None, description="Last trade time", alias="closeTime"
+        default=None,
+        description="Last trade time",
+        alias="closeTime",
+        json_schema_extra={"examples": [1694061154503]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["mins", "price", "closeTime"]

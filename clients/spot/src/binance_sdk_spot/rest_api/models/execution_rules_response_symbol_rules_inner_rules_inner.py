@@ -26,14 +26,24 @@ class ExecutionRulesResponseSymbolRulesInnerRulesInner(BaseModel):
     ExecutionRulesResponseSymbolRulesInnerRulesInner
     """  # noqa: E501
 
-    rule_type: Optional[StrictStr] = Field(default=None, alias="ruleType")
-    bid_limit_mult_up: Optional[StrictStr] = Field(default=None, alias="bidLimitMultUp")
-    bid_limit_mult_down: Optional[StrictStr] = Field(
-        default=None, alias="bidLimitMultDown"
+    rule_type: Optional[StrictStr] = Field(
+        default=None, alias="ruleType", json_schema_extra={"examples": ["PRICE_RANGE"]}
     )
-    ask_limit_mult_up: Optional[StrictStr] = Field(default=None, alias="askLimitMultUp")
+    bid_limit_mult_up: Optional[StrictStr] = Field(
+        default=None, alias="bidLimitMultUp", json_schema_extra={"examples": ["1.0001"]}
+    )
+    bid_limit_mult_down: Optional[StrictStr] = Field(
+        default=None,
+        alias="bidLimitMultDown",
+        json_schema_extra={"examples": ["0.9999"]},
+    )
+    ask_limit_mult_up: Optional[StrictStr] = Field(
+        default=None, alias="askLimitMultUp", json_schema_extra={"examples": ["1.0001"]}
+    )
     ask_limit_mult_down: Optional[StrictStr] = Field(
-        default=None, alias="askLimitMultDown"
+        default=None,
+        alias="askLimitMultDown",
+        json_schema_extra={"examples": ["0.9999"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

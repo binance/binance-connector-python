@@ -32,8 +32,14 @@ class OrderCancelReplaceResponse(BaseModel):
     Both the cancel and the new order placement succeeded, and the account has not exceeded its unfilled order count:
     """  # noqa: E501
 
-    cancel_result: Optional[StrictStr] = Field(default=None, alias="cancelResult")
-    new_order_result: Optional[StrictStr] = Field(default=None, alias="newOrderResult")
+    cancel_result: Optional[StrictStr] = Field(
+        default=None, alias="cancelResult", json_schema_extra={"examples": ["SUCCESS"]}
+    )
+    new_order_result: Optional[StrictStr] = Field(
+        default=None,
+        alias="newOrderResult",
+        json_schema_extra={"examples": ["SUCCESS"]},
+    )
     cancel_response: Optional[OrderCancelReplaceResponseCancelResponse] = Field(
         default=None, alias="cancelResponse"
     )

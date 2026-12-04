@@ -32,8 +32,13 @@ class AllOrdersResponse(BaseModel):
     AllOrdersResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["734235c2-13d2-4574-be68-723e818c08f3"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[List[AllOrdersResponseResultInner]] = Field(
         default=None, alias="result"
     )

@@ -29,56 +29,109 @@ class ExchangeInfoResponseSymbolsInner(BaseModel):
     ExchangeInfoResponseSymbolsInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    status: Optional[StrictStr] = None
-    base_asset: Optional[StrictStr] = Field(default=None, alias="baseAsset")
-    base_asset_precision: Optional[StrictInt] = Field(
-        default=None, alias="baseAssetPrecision"
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["ETHBTC"]}
     )
-    quote_asset: Optional[StrictStr] = Field(default=None, alias="quoteAsset")
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["TRADING"]}
+    )
+    base_asset: Optional[StrictStr] = Field(
+        default=None, alias="baseAsset", json_schema_extra={"examples": ["ETH"]}
+    )
+    base_asset_precision: Optional[StrictInt] = Field(
+        default=None, alias="baseAssetPrecision", json_schema_extra={"examples": [8]}
+    )
+    quote_asset: Optional[StrictStr] = Field(
+        default=None, alias="quoteAsset", json_schema_extra={"examples": ["BTC"]}
+    )
     quote_precision: Optional[StrictInt] = Field(
         default=None,
         description="will be removed in future api versions (v4+)",
         alias="quotePrecision",
+        json_schema_extra={"examples": [8]},
     )
     quote_asset_precision: Optional[StrictInt] = Field(
-        default=None, alias="quoteAssetPrecision"
+        default=None, alias="quoteAssetPrecision", json_schema_extra={"examples": [8]}
     )
     base_commission_precision: Optional[StrictInt] = Field(
-        default=None, alias="baseCommissionPrecision"
+        default=None,
+        alias="baseCommissionPrecision",
+        json_schema_extra={"examples": [8]},
     )
     quote_commission_precision: Optional[StrictInt] = Field(
-        default=None, alias="quoteCommissionPrecision"
+        default=None,
+        alias="quoteCommissionPrecision",
+        json_schema_extra={"examples": [8]},
     )
-    order_types: Optional[List[StrictStr]] = Field(default=None, alias="orderTypes")
-    iceberg_allowed: Optional[StrictBool] = Field(default=None, alias="icebergAllowed")
-    oco_allowed: Optional[StrictBool] = Field(default=None, alias="ocoAllowed")
-    oto_allowed: Optional[StrictBool] = Field(default=None, alias="otoAllowed")
-    opo_allowed: Optional[StrictBool] = Field(default=None, alias="opoAllowed")
+    order_types: Optional[List[StrictStr]] = Field(
+        default=None,
+        alias="orderTypes",
+        json_schema_extra={
+            "examples": [
+                [
+                    "LIMIT",
+                    "LIMIT_MAKER",
+                    "MARKET",
+                    "STOP_LOSS",
+                    "STOP_LOSS_LIMIT",
+                    "TAKE_PROFIT",
+                    "TAKE_PROFIT_LIMIT",
+                ]
+            ]
+        },
+    )
+    iceberg_allowed: Optional[StrictBool] = Field(
+        default=None, alias="icebergAllowed", json_schema_extra={"examples": [True]}
+    )
+    oco_allowed: Optional[StrictBool] = Field(
+        default=None, alias="ocoAllowed", json_schema_extra={"examples": [True]}
+    )
+    oto_allowed: Optional[StrictBool] = Field(
+        default=None, alias="otoAllowed", json_schema_extra={"examples": [True]}
+    )
+    opo_allowed: Optional[StrictBool] = Field(
+        default=None, alias="opoAllowed", json_schema_extra={"examples": [True]}
+    )
     quote_order_qty_market_allowed: Optional[StrictBool] = Field(
-        default=None, alias="quoteOrderQtyMarketAllowed"
+        default=None,
+        alias="quoteOrderQtyMarketAllowed",
+        json_schema_extra={"examples": [True]},
     )
     allow_trailing_stop: Optional[StrictBool] = Field(
-        default=None, alias="allowTrailingStop"
+        default=None, alias="allowTrailingStop", json_schema_extra={"examples": [False]}
     )
     cancel_replace_allowed: Optional[StrictBool] = Field(
-        default=None, alias="cancelReplaceAllowed"
+        default=None,
+        alias="cancelReplaceAllowed",
+        json_schema_extra={"examples": [False]},
     )
-    amend_allowed: Optional[StrictBool] = Field(default=None, alias="amendAllowed")
+    amend_allowed: Optional[StrictBool] = Field(
+        default=None, alias="amendAllowed", json_schema_extra={"examples": [False]}
+    )
     peg_instructions_allowed: Optional[StrictBool] = Field(
-        default=None, alias="pegInstructionsAllowed"
+        default=None,
+        alias="pegInstructionsAllowed",
+        json_schema_extra={"examples": [True]},
     )
     market_quote_notional_limit_allowed: Optional[StrictBool] = Field(
-        default=None, alias="marketQuoteNotionalLimitAllowed"
+        default=None,
+        alias="marketQuoteNotionalLimitAllowed",
+        json_schema_extra={"examples": [True]},
     )
     limit_quote_notional_limit_allowed: Optional[StrictBool] = Field(
-        default=None, alias="limitQuoteNotionalLimitAllowed"
+        default=None,
+        alias="limitQuoteNotionalLimitAllowed",
+        json_schema_extra={"examples": [True]},
     )
     is_spot_trading_allowed: Optional[StrictBool] = Field(
-        default=None, alias="isSpotTradingAllowed"
+        default=None,
+        alias="isSpotTradingAllowed",
+        json_schema_extra={"examples": [True]},
     )
     is_margin_trading_allowed: Optional[StrictBool] = Field(
-        default=None, alias="isMarginTradingAllowed"
+        default=None,
+        alias="isMarginTradingAllowed",
+        json_schema_extra={"examples": [True]},
     )
     filters: Optional[List[MyFiltersResponseSymbolFiltersInner]] = Field(
         default=None,
@@ -89,7 +142,9 @@ class ExchangeInfoResponseSymbolsInner(BaseModel):
         default=None, alias="permissionSets"
     )
     default_self_trade_prevention_mode: Optional[StrictStr] = Field(
-        default=None, alias="defaultSelfTradePreventionMode"
+        default=None,
+        alias="defaultSelfTradePreventionMode",
+        json_schema_extra={"examples": ["NONE"]},
     )
     allowed_self_trade_prevention_modes: Optional[List[StrictStr]] = Field(
         default=None, alias="allowedSelfTradePreventionModes"

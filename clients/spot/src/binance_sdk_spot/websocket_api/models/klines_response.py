@@ -32,8 +32,13 @@ class KlinesResponse(BaseModel):
     KlinesResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["1dbbeb56-8eea-466a-8f6e-86bdcfa2fc0b"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[List[List[Any]]] = Field(default=None, alias="result")
 
     rate_limits: Optional[List[AvgPriceResponseRateLimitsInner]] = Field(

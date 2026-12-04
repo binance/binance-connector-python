@@ -27,13 +27,23 @@ class DepthResponse(BaseModel):
     DepthResponse
     """  # noqa: E501
 
-    last_update_id: Optional[StrictInt] = Field(default=None, alias="lastUpdateId")
+    last_update_id: Optional[StrictInt] = Field(
+        default=None, alias="lastUpdateId", json_schema_extra={"examples": [1027024]}
+    )
     bids: Optional[
         List[Annotated[List[StrictStr], Field(min_length=2, max_length=2)]]
-    ] = Field(default=None, description="Bid orders. Each entry is [price, quantity].")
+    ] = Field(
+        default=None,
+        description="Bid orders. Each entry is [price, quantity].",
+        json_schema_extra={"examples": [[["4.00000000", "431.00000000"]]]},
+    )
     asks: Optional[
         List[Annotated[List[StrictStr], Field(min_length=2, max_length=2)]]
-    ] = Field(default=None, description="Ask orders. Each entry is [price, quantity].")
+    ] = Field(
+        default=None,
+        description="Ask orders. Each entry is [price, quantity].",
+        json_schema_extra={"examples": [[["4.00000200", "12.00000000"]]]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["lastUpdateId", "bids", "asks"]
 

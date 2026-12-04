@@ -15,12 +15,11 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_spot.websocket_api.models.execution_rules_response_result_symbol_rules_inner_rules_inner import (
     ExecutionRulesResponseResultSymbolRulesInnerRulesInner,
 )
-from pydantic import Field
 from typing import Set
 from typing_extensions import Self
 
@@ -30,7 +29,9 @@ class ExecutionRulesResponseResultSymbolRulesInner(BaseModel):
     ExecutionRulesResponseResultSymbolRulesInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BAZUSD"]}
+    )
     rules: Optional[List[ExecutionRulesResponseResultSymbolRulesInnerRulesInner]] = (
         Field(default=None, alias="rules")
     )

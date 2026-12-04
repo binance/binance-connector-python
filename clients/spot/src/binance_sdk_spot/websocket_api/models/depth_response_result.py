@@ -26,7 +26,9 @@ class DepthResponseResult(BaseModel):
     DepthResponseResult
     """  # noqa: E501
 
-    last_update_id: Optional[StrictInt] = Field(default=None, alias="lastUpdateId")
+    last_update_id: Optional[StrictInt] = Field(
+        default=None, alias="lastUpdateId", json_schema_extra={"examples": [2731179239]}
+    )
     bids: Optional[List[List[str]]] = Field(default=None, alias="bids")
 
     asks: Optional[List[List[str]]] = Field(default=None, alias="asks")

@@ -26,22 +26,42 @@ class MyPreventedMatchesResponseInner(BaseModel):
     MyPreventedMatchesResponseInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTCUSDT"]}
+    )
     prevented_match_id: Optional[StrictInt] = Field(
-        default=None, alias="preventedMatchId"
+        default=None, alias="preventedMatchId", json_schema_extra={"examples": [1]}
     )
-    taker_order_id: Optional[StrictInt] = Field(default=None, alias="takerOrderId")
-    maker_symbol: Optional[StrictStr] = Field(default=None, alias="makerSymbol")
-    maker_order_id: Optional[StrictInt] = Field(default=None, alias="makerOrderId")
-    trade_group_id: Optional[StrictInt] = Field(default=None, alias="tradeGroupId")
+    taker_order_id: Optional[StrictInt] = Field(
+        default=None, alias="takerOrderId", json_schema_extra={"examples": [5]}
+    )
+    maker_symbol: Optional[StrictStr] = Field(
+        default=None, alias="makerSymbol", json_schema_extra={"examples": ["BTCUSDT"]}
+    )
+    maker_order_id: Optional[StrictInt] = Field(
+        default=None, alias="makerOrderId", json_schema_extra={"examples": [3]}
+    )
+    trade_group_id: Optional[StrictInt] = Field(
+        default=None, alias="tradeGroupId", json_schema_extra={"examples": [1]}
+    )
     self_trade_prevention_mode: Optional[StrictStr] = Field(
-        default=None, alias="selfTradePreventionMode"
+        default=None,
+        alias="selfTradePreventionMode",
+        json_schema_extra={"examples": ["EXPIRE_MAKER"]},
     )
-    price: Optional[StrictStr] = None
+    price: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1.100000"]}
+    )
     maker_prevented_quantity: Optional[StrictStr] = Field(
-        default=None, alias="makerPreventedQuantity"
+        default=None,
+        alias="makerPreventedQuantity",
+        json_schema_extra={"examples": ["1.300000"]},
     )
-    transact_time: Optional[StrictInt] = Field(default=None, alias="transactTime")
+    transact_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="transactTime",
+        json_schema_extra={"examples": [1669101687094]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "symbol",

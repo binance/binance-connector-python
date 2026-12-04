@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Set
 from typing_extensions import Self
@@ -26,8 +26,12 @@ class OrderTestResponseTaxCommissionForOrder(BaseModel):
     Tax commission rates for trades from the order.
     """  # noqa: E501
 
-    maker: Optional[StrictStr] = None
-    taker: Optional[StrictStr] = None
+    maker: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00000112"]}
+    )
+    taker: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00000114"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["maker", "taker"]
 

@@ -26,14 +26,42 @@ class BlockTradeResponse(BaseModel):
     BlockTradeResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type")
-    E: Optional[StrictInt] = Field(default=None, description="Event time", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    t: Optional[StrictInt] = Field(default=None, description="Block Trade ID")
-    p: Optional[StrictStr] = Field(default=None, description="Price")
-    q: Optional[StrictStr] = Field(default=None, description="Quantity")
-    T: Optional[StrictInt] = Field(default=None, description="Trade time", alias="T")
-    m: Optional[StrictBool] = Field(default=None, description="Is the buyer the maker?")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type",
+        json_schema_extra={"examples": ["blockTrade"]},
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time",
+        alias="E",
+        json_schema_extra={"examples": [1772506983582]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["BNBBTC"]}
+    )
+    t: Optional[StrictInt] = Field(
+        default=None,
+        description="Block Trade ID",
+        json_schema_extra={"examples": [582]},
+    )
+    p: Optional[StrictStr] = Field(
+        default=None, description="Price", json_schema_extra={"examples": ["0.052"]}
+    )
+    q: Optional[StrictStr] = Field(
+        default=None, description="Quantity", json_schema_extra={"examples": ["5838"]}
+    )
+    T: Optional[StrictInt] = Field(
+        default=None,
+        description="Trade time",
+        alias="T",
+        json_schema_extra={"examples": [1772506983321]},
+    )
+    m: Optional[StrictBool] = Field(
+        default=None,
+        description="Is the buyer the maker?",
+        json_schema_extra={"examples": [True]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "E", "s", "t", "p", "q", "T", "m"]
 

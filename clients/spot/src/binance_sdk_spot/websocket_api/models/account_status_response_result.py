@@ -32,32 +32,58 @@ class AccountStatusResponseResult(BaseModel):
     AccountStatusResponseResult
     """  # noqa: E501
 
-    maker_commission: Optional[StrictInt] = Field(default=None, alias="makerCommission")
-    taker_commission: Optional[StrictInt] = Field(default=None, alias="takerCommission")
-    buyer_commission: Optional[StrictInt] = Field(default=None, alias="buyerCommission")
-    seller_commission: Optional[StrictInt] = Field(
-        default=None, alias="sellerCommission"
+    maker_commission: Optional[StrictInt] = Field(
+        default=None, alias="makerCommission", json_schema_extra={"examples": [15]}
     )
-    can_trade: Optional[StrictBool] = Field(default=None, alias="canTrade")
-    can_withdraw: Optional[StrictBool] = Field(default=None, alias="canWithdraw")
-    can_deposit: Optional[StrictBool] = Field(default=None, alias="canDeposit")
+    taker_commission: Optional[StrictInt] = Field(
+        default=None, alias="takerCommission", json_schema_extra={"examples": [15]}
+    )
+    buyer_commission: Optional[StrictInt] = Field(
+        default=None, alias="buyerCommission", json_schema_extra={"examples": [0]}
+    )
+    seller_commission: Optional[StrictInt] = Field(
+        default=None, alias="sellerCommission", json_schema_extra={"examples": [0]}
+    )
+    can_trade: Optional[StrictBool] = Field(
+        default=None, alias="canTrade", json_schema_extra={"examples": [True]}
+    )
+    can_withdraw: Optional[StrictBool] = Field(
+        default=None, alias="canWithdraw", json_schema_extra={"examples": [True]}
+    )
+    can_deposit: Optional[StrictBool] = Field(
+        default=None, alias="canDeposit", json_schema_extra={"examples": [True]}
+    )
     commission_rates: Optional[AccountStatusResponseResultCommissionRates] = Field(
         default=None, alias="commissionRates"
     )
-    brokered: Optional[StrictBool] = None
-    require_self_trade_prevention: Optional[StrictBool] = Field(
-        default=None, alias="requireSelfTradePrevention"
+    brokered: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [False]}
     )
-    prevent_sor: Optional[StrictBool] = Field(default=None, alias="preventSor")
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
-    account_type: Optional[StrictStr] = Field(default=None, alias="accountType")
+    require_self_trade_prevention: Optional[StrictBool] = Field(
+        default=None,
+        alias="requireSelfTradePrevention",
+        json_schema_extra={"examples": [False]},
+    )
+    prevent_sor: Optional[StrictBool] = Field(
+        default=None, alias="preventSor", json_schema_extra={"examples": [False]}
+    )
+    update_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="updateTime",
+        json_schema_extra={"examples": [1660801833000]},
+    )
+    account_type: Optional[StrictStr] = Field(
+        default=None, alias="accountType", json_schema_extra={"examples": ["SPOT"]}
+    )
     balances: Optional[List[AccountStatusResponseResultBalancesInner]] = Field(
         default=None, alias="balances"
     )
 
     permissions: Optional[List[str]] = Field(default=None, alias="permissions")
 
-    uid: Optional[StrictInt] = None
+    uid: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [354937868]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "makerCommission",

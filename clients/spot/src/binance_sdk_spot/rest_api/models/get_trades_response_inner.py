@@ -26,13 +26,27 @@ class GetTradesResponseInner(BaseModel):
     GetTradesResponseInner
     """  # noqa: E501
 
-    id: Optional[StrictInt] = None
-    price: Optional[StrictStr] = None
-    qty: Optional[StrictStr] = None
-    quote_qty: Optional[StrictStr] = Field(default=None, alias="quoteQty")
-    time: Optional[StrictInt] = None
-    is_buyer_maker: Optional[StrictBool] = Field(default=None, alias="isBuyerMaker")
-    is_best_match: Optional[StrictBool] = Field(default=None, alias="isBestMatch")
+    id: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [28457]}
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["4.00000100"]}
+    )
+    qty: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["12.00000000"]}
+    )
+    quote_qty: Optional[StrictStr] = Field(
+        default=None, alias="quoteQty", json_schema_extra={"examples": ["48.000012"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1499865549590]}
+    )
+    is_buyer_maker: Optional[StrictBool] = Field(
+        default=None, alias="isBuyerMaker", json_schema_extra={"examples": [True]}
+    )
+    is_best_match: Optional[StrictBool] = Field(
+        default=None, alias="isBestMatch", json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "id",

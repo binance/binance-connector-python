@@ -32,20 +32,123 @@ class OrderListOtocoResponse(BaseModel):
     OrderListOtocoResponse
     """  # noqa: E501
 
-    order_list_id: Optional[StrictInt] = Field(default=None, alias="orderListId")
-    contingency_type: Optional[StrictStr] = Field(default=None, alias="contingencyType")
-    list_status_type: Optional[StrictStr] = Field(default=None, alias="listStatusType")
+    order_list_id: Optional[StrictInt] = Field(
+        default=None, alias="orderListId", json_schema_extra={"examples": [1]}
+    )
+    contingency_type: Optional[StrictStr] = Field(
+        default=None, alias="contingencyType", json_schema_extra={"examples": ["OTO"]}
+    )
+    list_status_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="listStatusType",
+        json_schema_extra={"examples": ["EXEC_STARTED"]},
+    )
     list_order_status: Optional[StrictStr] = Field(
-        default=None, alias="listOrderStatus"
+        default=None,
+        alias="listOrderStatus",
+        json_schema_extra={"examples": ["EXECUTING"]},
     )
     list_client_order_id: Optional[StrictStr] = Field(
-        default=None, alias="listClientOrderId"
+        default=None,
+        alias="listClientOrderId",
+        json_schema_extra={"examples": ["RumwQpBaDctlUu5jyG5rs0"]},
     )
-    transaction_time: Optional[StrictInt] = Field(default=None, alias="transactionTime")
-    symbol: Optional[StrictStr] = None
-    orders: Optional[List[OrderListOtocoResponseOrdersInner]] = None
+    transaction_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="transactionTime",
+        json_schema_extra={"examples": [1712291372842]},
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["LTCBTC"]}
+    )
+    orders: Optional[List[OrderListOtocoResponseOrdersInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "LTCBTC",
+                        "orderId": 6,
+                        "clientOrderId": "fM9Y4m23IFJVCQmIrlUmMK",
+                    },
+                    {
+                        "symbol": "LTCBTC",
+                        "orderId": 7,
+                        "clientOrderId": "6pcQbFIzTXGZQ1e2MkGDq4",
+                    },
+                    {
+                        "symbol": "LTCBTC",
+                        "orderId": 8,
+                        "clientOrderId": "r4JMv9cwAYYUwwBZfbussx",
+                    },
+                ]
+            ]
+        },
+    )
     order_reports: Optional[List[OrderListOtocoResponseOrderReportsInner]] = Field(
-        default=None, alias="orderReports"
+        default=None,
+        alias="orderReports",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "LTCBTC",
+                        "orderId": 6,
+                        "orderListId": 1,
+                        "clientOrderId": "fM9Y4m23IFJVCQmIrlUmMK",
+                        "transactTime": 1712291372842,
+                        "price": "1.00000000",
+                        "origQty": "1.00000000",
+                        "executedQty": "0.00000000",
+                        "origQuoteOrderQty": "0.000000",
+                        "cummulativeQuoteQty": "0.00000000",
+                        "status": "NEW",
+                        "timeInForce": "GTC",
+                        "type": "LIMIT",
+                        "side": "SELL",
+                        "workingTime": 1712291372842,
+                        "selfTradePreventionMode": "NONE",
+                    },
+                    {
+                        "symbol": "LTCBTC",
+                        "orderId": 7,
+                        "orderListId": 1,
+                        "clientOrderId": "6pcQbFIzTXGZQ1e2MkGDq4",
+                        "transactTime": 1712291372842,
+                        "price": "1.00000000",
+                        "origQty": "5.00000000",
+                        "executedQty": "0.00000000",
+                        "origQuoteOrderQty": "0.000000",
+                        "cummulativeQuoteQty": "0.00000000",
+                        "status": "PENDING_NEW",
+                        "timeInForce": "IOC",
+                        "type": "STOP_LOSS_LIMIT",
+                        "side": "BUY",
+                        "stopPrice": "6.00000000",
+                        "workingTime": -1,
+                        "selfTradePreventionMode": "NONE",
+                    },
+                    {
+                        "symbol": "LTCBTC",
+                        "orderId": 8,
+                        "orderListId": 1,
+                        "clientOrderId": "r4JMv9cwAYYUwwBZfbussx",
+                        "transactTime": 1712291372842,
+                        "price": "3.00000000",
+                        "origQty": "5.00000000",
+                        "executedQty": "0.00000000",
+                        "origQuoteOrderQty": "0.000000",
+                        "cummulativeQuoteQty": "0.00000000",
+                        "status": "PENDING_NEW",
+                        "timeInForce": "GTC",
+                        "type": "LIMIT_MAKER",
+                        "side": "BUY",
+                        "workingTime": -1,
+                        "selfTradePreventionMode": "NONE",
+                    },
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

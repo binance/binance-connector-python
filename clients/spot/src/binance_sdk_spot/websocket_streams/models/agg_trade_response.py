@@ -26,19 +26,56 @@ class AggTradeResponse(BaseModel):
     AggTradeResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type")
-    E: Optional[StrictInt] = Field(default=None, description="Event time", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    a: Optional[StrictInt] = Field(default=None, description="Aggregate trade ID")
-    p: Optional[StrictStr] = Field(default=None, description="Price")
-    q: Optional[StrictStr] = Field(default=None, description="Quantity")
-    f: Optional[StrictInt] = Field(default=None, description="First trade ID")
-    l: Optional[StrictInt] = Field(default=None, description="Last trade ID")
-    T: Optional[StrictInt] = Field(default=None, description="Trade time", alias="T")
-    m: Optional[StrictBool] = Field(
-        default=None, description="Is the buyer the market maker?"
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type",
+        json_schema_extra={"examples": ["aggTrade"]},
     )
-    M: Optional[StrictBool] = Field(default=None, description="Ignore", alias="M")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time",
+        alias="E",
+        json_schema_extra={"examples": [1672515782136]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None, description="Symbol", json_schema_extra={"examples": ["BNBBTC"]}
+    )
+    a: Optional[StrictInt] = Field(
+        default=None,
+        description="Aggregate trade ID",
+        json_schema_extra={"examples": [12345]},
+    )
+    p: Optional[StrictStr] = Field(
+        default=None, description="Price", json_schema_extra={"examples": ["0.001"]}
+    )
+    q: Optional[StrictStr] = Field(
+        default=None, description="Quantity", json_schema_extra={"examples": ["100"]}
+    )
+    f: Optional[StrictInt] = Field(
+        default=None,
+        description="First trade ID",
+        json_schema_extra={"examples": [100]},
+    )
+    l: Optional[StrictInt] = Field(
+        default=None, description="Last trade ID", json_schema_extra={"examples": [105]}
+    )
+    T: Optional[StrictInt] = Field(
+        default=None,
+        description="Trade time",
+        alias="T",
+        json_schema_extra={"examples": [1672515782136]},
+    )
+    m: Optional[StrictBool] = Field(
+        default=None,
+        description="Is the buyer the market maker?",
+        json_schema_extra={"examples": [True]},
+    )
+    M: Optional[StrictBool] = Field(
+        default=None,
+        description="Ignore",
+        alias="M",
+        json_schema_extra={"examples": [True]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "e",

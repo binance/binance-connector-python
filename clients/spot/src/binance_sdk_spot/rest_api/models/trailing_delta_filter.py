@@ -26,18 +26,30 @@ class TrailingDeltaFilter(BaseModel):
     TrailingDeltaFilter
     """  # noqa: E501
 
-    filter_type: Optional[StrictStr] = Field(default=None, alias="filterType")
+    filter_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="filterType",
+        json_schema_extra={"examples": ["TRAILING_DELTA"]},
+    )
     min_trailing_above_delta: Optional[StrictInt] = Field(
-        default=None, alias="minTrailingAboveDelta"
+        default=None,
+        alias="minTrailingAboveDelta",
+        json_schema_extra={"examples": [10]},
     )
     max_trailing_above_delta: Optional[StrictInt] = Field(
-        default=None, alias="maxTrailingAboveDelta"
+        default=None,
+        alias="maxTrailingAboveDelta",
+        json_schema_extra={"examples": [2000]},
     )
     min_trailing_below_delta: Optional[StrictInt] = Field(
-        default=None, alias="minTrailingBelowDelta"
+        default=None,
+        alias="minTrailingBelowDelta",
+        json_schema_extra={"examples": [10]},
     )
     max_trailing_below_delta: Optional[StrictInt] = Field(
-        default=None, alias="maxTrailingBelowDelta"
+        default=None,
+        alias="maxTrailingBelowDelta",
+        json_schema_extra={"examples": [2000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

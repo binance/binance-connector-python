@@ -32,8 +32,13 @@ class TickerBookResponse1(BaseModel):
     TickerBookResponse1
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["9d32157c-a556-4d27-9866-66760a174b57"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[TickerBookResponse1Result] = None
     rate_limits: Optional[List[AvgPriceResponseRateLimitsInner]] = Field(
         default=None, alias="rateLimits"

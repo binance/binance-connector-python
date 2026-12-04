@@ -32,8 +32,13 @@ class UiKlinesResponse(BaseModel):
     UiKlinesResponse
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["b137468a-fb20-4c06-bd6b-625148eec958"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[List[List[Any]]] = Field(default=None, alias="result")
 
     rate_limits: Optional[List[AvgPriceResponseRateLimitsInner]] = Field(

@@ -32,8 +32,13 @@ class TickerPriceResponse2(BaseModel):
     TickerPriceResponse2
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
+    id: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["e739e673-24c8-4adf-9cfa-b81f30330b09"]},
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [200]}
+    )
     result: Optional[List[TickerPriceResponse2ResultInner]] = Field(
         default=None, alias="result"
     )

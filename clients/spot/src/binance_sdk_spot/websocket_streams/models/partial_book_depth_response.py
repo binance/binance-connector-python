@@ -28,14 +28,25 @@ class PartialBookDepthResponse(BaseModel):
     """  # noqa: E501
 
     last_update_id: Optional[StrictInt] = Field(
-        default=None, description="Last update ID", alias="lastUpdateId"
+        default=None,
+        description="Last update ID",
+        alias="lastUpdateId",
+        json_schema_extra={"examples": [160]},
     )
     bids: Optional[
         List[Annotated[List[StrictStr], Field(min_length=2, max_length=2)]]
-    ] = Field(default=None, description="Bids to be updated")
+    ] = Field(
+        default=None,
+        description="Bids to be updated",
+        json_schema_extra={"examples": [[["0.0024", "10"]]]},
+    )
     asks: Optional[
         List[Annotated[List[StrictStr], Field(min_length=2, max_length=2)]]
-    ] = Field(default=None, description="Asks to be updated")
+    ] = Field(
+        default=None,
+        description="Asks to be updated",
+        json_schema_extra={"examples": [[["0.0026", "100"]]]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["last_update_id", "bids", "asks"]
 

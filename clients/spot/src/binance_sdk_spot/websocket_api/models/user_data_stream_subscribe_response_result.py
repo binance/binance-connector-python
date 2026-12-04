@@ -26,7 +26,9 @@ class UserDataStreamSubscribeResponseResult(BaseModel):
     UserDataStreamSubscribeResponseResult
     """  # noqa: E501
 
-    subscription_id: Optional[StrictInt] = Field(default=None, alias="subscriptionId")
+    subscription_id: Optional[StrictInt] = Field(
+        default=None, alias="subscriptionId", json_schema_extra={"examples": [0]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["subscriptionId"]
 

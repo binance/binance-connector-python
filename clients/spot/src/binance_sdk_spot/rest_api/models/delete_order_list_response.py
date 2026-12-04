@@ -32,20 +32,100 @@ class DeleteOrderListResponse(BaseModel):
     DeleteOrderListResponse
     """  # noqa: E501
 
-    order_list_id: Optional[StrictInt] = Field(default=None, alias="orderListId")
-    contingency_type: Optional[StrictStr] = Field(default=None, alias="contingencyType")
-    list_status_type: Optional[StrictStr] = Field(default=None, alias="listStatusType")
+    order_list_id: Optional[StrictInt] = Field(
+        default=None, alias="orderListId", json_schema_extra={"examples": [0]}
+    )
+    contingency_type: Optional[StrictStr] = Field(
+        default=None, alias="contingencyType", json_schema_extra={"examples": ["OCO"]}
+    )
+    list_status_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="listStatusType",
+        json_schema_extra={"examples": ["ALL_DONE"]},
+    )
     list_order_status: Optional[StrictStr] = Field(
-        default=None, alias="listOrderStatus"
+        default=None,
+        alias="listOrderStatus",
+        json_schema_extra={"examples": ["ALL_DONE"]},
     )
     list_client_order_id: Optional[StrictStr] = Field(
-        default=None, alias="listClientOrderId"
+        default=None,
+        alias="listClientOrderId",
+        json_schema_extra={"examples": ["C3wyj4WVEktd7u9aVBRXcN"]},
     )
-    transaction_time: Optional[StrictInt] = Field(default=None, alias="transactionTime")
-    symbol: Optional[StrictStr] = None
-    orders: Optional[List[DeleteOrderListResponseOrdersInner]] = None
+    transaction_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="transactionTime",
+        json_schema_extra={"examples": [1574040868128]},
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["LTCBTC"]}
+    )
+    orders: Optional[List[DeleteOrderListResponseOrdersInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "LTCBTC",
+                        "orderId": 2,
+                        "clientOrderId": "pO9ufTiFGg3nw2fOdgeOXa",
+                    },
+                    {
+                        "symbol": "LTCBTC",
+                        "orderId": 3,
+                        "clientOrderId": "TXOvglzXuaubXAaENpaRCB",
+                    },
+                ]
+            ]
+        },
+    )
     order_reports: Optional[List[DeleteOrderListResponseOrderReportsInner]] = Field(
-        default=None, alias="orderReports"
+        default=None,
+        alias="orderReports",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "LTCBTC",
+                        "origClientOrderId": "pO9ufTiFGg3nw2fOdgeOXa",
+                        "orderId": 2,
+                        "orderListId": 0,
+                        "clientOrderId": "unfWT8ig8i0uj6lPuYLez6",
+                        "transactTime": 1688005070874,
+                        "price": "1.00000000",
+                        "origQty": "10.00000000",
+                        "executedQty": "0.00000000",
+                        "origQuoteOrderQty": "0.000000",
+                        "cummulativeQuoteQty": "0.00000000",
+                        "status": "CANCELED",
+                        "timeInForce": "GTC",
+                        "type": "STOP_LOSS_LIMIT",
+                        "side": "SELL",
+                        "stopPrice": "1.00000000",
+                        "selfTradePreventionMode": "NONE",
+                    },
+                    {
+                        "symbol": "LTCBTC",
+                        "origClientOrderId": "TXOvglzXuaubXAaENpaRCB",
+                        "orderId": 3,
+                        "orderListId": 0,
+                        "clientOrderId": "unfWT8ig8i0uj6lPuYLez6",
+                        "transactTime": 1688005070874,
+                        "price": "3.00000000",
+                        "origQty": "10.00000000",
+                        "executedQty": "0.00000000",
+                        "origQuoteOrderQty": "0.000000",
+                        "cummulativeQuoteQty": "0.00000000",
+                        "status": "CANCELED",
+                        "timeInForce": "GTC",
+                        "type": "LIMIT_MAKER",
+                        "side": "SELL",
+                        "selfTradePreventionMode": "NONE",
+                    },
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

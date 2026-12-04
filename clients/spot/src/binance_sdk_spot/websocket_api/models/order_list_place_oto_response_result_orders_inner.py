@@ -26,9 +26,17 @@ class OrderListPlaceOtoResponseResultOrdersInner(BaseModel):
     OrderListPlaceOtoResponseResultOrdersInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    order_id: Optional[StrictInt] = Field(default=None, alias="orderId")
-    client_order_id: Optional[StrictStr] = Field(default=None, alias="clientOrderId")
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["LTCBNB"]}
+    )
+    order_id: Optional[StrictInt] = Field(
+        default=None, alias="orderId", json_schema_extra={"examples": [13]}
+    )
+    client_order_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="clientOrderId",
+        json_schema_extra={"examples": ["YiAUtM9yJjl1a2jXHSp9Ny"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "orderId", "clientOrderId"]
 
