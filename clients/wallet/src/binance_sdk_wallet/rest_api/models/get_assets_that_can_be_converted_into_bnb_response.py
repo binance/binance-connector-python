@@ -30,16 +30,40 @@ class GetAssetsThatCanBeConvertedIntoBnbResponse(BaseModel):
     """  # noqa: E501
 
     details: Optional[List[GetAssetsThatCanBeConvertedIntoBnbResponseDetailsInner]] = (
-        None
+        Field(
+            default=None,
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "asset": "ADA",
+                            "assetFullName": "ADA",
+                            "amountFree": "6.21",
+                            "toBTC": "0.00016848",
+                            "toBNB": "0.01777302",
+                            "toBNBOffExchange": "0.01741756",
+                            "exchange": "0.00035546",
+                        }
+                    ]
+                ]
+            },
+        )
     )
     total_transfer_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalTransferBtc"
+        default=None,
+        alias="totalTransferBtc",
+        json_schema_extra={"examples": ["0.00016848"]},
     )
     total_transfer_bnb: Optional[StrictStr] = Field(
-        default=None, alias="totalTransferBNB"
+        default=None,
+        alias="totalTransferBNB",
+        json_schema_extra={"examples": ["0.01777302"]},
     )
     dribblet_percentage: Optional[StrictStr] = Field(
-        default=None, description="Commission fee", alias="dribbletPercentage"
+        default=None,
+        description="Commission fee",
+        alias="dribbletPercentage",
+        json_schema_extra={"examples": ["0.02"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

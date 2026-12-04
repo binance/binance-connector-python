@@ -27,23 +27,34 @@ class AssetDetailResponseCTR(BaseModel):
     """  # noqa: E501
 
     min_withdraw_amount: Optional[StrictStr] = Field(
-        default=None, description="min withdraw amount", alias="minWithdrawAmount"
+        default=None,
+        description="min withdraw amount",
+        alias="minWithdrawAmount",
+        json_schema_extra={"examples": ["70.00000000"]},
     )
     deposit_status: Optional[StrictBool] = Field(
         default=None,
         description="deposit status (false if ALL of networks' are false)",
         alias="depositStatus",
+        json_schema_extra={"examples": [False]},
     )
     withdraw_fee: Optional[StrictInt] = Field(
-        default=None, description="withdraw fee", alias="withdrawFee"
+        default=None,
+        description="withdraw fee",
+        alias="withdrawFee",
+        json_schema_extra={"examples": [35]},
     )
     withdraw_status: Optional[StrictBool] = Field(
         default=None,
         description="withdraw status (false if ALL of networks' are false)",
         alias="withdrawStatus",
+        json_schema_extra={"examples": [True]},
     )
     deposit_tip: Optional[StrictStr] = Field(
-        default=None, description="reason", alias="depositTip"
+        default=None,
+        description="reason",
+        alias="depositTip",
+        json_schema_extra={"examples": ["Delisted, Deposit Suspended"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

@@ -29,15 +29,36 @@ class QueryUserWalletBalanceResponseInner(BaseModel):
     QueryUserWalletBalanceResponseInner
     """  # noqa: E501
 
-    activate: Optional[StrictBool] = None
-    balance: Optional[StrictStr] = None
-    wallet_name: Optional[StrictStr] = Field(default=None, alias="walletName")
+    activate: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    balance: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    wallet_name: Optional[StrictStr] = Field(
+        default=None, alias="walletName", json_schema_extra={"examples": ["Spot"]}
+    )
     asset_balances: Optional[
         List[QueryUserWalletBalanceResponseInnerAssetBalancesInner]
     ] = Field(
         default=None,
         description="Per-asset balance detail for this wallet. Only present when `needBalanceDetail=true` is passed; omitted entirely otherwise.",
         alias="assetBalances",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "USDT",
+                        "assetName": "TetherUS",
+                        "free": "6.238383",
+                        "locked": "0",
+                        "freeze": "0",
+                        "withdrawing": "0",
+                        "btcValuation": "6.238383",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

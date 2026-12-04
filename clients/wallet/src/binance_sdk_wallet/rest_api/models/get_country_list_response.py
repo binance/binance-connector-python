@@ -29,11 +29,28 @@ class GetCountryListResponse(BaseModel):
     GetCountryListResponse
     """  # noqa: E501
 
-    countries: Optional[List[GetCountryListResponseCountriesInner]] = None
+    countries: Optional[List[GetCountryListResponseCountriesInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "countryCode": "au",
+                        "countryName": "Australia",
+                        "blockType": "supported",
+                        "depositAllowed": True,
+                        "withdrawalAllowed": True,
+                        "hasRegionRestrictions": False,
+                    }
+                ]
+            ]
+        },
+    )
     last_updated: Optional[StrictInt] = Field(
         default=None,
         description="Last data update timestamp (epoch milliseconds); 0 if empty.",
         alias="lastUpdated",
+        json_schema_extra={"examples": [1716300000000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["countries", "lastUpdated"]

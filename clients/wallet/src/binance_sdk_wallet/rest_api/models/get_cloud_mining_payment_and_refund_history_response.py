@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_wallet.rest_api.models.get_cloud_mining_payment_and_refund_history_response_rows_inner import (
     GetCloudMiningPaymentAndRefundHistoryResponseRowsInner,
@@ -29,8 +29,28 @@ class GetCloudMiningPaymentAndRefundHistoryResponse(BaseModel):
     GetCloudMiningPaymentAndRefundHistoryResponse
     """  # noqa: E501
 
-    total: Optional[StrictInt] = None
-    rows: Optional[List[GetCloudMiningPaymentAndRefundHistoryResponseRowsInner]] = None
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [5]}
+    )
+    rows: Optional[List[GetCloudMiningPaymentAndRefundHistoryResponseRowsInner]] = (
+        Field(
+            default=None,
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "createTime": 1667880112000,
+                            "tranId": 121230610120,
+                            "type": 248,
+                            "asset": "USDT",
+                            "amount": "25.0068",
+                            "status": "S",
+                        }
+                    ]
+                ]
+            },
+        )
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["total", "rows"]
 

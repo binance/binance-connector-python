@@ -26,11 +26,16 @@ class VaspListResponseInner(BaseModel):
     VaspListResponseInner
     """  # noqa: E501
 
-    vasp_name: Optional[StrictStr] = Field(default=None, alias="vaspName")
-    vasp_code: Optional[StrictStr] = Field(default=None, alias="vaspCode")
+    vasp_name: Optional[StrictStr] = Field(
+        default=None, alias="vaspName", json_schema_extra={"examples": ["Binance"]}
+    )
+    vasp_code: Optional[StrictStr] = Field(
+        default=None, alias="vaspCode", json_schema_extra={"examples": ["BINANCE"]}
+    )
     identifier: Optional[StrictStr] = Field(
         default=None,
         description="For populating the `vasp` field in the deposit/withdrawal questionnaire",
+        json_schema_extra={"examples": ["xxx"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["vaspName", "vaspCode", "identifier"]

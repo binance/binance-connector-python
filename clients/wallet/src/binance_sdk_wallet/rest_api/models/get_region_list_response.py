@@ -33,12 +33,28 @@ class GetRegionListResponse(BaseModel):
         default=None,
         description="Echoed country code (lowercase).",
         alias="countryCode",
+        json_schema_extra={"examples": ["au"]},
     )
-    regions: Optional[List[GetRegionListResponseRegionsInner]] = None
+    regions: Optional[List[GetRegionListResponseRegionsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "regionName": "New South Wales",
+                        "blockType": "supported",
+                        "depositAllowed": True,
+                        "withdrawalAllowed": True,
+                    }
+                ]
+            ]
+        },
+    )
     last_updated: Optional[StrictInt] = Field(
         default=None,
         description="Last data update timestamp (epoch milliseconds); 0 if empty.",
         alias="lastUpdated",
+        json_schema_extra={"examples": [1716300000000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["countryCode", "regions", "lastUpdated"]

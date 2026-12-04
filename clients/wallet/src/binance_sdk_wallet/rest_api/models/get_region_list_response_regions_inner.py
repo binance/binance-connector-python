@@ -30,21 +30,25 @@ class GetRegionListResponseRegionsInner(BaseModel):
         default=None,
         description="Region/city display name (use this value in questionnaire answers).",
         alias="regionName",
+        json_schema_extra={"examples": ["New South Wales"]},
     )
     block_type: Optional[StrictStr] = Field(
         default=None,
         description="`supported`, `limited`, or `blocked`.",
         alias="blockType",
+        json_schema_extra={"examples": ["supported"]},
     )
     deposit_allowed: Optional[StrictBool] = Field(
         default=None,
         description="Whether deposit is allowed for this region.",
         alias="depositAllowed",
+        json_schema_extra={"examples": [True]},
     )
     withdrawal_allowed: Optional[StrictBool] = Field(
         default=None,
         description="Whether withdrawal is allowed for this region.",
         alias="withdrawalAllowed",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

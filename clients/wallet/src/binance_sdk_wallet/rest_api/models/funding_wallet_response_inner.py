@@ -26,12 +26,28 @@ class FundingWalletResponseInner(BaseModel):
     FundingWalletResponseInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    free: Optional[StrictStr] = Field(default=None, description="avalible balance")
-    locked: Optional[StrictStr] = Field(default=None, description="locked asset")
-    freeze: Optional[StrictStr] = Field(default=None, description="freeze asset")
-    withdrawing: Optional[StrictStr] = None
-    btc_valuation: Optional[StrictStr] = Field(default=None, alias="btcValuation")
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
+    )
+    free: Optional[StrictStr] = Field(
+        default=None,
+        description="avalible balance",
+        json_schema_extra={"examples": ["1"]},
+    )
+    locked: Optional[StrictStr] = Field(
+        default=None, description="locked asset", json_schema_extra={"examples": ["0"]}
+    )
+    freeze: Optional[StrictStr] = Field(
+        default=None, description="freeze asset", json_schema_extra={"examples": ["0"]}
+    )
+    withdrawing: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    btc_valuation: Optional[StrictStr] = Field(
+        default=None,
+        alias="btcValuation",
+        json_schema_extra={"examples": ["0.00000091"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "asset",

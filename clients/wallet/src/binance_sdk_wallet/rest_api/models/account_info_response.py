@@ -26,20 +26,32 @@ class AccountInfoResponse(BaseModel):
     AccountInfoResponse
     """  # noqa: E501
 
-    vip_level: Optional[StrictInt] = Field(default=None, alias="vipLevel")
+    vip_level: Optional[StrictInt] = Field(
+        default=None, alias="vipLevel", json_schema_extra={"examples": [0]}
+    )
     is_margin_enabled: Optional[StrictBool] = Field(
-        default=None, description="true or false for margin.", alias="isMarginEnabled"
+        default=None,
+        description="true or false for margin.",
+        alias="isMarginEnabled",
+        json_schema_extra={"examples": [True]},
     )
     is_future_enabled: Optional[StrictBool] = Field(
-        default=None, description="true or false for futures.", alias="isFutureEnabled"
+        default=None,
+        description="true or false for futures.",
+        alias="isFutureEnabled",
+        json_schema_extra={"examples": [True]},
     )
     is_options_enabled: Optional[StrictBool] = Field(
-        default=None, description="true or false for options.", alias="isOptionsEnabled"
+        default=None,
+        description="true or false for options.",
+        alias="isOptionsEnabled",
+        json_schema_extra={"examples": [True]},
     )
     is_portfolio_margin_retail_enabled: Optional[StrictBool] = Field(
         default=None,
         description="true or false for portfolio margin retail.",
         alias="isPortfolioMarginRetailEnabled",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

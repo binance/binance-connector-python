@@ -30,16 +30,41 @@ class DustConvertibleAssetsResponse(BaseModel):
     """  # noqa: E501
 
     dribblet_percentage: Optional[StrictStr] = Field(
-        default=None, alias="dribbletPercentage"
+        default=None,
+        alias="dribbletPercentage",
+        json_schema_extra={"examples": ["0.02"]},
     )
     total_transfer_quota_asset_amount: Optional[StrictStr] = Field(
-        default=None, alias="totalTransferQuotaAssetAmount"
+        default=None,
+        alias="totalTransferQuotaAssetAmount",
+        json_schema_extra={"examples": ["0.7899968"]},
     )
     total_transfer_target_asset_amount: Optional[StrictStr] = Field(
-        default=None, alias="totalTransferTargetAssetAmount"
+        default=None,
+        alias="totalTransferTargetAssetAmount",
+        json_schema_extra={"examples": ["0.7899968"]},
     )
-    dribblet_base: Optional[StrictStr] = Field(default=None, alias="dribbletBase")
-    details: Optional[List[DustConvertibleAssetsResponseDetailsInner]] = None
+    dribblet_base: Optional[StrictStr] = Field(
+        default=None, alias="dribbletBase", json_schema_extra={"examples": ["10"]}
+    )
+    details: Optional[List[DustConvertibleAssetsResponseDetailsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "AR",
+                        "assetFullName": "AR",
+                        "amountFree": "0.00856",
+                        "exchange": "0.00073616",
+                        "toQuotaAssetAmount": "0.036808",
+                        "toTargetAssetAmount": "0.036808",
+                        "toTargetAssetOffExchange": "0.03607184",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "dribbletPercentage",

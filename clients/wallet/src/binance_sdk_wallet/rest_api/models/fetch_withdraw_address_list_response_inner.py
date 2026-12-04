@@ -26,24 +26,40 @@ class FetchWithdrawAddressListResponseInner(BaseModel):
     FetchWithdrawAddressListResponseInner
     """  # noqa: E501
 
-    address: Optional[StrictStr] = None
-    address_tag: Optional[StrictStr] = Field(default=None, alias="addressTag")
-    coin: Optional[StrictStr] = None
-    name: Optional[StrictStr] = Field(
-        default=None, description="is a user-defined name"
+    address: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"]},
     )
-    network: Optional[StrictStr] = None
+    address_tag: Optional[StrictStr] = Field(
+        default=None, alias="addressTag", json_schema_extra={"examples": [""]}
+    )
+    coin: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTC"]}
+    )
+    name: Optional[StrictStr] = Field(
+        default=None,
+        description="is a user-defined name",
+        json_schema_extra={"examples": ["Satoshi"]},
+    )
+    network: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTC"]}
+    )
     origin: Optional[StrictStr] = Field(
         default=None,
         description="if originType != 'others', this value is blank, otherwise the origin is manually filled in by the user",
+        json_schema_extra={"examples": ["bla"]},
     )
     origin_type: Optional[StrictStr] = Field(
         default=None,
         description="Address source type, including but not limited to: type Exchange Address: Binance, CoinBase, HTX, Bitfinex, OKX, Bithumb, Kraken, Kucoin, Gemini, Bitget, Bybit, Upbit, Gate.io;  type Wallet Address: Binance Web3 Wallet, Trust Wallet, MetaMask, Rabby Wallet, Phantom, OKX Web 3 Wallet, Coinbase Wallet, Bitget Wallet; type Others: others(multilanguage support)",
         alias="originType",
+        json_schema_extra={"examples": ["others"]},
     )
     white_status: Optional[StrictBool] = Field(
-        default=None, description="Is it whitelisted", alias="whiteStatus"
+        default=None,
+        description="Is it whitelisted",
+        alias="whiteStatus",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

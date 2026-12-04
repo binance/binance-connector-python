@@ -27,13 +27,22 @@ class AccountApiTradingStatusResponseDataTriggerCondition(BaseModel):
     """  # noqa: E501
 
     gcr: Optional[StrictInt] = Field(
-        default=None, description="Number of GTC orders", alias="GCR"
+        default=None,
+        description="Number of GTC orders",
+        alias="GCR",
+        json_schema_extra={"examples": [150]},
     )
     ifer: Optional[StrictInt] = Field(
-        default=None, description="Number of FOK/IOC orders", alias="IFER"
+        default=None,
+        description="Number of FOK/IOC orders",
+        alias="IFER",
+        json_schema_extra={"examples": [150]},
     )
     ufr: Optional[StrictInt] = Field(
-        default=None, description="Number of orders", alias="UFR"
+        default=None,
+        description="Number of orders",
+        alias="UFR",
+        json_schema_extra={"examples": [300]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["GCR", "IFER", "UFR"]

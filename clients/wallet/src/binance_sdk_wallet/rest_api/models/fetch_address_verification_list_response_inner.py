@@ -29,10 +29,20 @@ class FetchAddressVerificationListResponseInner(BaseModel):
     FetchAddressVerificationListResponseInner
     """  # noqa: E501
 
-    status: Optional[StrictStr] = None
-    token: Optional[StrictStr] = None
-    network: Optional[StrictStr] = None
-    wallet_address: Optional[StrictStr] = Field(default=None, alias="walletAddress")
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["PENDING"]}
+    )
+    token: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["AVAX"]}
+    )
+    network: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["AVAXC"]}
+    )
+    wallet_address: Optional[StrictStr] = Field(
+        default=None,
+        alias="walletAddress",
+        json_schema_extra={"examples": ["0xc03a6aa728a8dde7464c33828424ede7553a0021"]},
+    )
     address_questionnaire: Optional[
         FetchAddressVerificationListResponseInnerAddressQuestionnaire
     ] = Field(default=None, alias="addressQuestionnaire")

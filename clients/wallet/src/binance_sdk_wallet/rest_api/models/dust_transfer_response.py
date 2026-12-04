@@ -30,11 +30,32 @@ class DustTransferResponse(BaseModel):
     """  # noqa: E501
 
     total_service_charge: Optional[StrictStr] = Field(
-        default=None, alias="totalServiceCharge"
+        default=None,
+        alias="totalServiceCharge",
+        json_schema_extra={"examples": ["0.02102542"]},
     )
-    total_transfered: Optional[StrictStr] = Field(default=None, alias="totalTransfered")
+    total_transfered: Optional[StrictStr] = Field(
+        default=None,
+        alias="totalTransfered",
+        json_schema_extra={"examples": ["1.05127099"]},
+    )
     transfer_result: Optional[List[DustTransferResponseTransferResultInner]] = Field(
-        default=None, alias="transferResult"
+        default=None,
+        alias="transferResult",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "amount": "0.03000000",
+                        "fromAsset": "ETH",
+                        "operateTime": 1563368549307,
+                        "serviceChargeAmount": "0.00500000",
+                        "tranId": 2970932918,
+                        "transferedAmount": "0.25000000",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

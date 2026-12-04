@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Set
 from typing_extensions import Self
@@ -26,10 +26,18 @@ class OneClickArrivalDepositApplyResponse(BaseModel):
     OneClickArrivalDepositApplyResponse
     """  # noqa: E501
 
-    code: Optional[StrictStr] = None
-    message: Optional[StrictStr] = None
-    data: Optional[StrictBool] = None
-    success: Optional[StrictBool] = None
+    code: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["000000"]}
+    )
+    message: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["success"]}
+    )
+    data: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "message", "data", "success"]
 

@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_wallet.rest_api.models.asset_dividend_record_response_rows_inner import (
     AssetDividendRecordResponseRowsInner,
@@ -29,8 +29,27 @@ class AssetDividendRecordResponse(BaseModel):
     AssetDividendRecordResponse
     """  # noqa: E501
 
-    rows: Optional[List[AssetDividendRecordResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[AssetDividendRecordResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "id": 1637366104,
+                        "amount": "10.00000000",
+                        "asset": "BHFT",
+                        "divTime": 1563189166000,
+                        "enInfo": "BHFT distribution",
+                        "tranId": 2968885920,
+                        "direction": 1,
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [2]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

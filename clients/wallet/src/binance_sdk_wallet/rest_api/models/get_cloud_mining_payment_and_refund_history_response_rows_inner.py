@@ -26,12 +26,26 @@ class GetCloudMiningPaymentAndRefundHistoryResponseRowsInner(BaseModel):
     GetCloudMiningPaymentAndRefundHistoryResponseRowsInner
     """  # noqa: E501
 
-    create_time: Optional[StrictInt] = Field(default=None, alias="createTime")
-    tran_id: Optional[StrictInt] = Field(default=None, alias="tranId")
-    type: Optional[StrictInt] = None
-    asset: Optional[StrictStr] = None
-    amount: Optional[StrictStr] = None
-    status: Optional[StrictStr] = None
+    create_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="createTime",
+        json_schema_extra={"examples": [1667880112000]},
+    )
+    tran_id: Optional[StrictInt] = Field(
+        default=None, alias="tranId", json_schema_extra={"examples": [121230610120]}
+    )
+    type: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [248]}
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["25.0068"]}
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["S"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "createTime",

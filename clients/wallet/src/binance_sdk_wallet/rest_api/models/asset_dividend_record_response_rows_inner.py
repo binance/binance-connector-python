@@ -26,15 +26,30 @@ class AssetDividendRecordResponseRowsInner(BaseModel):
     AssetDividendRecordResponseRowsInner
     """  # noqa: E501
 
-    id: Optional[StrictInt] = None
-    amount: Optional[StrictStr] = None
-    asset: Optional[StrictStr] = None
-    div_time: Optional[StrictInt] = Field(default=None, alias="divTime")
-    en_info: Optional[StrictStr] = Field(default=None, alias="enInfo")
-    tran_id: Optional[StrictInt] = Field(default=None, alias="tranId")
+    id: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1637366104]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["10.00000000"]}
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BHFT"]}
+    )
+    div_time: Optional[StrictInt] = Field(
+        default=None, alias="divTime", json_schema_extra={"examples": [1563189166000]}
+    )
+    en_info: Optional[StrictStr] = Field(
+        default=None,
+        alias="enInfo",
+        json_schema_extra={"examples": ["BHFT distribution"]},
+    )
+    tran_id: Optional[StrictInt] = Field(
+        default=None, alias="tranId", json_schema_extra={"examples": [2968885920]}
+    )
     direction: Optional[StrictInt] = Field(
         default=None,
         description="direction: 1 for Asset credited (inflow), -1 for Asset debited (outflow)",
+        json_schema_extra={"examples": [1]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

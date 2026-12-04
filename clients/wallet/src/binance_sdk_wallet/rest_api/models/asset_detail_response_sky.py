@@ -35,20 +35,28 @@ class AssetDetailResponseSKY(BaseModel):
     """  # noqa: E501
 
     min_withdraw_amount: Optional[StrictStr] = Field(
-        default=None, description="min withdraw amount", alias="minWithdrawAmount"
+        default=None,
+        description="min withdraw amount",
+        alias="minWithdrawAmount",
+        json_schema_extra={"examples": ["0.02000000"]},
     )
     deposit_status: Optional[StrictBool] = Field(
         default=None,
         description="deposit status (false if ALL of networks' are false)",
         alias="depositStatus",
+        json_schema_extra={"examples": [True]},
     )
     withdraw_fee: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="withdraw fee", alias="withdrawFee"
+        default=None,
+        description="withdraw fee",
+        alias="withdrawFee",
+        json_schema_extra={"examples": [0.01]},
     )
     withdraw_status: Optional[StrictBool] = Field(
         default=None,
         description="withdraw status (false if ALL of networks' are false)",
         alias="withdrawStatus",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

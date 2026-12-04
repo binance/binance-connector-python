@@ -27,13 +27,20 @@ class BrokerWithdrawResponse(BaseModel):
     """  # noqa: E501
 
     tr_id: Optional[StrictInt] = Field(
-        default=None, description="The travel rule record Id", alias="trId"
+        default=None,
+        description="The travel rule record Id",
+        alias="trId",
+        json_schema_extra={"examples": [123456]},
     )
     accepted: Optional[StrictBool] = Field(
-        default=None, description="Whether the withdraw request is accepted"
+        default=None,
+        description="Whether the withdraw request is accepted",
+        json_schema_extra={"examples": [True]},
     )
     info: Optional[StrictStr] = Field(
-        default=None, description="The detailed infomation of the withdrawal result."
+        default=None,
+        description="The detailed infomation of the withdrawal result.",
+        json_schema_extra={"examples": ["Withdraw request accepted"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["trId", "accepted", "info"]

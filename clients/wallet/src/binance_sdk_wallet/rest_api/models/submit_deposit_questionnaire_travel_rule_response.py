@@ -26,9 +26,16 @@ class SubmitDepositQuestionnaireTravelRuleResponse(BaseModel):
     SubmitDepositQuestionnaireTravelRuleResponse
     """  # noqa: E501
 
-    tr_id: Optional[StrictInt] = Field(default=None, alias="trId")
-    accepted: Optional[StrictBool] = None
-    info: Optional[StrictStr] = None
+    tr_id: Optional[StrictInt] = Field(
+        default=None, alias="trId", json_schema_extra={"examples": [765127651]}
+    )
+    accepted: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    info: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["Deposit questionnaire accepted."]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["trId", "accepted", "info"]
 

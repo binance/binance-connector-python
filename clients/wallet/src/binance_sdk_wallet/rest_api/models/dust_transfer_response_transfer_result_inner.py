@@ -26,15 +26,29 @@ class DustTransferResponseTransferResultInner(BaseModel):
     DustTransferResponseTransferResultInner
     """  # noqa: E501
 
-    amount: Optional[StrictStr] = None
-    from_asset: Optional[StrictStr] = Field(default=None, alias="fromAsset")
-    operate_time: Optional[StrictInt] = Field(default=None, alias="operateTime")
-    service_charge_amount: Optional[StrictStr] = Field(
-        default=None, alias="serviceChargeAmount"
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.03000000"]}
     )
-    tran_id: Optional[StrictInt] = Field(default=None, alias="tranId")
+    from_asset: Optional[StrictStr] = Field(
+        default=None, alias="fromAsset", json_schema_extra={"examples": ["ETH"]}
+    )
+    operate_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="operateTime",
+        json_schema_extra={"examples": [1563368549307]},
+    )
+    service_charge_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="serviceChargeAmount",
+        json_schema_extra={"examples": ["0.00500000"]},
+    )
+    tran_id: Optional[StrictInt] = Field(
+        default=None, alias="tranId", json_schema_extra={"examples": [2970932918]}
+    )
     transfered_amount: Optional[StrictStr] = Field(
-        default=None, alias="transferedAmount"
+        default=None,
+        alias="transferedAmount",
+        json_schema_extra={"examples": ["0.25000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

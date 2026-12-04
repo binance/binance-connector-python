@@ -30,11 +30,13 @@ class FetchWithdrawQuotaResponse(BaseModel):
         default=None,
         description="User's total withdrawal quota in the past 24 hours (including on-chain withdrawal and internal transfer), unit in USD",
         alias="wdQuota",
+        json_schema_extra={"examples": ["10000"]},
     )
     used_wd_quota: Optional[StrictStr] = Field(
         default=None,
         description="User withdrawal quota usage in the past 24 hours, unit in USD",
         alias="usedWdQuota",
+        json_schema_extra={"examples": ["1000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["wdQuota", "usedWdQuota"]

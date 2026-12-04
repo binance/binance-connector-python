@@ -29,21 +29,47 @@ class DustlogResponseUserAssetDribbletsInner(BaseModel):
     DustlogResponseUserAssetDribbletsInner
     """  # noqa: E501
 
-    operate_time: Optional[StrictInt] = Field(default=None, alias="operateTime")
+    operate_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="operateTime",
+        json_schema_extra={"examples": [1615985535000]},
+    )
     total_transfered_amount: Optional[StrictStr] = Field(
         default=None,
         description="Total transfered BNB amount for this exchange.",
         alias="totalTransferedAmount",
+        json_schema_extra={"examples": ["0.00132256"]},
     )
     total_service_charge_amount: Optional[StrictStr] = Field(
         default=None,
         description="Total service charge amount for this exchange.",
         alias="totalServiceChargeAmount",
+        json_schema_extra={"examples": ["0.00002699"]},
     )
-    trans_id: Optional[StrictInt] = Field(default=None, alias="transId")
+    trans_id: Optional[StrictInt] = Field(
+        default=None, alias="transId", json_schema_extra={"examples": [45178372831]}
+    )
     user_asset_dribblet_details: Optional[
         List[DustlogResponseUserAssetDribbletsInnerUserAssetDribbletDetailsInner]
-    ] = Field(default=None, alias="userAssetDribbletDetails")
+    ] = Field(
+        default=None,
+        alias="userAssetDribbletDetails",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "transId": 4359321,
+                        "serviceChargeAmount": "0.000009",
+                        "amount": "0.0009",
+                        "operateTime": 1615985535000,
+                        "transferedAmount": "0.000441",
+                        "fromAsset": "USDT",
+                        "targetAsset": "BNB",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "operateTime",

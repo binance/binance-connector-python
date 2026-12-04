@@ -26,54 +26,70 @@ class GetApiKeyPermissionResponse(BaseModel):
     GetApiKeyPermissionResponse
     """  # noqa: E501
 
-    ip_restrict: Optional[StrictBool] = Field(default=None, alias="ipRestrict")
-    create_time: Optional[StrictInt] = Field(default=None, alias="createTime")
-    enable_reading: Optional[StrictBool] = Field(default=None, alias="enableReading")
+    ip_restrict: Optional[StrictBool] = Field(
+        default=None, alias="ipRestrict", json_schema_extra={"examples": [False]}
+    )
+    create_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="createTime",
+        json_schema_extra={"examples": [1623840271000]},
+    )
+    enable_reading: Optional[StrictBool] = Field(
+        default=None, alias="enableReading", json_schema_extra={"examples": [True]}
+    )
     enable_withdrawals: Optional[StrictBool] = Field(
         default=None,
         description="This option allows you to withdraw via API. You must apply the IP Access Restriction filter in order to enable withdrawals",
         alias="enableWithdrawals",
+        json_schema_extra={"examples": [False]},
     )
     enable_internal_transfer: Optional[StrictBool] = Field(
         default=None,
         description="This option authorizes this key to transfer funds between your master account and your sub account instantly",
         alias="enableInternalTransfer",
+        json_schema_extra={"examples": [True]},
     )
     enable_margin: Optional[StrictBool] = Field(
         default=None,
         description="This option can be adjusted after the Cross Margin account transfer is completed",
         alias="enableMargin",
+        json_schema_extra={"examples": [False]},
     )
     enable_futures: Optional[StrictBool] = Field(
         default=None,
         description="The Futures API cannot be used if the API key was created before the Futures account was opened, or if you have enabled portfolio margin.",
         alias="enableFutures",
+        json_schema_extra={"examples": [False]},
     )
     permits_universal_transfer: Optional[StrictBool] = Field(
         default=None,
         description="Authorizes this key to be used for a dedicated universal transfer API to transfer multiple supported currencies. Each business's own transfer API rights are not affected by this authorization",
         alias="permitsUniversalTransfer",
+        json_schema_extra={"examples": [True]},
     )
     enable_vanilla_options: Optional[StrictBool] = Field(
         default=None,
         description="Authorizes this key to Vanilla options trading",
         alias="enableVanillaOptions",
+        json_schema_extra={"examples": [False]},
     )
     enable_fix_api_trade: Optional[StrictBool] = Field(
-        default=None, alias="enableFixApiTrade"
+        default=None, alias="enableFixApiTrade", json_schema_extra={"examples": [False]}
     )
     enable_fix_read_only: Optional[StrictBool] = Field(
-        default=None, alias="enableFixReadOnly"
+        default=None, alias="enableFixReadOnly", json_schema_extra={"examples": [True]}
     )
     enable_spot_and_margin_trading: Optional[StrictBool] = Field(
         default=None,
         description="Spot and margin trading",
         alias="enableSpotAndMarginTrading",
+        json_schema_extra={"examples": [False]},
     )
     enable_portfolio_margin_trading: Optional[StrictBool] = Field(
         default=None,
         description="API Key created before your activate portfolio margin does not support portfolio margin API service",
         alias="enablePortfolioMarginTrading",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

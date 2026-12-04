@@ -30,11 +30,65 @@ class DailyAccountSnapshotResponse(BaseModel):
     """  # noqa: E501
 
     code: Optional[StrictInt] = Field(
-        default=None, description="200 for success; others are error codes"
+        default=None,
+        description="200 for success; others are error codes",
+        json_schema_extra={"examples": [200]},
     )
-    msg: Optional[StrictStr] = Field(default=None, description="error message")
+    msg: Optional[StrictStr] = Field(
+        default=None, description="error message", json_schema_extra={"examples": [""]}
+    )
     snapshot_vos: Optional[List[DailyAccountSnapshotResponseSnapshotVosInner]] = Field(
-        default=None, alias="snapshotVos"
+        default=None,
+        alias="snapshotVos",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "data": {
+                            "balances": [
+                                {
+                                    "asset": "BTC",
+                                    "free": "0.09905021",
+                                    "locked": "0.00000000",
+                                }
+                            ],
+                            "totalAssetOfBtc": "0.09942700",
+                            "marginLevel": "2748.02909813",
+                            "totalLiabilityOfBtc": "0.00000100",
+                            "totalNetAssetOfBtc": "0.00274750",
+                            "userAssets": [
+                                {
+                                    "asset": "XRP",
+                                    "borrowed": "0.00000000",
+                                    "free": "1.00000000",
+                                    "interest": "0.00000000",
+                                    "locked": "0.00000000",
+                                    "netAsset": "1.00000000",
+                                }
+                            ],
+                            "assets": [
+                                {
+                                    "asset": "USDT",
+                                    "marginBalance": "118.99782335",
+                                    "walletBalance": "120.23811389",
+                                }
+                            ],
+                            "position": [
+                                {
+                                    "entryPrice": "7130.41000000",
+                                    "markPrice": "7257.66239673",
+                                    "positionAmt": "0.01000000",
+                                    "symbol": "BTCUSDT",
+                                    "unRealizedProfit": "1.24029054",
+                                }
+                            ],
+                        },
+                        "type": "spot",
+                        "updateTime": 1576281599000,
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg", "snapshotVos"]

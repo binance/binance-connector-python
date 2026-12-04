@@ -26,9 +26,11 @@ class DepositHistoryV2ResponseInnerQuestionnaire(BaseModel):
     DepositHistoryV2ResponseInnerQuestionnaire
     """  # noqa: E501
 
-    vasp_name: Optional[StrictStr] = Field(default=None, alias="vaspName")
+    vasp_name: Optional[StrictStr] = Field(
+        default=None, alias="vaspName", json_schema_extra={"examples": ["BINANCE"]}
+    )
     deposit_originator: Optional[StrictInt] = Field(
-        default=None, alias="depositOriginator"
+        default=None, alias="depositOriginator", json_schema_extra={"examples": [0]}
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["vaspName", "depositOriginator"]

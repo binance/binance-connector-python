@@ -26,73 +26,124 @@ class AllCoinsInformationResponseInnerNetworkListInner(BaseModel):
     AllCoinsInformationResponseInnerNetworkListInner
     """  # noqa: E501
 
-    network: Optional[StrictStr] = None
-    coin: Optional[StrictStr] = None
-    withdraw_integer_multiple: Optional[StrictStr] = Field(
-        default=None, alias="withdrawIntegerMultiple"
+    network: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BSC"]}
     )
-    is_default: Optional[StrictBool] = Field(default=None, alias="isDefault")
-    deposit_enable: Optional[StrictBool] = Field(default=None, alias="depositEnable")
-    withdraw_enable: Optional[StrictBool] = Field(default=None, alias="withdrawEnable")
+    coin: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1MBABYDOGE"]}
+    )
+    withdraw_integer_multiple: Optional[StrictStr] = Field(
+        default=None,
+        alias="withdrawIntegerMultiple",
+        json_schema_extra={"examples": ["0.01"]},
+    )
+    is_default: Optional[StrictBool] = Field(
+        default=None, alias="isDefault", json_schema_extra={"examples": [False]}
+    )
+    deposit_enable: Optional[StrictBool] = Field(
+        default=None, alias="depositEnable", json_schema_extra={"examples": [True]}
+    )
+    withdraw_enable: Optional[StrictBool] = Field(
+        default=None, alias="withdrawEnable", json_schema_extra={"examples": [True]}
+    )
     deposit_desc: Optional[StrictStr] = Field(
         default=None,
         description='shown only when "depositEnable" is false.',
         alias="depositDesc",
+        json_schema_extra={"examples": [""]},
     )
     withdraw_desc: Optional[StrictStr] = Field(
         default=None,
         description='shown only when "withdrawEnable" is false.',
         alias="withdrawDesc",
+        json_schema_extra={"examples": [""]},
     )
-    special_tips: Optional[StrictStr] = Field(default=None, alias="specialTips")
+    special_tips: Optional[StrictStr] = Field(
+        default=None, alias="specialTips", json_schema_extra={"examples": [""]}
+    )
     special_withdraw_tips: Optional[StrictStr] = Field(
-        default=None, alias="specialWithdrawTips"
+        default=None, alias="specialWithdrawTips", json_schema_extra={"examples": [""]}
     )
-    name: Optional[StrictStr] = None
+    name: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BNB Smart Chain (BEP20)"]}
+    )
     reset_address_status: Optional[StrictBool] = Field(
-        default=None, alias="resetAddressStatus"
+        default=None,
+        alias="resetAddressStatus",
+        json_schema_extra={"examples": [False]},
     )
-    address_regex: Optional[StrictStr] = Field(default=None, alias="addressRegex")
-    memo_regex: Optional[StrictStr] = Field(default=None, alias="memoRegex")
-    withdraw_fee: Optional[StrictStr] = Field(default=None, alias="withdrawFee")
-    withdraw_min: Optional[StrictStr] = Field(default=None, alias="withdrawMin")
-    withdraw_max: Optional[StrictStr] = Field(default=None, alias="withdrawMax")
+    address_regex: Optional[StrictStr] = Field(
+        default=None,
+        alias="addressRegex",
+        json_schema_extra={"examples": ["^(0x)[0-9A-Fa-f]{40}$"]},
+    )
+    memo_regex: Optional[StrictStr] = Field(
+        default=None, alias="memoRegex", json_schema_extra={"examples": [""]}
+    )
+    withdraw_fee: Optional[StrictStr] = Field(
+        default=None, alias="withdrawFee", json_schema_extra={"examples": ["10"]}
+    )
+    withdraw_min: Optional[StrictStr] = Field(
+        default=None, alias="withdrawMin", json_schema_extra={"examples": ["20"]}
+    )
+    withdraw_max: Optional[StrictStr] = Field(
+        default=None,
+        alias="withdrawMax",
+        json_schema_extra={"examples": ["9999999999"]},
+    )
     withdraw_internal_min: Optional[StrictStr] = Field(
         default=None,
         description="Minimum internal transfer amount",
         alias="withdrawInternalMin",
+        json_schema_extra={"examples": ["0.01"]},
     )
-    deposit_dust: Optional[StrictStr] = Field(default=None, alias="depositDust")
+    deposit_dust: Optional[StrictStr] = Field(
+        default=None, alias="depositDust", json_schema_extra={"examples": ["0.01"]}
+    )
     min_confirm: Optional[StrictInt] = Field(
         default=None,
         description="min number for balance confirmation",
         alias="minConfirm",
+        json_schema_extra={"examples": [5]},
     )
     un_lock_confirm: Optional[StrictInt] = Field(
         default=None,
         description="confirmation number for balance unlock",
         alias="unLockConfirm",
+        json_schema_extra={"examples": [0]},
     )
     same_address: Optional[StrictBool] = Field(
         default=None,
         description="Obsoleted, recomment to use withdrawTag",
         alias="sameAddress",
+        json_schema_extra={"examples": [False]},
     )
     withdraw_tag: Optional[StrictBool] = Field(
         default=None,
         description="If the coin needs to provide memo to withdraw",
         alias="withdrawTag",
+        json_schema_extra={"examples": [False]},
     )
     estimated_arrival_time: Optional[StrictInt] = Field(
-        default=None, alias="estimatedArrivalTime"
+        default=None, alias="estimatedArrivalTime", json_schema_extra={"examples": [1]}
     )
-    busy: Optional[StrictBool] = None
+    busy: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [False]}
+    )
     contract_address_url: Optional[StrictStr] = Field(
-        default=None, alias="contractAddressUrl"
+        default=None,
+        alias="contractAddressUrl",
+        json_schema_extra={"examples": ["https://bscscan.com/token/"]},
     )
-    contract_address: Optional[StrictStr] = Field(default=None, alias="contractAddress")
+    contract_address: Optional[StrictStr] = Field(
+        default=None,
+        alias="contractAddress",
+        json_schema_extra={"examples": ["0xc748673057861a797275cd8a068abb95a902e8de"]},
+    )
     denomination: Optional[StrictInt] = Field(
-        default=None, description="1 1MBABYDOGE = 1000000 BABYDOGE"
+        default=None,
+        description="1 1MBABYDOGE = 1000000 BABYDOGE",
+        json_schema_extra={"examples": [1000000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

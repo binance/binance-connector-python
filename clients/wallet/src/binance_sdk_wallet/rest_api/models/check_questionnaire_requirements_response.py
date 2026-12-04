@@ -27,7 +27,9 @@ class CheckQuestionnaireRequirementsResponse(BaseModel):
     """  # noqa: E501
 
     questionnaire_country_code: Optional[StrictStr] = Field(
-        default=None, alias="questionnaireCountryCode"
+        default=None,
+        alias="questionnaireCountryCode",
+        json_schema_extra={"examples": ["AE"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["questionnaireCountryCode"]

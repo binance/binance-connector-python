@@ -26,11 +26,25 @@ class QueryUserDelegationHistoryResponseRowsInner(BaseModel):
     QueryUserDelegationHistoryResponseRowsInner
     """  # noqa: E501
 
-    client_tran_id: Optional[StrictStr] = Field(default=None, alias="clientTranId")
-    transfer_type: Optional[StrictStr] = Field(default=None, alias="transferType")
-    asset: Optional[StrictStr] = None
-    amount: Optional[StrictStr] = None
-    time: Optional[StrictInt] = None
+    client_tran_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="clientTranId",
+        json_schema_extra={"examples": ["293915932290879488"]},
+    )
+    transfer_type: Optional[StrictStr] = Field(
+        default=None,
+        alias="transferType",
+        json_schema_extra={"examples": ["Undelegate"]},
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["ETH"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1695205406000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "clientTranId",

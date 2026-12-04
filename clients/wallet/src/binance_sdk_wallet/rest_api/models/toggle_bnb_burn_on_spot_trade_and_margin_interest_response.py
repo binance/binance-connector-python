@@ -26,9 +26,11 @@ class ToggleBnbBurnOnSpotTradeAndMarginInterestResponse(BaseModel):
     ToggleBnbBurnOnSpotTradeAndMarginInterestResponse
     """  # noqa: E501
 
-    spot_bnb_burn: Optional[StrictBool] = Field(default=None, alias="spotBNBBurn")
+    spot_bnb_burn: Optional[StrictBool] = Field(
+        default=None, alias="spotBNBBurn", json_schema_extra={"examples": [True]}
+    )
     interest_bnb_burn: Optional[StrictBool] = Field(
-        default=None, alias="interestBNBBurn"
+        default=None, alias="interestBNBBurn", json_schema_extra={"examples": [False]}
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["spotBNBBurn", "interestBNBBurn"]

@@ -26,9 +26,15 @@ class TradeFeeResponseInner(BaseModel):
     TradeFeeResponseInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = None
-    maker_commission: Optional[StrictStr] = Field(default=None, alias="makerCommission")
-    taker_commission: Optional[StrictStr] = Field(default=None, alias="takerCommission")
+    symbol: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["ADABNB"]}
+    )
+    maker_commission: Optional[StrictStr] = Field(
+        default=None, alias="makerCommission", json_schema_extra={"examples": ["0.001"]}
+    )
+    taker_commission: Optional[StrictStr] = Field(
+        default=None, alias="takerCommission", json_schema_extra={"examples": ["0.001"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "makerCommission", "takerCommission"]
 

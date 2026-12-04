@@ -29,28 +29,63 @@ class DepositHistoryV2ResponseInner(BaseModel):
     DepositHistoryV2ResponseInner
     """  # noqa: E501
 
-    deposit_id: Optional[StrictStr] = Field(default=None, alias="depositId")
-    amount: Optional[StrictStr] = None
-    network: Optional[StrictStr] = None
-    coin: Optional[StrictStr] = None
-    deposit_status: Optional[StrictInt] = Field(default=None, alias="depositStatus")
+    deposit_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="depositId",
+        json_schema_extra={"examples": ["4615328107052018945"]},
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.01"]}
+    )
+    network: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["AVAXC"]}
+    )
+    coin: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["AVAX"]}
+    )
+    deposit_status: Optional[StrictInt] = Field(
+        default=None, alias="depositStatus", json_schema_extra={"examples": [1]}
+    )
     travel_rule_req_status: Optional[StrictInt] = Field(
         default=None,
         description="0:PASS,2:REJECTED,3:PENDING,-1:FAILED",
         alias="travelRuleReqStatus",
+        json_schema_extra={"examples": [0]},
     )
-    address: Optional[StrictStr] = None
-    address_tag: Optional[StrictStr] = Field(default=None, alias="addressTag")
-    tx_id: Optional[StrictStr] = Field(default=None, alias="txId")
-    transfer_type: Optional[StrictInt] = Field(default=None, alias="transferType")
-    confirm_times: Optional[StrictStr] = Field(default=None, alias="confirmTimes")
+    address: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["0x0010627ab66d69232f4080d54e0f838b4dc3894a"]},
+    )
+    address_tag: Optional[StrictStr] = Field(
+        default=None, alias="addressTag", json_schema_extra={"examples": [""]}
+    )
+    tx_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="txId",
+        json_schema_extra={
+            "examples": [
+                "0xdde578983015741eed764e7ca10defb5a2caafdca3db5f92872d24a96beb1879"
+            ]
+        },
+    )
+    transfer_type: Optional[StrictInt] = Field(
+        default=None, alias="transferType", json_schema_extra={"examples": [0]}
+    )
+    confirm_times: Optional[StrictStr] = Field(
+        default=None, alias="confirmTimes", json_schema_extra={"examples": ["12/12"]}
+    )
     require_questionnaire: Optional[StrictBool] = Field(
         default=None,
         description="true: This deposit require user to answer questionnaire to get it credited, false: This deposit doesn't require user to answer questionnaire as it's already completed or information has been verified",
         alias="requireQuestionnaire",
+        json_schema_extra={"examples": [False]},
     )
     questionnaire: Optional[DepositHistoryV2ResponseInnerQuestionnaire] = None
-    insert_time: Optional[StrictInt] = Field(default=None, alias="insertTime")
+    insert_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="insertTime",
+        json_schema_extra={"examples": [1753053392000]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "depositId",

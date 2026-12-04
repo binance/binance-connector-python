@@ -27,46 +27,89 @@ class WithdrawHistoryResponseInner(BaseModel):
     """  # noqa: E501
 
     id: Optional[StrictStr] = Field(
-        default=None, description="Withdrawal id in Binance"
+        default=None,
+        description="Withdrawal id in Binance",
+        json_schema_extra={"examples": ["b6ae22b3aa844210a7041aee7589627c"]},
     )
-    amount: Optional[StrictStr] = Field(default=None, description="withdrawal amount")
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="withdrawal amount",
+        json_schema_extra={"examples": ["8.91000000"]},
+    )
     transaction_fee: Optional[StrictStr] = Field(
-        default=None, description="transaction fee", alias="transactionFee"
+        default=None,
+        description="transaction fee",
+        alias="transactionFee",
+        json_schema_extra={"examples": ["0.004"]},
     )
-    coin: Optional[StrictStr] = None
-    status: Optional[StrictInt] = None
-    address: Optional[StrictStr] = None
+    coin: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
+    )
+    status: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [6]}
+    )
+    address: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["0x94df8b352de7f46f64b01d3666bf6e936e44ce60"]},
+    )
     tx_id: Optional[StrictStr] = Field(
-        default=None, description="withdrawal transaction id", alias="txId"
+        default=None,
+        description="withdrawal transaction id",
+        alias="txId",
+        json_schema_extra={
+            "examples": [
+                "0xb5ef8c13b968a406cc62a93a8bd80f9e9a906ef1b3fcf20a2e48573c17659268"
+            ]
+        },
     )
     apply_time: Optional[StrictStr] = Field(
-        default=None, description="UTC time", alias="applyTime"
+        default=None,
+        description="UTC time",
+        alias="applyTime",
+        json_schema_extra={"examples": ["2019-10-12 11:12:02"]},
     )
-    network: Optional[StrictStr] = None
+    network: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["ETH"]}
+    )
     transfer_type: Optional[StrictInt] = Field(
         default=None,
         description="1 for internal transfer, 0 for external transfer",
         alias="transferType",
+        json_schema_extra={"examples": [0]},
     )
     withdraw_order_id: Optional[StrictStr] = Field(
         default=None,
         description="will not be returned if there's no withdrawOrderId for this withdraw.",
         alias="withdrawOrderId",
+        json_schema_extra={"examples": ["WITHDRAWtest123"]},
     )
     info: Optional[StrictStr] = Field(
-        default=None, description="reason for withdrawal failure"
+        default=None,
+        description="reason for withdrawal failure",
+        json_schema_extra={
+            "examples": ["The address is not valid. Please confirm with the recipient"]
+        },
     )
     confirm_no: Optional[StrictInt] = Field(
-        default=None, description="confirm times for withdraw", alias="confirmNo"
+        default=None,
+        description="confirm times for withdraw",
+        alias="confirmNo",
+        json_schema_extra={"examples": [3]},
     )
     wallet_type: Optional[StrictInt] = Field(
-        default=None, description="1: Funding Wallet 0:Spot Wallet", alias="walletType"
+        default=None,
+        description="1: Funding Wallet 0:Spot Wallet",
+        alias="walletType",
+        json_schema_extra={"examples": [1]},
     )
-    tx_key: Optional[StrictStr] = Field(default=None, alias="txKey")
+    tx_key: Optional[StrictStr] = Field(
+        default=None, alias="txKey", json_schema_extra={"examples": [""]}
+    )
     complete_time: Optional[StrictStr] = Field(
         default=None,
         description="complete UTC time when user's asset is deduct from withdrawing, only if status =  6(success)",
         alias="completeTime",
+        json_schema_extra={"examples": ["2023-03-23 16:52:41"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

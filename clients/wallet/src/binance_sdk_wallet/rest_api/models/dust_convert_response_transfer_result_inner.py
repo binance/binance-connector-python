@@ -26,16 +26,30 @@ class DustConvertResponseTransferResultInner(BaseModel):
     DustConvertResponseTransferResultInner
     """  # noqa: E501
 
-    tran_id: Optional[StrictInt] = Field(default=None, alias="tranId")
-    from_asset: Optional[StrictStr] = Field(default=None, alias="fromAsset")
-    amount: Optional[StrictStr] = None
+    tran_id: Optional[StrictInt] = Field(
+        default=None, alias="tranId", json_schema_extra={"examples": [2987331510]}
+    )
+    from_asset: Optional[StrictStr] = Field(
+        default=None, alias="fromAsset", json_schema_extra={"examples": ["USDT"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1"]}
+    )
     transfered_amount: Optional[StrictStr] = Field(
-        default=None, alias="transferedAmount"
+        default=None,
+        alias="transferedAmount",
+        json_schema_extra={"examples": ["3.5971223"]},
     )
     service_charge_amount: Optional[StrictStr] = Field(
-        default=None, alias="serviceChargeAmount"
+        default=None,
+        alias="serviceChargeAmount",
+        json_schema_extra={"examples": ["0.0794964"]},
     )
-    operate_time: Optional[StrictInt] = Field(default=None, alias="operateTime")
+    operate_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="operateTime",
+        json_schema_extra={"examples": [1765212029749]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "tranId",

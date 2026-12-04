@@ -30,10 +30,38 @@ class DustlogResponse(BaseModel):
     """  # noqa: E501
 
     total: Optional[StrictInt] = Field(
-        default=None, description="Total counts of exchange"
+        default=None,
+        description="Total counts of exchange",
+        json_schema_extra={"examples": [8]},
     )
     user_asset_dribblets: Optional[List[DustlogResponseUserAssetDribbletsInner]] = (
-        Field(default=None, alias="userAssetDribblets")
+        Field(
+            default=None,
+            alias="userAssetDribblets",
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "operateTime": 1615985535000,
+                            "totalTransferedAmount": "0.00132256",
+                            "totalServiceChargeAmount": "0.00002699",
+                            "transId": 45178372831,
+                            "userAssetDribbletDetails": [
+                                {
+                                    "transId": 4359321,
+                                    "serviceChargeAmount": "0.000009",
+                                    "amount": "0.0009",
+                                    "operateTime": 1615985535000,
+                                    "transferedAmount": "0.000441",
+                                    "fromAsset": "USDT",
+                                    "targetAsset": "BNB",
+                                }
+                            ],
+                        }
+                    ]
+                ]
+            },
+        )
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["total", "userAssetDribblets"]

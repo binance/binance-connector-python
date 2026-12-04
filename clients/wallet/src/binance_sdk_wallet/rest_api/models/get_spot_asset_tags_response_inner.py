@@ -27,18 +27,26 @@ class GetSpotAssetTagsResponseInner(BaseModel):
     """  # noqa: E501
 
     asset_code: Optional[StrictStr] = Field(
-        default=None, description="Asset code.", alias="assetCode"
+        default=None,
+        description="Asset code.",
+        alias="assetCode",
+        json_schema_extra={"examples": ["BNB"]},
     )
     asset_name: Optional[StrictStr] = Field(
-        default=None, description="Asset name.", alias="assetName"
+        default=None,
+        description="Asset name.",
+        alias="assetName",
+        json_schema_extra={"examples": ["BNB"]},
     )
     trading: Optional[StrictBool] = Field(
         default=None,
         description="Asset trading status. This endpoint only returns `true`.",
+        json_schema_extra={"examples": [True]},
     )
     tags: Optional[List[StrictStr]] = Field(
         default=None,
         description="Tags configured for the asset. Returns an empty array when the asset has no tags.",
+        json_schema_extra={"examples": [["Layer1_Layer2", "BSC"]]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["assetCode", "assetName", "trading", "tags"]

@@ -26,13 +26,27 @@ class UserAssetResponseInner(BaseModel):
     UserAssetResponseInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    free: Optional[StrictStr] = None
-    locked: Optional[StrictStr] = None
-    freeze: Optional[StrictStr] = None
-    withdrawing: Optional[StrictStr] = None
-    ipoable: Optional[StrictStr] = None
-    btc_valuation: Optional[StrictStr] = Field(default=None, alias="btcValuation")
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["AVAX"]}
+    )
+    free: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1"]}
+    )
+    locked: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    freeze: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    withdrawing: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    ipoable: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    btc_valuation: Optional[StrictStr] = Field(
+        default=None, alias="btcValuation", json_schema_extra={"examples": ["0"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "asset",

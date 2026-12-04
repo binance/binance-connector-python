@@ -26,13 +26,20 @@ class DailyAccountSnapshotResponseSnapshotVosInnerDataAssetsInner(BaseModel):
     DailyAccountSnapshotResponseSnapshotVosInnerDataAssetsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
+    )
     margin_balance: Optional[StrictStr] = Field(
         default=None,
         description="Not real-time data, can ignore",
         alias="marginBalance",
+        json_schema_extra={"examples": ["118.99782335"]},
     )
-    wallet_balance: Optional[StrictStr] = Field(default=None, alias="walletBalance")
+    wallet_balance: Optional[StrictStr] = Field(
+        default=None,
+        alias="walletBalance",
+        json_schema_extra={"examples": ["120.23811389"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["asset", "marginBalance", "walletBalance"]
 

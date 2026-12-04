@@ -33,16 +33,22 @@ class AccountApiTradingStatusResponseData(BaseModel):
         default=None,
         description="API trading function is locked or not",
         alias="isLocked",
+        json_schema_extra={"examples": [False]},
     )
     planned_recover_time: Optional[StrictInt] = Field(
         default=None,
         description="If API trading function is locked, this is the planned recover time",
         alias="plannedRecoverTime",
+        json_schema_extra={"examples": [0]},
     )
     trigger_condition: Optional[AccountApiTradingStatusResponseDataTriggerCondition] = (
         Field(default=None, alias="triggerCondition")
     )
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
+    update_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="updateTime",
+        json_schema_extra={"examples": [1547630471725]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "isLocked",

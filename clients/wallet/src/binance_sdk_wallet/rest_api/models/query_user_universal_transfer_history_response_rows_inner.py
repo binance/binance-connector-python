@@ -26,14 +26,26 @@ class QueryUserUniversalTransferHistoryResponseRowsInner(BaseModel):
     QueryUserUniversalTransferHistoryResponseRowsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    amount: Optional[StrictStr] = None
-    type: Optional[StrictStr] = None
-    status: Optional[StrictStr] = Field(
-        default=None, description="status: CONFIRMED / FAILED / PENDING"
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
     )
-    tran_id: Optional[StrictInt] = Field(default=None, alias="tranId")
-    timestamp: Optional[StrictInt] = None
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1"]}
+    )
+    type: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["MAIN_UMFUTURE"]}
+    )
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="status: CONFIRMED / FAILED / PENDING",
+        json_schema_extra={"examples": ["CONFIRMED"]},
+    )
+    tran_id: Optional[StrictInt] = Field(
+        default=None, alias="tranId", json_schema_extra={"examples": [11415955596]}
+    )
+    timestamp: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1544433328000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "asset",

@@ -29,13 +29,18 @@ class FetchDepositAddressListWithNetworkResponseInner(BaseModel):
     coin: Optional[StrictStr] = Field(
         default=None,
         description="coin here means network address space, ETH for all EVM-like network",
+        json_schema_extra={"examples": ["ETH"]},
     )
-    address: Optional[StrictStr] = None
-    tag: Optional[StrictStr] = None
+    address: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["0xD316E95Fd9E8E237Cb11f8200Babbc5D8D177BA4"]},
+    )
+    tag: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": [""]})
     is_default: Optional[StrictInt] = Field(
         default=None,
         description="'isDefault' is 1 means the address is default, same as shown in the app.",
         alias="isDefault",
+        json_schema_extra={"examples": [0]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["coin", "address", "tag", "isDefault"]

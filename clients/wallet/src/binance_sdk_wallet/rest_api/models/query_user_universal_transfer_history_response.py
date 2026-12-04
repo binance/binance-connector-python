@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_wallet.rest_api.models.query_user_universal_transfer_history_response_rows_inner import (
     QueryUserUniversalTransferHistoryResponseRowsInner,
@@ -29,8 +29,26 @@ class QueryUserUniversalTransferHistoryResponse(BaseModel):
     QueryUserUniversalTransferHistoryResponse
     """  # noqa: E501
 
-    total: Optional[StrictInt] = None
-    rows: Optional[List[QueryUserUniversalTransferHistoryResponseRowsInner]] = None
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [2]}
+    )
+    rows: Optional[List[QueryUserUniversalTransferHistoryResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "USDT",
+                        "amount": "1",
+                        "type": "MAIN_UMFUTURE",
+                        "status": "CONFIRMED",
+                        "tranId": 11415955596,
+                        "timestamp": 1544433328000,
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["total", "rows"]
 

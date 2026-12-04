@@ -26,8 +26,14 @@ class GetSymbolsDelistScheduleForSpotResponseInner(BaseModel):
     GetSymbolsDelistScheduleForSpotResponseInner
     """  # noqa: E501
 
-    delist_time: Optional[StrictInt] = Field(default=None, alias="delistTime")
-    symbols: Optional[List[StrictStr]] = None
+    delist_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="delistTime",
+        json_schema_extra={"examples": [1686161202000]},
+    )
+    symbols: Optional[List[StrictStr]] = Field(
+        default=None, json_schema_extra={"examples": [["ADAUSDT"]]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["delistTime", "symbols"]
 

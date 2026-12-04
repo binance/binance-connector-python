@@ -40,26 +40,88 @@ class DailyAccountSnapshotResponseSnapshotVosInnerData(BaseModel):
 
     balances: Optional[
         List[DailyAccountSnapshotResponseSnapshotVosInnerDataBalancesInner]
-    ] = None
-    total_asset_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalAssetOfBtc"
+    ] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [{"asset": "BTC", "free": "0.09905021", "locked": "0.00000000"}]
+            ]
+        },
     )
-    margin_level: Optional[StrictStr] = Field(default=None, alias="marginLevel")
+    total_asset_of_btc: Optional[StrictStr] = Field(
+        default=None,
+        alias="totalAssetOfBtc",
+        json_schema_extra={"examples": ["0.09942700"]},
+    )
+    margin_level: Optional[StrictStr] = Field(
+        default=None,
+        alias="marginLevel",
+        json_schema_extra={"examples": ["2748.02909813"]},
+    )
     total_liability_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalLiabilityOfBtc"
+        default=None,
+        alias="totalLiabilityOfBtc",
+        json_schema_extra={"examples": ["0.00000100"]},
     )
     total_net_asset_of_btc: Optional[StrictStr] = Field(
-        default=None, alias="totalNetAssetOfBtc"
+        default=None,
+        alias="totalNetAssetOfBtc",
+        json_schema_extra={"examples": ["0.00274750"]},
     )
     user_assets: Optional[
         List[DailyAccountSnapshotResponseSnapshotVosInnerDataUserAssetsInner]
-    ] = Field(default=None, alias="userAssets")
+    ] = Field(
+        default=None,
+        alias="userAssets",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "XRP",
+                        "borrowed": "0.00000000",
+                        "free": "1.00000000",
+                        "interest": "0.00000000",
+                        "locked": "0.00000000",
+                        "netAsset": "1.00000000",
+                    }
+                ]
+            ]
+        },
+    )
     assets: Optional[
         List[DailyAccountSnapshotResponseSnapshotVosInnerDataAssetsInner]
-    ] = None
+    ] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "USDT",
+                        "marginBalance": "118.99782335",
+                        "walletBalance": "120.23811389",
+                    }
+                ]
+            ]
+        },
+    )
     position: Optional[
         List[DailyAccountSnapshotResponseSnapshotVosInnerDataPositionInner]
-    ] = None
+    ] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "entryPrice": "7130.41000000",
+                        "markPrice": "7257.66239673",
+                        "positionAmt": "0.01000000",
+                        "symbol": "BTCUSDT",
+                        "unRealizedProfit": "1.24029054",
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "balances",

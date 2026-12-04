@@ -26,8 +26,12 @@ class GetOpenSymbolListResponseInner(BaseModel):
     GetOpenSymbolListResponseInner
     """  # noqa: E501
 
-    open_time: Optional[StrictInt] = Field(default=None, alias="openTime")
-    symbols: Optional[List[StrictStr]] = None
+    open_time: Optional[StrictInt] = Field(
+        default=None, alias="openTime", json_schema_extra={"examples": [1686161202000]}
+    )
+    symbols: Optional[List[StrictStr]] = Field(
+        default=None, json_schema_extra={"examples": [["BNBBTC"]]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["openTime", "symbols"]
 

@@ -26,37 +26,78 @@ class DepositHistoryTravelRuleResponseInner(BaseModel):
     DepositHistoryTravelRuleResponseInner
     """  # noqa: E501
 
-    tr_id: Optional[StrictInt] = Field(default=None, alias="trId")
-    tran_id: Optional[StrictInt] = Field(default=None, alias="tranId")
-    amount: Optional[StrictStr] = None
-    coin: Optional[StrictStr] = None
-    network: Optional[StrictStr] = None
-    deposit_status: Optional[StrictInt] = Field(default=None, alias="depositStatus")
+    tr_id: Optional[StrictInt] = Field(
+        default=None, alias="trId", json_schema_extra={"examples": [123451123]}
+    )
+    tran_id: Optional[StrictInt] = Field(
+        default=None, alias="tranId", json_schema_extra={"examples": [17644346245865]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.001"]}
+    )
+    coin: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BNB"]}
+    )
+    network: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BNB"]}
+    )
+    deposit_status: Optional[StrictInt] = Field(
+        default=None, alias="depositStatus", json_schema_extra={"examples": [0]}
+    )
     travel_rule_status: Optional[StrictInt] = Field(
-        default=None, alias="travelRuleStatus"
+        default=None, alias="travelRuleStatus", json_schema_extra={"examples": [1]}
     )
     travel_rule_status_v2: Optional[StrictStr] = Field(
         default=None,
         description='Overall travel rule verification status (GTR + sanctions screening combined). "PASSED": verification complete, deposit released. "PENDING": verification in progress, deposit frozen. "REJECTED": verification failed.',
         alias="travelRuleStatusV2",
+        json_schema_extra={"examples": ["PENDING"]},
     )
-    address: Optional[StrictStr] = None
-    address_tag: Optional[StrictStr] = Field(default=None, alias="addressTag")
-    tx_id: Optional[StrictStr] = Field(default=None, alias="txId")
-    insert_time: Optional[StrictInt] = Field(default=None, alias="insertTime")
+    address: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={"examples": ["bnb136ns6lfw4zs5hg4n85vdthaad7hq5m4gtkgf23"]},
+    )
+    address_tag: Optional[StrictStr] = Field(
+        default=None, alias="addressTag", json_schema_extra={"examples": ["101764890"]}
+    )
+    tx_id: Optional[StrictStr] = Field(
+        default=None,
+        alias="txId",
+        json_schema_extra={
+            "examples": [
+                "98A3EA560C6B3336D348B6C83F0F95ECE4F1F5919E94BD006E5BF3BF264FACFC"
+            ]
+        },
+    )
+    insert_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="insertTime",
+        json_schema_extra={"examples": [1661493146000]},
+    )
     complete_time: Optional[StrictInt] = Field(
         default=None,
         description="Timestamp when the deposit was fully completed/credited (epoch ms).",
         alias="completeTime",
+        json_schema_extra={"examples": [1661493206000]},
     )
-    transfer_type: Optional[StrictInt] = Field(default=None, alias="transferType")
-    confirm_times: Optional[StrictStr] = Field(default=None, alias="confirmTimes")
+    transfer_type: Optional[StrictInt] = Field(
+        default=None, alias="transferType", json_schema_extra={"examples": [0]}
+    )
+    confirm_times: Optional[StrictStr] = Field(
+        default=None, alias="confirmTimes", json_schema_extra={"examples": ["1/1"]}
+    )
     require_questionnaire: Optional[StrictBool] = Field(
         default=None,
         description="true: This deposit require user to answer questionnaire to get it credited, false: This deposit doesn't require user to answer questionnaire as it's already completed or information has been verified",
         alias="requireQuestionnaire",
+        json_schema_extra={"examples": [False]},
     )
-    questionnaire: Optional[StrictStr] = None
+    questionnaire: Optional[StrictStr] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": ['{"question1":"answer1","question2":"answer2"}']
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "trId",

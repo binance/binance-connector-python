@@ -26,17 +26,33 @@ class DustlogResponseUserAssetDribbletsInnerUserAssetDribbletDetailsInner(BaseMo
     DustlogResponseUserAssetDribbletsInnerUserAssetDribbletDetailsInner
     """  # noqa: E501
 
-    trans_id: Optional[StrictInt] = Field(default=None, alias="transId")
+    trans_id: Optional[StrictInt] = Field(
+        default=None, alias="transId", json_schema_extra={"examples": [4359321]}
+    )
     service_charge_amount: Optional[StrictStr] = Field(
-        default=None, alias="serviceChargeAmount"
+        default=None,
+        alias="serviceChargeAmount",
+        json_schema_extra={"examples": ["0.000009"]},
     )
-    amount: Optional[StrictStr] = None
-    operate_time: Optional[StrictInt] = Field(default=None, alias="operateTime")
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.0009"]}
+    )
+    operate_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="operateTime",
+        json_schema_extra={"examples": [1615985535000]},
+    )
     transfered_amount: Optional[StrictStr] = Field(
-        default=None, alias="transferedAmount"
+        default=None,
+        alias="transferedAmount",
+        json_schema_extra={"examples": ["0.000441"]},
     )
-    from_asset: Optional[StrictStr] = Field(default=None, alias="fromAsset")
-    target_asset: Optional[StrictStr] = Field(default=None, alias="targetAsset")
+    from_asset: Optional[StrictStr] = Field(
+        default=None, alias="fromAsset", json_schema_extra={"examples": ["USDT"]}
+    )
+    target_asset: Optional[StrictStr] = Field(
+        default=None, alias="targetAsset", json_schema_extra={"examples": ["BNB"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "transId",

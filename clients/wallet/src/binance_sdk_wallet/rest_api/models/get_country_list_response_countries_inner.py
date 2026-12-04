@@ -30,29 +30,37 @@ class GetCountryListResponseCountriesInner(BaseModel):
         default=None,
         description="ISO 2-digit country code, lowercase.",
         alias="countryCode",
+        json_schema_extra={"examples": ["au"]},
     )
     country_name: Optional[StrictStr] = Field(
-        default=None, description="Country display name.", alias="countryName"
+        default=None,
+        description="Country display name.",
+        alias="countryName",
+        json_schema_extra={"examples": ["Australia"]},
     )
     block_type: Optional[StrictStr] = Field(
         default=None,
         description="`supported`, `limited`, or `blocked`.",
         alias="blockType",
+        json_schema_extra={"examples": ["supported"]},
     )
     deposit_allowed: Optional[StrictBool] = Field(
         default=None,
         description="Whether deposit is allowed for this country.",
         alias="depositAllowed",
+        json_schema_extra={"examples": [True]},
     )
     withdrawal_allowed: Optional[StrictBool] = Field(
         default=None,
         description="Whether withdrawal is allowed for this country.",
         alias="withdrawalAllowed",
+        json_schema_extra={"examples": [True]},
     )
     has_region_restrictions: Optional[StrictBool] = Field(
         default=None,
         description="Whether this country has region-level restrictions. Always `false` for the BR entity, which does not collect region/city.",
         alias="hasRegionRestrictions",
+        json_schema_extra={"examples": [False]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

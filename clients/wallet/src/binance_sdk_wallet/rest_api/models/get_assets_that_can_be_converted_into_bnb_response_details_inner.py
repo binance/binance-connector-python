@@ -26,25 +26,41 @@ class GetAssetsThatCanBeConvertedIntoBnbResponseDetailsInner(BaseModel):
     GetAssetsThatCanBeConvertedIntoBnbResponseDetailsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    asset_full_name: Optional[StrictStr] = Field(default=None, alias="assetFullName")
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["ADA"]}
+    )
+    asset_full_name: Optional[StrictStr] = Field(
+        default=None, alias="assetFullName", json_schema_extra={"examples": ["ADA"]}
+    )
     amount_free: Optional[StrictStr] = Field(
-        default=None, description="Convertible amount", alias="amountFree"
+        default=None,
+        description="Convertible amount",
+        alias="amountFree",
+        json_schema_extra={"examples": ["6.21"]},
     )
     to_btc: Optional[StrictStr] = Field(
-        default=None, description="BTC amount", alias="toBTC"
+        default=None,
+        description="BTC amount",
+        alias="toBTC",
+        json_schema_extra={"examples": ["0.00016848"]},
     )
     to_bnb: Optional[StrictStr] = Field(
         default=None,
         description="BNB amount（Not deducted commission fee）",
         alias="toBNB",
+        json_schema_extra={"examples": ["0.01777302"]},
     )
     to_bnb_off_exchange: Optional[StrictStr] = Field(
         default=None,
         description="BNB amount（Deducted commission fee）",
         alias="toBNBOffExchange",
+        json_schema_extra={"examples": ["0.01741756"]},
     )
-    exchange: Optional[StrictStr] = Field(default=None, description="Commission fee")
+    exchange: Optional[StrictStr] = Field(
+        default=None,
+        description="Commission fee",
+        json_schema_extra={"examples": ["0.00035546"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "asset",

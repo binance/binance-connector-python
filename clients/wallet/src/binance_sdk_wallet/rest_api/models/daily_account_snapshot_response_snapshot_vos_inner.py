@@ -30,8 +30,14 @@ class DailyAccountSnapshotResponseSnapshotVosInner(BaseModel):
     """  # noqa: E501
 
     data: Optional[DailyAccountSnapshotResponseSnapshotVosInnerData] = None
-    type: Optional[StrictStr] = None
-    update_time: Optional[StrictInt] = Field(default=None, alias="updateTime")
+    type: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["spot"]}
+    )
+    update_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="updateTime",
+        json_schema_extra={"examples": [1576281599000]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["data", "type", "updateTime"]
 

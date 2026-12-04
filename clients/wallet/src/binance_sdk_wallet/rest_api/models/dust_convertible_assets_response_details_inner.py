@@ -26,18 +26,32 @@ class DustConvertibleAssetsResponseDetailsInner(BaseModel):
     DustConvertibleAssetsResponseDetailsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    asset_full_name: Optional[StrictStr] = Field(default=None, alias="assetFullName")
-    amount_free: Optional[StrictStr] = Field(default=None, alias="amountFree")
-    exchange: Optional[StrictStr] = None
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["AR"]}
+    )
+    asset_full_name: Optional[StrictStr] = Field(
+        default=None, alias="assetFullName", json_schema_extra={"examples": ["AR"]}
+    )
+    amount_free: Optional[StrictStr] = Field(
+        default=None, alias="amountFree", json_schema_extra={"examples": ["0.00856"]}
+    )
+    exchange: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00073616"]}
+    )
     to_quota_asset_amount: Optional[StrictStr] = Field(
-        default=None, alias="toQuotaAssetAmount"
+        default=None,
+        alias="toQuotaAssetAmount",
+        json_schema_extra={"examples": ["0.036808"]},
     )
     to_target_asset_amount: Optional[StrictStr] = Field(
-        default=None, alias="toTargetAssetAmount"
+        default=None,
+        alias="toTargetAssetAmount",
+        json_schema_extra={"examples": ["0.036808"]},
     )
     to_target_asset_off_exchange: Optional[StrictStr] = Field(
-        default=None, alias="toTargetAssetOffExchange"
+        default=None,
+        alias="toTargetAssetOffExchange",
+        json_schema_extra={"examples": ["0.03607184"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

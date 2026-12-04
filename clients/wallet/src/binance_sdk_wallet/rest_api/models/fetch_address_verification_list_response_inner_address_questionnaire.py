@@ -26,10 +26,18 @@ class FetchAddressVerificationListResponseInnerAddressQuestionnaire(BaseModel):
     FetchAddressVerificationListResponseInnerAddressQuestionnaire
     """  # noqa: E501
 
-    send_to: Optional[StrictInt] = Field(default=None, alias="sendTo")
-    satoshi_token: Optional[StrictStr] = Field(default=None, alias="satoshiToken")
-    is_address_owner: Optional[StrictInt] = Field(default=None, alias="isAddressOwner")
-    verify_method: Optional[StrictInt] = Field(default=None, alias="verifyMethod")
+    send_to: Optional[StrictInt] = Field(
+        default=None, alias="sendTo", json_schema_extra={"examples": [1]}
+    )
+    satoshi_token: Optional[StrictStr] = Field(
+        default=None, alias="satoshiToken", json_schema_extra={"examples": ["AVAX"]}
+    )
+    is_address_owner: Optional[StrictInt] = Field(
+        default=None, alias="isAddressOwner", json_schema_extra={"examples": [1]}
+    )
+    verify_method: Optional[StrictInt] = Field(
+        default=None, alias="verifyMethod", json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "sendTo",

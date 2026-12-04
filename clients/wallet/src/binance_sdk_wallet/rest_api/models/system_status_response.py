@@ -27,10 +27,14 @@ class SystemStatusResponse(BaseModel):
     """  # noqa: E501
 
     status: Optional[StrictInt] = Field(
-        default=None, description="0: normal，1：system maintenance"
+        default=None,
+        description="0: normal，1：system maintenance",
+        json_schema_extra={"examples": [0]},
     )
     msg: Optional[StrictStr] = Field(
-        default=None, description='"normal", "system_maintenance"'
+        default=None,
+        description='"normal", "system_maintenance"',
+        json_schema_extra={"examples": ["normal"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["status", "msg"]

@@ -29,25 +29,86 @@ class AllCoinsInformationResponseInner(BaseModel):
     AllCoinsInformationResponseInner
     """  # noqa: E501
 
-    coin: Optional[StrictStr] = None
+    coin: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1MBABYDOGE"]}
+    )
     deposit_all_enable: Optional[StrictBool] = Field(
-        default=None, alias="depositAllEnable"
+        default=None, alias="depositAllEnable", json_schema_extra={"examples": [True]}
     )
     withdraw_all_enable: Optional[StrictBool] = Field(
-        default=None, alias="withdrawAllEnable"
+        default=None, alias="withdrawAllEnable", json_schema_extra={"examples": [True]}
     )
-    name: Optional[StrictStr] = None
-    free: Optional[StrictStr] = None
-    locked: Optional[StrictStr] = None
-    freeze: Optional[StrictStr] = None
-    withdrawing: Optional[StrictStr] = None
-    ipoing: Optional[StrictStr] = None
-    ipoable: Optional[StrictStr] = None
-    storage: Optional[StrictStr] = None
-    is_legal_money: Optional[StrictBool] = Field(default=None, alias="isLegalMoney")
-    trading: Optional[StrictBool] = None
+    name: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1M x BABYDOGE"]}
+    )
+    free: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["34941.1"]}
+    )
+    locked: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    freeze: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    withdrawing: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    ipoing: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    ipoable: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    storage: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0"]}
+    )
+    is_legal_money: Optional[StrictBool] = Field(
+        default=None, alias="isLegalMoney", json_schema_extra={"examples": [False]}
+    )
+    trading: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
     network_list: Optional[List[AllCoinsInformationResponseInnerNetworkListInner]] = (
-        Field(default=None, alias="networkList")
+        Field(
+            default=None,
+            alias="networkList",
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "network": "BSC",
+                            "coin": "1MBABYDOGE",
+                            "withdrawIntegerMultiple": "0.01",
+                            "isDefault": False,
+                            "depositEnable": True,
+                            "withdrawEnable": True,
+                            "depositDesc": "",
+                            "withdrawDesc": "",
+                            "specialTips": "",
+                            "specialWithdrawTips": "",
+                            "name": "BNB Smart Chain (BEP20)",
+                            "resetAddressStatus": False,
+                            "addressRegex": "^(0x)[0-9A-Fa-f]{40}$",
+                            "memoRegex": "",
+                            "withdrawFee": "10",
+                            "withdrawMin": "20",
+                            "withdrawMax": "9999999999",
+                            "withdrawInternalMin": "0.01",
+                            "depositDust": "0.01",
+                            "minConfirm": 5,
+                            "unLockConfirm": 0,
+                            "sameAddress": False,
+                            "withdrawTag": False,
+                            "estimatedArrivalTime": 1,
+                            "busy": False,
+                            "contractAddressUrl": "https://bscscan.com/token/",
+                            "contractAddress": "0xc748673057861a797275cd8a068abb95a902e8de",
+                            "denomination": 1000000,
+                        }
+                    ]
+                ]
+            },
+        )
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
