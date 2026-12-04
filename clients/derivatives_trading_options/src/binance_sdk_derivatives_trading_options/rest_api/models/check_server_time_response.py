@@ -27,7 +27,10 @@ class CheckServerTimeResponse(BaseModel):
     """  # noqa: E501
 
     server_time: Optional[StrictInt] = Field(
-        default=None, description="server Time", alias="serverTime"
+        default=None,
+        description="server Time",
+        alias="serverTime",
+        json_schema_extra={"examples": [1592387156596]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["serverTime"]

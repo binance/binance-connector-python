@@ -26,13 +26,27 @@ class RiskLevelChange(BaseModel):
     RiskLevelChange
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1587727187525]},
+    )
     s: Optional[StrictStr] = Field(
         default=None,
         description="Risk level. This feature only applies to VIP and Market Maker accounts. Risk level is re-evaluated on: funds transfer, trade fill, option expiry.",
+        json_schema_extra={"examples": ["REDUCE_ONLY"]},
     )
-    mb: Optional[StrictStr] = Field(default=None, description="Margin balance")
-    mm: Optional[StrictStr] = Field(default=None, description="Maintenance margin")
+    mb: Optional[StrictStr] = Field(
+        default=None,
+        description="Margin balance",
+        json_schema_extra={"examples": ["1534.11708371"]},
+    )
+    mm: Optional[StrictStr] = Field(
+        default=None,
+        description="Maintenance margin",
+        json_schema_extra={"examples": ["254789.11708371"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["E", "s", "mb", "mm"]
 

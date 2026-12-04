@@ -29,9 +29,17 @@ class GreekUpdate(BaseModel):
     GreekUpdate
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1762917544216]},
+    )
     T: Optional[StrictInt] = Field(
-        default=None, description="Transaction Time", alias="T"
+        default=None,
+        description="Transaction Time",
+        alias="T",
+        json_schema_extra={"examples": [1762917544216]},
     )
     G: Optional[List[GreekUpdateGInner]] = Field(default=None, alias="G")
     additional_properties: Dict[str, Any] = {}

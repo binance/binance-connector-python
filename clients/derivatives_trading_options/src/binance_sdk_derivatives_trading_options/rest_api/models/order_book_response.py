@@ -29,15 +29,29 @@ class OrderBookResponse(BaseModel):
 
     bids: Optional[
         List[Annotated[List[StrictStr], Field(min_length=2, max_length=2)]]
-    ] = Field(default=None, description="Bid orders. Each entry is [price, quantity].")
+    ] = Field(
+        default=None,
+        description="Bid orders. Each entry is [price, quantity].",
+        json_schema_extra={"examples": [[["1000.000", "0.1000"]]]},
+    )
     asks: Optional[
         List[Annotated[List[StrictStr], Field(min_length=2, max_length=2)]]
-    ] = Field(default=None, description="Ask orders. Each entry is [price, quantity].")
+    ] = Field(
+        default=None,
+        description="Ask orders. Each entry is [price, quantity].",
+        json_schema_extra={"examples": [[["1900.000", "0.1000"]]]},
+    )
     T: Optional[StrictInt] = Field(
-        default=None, description="transaction time", alias="T"
+        default=None,
+        description="transaction time",
+        alias="T",
+        json_schema_extra={"examples": [1762780909676]},
     )
     last_update_id: Optional[StrictInt] = Field(
-        default=None, description="update id", alias="lastUpdateId"
+        default=None,
+        description="update id",
+        alias="lastUpdateId",
+        json_schema_extra={"examples": [361]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["bids", "asks", "T", "lastUpdateId"]

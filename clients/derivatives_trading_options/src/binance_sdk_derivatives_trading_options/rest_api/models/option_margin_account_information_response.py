@@ -33,26 +33,76 @@ class OptionMarginAccountInformationResponse(BaseModel):
     """  # noqa: E501
 
     asset: Optional[List[OptionMarginAccountInformationResponseAssetInner]] = Field(
-        default=None, description="asset"
+        default=None,
+        description="asset",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "USDT",
+                        "marginBalance": "10099.448",
+                        "equity": "10094.44662",
+                        "available": "8725.92524",
+                        "initialMargin": "1084.52138",
+                        "maintMargin": "151.00138",
+                        "unrealizedPNL": "-5.00138",
+                        "adjustedEquity": "34.13282285",
+                    }
+                ]
+            ]
+        },
     )
     greek: Optional[List[OptionMarginAccountInformationResponseGreekInner]] = Field(
-        default=None, description="greek"
+        default=None,
+        description="greek",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "underlying": "BTCUSDT",
+                        "delta": "-0.05",
+                        "gamma": "-0.002",
+                        "theta": "-0.05",
+                        "vega": "-0.002",
+                    }
+                ]
+            ]
+        },
     )
-    time: Optional[StrictInt] = Field(default=None, description="time")
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="time",
+        json_schema_extra={"examples": [1762843368098]},
+    )
     can_trade: Optional[StrictBool] = Field(
-        default=None, description="can Trade", alias="canTrade"
+        default=None,
+        description="can Trade",
+        alias="canTrade",
+        json_schema_extra={"examples": [True]},
     )
     can_deposit: Optional[StrictBool] = Field(
-        default=None, description="can Deposit", alias="canDeposit"
+        default=None,
+        description="can Deposit",
+        alias="canDeposit",
+        json_schema_extra={"examples": [True]},
     )
     can_withdraw: Optional[StrictBool] = Field(
-        default=None, description="can Withdraw", alias="canWithdraw"
+        default=None,
+        description="can Withdraw",
+        alias="canWithdraw",
+        json_schema_extra={"examples": [True]},
     )
     reduce_only: Optional[StrictBool] = Field(
-        default=None, description="reduce Only", alias="reduceOnly"
+        default=None,
+        description="reduce Only",
+        alias="reduceOnly",
+        json_schema_extra={"examples": [False]},
     )
     trade_group_id: Optional[StrictInt] = Field(
-        default=None, description="Trade group ID", alias="tradeGroupId"
+        default=None,
+        description="Trade group ID",
+        alias="tradeGroupId",
+        json_schema_extra={"examples": [-1]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

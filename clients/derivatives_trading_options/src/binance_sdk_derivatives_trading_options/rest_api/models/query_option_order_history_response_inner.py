@@ -27,48 +27,100 @@ class QueryOptionOrderHistoryResponseInner(BaseModel):
     """  # noqa: E501
 
     order_id: Optional[StrictInt] = Field(
-        default=None, description="order Id", alias="orderId"
+        default=None,
+        description="order Id",
+        alias="orderId",
+        json_schema_extra={"examples": [4611875134427365000]},
     )
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol")
-    price: Optional[StrictStr] = Field(default=None, description="price")
-    quantity: Optional[StrictStr] = Field(default=None, description="quantity")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol",
+        json_schema_extra={"examples": ["BTC-200730-9000-C"]},
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, description="price", json_schema_extra={"examples": ["100"]}
+    )
+    quantity: Optional[StrictStr] = Field(
+        default=None, description="quantity", json_schema_extra={"examples": ["1"]}
+    )
     executed_qty: Optional[StrictStr] = Field(
-        default=None, description="executed Qty", alias="executedQty"
+        default=None,
+        description="executed Qty",
+        alias="executedQty",
+        json_schema_extra={"examples": ["0"]},
     )
-    side: Optional[StrictStr] = Field(default=None, description="side")
-    type: Optional[StrictStr] = Field(default=None, description="type")
+    side: Optional[StrictStr] = Field(
+        default=None, description="side", json_schema_extra={"examples": ["BUY"]}
+    )
+    type: Optional[StrictStr] = Field(
+        default=None, description="type", json_schema_extra={"examples": ["LIMIT"]}
+    )
     time_in_force: Optional[StrictStr] = Field(
-        default=None, description="time In Force", alias="timeInForce"
+        default=None,
+        description="time In Force",
+        alias="timeInForce",
+        json_schema_extra={"examples": ["GTC"]},
     )
     reduce_only: Optional[StrictBool] = Field(
-        default=None, description="reduce Only", alias="reduceOnly"
+        default=None,
+        description="reduce Only",
+        alias="reduceOnly",
+        json_schema_extra={"examples": [False]},
     )
     create_time: Optional[StrictInt] = Field(
-        default=None, description="create Time", alias="createTime"
+        default=None,
+        description="create Time",
+        alias="createTime",
+        json_schema_extra={"examples": [1592465880683]},
     )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="update Time", alias="updateTime"
+        default=None,
+        description="update Time",
+        alias="updateTime",
+        json_schema_extra={"examples": [1592465880683]},
     )
-    status: Optional[StrictStr] = Field(default=None, description="status")
+    status: Optional[StrictStr] = Field(
+        default=None, description="status", json_schema_extra={"examples": ["ACCEPTED"]}
+    )
     avg_price: Optional[StrictStr] = Field(
-        default=None, description="avg Price", alias="avgPrice"
+        default=None,
+        description="avg Price",
+        alias="avgPrice",
+        json_schema_extra={"examples": ["0"]},
     )
     client_order_id: Optional[StrictStr] = Field(
-        default=None, description="client Order Id", alias="clientOrderId"
+        default=None,
+        description="client Order Id",
+        alias="clientOrderId",
+        json_schema_extra={"examples": [""]},
     )
     price_scale: Optional[StrictInt] = Field(
-        default=None, description="price Scale", alias="priceScale"
+        default=None,
+        description="price Scale",
+        alias="priceScale",
+        json_schema_extra={"examples": [2]},
     )
     quantity_scale: Optional[StrictInt] = Field(
-        default=None, description="quantity Scale", alias="quantityScale"
+        default=None,
+        description="quantity Scale",
+        alias="quantityScale",
+        json_schema_extra={"examples": [2]},
     )
     option_side: Optional[StrictStr] = Field(
-        default=None, description="option Side", alias="optionSide"
+        default=None,
+        description="option Side",
+        alias="optionSide",
+        json_schema_extra={"examples": ["CALL"]},
     )
     quote_asset: Optional[StrictStr] = Field(
-        default=None, description="quote Asset", alias="quoteAsset"
+        default=None,
+        description="quote Asset",
+        alias="quoteAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
-    mmp: Optional[StrictBool] = Field(default=None, description="mmp")
+    mmp: Optional[StrictBool] = Field(
+        default=None, description="mmp", json_schema_extra={"examples": [False]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "orderId",

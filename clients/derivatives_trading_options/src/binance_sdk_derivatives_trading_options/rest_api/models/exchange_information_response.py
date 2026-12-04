@@ -39,10 +39,15 @@ class ExchangeInformationResponse(BaseModel):
     """  # noqa: E501
 
     timezone: Optional[StrictStr] = Field(
-        default=None, description="Time zone used by the server"
+        default=None,
+        description="Time zone used by the server",
+        json_schema_extra={"examples": ["UTC"]},
     )
     server_time: Optional[StrictInt] = Field(
-        default=None, description="Current system time", alias="serverTime"
+        default=None,
+        description="Current system time",
+        alias="serverTime",
+        json_schema_extra={"examples": [1592387337630]},
     )
     option_contracts: Optional[
         List[ExchangeInformationResponseOptionContractsInner]
@@ -50,17 +55,87 @@ class ExchangeInformationResponse(BaseModel):
         default=None,
         description="Option contract underlying asset info",
         alias="optionContracts",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "baseAsset": "BTC",
+                        "quoteAsset": "USDT",
+                        "underlying": "BTCUSDT",
+                        "settleAsset": "USDT",
+                    }
+                ]
+            ]
+        },
     )
     option_assets: Optional[List[ExchangeInformationResponseOptionAssetsInner]] = Field(
-        default=None, description="Option asset info", alias="optionAssets"
+        default=None,
+        description="Option asset info",
+        alias="optionAssets",
+        json_schema_extra={"examples": [[{"name": "USDT"}]]},
     )
     option_symbols: Optional[List[ExchangeInformationResponseOptionSymbolsInner]] = (
         Field(
-            default=None, description="Option trading pair info", alias="optionSymbols"
+            default=None,
+            description="Option trading pair info",
+            alias="optionSymbols",
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "expiryDate": 1660521600000,
+                            "filters": [
+                                {
+                                    "filterType": "PRICE_FILTER",
+                                    "minPrice": "0.02",
+                                    "maxPrice": "80000.01",
+                                    "tickSize": "0.01",
+                                    "minQty": "0.01",
+                                    "maxQty": "100",
+                                    "stepSize": "0.01",
+                                }
+                            ],
+                            "symbol": "BTC-220815-50000-C",
+                            "side": "CALL",
+                            "strikePrice": "50000",
+                            "underlying": "BTCUSDT",
+                            "unit": 1,
+                            "liquidationFeeRate": "0.0019000",
+                            "minQty": "0.01",
+                            "maxQty": "100",
+                            "initialMargin": "0.15",
+                            "maintenanceMargin": "0.075",
+                            "minInitialMargin": "0.1",
+                            "minMaintenanceMargin": "0.05",
+                            "priceScale": 2,
+                            "quantityScale": 2,
+                            "quoteAsset": "USDT",
+                            "contractType": "CRYPTO_OPTIONS",
+                            "underlyingType": "CRYPTO",
+                            "nakedSell": False,
+                            "status": "TRADING",
+                        }
+                    ]
+                ]
+            },
         )
     )
     rate_limits: Optional[List[ExchangeInformationResponseRateLimitsInner]] = Field(
-        default=None, description="rate Limits", alias="rateLimits"
+        default=None,
+        description="rate Limits",
+        alias="rateLimits",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "rateLimitType": "REQUEST_WEIGHT",
+                        "interval": "MINUTE",
+                        "intervalNum": 1,
+                        "limit": 2400,
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

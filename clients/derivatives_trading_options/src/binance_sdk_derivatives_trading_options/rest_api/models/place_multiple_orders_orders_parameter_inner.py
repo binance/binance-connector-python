@@ -35,31 +35,44 @@ class PlaceMultipleOrdersOrdersParameterInner(BaseModel):
     PlaceMultipleOrdersOrdersParameterInner
     """  # noqa: E501
 
-    symbol: StrictStr
-    side: StrictStr
-    type: StrictStr
-    quantity: Union[StrictFloat, StrictInt] = Field(description="Order Quantity")
-    price: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="Order Price"
+    symbol: StrictStr = Field(json_schema_extra={"examples": ["BTC-200730-9000-C"]})
+    side: StrictStr = Field(json_schema_extra={"examples": ["BUY"]})
+    type: StrictStr = Field(json_schema_extra={"examples": ["LIMIT"]})
+    quantity: Union[StrictFloat, StrictInt] = Field(
+        description="Order Quantity", json_schema_extra={"examples": [1.0]}
     )
-    time_in_force: Optional[StrictStr] = Field(default="GTC", alias="timeInForce")
-    reduce_only: Optional[StrictBool] = Field(default=False, alias="reduceOnly")
-    post_only: Optional[StrictBool] = Field(default=False, alias="postOnly")
+    price: Optional[Union[StrictFloat, StrictInt]] = Field(
+        default=None, description="Order Price", json_schema_extra={"examples": [1.0]}
+    )
+    time_in_force: Optional[StrictStr] = Field(
+        default="GTC", alias="timeInForce", json_schema_extra={"examples": ["GTC"]}
+    )
+    reduce_only: Optional[StrictBool] = Field(
+        default=False, alias="reduceOnly", json_schema_extra={"examples": [False]}
+    )
+    post_only: Optional[StrictBool] = Field(
+        default=False, alias="postOnly", json_schema_extra={"examples": [False]}
+    )
     new_order_resp_type: Optional[StrictStr] = Field(
-        default="ACK", alias="newOrderRespType"
+        default="ACK", alias="newOrderRespType", json_schema_extra={"examples": ["ACK"]}
     )
     client_order_id: Optional[StrictStr] = Field(
         default=None,
         description="User-defined order ID cannot be repeated in pending orders",
         alias="clientOrderId",
+        json_schema_extra={"examples": ["1"]},
     )
     is_mmp: Optional[StrictBool] = Field(
-        default=None, description="is market maker protection order", alias="isMmp"
+        default=None,
+        description="is market maker protection order",
+        alias="isMmp",
+        json_schema_extra={"examples": [True]},
     )
     self_trade_prevention_mode: Optional[StrictStr] = Field(
         default="EXPIRE_MAKER",
         description="EXPIRE_TAKER: expire taker order when STP triggers/ EXPIRE_MAKER: expire maker order when STP triggers/ EXPIRE_BOTH: expire both orders when STP triggers; Default EXPIRE_MAKER",
         alias="selfTradePreventionMode",
+        json_schema_extra={"examples": ["NONE"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

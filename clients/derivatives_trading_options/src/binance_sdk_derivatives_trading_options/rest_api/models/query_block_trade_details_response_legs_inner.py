@@ -26,10 +26,20 @@ class QueryBlockTradeDetailsResponseLegsInner(BaseModel):
     QueryBlockTradeDetailsResponseLegsInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol")
-    side: Optional[StrictStr] = Field(default=None, description="side")
-    quantity: Optional[StrictStr] = Field(default=None, description="quantity")
-    price: Optional[StrictStr] = Field(default=None, description="price")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol",
+        json_schema_extra={"examples": ["BNB-241101-700-C"]},
+    )
+    side: Optional[StrictStr] = Field(
+        default=None, description="side", json_schema_extra={"examples": ["SELL"]}
+    )
+    quantity: Optional[StrictStr] = Field(
+        default=None, description="quantity", json_schema_extra={"examples": ["1.66"]}
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, description="price", json_schema_extra={"examples": ["20"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "side", "quantity", "price"]
 

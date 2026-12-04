@@ -26,11 +26,31 @@ class GreekUpdateGInner(BaseModel):
     GreekUpdateGInner
     """  # noqa: E501
 
-    u: Optional[StrictStr] = Field(default=None, description="Underlying")
-    d: Optional[StrictStr] = Field(default=None, description="Delta")
-    g: Optional[StrictStr] = Field(default=None, description="Gamma")
-    t: Optional[StrictStr] = Field(default=None, description="Theta")
-    v: Optional[StrictStr] = Field(default=None, description="Vega")
+    u: Optional[StrictStr] = Field(
+        default=None,
+        description="Underlying",
+        json_schema_extra={"examples": ["BTCUSDT"]},
+    )
+    d: Optional[StrictStr] = Field(
+        default=None,
+        description="Delta",
+        json_schema_extra={"examples": ["-0.01304097"]},
+    )
+    g: Optional[StrictStr] = Field(
+        default=None,
+        description="Gamma",
+        json_schema_extra={"examples": ["-0.00000124"]},
+    )
+    t: Optional[StrictStr] = Field(
+        default=None,
+        description="Theta",
+        json_schema_extra={"examples": ["16.11648100"]},
+    )
+    v: Optional[StrictStr] = Field(
+        default=None,
+        description="Vega",
+        json_schema_extra={"examples": ["-3.83444011"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["u", "d", "g", "t", "v"]
 

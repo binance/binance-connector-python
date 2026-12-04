@@ -26,24 +26,48 @@ class RecentTradesListResponseInner(BaseModel):
     RecentTradesListResponseInner
     """  # noqa: E501
 
-    id: Optional[StrictInt] = Field(default=None, description="id")
-    trade_id: Optional[StrictInt] = Field(
-        default=None, description="TradeId", alias="tradeId"
+    id: Optional[StrictInt] = Field(
+        default=None,
+        description="id",
+        json_schema_extra={"examples": [2323857420768529000]},
     )
-    symbol: Optional[StrictStr] = Field(default=None, description="Option trading pair")
+    trade_id: Optional[StrictInt] = Field(
+        default=None,
+        description="TradeId",
+        alias="tradeId",
+        json_schema_extra={"examples": [1]},
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="Option trading pair",
+        json_schema_extra={"examples": ["BTC-251123-126000-C"]},
+    )
     price: Optional[StrictStr] = Field(
-        default=None, description="Completed trade price"
+        default=None,
+        description="Completed trade price",
+        json_schema_extra={"examples": ["1300"]},
     )
     qty: Optional[StrictStr] = Field(
-        default=None, description="Completed trade quantity"
+        default=None,
+        description="Completed trade quantity",
+        json_schema_extra={"examples": ["0.1"]},
     )
     quote_qty: Optional[StrictStr] = Field(
-        default=None, description="Completed trade amount", alias="quoteQty"
+        default=None,
+        description="Completed trade amount",
+        alias="quoteQty",
+        json_schema_extra={"examples": ["130"]},
     )
     side: Optional[StrictInt] = Field(
-        default=None, description="Completed trade direction（-1 Sell，1 Buy）"
+        default=None,
+        description="Completed trade direction（-1 Sell，1 Buy）",
+        json_schema_extra={"examples": [-1]},
     )
-    time: Optional[StrictInt] = Field(default=None, description="Time")
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="Time",
+        json_schema_extra={"examples": [1762780453623]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "id",

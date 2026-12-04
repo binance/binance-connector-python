@@ -26,10 +26,26 @@ class BalancePositionUpdatePInner(BaseModel):
     BalancePositionUpdatePInner
     """  # noqa: E501
 
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    c: Optional[StrictStr] = Field(default=None, description="Position quantity")
-    p: Optional[StrictStr] = Field(default=None, description="Position value")
-    a: Optional[StrictStr] = Field(default=None, description="Average entry price")
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="Symbol",
+        json_schema_extra={"examples": ["BTC-251123-126000-C"]},
+    )
+    c: Optional[StrictStr] = Field(
+        default=None,
+        description="Position quantity",
+        json_schema_extra={"examples": ["-0.1000"]},
+    )
+    p: Optional[StrictStr] = Field(
+        default=None,
+        description="Position value",
+        json_schema_extra={"examples": ["-120.00000000"]},
+    )
+    a: Optional[StrictStr] = Field(
+        default=None,
+        description="Average entry price",
+        json_schema_extra={"examples": ["1200.00000000"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["s", "c", "p", "a"]
 

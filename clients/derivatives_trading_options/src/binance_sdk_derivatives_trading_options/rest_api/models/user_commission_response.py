@@ -30,7 +30,19 @@ class UserCommissionResponse(BaseModel):
     """  # noqa: E501
 
     commissions: Optional[List[UserCommissionResponseCommissionsInner]] = Field(
-        default=None, description="commissions"
+        default=None,
+        description="commissions",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "underlying": "BTCUSDT",
+                        "makerFee": "0.000240",
+                        "takerFee": "0.000240",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["commissions"]

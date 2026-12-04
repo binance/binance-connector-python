@@ -27,27 +27,45 @@ class ResetMarketMakerProtectionConfigResponse(BaseModel):
     """  # noqa: E501
 
     underlying_id: Optional[StrictInt] = Field(
-        default=None, description="underlying Id", alias="underlyingId"
+        default=None,
+        description="underlying Id",
+        alias="underlyingId",
+        json_schema_extra={"examples": [2]},
     )
-    underlying: Optional[StrictStr] = Field(default=None, description="underlying")
+    underlying: Optional[StrictStr] = Field(
+        default=None,
+        description="underlying",
+        json_schema_extra={"examples": ["BTCUSDT"]},
+    )
     window_time_in_milliseconds: Optional[StrictInt] = Field(
         default=None,
         description="window Time In Milliseconds",
         alias="windowTimeInMilliseconds",
+        json_schema_extra={"examples": [3000]},
     )
     frozen_time_in_milliseconds: Optional[StrictInt] = Field(
         default=None,
         description="frozen Time In Milliseconds",
         alias="frozenTimeInMilliseconds",
+        json_schema_extra={"examples": [300000]},
     )
     qty_limit: Optional[StrictStr] = Field(
-        default=None, description="qty Limit", alias="qtyLimit"
+        default=None,
+        description="qty Limit",
+        alias="qtyLimit",
+        json_schema_extra={"examples": ["2"]},
     )
     delta_limit: Optional[StrictStr] = Field(
-        default=None, description="delta Limit", alias="deltaLimit"
+        default=None,
+        description="delta Limit",
+        alias="deltaLimit",
+        json_schema_extra={"examples": ["2.3"]},
     )
     last_trigger_time: Optional[StrictInt] = Field(
-        default=None, description="last Trigger Time", alias="lastTriggerTime"
+        default=None,
+        description="last Trigger Time",
+        alias="lastTriggerTime",
+        json_schema_extra={"examples": [0]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

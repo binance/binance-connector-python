@@ -27,16 +27,27 @@ class ExchangeInformationResponseOptionContractsInner(BaseModel):
     """  # noqa: E501
 
     base_asset: Optional[StrictStr] = Field(
-        default=None, description="Base currency", alias="baseAsset"
+        default=None,
+        description="Base currency",
+        alias="baseAsset",
+        json_schema_extra={"examples": ["BTC"]},
     )
     quote_asset: Optional[StrictStr] = Field(
-        default=None, description="Quotation asset", alias="quoteAsset"
+        default=None,
+        description="Quotation asset",
+        alias="quoteAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
     underlying: Optional[StrictStr] = Field(
-        default=None, description="Name of the underlying asset of the option contract"
+        default=None,
+        description="Name of the underlying asset of the option contract",
+        json_schema_extra={"examples": ["BTCUSDT"]},
     )
     settle_asset: Optional[StrictStr] = Field(
-        default=None, description="Settlement currency", alias="settleAsset"
+        default=None,
+        description="Settlement currency",
+        alias="settleAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

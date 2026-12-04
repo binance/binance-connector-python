@@ -26,32 +26,73 @@ class UserExerciseRecordResponseInner(BaseModel):
     UserExerciseRecordResponseInner
     """  # noqa: E501
 
-    id: Optional[StrictStr] = Field(default=None, description="id")
-    currency: Optional[StrictStr] = Field(default=None, description="currency")
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol")
-    exercise_price: Optional[StrictStr] = Field(
-        default=None, description="exercise Price", alias="exercisePrice"
+    id: Optional[StrictStr] = Field(
+        default=None,
+        description="id",
+        json_schema_extra={"examples": ["1125899906842624042"]},
     )
-    quantity: Optional[StrictStr] = Field(default=None, description="quantity")
-    amount: Optional[StrictStr] = Field(default=None, description="amount")
-    fee: Optional[StrictStr] = Field(default=None, description="fee")
+    currency: Optional[StrictStr] = Field(
+        default=None, description="currency", json_schema_extra={"examples": ["USDT"]}
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol",
+        json_schema_extra={"examples": ["BTC-220721-25000-C"]},
+    )
+    exercise_price: Optional[StrictStr] = Field(
+        default=None,
+        description="exercise Price",
+        alias="exercisePrice",
+        json_schema_extra={"examples": ["25000.00000000"]},
+    )
+    quantity: Optional[StrictStr] = Field(
+        default=None,
+        description="quantity",
+        json_schema_extra={"examples": ["1.00000000"]},
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="amount",
+        json_schema_extra={"examples": ["0.00000000"]},
+    )
+    fee: Optional[StrictStr] = Field(
+        default=None, description="fee", json_schema_extra={"examples": ["0.00000000"]}
+    )
     create_date: Optional[StrictInt] = Field(
-        default=None, description="create Date", alias="createDate"
+        default=None,
+        description="create Date",
+        alias="createDate",
+        json_schema_extra={"examples": [1658361600000]},
     )
     price_scale: Optional[StrictInt] = Field(
-        default=None, description="price Scale", alias="priceScale"
+        default=None,
+        description="price Scale",
+        alias="priceScale",
+        json_schema_extra={"examples": [2]},
     )
     quantity_scale: Optional[StrictInt] = Field(
-        default=None, description="quantity Scale", alias="quantityScale"
+        default=None,
+        description="quantity Scale",
+        alias="quantityScale",
+        json_schema_extra={"examples": [2]},
     )
     option_side: Optional[StrictStr] = Field(
-        default=None, description="option Side", alias="optionSide"
+        default=None,
+        description="option Side",
+        alias="optionSide",
+        json_schema_extra={"examples": ["CALL"]},
     )
     position_side: Optional[StrictStr] = Field(
-        default=None, description="position Side", alias="positionSide"
+        default=None,
+        description="position Side",
+        alias="positionSide",
+        json_schema_extra={"examples": ["LONG"]},
     )
     quote_asset: Optional[StrictStr] = Field(
-        default=None, description="quote Asset", alias="quoteAsset"
+        default=None,
+        description="quote Asset",
+        alias="quoteAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

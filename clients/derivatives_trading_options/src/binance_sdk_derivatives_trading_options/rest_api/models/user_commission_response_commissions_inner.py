@@ -26,12 +26,22 @@ class UserCommissionResponseCommissionsInner(BaseModel):
     UserCommissionResponseCommissionsInner
     """  # noqa: E501
 
-    underlying: Optional[StrictStr] = Field(default=None, description="underlying")
+    underlying: Optional[StrictStr] = Field(
+        default=None,
+        description="underlying",
+        json_schema_extra={"examples": ["BTCUSDT"]},
+    )
     maker_fee: Optional[StrictStr] = Field(
-        default=None, description="maker Fee", alias="makerFee"
+        default=None,
+        description="maker Fee",
+        alias="makerFee",
+        json_schema_extra={"examples": ["0.000240"]},
     )
     taker_fee: Optional[StrictStr] = Field(
-        default=None, description="taker Fee", alias="takerFee"
+        default=None,
+        description="taker Fee",
+        alias="takerFee",
+        json_schema_extra={"examples": ["0.000240"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["underlying", "makerFee", "takerFee"]

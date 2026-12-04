@@ -26,37 +26,88 @@ class AccountTradeListResponseInner(BaseModel):
     AccountTradeListResponseInner
     """  # noqa: E501
 
-    id: Optional[StrictInt] = Field(default=None, description="unique id")
+    id: Optional[StrictInt] = Field(
+        default=None,
+        description="unique id",
+        json_schema_extra={"examples": [4611875134427365000]},
+    )
     trade_id: Optional[StrictInt] = Field(
-        default=None, description="trade id", alias="tradeId"
+        default=None,
+        description="trade id",
+        alias="tradeId",
+        json_schema_extra={"examples": [239]},
     )
     order_id: Optional[StrictInt] = Field(
-        default=None, description="order id", alias="orderId"
+        default=None,
+        description="order id",
+        alias="orderId",
+        json_schema_extra={"examples": [4611875134427365000]},
     )
-    symbol: Optional[StrictStr] = Field(default=None, description="option symbol")
-    price: Optional[StrictStr] = Field(default=None, description="trade price")
-    quantity: Optional[StrictStr] = Field(default=None, description="trade quantity")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="option symbol",
+        json_schema_extra={"examples": ["BTC-200730-9000-C"]},
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, description="trade price", json_schema_extra={"examples": ["100"]}
+    )
+    quantity: Optional[StrictStr] = Field(
+        default=None,
+        description="trade quantity",
+        json_schema_extra={"examples": ["1"]},
+    )
     fee: Optional[StrictStr] = Field(
-        default=None, description="fee(negative is fee deduction)"
+        default=None,
+        description="fee(negative is fee deduction)",
+        json_schema_extra={"examples": ["-1.04378629"]},
     )
     realized_profit: Optional[StrictStr] = Field(
-        default=None, description="realized profit/loss", alias="realizedProfit"
+        default=None,
+        description="realized profit/loss",
+        alias="realizedProfit",
+        json_schema_extra={"examples": ["0.00000000"]},
     )
-    side: Optional[StrictStr] = Field(default=None, description="order side")
-    type: Optional[StrictStr] = Field(default=None, description="order type")
-    liquidity: Optional[StrictStr] = Field(default=None, description="TAKER or MAKER")
-    time: Optional[StrictInt] = Field(default=None, description="trade time")
+    side: Optional[StrictStr] = Field(
+        default=None, description="order side", json_schema_extra={"examples": ["BUY"]}
+    )
+    type: Optional[StrictStr] = Field(
+        default=None,
+        description="order type",
+        json_schema_extra={"examples": ["LIMIT"]},
+    )
+    liquidity: Optional[StrictStr] = Field(
+        default=None,
+        description="TAKER or MAKER",
+        json_schema_extra={"examples": ["TAKER"]},
+    )
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="trade time",
+        json_schema_extra={"examples": [1592465880683]},
+    )
     price_scale: Optional[StrictInt] = Field(
-        default=None, description="price Scale", alias="priceScale"
+        default=None,
+        description="price Scale",
+        alias="priceScale",
+        json_schema_extra={"examples": [2]},
     )
     quantity_scale: Optional[StrictInt] = Field(
-        default=None, description="quantity Scale", alias="quantityScale"
+        default=None,
+        description="quantity Scale",
+        alias="quantityScale",
+        json_schema_extra={"examples": [2]},
     )
     option_side: Optional[StrictStr] = Field(
-        default=None, description="option Side", alias="optionSide"
+        default=None,
+        description="option Side",
+        alias="optionSide",
+        json_schema_extra={"examples": ["CALL"]},
     )
     quote_asset: Optional[StrictStr] = Field(
-        default=None, description="quote Asset", alias="quoteAsset"
+        default=None,
+        description="quote Asset",
+        alias="quoteAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

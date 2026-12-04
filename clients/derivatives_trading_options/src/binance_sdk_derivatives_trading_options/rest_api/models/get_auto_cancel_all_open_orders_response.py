@@ -26,9 +26,16 @@ class GetAutoCancelAllOpenOrdersResponse(BaseModel):
     GetAutoCancelAllOpenOrdersResponse
     """  # noqa: E501
 
-    underlying: Optional[StrictStr] = Field(default=None, description="underlying")
+    underlying: Optional[StrictStr] = Field(
+        default=None,
+        description="underlying",
+        json_schema_extra={"examples": ["ETHUSDT"]},
+    )
     countdown_time: Optional[StrictInt] = Field(
-        default=None, description="countdown Time", alias="countdownTime"
+        default=None,
+        description="countdown Time",
+        alias="countdownTime",
+        json_schema_extra={"examples": [100000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["underlying", "countdownTime"]

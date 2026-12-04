@@ -27,55 +27,107 @@ class AccountBlockTradeListResponseInnerLegsInner(BaseModel):
     """  # noqa: E501
 
     create_time: Optional[StrictInt] = Field(
-        default=None, description="create Time", alias="createTime"
+        default=None,
+        description="create Time",
+        alias="createTime",
+        json_schema_extra={"examples": [1730170445600]},
     )
     update_time: Optional[StrictInt] = Field(
-        default=None, description="update Time", alias="updateTime"
+        default=None,
+        description="update Time",
+        alias="updateTime",
+        json_schema_extra={"examples": [1730170445600]},
     )
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol",
+        json_schema_extra={"examples": ["BNB-241101-700-C"]},
+    )
     order_id: Optional[StrictStr] = Field(
-        default=None, description="order Id", alias="orderId"
+        default=None,
+        description="order Id",
+        alias="orderId",
+        json_schema_extra={"examples": ["4675011431944499203"]},
     )
     order_price: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="order Price", alias="orderPrice"
+        default=None,
+        description="order Price",
+        alias="orderPrice",
+        json_schema_extra={"examples": [2.8]},
     )
     order_quantity: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="order Quantity", alias="orderQuantity"
+        default=None,
+        description="order Quantity",
+        alias="orderQuantity",
+        json_schema_extra={"examples": [1.2]},
     )
     order_status: Optional[StrictStr] = Field(
-        default=None, description="order Status", alias="orderStatus"
+        default=None,
+        description="order Status",
+        alias="orderStatus",
+        json_schema_extra={"examples": ["FILLED"]},
     )
     executed_qty: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="executed Qty", alias="executedQty"
+        default=None,
+        description="executed Qty",
+        alias="executedQty",
+        json_schema_extra={"examples": [1.2]},
     )
     executed_amount: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="executed Amount", alias="executedAmount"
+        default=None,
+        description="executed Amount",
+        alias="executedAmount",
+        json_schema_extra={"examples": [3.36]},
     )
     fee: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="fee"
+        default=None, description="fee", json_schema_extra={"examples": [0.336]}
     )
     order_type: Optional[StrictStr] = Field(
-        default=None, description="order Type", alias="orderType"
+        default=None,
+        description="order Type",
+        alias="orderType",
+        json_schema_extra={"examples": ["PREV_QUOTED"]},
     )
     order_side: Optional[StrictStr] = Field(
-        default=None, description="order Side", alias="orderSide"
+        default=None,
+        description="order Side",
+        alias="orderSide",
+        json_schema_extra={"examples": ["BUY"]},
     )
-    id: Optional[StrictStr] = Field(default=None, description="id")
+    id: Optional[StrictStr] = Field(
+        default=None,
+        description="id",
+        json_schema_extra={"examples": ["1125899906900937837"]},
+    )
     trade_id: Optional[StrictInt] = Field(
-        default=None, description="trade Id", alias="tradeId"
+        default=None,
+        description="trade Id",
+        alias="tradeId",
+        json_schema_extra={"examples": [1]},
     )
     trade_price: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="trade Price", alias="tradePrice"
+        default=None,
+        description="trade Price",
+        alias="tradePrice",
+        json_schema_extra={"examples": [2.8]},
     )
     trade_qty: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="trade Qty", alias="tradeQty"
+        default=None,
+        description="trade Qty",
+        alias="tradeQty",
+        json_schema_extra={"examples": [1.2]},
     )
     trade_time: Optional[StrictInt] = Field(
-        default=None, description="trade Time", alias="tradeTime"
+        default=None,
+        description="trade Time",
+        alias="tradeTime",
+        json_schema_extra={"examples": [1730170445600]},
     )
-    liquidity: Optional[StrictStr] = Field(default=None, description="liquidity")
+    liquidity: Optional[StrictStr] = Field(
+        default=None, description="liquidity", json_schema_extra={"examples": ["TAKER"]}
+    )
     commission: Optional[Union[StrictFloat, StrictInt]] = Field(
-        default=None, description="commission"
+        default=None, description="commission", json_schema_extra={"examples": [0.336]}
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

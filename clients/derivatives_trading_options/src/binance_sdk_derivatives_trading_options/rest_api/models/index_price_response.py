@@ -26,9 +26,16 @@ class IndexPriceResponse(BaseModel):
     IndexPriceResponse
     """  # noqa: E501
 
-    time: Optional[StrictInt] = Field(default=None, description="time")
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="time",
+        json_schema_extra={"examples": [1656647305000]},
+    )
     index_price: Optional[StrictStr] = Field(
-        default=None, description="index Price", alias="indexPrice"
+        default=None,
+        description="index Price",
+        alias="indexPrice",
+        json_schema_extra={"examples": ["105917.75"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["time", "indexPrice"]

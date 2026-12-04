@@ -26,25 +26,55 @@ class TradeStreamsResponse(BaseModel):
     TradeStreamsResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="event type")
-    E: Optional[StrictInt] = Field(default=None, description="event time", alias="E")
-    T: Optional[StrictInt] = Field(
-        default=None, description="trade completed time", alias="T"
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="event type",
+        json_schema_extra={"examples": ["trade"]},
     )
-    s: Optional[StrictStr] = Field(default=None, description="Option trading symbol")
-    t: Optional[StrictInt] = Field(default=None, description="trade ID")
-    p: Optional[StrictStr] = Field(default=None, description="price")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="event time",
+        alias="E",
+        json_schema_extra={"examples": [1762856064204]},
+    )
+    T: Optional[StrictInt] = Field(
+        default=None,
+        description="trade completed time",
+        alias="T",
+        json_schema_extra={"examples": [1762856064203]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="Option trading symbol",
+        json_schema_extra={"examples": ["BTC-251123-126000-C"]},
+    )
+    t: Optional[StrictInt] = Field(
+        default=None, description="trade ID", json_schema_extra={"examples": [4]}
+    )
+    p: Optional[StrictStr] = Field(
+        default=None, description="price", json_schema_extra={"examples": ["1300.000"]}
+    )
     q: Optional[StrictStr] = Field(
-        default=None, description="quantity, always positive"
+        default=None,
+        description="quantity, always positive",
+        json_schema_extra={"examples": ["0.1000"]},
     )
     X: Optional[StrictStr] = Field(
         default=None,
         description='trade type enum, "MARKET" for Orderbook trading, "BLOCK" for Block trade',
         alias="X",
+        json_schema_extra={"examples": ["MARKET"]},
     )
-    S: Optional[StrictStr] = Field(default=None, description="direction", alias="S")
+    S: Optional[StrictStr] = Field(
+        default=None,
+        description="direction",
+        alias="S",
+        json_schema_extra={"examples": ["BUY"]},
+    )
     m: Optional[StrictBool] = Field(
-        default=None, description="Is the buyer the market maker?"
+        default=None,
+        description="Is the buyer the market maker?",
+        json_schema_extra={"examples": [False]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

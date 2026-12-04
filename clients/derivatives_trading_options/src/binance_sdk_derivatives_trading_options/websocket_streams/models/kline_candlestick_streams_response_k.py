@@ -26,33 +26,79 @@ class KlineCandlestickStreamsResponseK(BaseModel):
     k
     """  # noqa: E501
 
-    t: Optional[StrictInt] = Field(default=None, description="kline start time")
-    T: Optional[StrictInt] = Field(
-        default=None, description="kline end time", alias="T"
+    t: Optional[StrictInt] = Field(
+        default=None,
+        description="kline start time",
+        json_schema_extra={"examples": [1638747660000]},
     )
-    s: Optional[StrictStr] = Field(default=None, description="Option trading symbol")
-    i: Optional[StrictStr] = Field(default=None, description="candle period")
-    f: Optional[StrictInt] = Field(default=None, description="first trade ID")
-    L: Optional[StrictInt] = Field(default=None, description="last trade ID", alias="L")
-    o: Optional[StrictStr] = Field(default=None, description="open")
-    c: Optional[StrictStr] = Field(default=None, description="close")
-    h: Optional[StrictStr] = Field(default=None, description="high")
-    l: Optional[StrictStr] = Field(default=None, description="low")
-    v: Optional[StrictStr] = Field(default=None, description="volume(in contracts)")
-    n: Optional[StrictInt] = Field(default=None, description="number of trades")
+    T: Optional[StrictInt] = Field(
+        default=None,
+        description="kline end time",
+        alias="T",
+        json_schema_extra={"examples": [1638747719999]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="Option trading symbol",
+        json_schema_extra={"examples": ["BTC-200630-9000-P"]},
+    )
+    i: Optional[StrictStr] = Field(
+        default=None,
+        description="candle period",
+        json_schema_extra={"examples": ["1m"]},
+    )
+    f: Optional[StrictInt] = Field(
+        default=None, description="first trade ID", json_schema_extra={"examples": [0]}
+    )
+    L: Optional[StrictInt] = Field(
+        default=None,
+        description="last trade ID",
+        alias="L",
+        json_schema_extra={"examples": [0]},
+    )
+    o: Optional[StrictStr] = Field(
+        default=None, description="open", json_schema_extra={"examples": ["1000"]}
+    )
+    c: Optional[StrictStr] = Field(
+        default=None, description="close", json_schema_extra={"examples": ["1000"]}
+    )
+    h: Optional[StrictStr] = Field(
+        default=None, description="high", json_schema_extra={"examples": ["1000"]}
+    )
+    l: Optional[StrictStr] = Field(
+        default=None, description="low", json_schema_extra={"examples": ["1000"]}
+    )
+    v: Optional[StrictStr] = Field(
+        default=None,
+        description="volume(in contracts)",
+        json_schema_extra={"examples": ["0"]},
+    )
+    n: Optional[StrictInt] = Field(
+        default=None,
+        description="number of trades",
+        json_schema_extra={"examples": [0]},
+    )
     x: Optional[StrictBool] = Field(
-        default=None, description="current candle has been completed Y/N"
+        default=None,
+        description="current candle has been completed Y/N",
+        json_schema_extra={"examples": [False]},
     )
     q: Optional[StrictStr] = Field(
-        default=None, description="completed trade amount   (in quote asset)"
+        default=None,
+        description="completed trade amount   (in quote asset)",
+        json_schema_extra={"examples": ["0"]},
     )
     V: Optional[StrictStr] = Field(
         default=None,
         description="taker completed trade volume (in contracts)",
         alias="V",
+        json_schema_extra={"examples": ["0"]},
     )
     Q: Optional[StrictStr] = Field(
-        default=None, description="taker trade amount(in quote asset)", alias="Q"
+        default=None,
+        description="taker trade amount(in quote asset)",
+        alias="Q",
+        json_schema_extra={"examples": ["0"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

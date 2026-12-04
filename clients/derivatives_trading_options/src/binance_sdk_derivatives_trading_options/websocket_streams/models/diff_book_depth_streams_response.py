@@ -27,25 +27,57 @@ class DiffBookDepthStreamsResponse(BaseModel):
     DiffBookDepthStreamsResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="event type")
-    E: Optional[StrictInt] = Field(default=None, description="event time", alias="E")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="event type",
+        json_schema_extra={"examples": ["depthUpdate"]},
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="event time",
+        alias="E",
+        json_schema_extra={"examples": [1762866729459]},
+    )
     T: Optional[StrictInt] = Field(
-        default=None, description="transaction time", alias="T"
+        default=None,
+        description="transaction time",
+        alias="T",
+        json_schema_extra={"examples": [1762866729358]},
     )
-    s: Optional[StrictStr] = Field(default=None, description="Option symbol")
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="Option symbol",
+        json_schema_extra={"examples": ["BTC-251123-126000-C"]},
+    )
     U: Optional[StrictInt] = Field(
-        default=None, description="First update ID in event", alias="U"
+        default=None,
+        description="First update ID in event",
+        alias="U",
+        json_schema_extra={"examples": [465]},
     )
-    u: Optional[StrictInt] = Field(default=None, description="Final update ID in event")
+    u: Optional[StrictInt] = Field(
+        default=None,
+        description="Final update ID in event",
+        json_schema_extra={"examples": [465]},
+    )
     pu: Optional[StrictInt] = Field(
         default=None,
         description="Final update Id in last stream(ie `u` in last stream)",
+        json_schema_extra={"examples": [464]},
     )
     b: Optional[List[Annotated[List[StrictStr], Field(min_length=2, max_length=2)]]] = (
-        Field(default=None, description="Buy order")
+        Field(
+            default=None,
+            description="Buy order",
+            json_schema_extra={"examples": [[["1100.000", "0.6000"]]]},
+        )
     )
     a: Optional[List[Annotated[List[StrictStr], Field(min_length=2, max_length=2)]]] = (
-        Field(default=None, description="Sell order")
+        Field(
+            default=None,
+            description="Sell order",
+            json_schema_extra={"examples": [[["1300.000", "0.6000"]]]},
+        )
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "E", "T", "s", "U", "u", "pu", "b", "a"]

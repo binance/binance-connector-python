@@ -26,59 +26,105 @@ class Ticker24hrPriceChangeStatisticsResponseInner(BaseModel):
     Ticker24hrPriceChangeStatisticsResponseInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol",
+        json_schema_extra={"examples": ["BTC-200730-9000-C"]},
+    )
     price_change: Optional[StrictStr] = Field(
-        default=None, description="24-hour price change", alias="priceChange"
+        default=None,
+        description="24-hour price change",
+        alias="priceChange",
+        json_schema_extra={"examples": ["-16.2038"]},
     )
     price_change_percent: Optional[StrictStr] = Field(
         default=None,
         description="24-hour percent price change",
         alias="priceChangePercent",
+        json_schema_extra={"examples": ["-0.0162"]},
     )
     last_price: Optional[StrictStr] = Field(
-        default=None, description="Last trade price", alias="lastPrice"
+        default=None,
+        description="Last trade price",
+        alias="lastPrice",
+        json_schema_extra={"examples": ["1000"]},
     )
     last_qty: Optional[StrictStr] = Field(
-        default=None, description="Last trade amount", alias="lastQty"
+        default=None,
+        description="Last trade amount",
+        alias="lastQty",
+        json_schema_extra={"examples": ["1000"]},
     )
-    open: Optional[StrictStr] = Field(default=None, description="24-hour open price")
-    high: Optional[StrictStr] = Field(default=None, description="24-hour high")
-    low: Optional[StrictStr] = Field(default=None, description="24-hour low")
+    open: Optional[StrictStr] = Field(
+        default=None,
+        description="24-hour open price",
+        json_schema_extra={"examples": ["1016.2038"]},
+    )
+    high: Optional[StrictStr] = Field(
+        default=None,
+        description="24-hour high",
+        json_schema_extra={"examples": ["1016.2038"]},
+    )
+    low: Optional[StrictStr] = Field(
+        default=None, description="24-hour low", json_schema_extra={"examples": ["0"]}
+    )
     volume: Optional[StrictStr] = Field(
-        default=None, description="Trading volume(contracts)"
+        default=None,
+        description="Trading volume(contracts)",
+        json_schema_extra={"examples": ["5"]},
     )
     amount: Optional[StrictStr] = Field(
-        default=None, description="Trade amount(in quote asset)"
+        default=None,
+        description="Trade amount(in quote asset)",
+        json_schema_extra={"examples": ["1"]},
     )
     bid_price: Optional[StrictStr] = Field(
-        default=None, description="The best buy price", alias="bidPrice"
+        default=None,
+        description="The best buy price",
+        alias="bidPrice",
+        json_schema_extra={"examples": ["999.34"]},
     )
     ask_price: Optional[StrictStr] = Field(
-        default=None, description="The best sell price", alias="askPrice"
+        default=None,
+        description="The best sell price",
+        alias="askPrice",
+        json_schema_extra={"examples": ["1000.23"]},
     )
     open_time: Optional[StrictInt] = Field(
         default=None,
         description="Time the first trade occurred within the last 24 hours",
         alias="openTime",
+        json_schema_extra={"examples": [1592317127349]},
     )
     close_time: Optional[StrictInt] = Field(
         default=None,
         description="Time the last trade occurred within the last 24 hours",
         alias="closeTime",
+        json_schema_extra={"examples": [1592380593516]},
     )
     first_trade_id: Optional[StrictInt] = Field(
-        default=None, description="First trade ID", alias="firstTradeId"
+        default=None,
+        description="First trade ID",
+        alias="firstTradeId",
+        json_schema_extra={"examples": [1]},
     )
     trade_count: Optional[StrictInt] = Field(
-        default=None, description="Number of trades", alias="tradeCount"
+        default=None,
+        description="Number of trades",
+        alias="tradeCount",
+        json_schema_extra={"examples": [5]},
     )
     strike_price: Optional[StrictStr] = Field(
-        default=None, description="Strike price", alias="strikePrice"
+        default=None,
+        description="Strike price",
+        alias="strikePrice",
+        json_schema_extra={"examples": ["9000"]},
     )
     exercise_price: Optional[StrictStr] = Field(
         default=None,
         description="return estimated settlement price one hour before exercise, return index price at other times",
         alias="exercisePrice",
+        json_schema_extra={"examples": ["3000.3356"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

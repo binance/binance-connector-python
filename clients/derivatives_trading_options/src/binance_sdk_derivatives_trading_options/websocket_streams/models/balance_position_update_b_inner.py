@@ -26,10 +26,20 @@ class BalancePositionUpdateBInner(BaseModel):
     BalancePositionUpdateBInner
     """  # noqa: E501
 
-    a: Optional[StrictStr] = Field(default=None, description="Margin asset")
-    b: Optional[StrictStr] = Field(default=None, description="Account balance")
+    a: Optional[StrictStr] = Field(
+        default=None,
+        description="Margin asset",
+        json_schema_extra={"examples": ["USDT"]},
+    )
+    b: Optional[StrictStr] = Field(
+        default=None,
+        description="Account balance",
+        json_schema_extra={"examples": ["10000471.37940900"]},
+    )
     bc: Optional[StrictStr] = Field(
-        default=None, description="Balance Change except PnL and Commission"
+        default=None,
+        description="Balance Change except PnL and Commission",
+        json_schema_extra={"examples": ["0"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["a", "b", "bc"]

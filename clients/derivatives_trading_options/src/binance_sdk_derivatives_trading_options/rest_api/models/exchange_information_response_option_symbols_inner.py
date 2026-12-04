@@ -30,69 +30,141 @@ class ExchangeInformationResponseOptionSymbolsInner(BaseModel):
     """  # noqa: E501
 
     expiry_date: Optional[StrictInt] = Field(
-        default=None, description="expiry time", alias="expiryDate"
+        default=None,
+        description="expiry time",
+        alias="expiryDate",
+        json_schema_extra={"examples": [1660521600000]},
     )
     filters: Optional[
         List[ExchangeInformationResponseOptionSymbolsInnerFiltersInner]
-    ] = Field(default=None, description="filters")
-    symbol: Optional[StrictStr] = Field(default=None, description="Trading pair name")
+    ] = Field(
+        default=None,
+        description="filters",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "filterType": "PRICE_FILTER",
+                        "minPrice": "0.02",
+                        "maxPrice": "80000.01",
+                        "tickSize": "0.01",
+                        "minQty": "0.01",
+                        "maxQty": "100",
+                        "stepSize": "0.01",
+                    }
+                ]
+            ]
+        },
+    )
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="Trading pair name",
+        json_schema_extra={"examples": ["BTC-220815-50000-C"]},
+    )
     side: Optional[StrictStr] = Field(
-        default=None, description="Direction: CALL long, PUT short"
+        default=None,
+        description="Direction: CALL long, PUT short",
+        json_schema_extra={"examples": ["CALL"]},
     )
     strike_price: Optional[StrictStr] = Field(
-        default=None, description="Strike price", alias="strikePrice"
+        default=None,
+        description="Strike price",
+        alias="strikePrice",
+        json_schema_extra={"examples": ["50000"]},
     )
     underlying: Optional[StrictStr] = Field(
-        default=None, description="Name of the underlying asset of the option contract"
+        default=None,
+        description="Name of the underlying asset of the option contract",
+        json_schema_extra={"examples": ["BTCUSDT"]},
     )
     unit: Optional[StrictInt] = Field(
         default=None,
         description="Contract unit, the quantity of the underlying asset represented by a single contract.",
+        json_schema_extra={"examples": [1]},
     )
     liquidation_fee_rate: Optional[StrictStr] = Field(
-        default=None, description="liquidation fee rate", alias="liquidationFeeRate"
+        default=None,
+        description="liquidation fee rate",
+        alias="liquidationFeeRate",
+        json_schema_extra={"examples": ["0.0019000"]},
     )
     min_qty: Optional[StrictStr] = Field(
-        default=None, description="Minimum order quantity", alias="minQty"
+        default=None,
+        description="Minimum order quantity",
+        alias="minQty",
+        json_schema_extra={"examples": ["0.01"]},
     )
     max_qty: Optional[StrictStr] = Field(
-        default=None, description="Maximum order quantity", alias="maxQty"
+        default=None,
+        description="Maximum order quantity",
+        alias="maxQty",
+        json_schema_extra={"examples": ["100"]},
     )
     initial_margin: Optional[StrictStr] = Field(
-        default=None, description="Initial Magin Ratio", alias="initialMargin"
+        default=None,
+        description="Initial Magin Ratio",
+        alias="initialMargin",
+        json_schema_extra={"examples": ["0.15"]},
     )
     maintenance_margin: Optional[StrictStr] = Field(
-        default=None, description="Maintenance Margin Ratio", alias="maintenanceMargin"
+        default=None,
+        description="Maintenance Margin Ratio",
+        alias="maintenanceMargin",
+        json_schema_extra={"examples": ["0.075"]},
     )
     min_initial_margin: Optional[StrictStr] = Field(
-        default=None, description="Min Initial Margin Ratio", alias="minInitialMargin"
+        default=None,
+        description="Min Initial Margin Ratio",
+        alias="minInitialMargin",
+        json_schema_extra={"examples": ["0.1"]},
     )
     min_maintenance_margin: Optional[StrictStr] = Field(
         default=None,
         description="Min Maintenance Margin Ratio",
         alias="minMaintenanceMargin",
+        json_schema_extra={"examples": ["0.05"]},
     )
     price_scale: Optional[StrictInt] = Field(
-        default=None, description="price precision", alias="priceScale"
+        default=None,
+        description="price precision",
+        alias="priceScale",
+        json_schema_extra={"examples": [2]},
     )
     quantity_scale: Optional[StrictInt] = Field(
-        default=None, description="quantity precision", alias="quantityScale"
+        default=None,
+        description="quantity precision",
+        alias="quantityScale",
+        json_schema_extra={"examples": [2]},
     )
     quote_asset: Optional[StrictStr] = Field(
-        default=None, description="Quotation asset", alias="quoteAsset"
+        default=None,
+        description="Quotation asset",
+        alias="quoteAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
     contract_type: Optional[StrictStr] = Field(
-        default=None, description="Contract type", alias="contractType"
+        default=None,
+        description="Contract type",
+        alias="contractType",
+        json_schema_extra={"examples": ["CRYPTO_OPTIONS"]},
     )
     underlying_type: Optional[StrictStr] = Field(
-        default=None, description="Underlying type", alias="underlyingType"
+        default=None,
+        description="Underlying type",
+        alias="underlyingType",
+        json_schema_extra={"examples": ["CRYPTO"]},
     )
     naked_sell: Optional[StrictBool] = Field(
         default=None,
         description="Whether naked selling is allowed for this symbol",
         alias="nakedSell",
+        json_schema_extra={"examples": [False]},
     )
-    status: Optional[StrictStr] = Field(default=None, description="Trading Status")
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="Trading Status",
+        json_schema_extra={"examples": ["TRADING"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "expiryDate",

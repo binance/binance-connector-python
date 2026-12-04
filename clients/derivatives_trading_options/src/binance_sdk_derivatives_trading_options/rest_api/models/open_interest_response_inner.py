@@ -26,14 +26,28 @@ class OpenInterestResponseInner(BaseModel):
     OpenInterestResponseInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol",
+        json_schema_extra={"examples": ["ETH-221119-1175-P"]},
+    )
     sum_open_interest: Optional[StrictStr] = Field(
-        default=None, description="sum Open Interest", alias="sumOpenInterest"
+        default=None,
+        description="sum Open Interest",
+        alias="sumOpenInterest",
+        json_schema_extra={"examples": ["4.01"]},
     )
     sum_open_interest_usd: Optional[StrictStr] = Field(
-        default=None, description="sum Open Interest Usd", alias="sumOpenInterestUsd"
+        default=None,
+        description="sum Open Interest Usd",
+        alias="sumOpenInterestUsd",
+        json_schema_extra={"examples": ["4880.2985615624"]},
     )
-    timestamp: Optional[StrictStr] = Field(default=None, description="timestamp")
+    timestamp: Optional[StrictStr] = Field(
+        default=None,
+        description="timestamp",
+        json_schema_extra={"examples": ["1668754020000"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "symbol",

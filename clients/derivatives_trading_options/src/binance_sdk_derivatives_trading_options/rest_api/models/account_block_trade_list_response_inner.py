@@ -30,18 +30,53 @@ class AccountBlockTradeListResponseInner(BaseModel):
     """  # noqa: E501
 
     parent_order_id: Optional[StrictStr] = Field(
-        default=None, description="parent Order Id", alias="parentOrderId"
+        default=None,
+        description="parent Order Id",
+        alias="parentOrderId",
+        json_schema_extra={"examples": ["4675011431944499201"]},
     )
     cross_type: Optional[StrictStr] = Field(
-        default=None, description="cross Type", alias="crossType"
+        default=None,
+        description="cross Type",
+        alias="crossType",
+        json_schema_extra={"examples": ["USER_BLOCK"]},
     )
     legs: Optional[List[AccountBlockTradeListResponseInnerLegsInner]] = Field(
-        default=None, description="legs"
+        default=None,
+        description="legs",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "createTime": 1730170445600,
+                        "updateTime": 1730170445600,
+                        "symbol": "BNB-241101-700-C",
+                        "orderId": "4675011431944499203",
+                        "orderPrice": 2.8,
+                        "orderQuantity": 1.2,
+                        "orderStatus": "FILLED",
+                        "executedQty": 1.2,
+                        "executedAmount": 3.36,
+                        "fee": 0.336,
+                        "orderType": "PREV_QUOTED",
+                        "orderSide": "BUY",
+                        "id": "1125899906900937837",
+                        "tradeId": 1,
+                        "tradePrice": 2.8,
+                        "tradeQty": 1.2,
+                        "tradeTime": 1730170445600,
+                        "liquidity": "TAKER",
+                        "commission": 0.336,
+                    }
+                ]
+            ]
+        },
     )
     block_trade_settlement_key: Optional[StrictStr] = Field(
         default=None,
         description="block Trade Settlement Key",
         alias="blockTradeSettlementKey",
+        json_schema_extra={"examples": ["7d085e6e-a229-2335-ab9d-6a581febcd25"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

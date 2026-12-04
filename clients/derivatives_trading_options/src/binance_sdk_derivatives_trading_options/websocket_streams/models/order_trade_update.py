@@ -29,9 +29,17 @@ class OrderTradeUpdate(BaseModel):
     OrderTradeUpdate
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1568879465651]},
+    )
     T: Optional[StrictInt] = Field(
-        default=None, description="Transaction Time", alias="T"
+        default=None,
+        description="Transaction Time",
+        alias="T",
+        json_schema_extra={"examples": [1568879465650]},
     )
     o: Optional[OrderTradeUpdateO] = None
     additional_properties: Dict[str, Any] = {}

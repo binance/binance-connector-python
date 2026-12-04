@@ -26,11 +26,23 @@ class OptionMarginAccountInformationResponseGreekInner(BaseModel):
     OptionMarginAccountInformationResponseGreekInner
     """  # noqa: E501
 
-    underlying: Optional[StrictStr] = Field(default=None, description="underlying")
-    delta: Optional[StrictStr] = Field(default=None, description="delta")
-    gamma: Optional[StrictStr] = Field(default=None, description="gamma")
-    theta: Optional[StrictStr] = Field(default=None, description="theta")
-    vega: Optional[StrictStr] = Field(default=None, description="vega")
+    underlying: Optional[StrictStr] = Field(
+        default=None,
+        description="underlying",
+        json_schema_extra={"examples": ["BTCUSDT"]},
+    )
+    delta: Optional[StrictStr] = Field(
+        default=None, description="delta", json_schema_extra={"examples": ["-0.05"]}
+    )
+    gamma: Optional[StrictStr] = Field(
+        default=None, description="gamma", json_schema_extra={"examples": ["-0.002"]}
+    )
+    theta: Optional[StrictStr] = Field(
+        default=None, description="theta", json_schema_extra={"examples": ["-0.05"]}
+    )
+    vega: Optional[StrictStr] = Field(
+        default=None, description="vega", json_schema_extra={"examples": ["-0.002"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "underlying",

@@ -26,13 +26,32 @@ class OpenInterestResponseInner(BaseModel):
     OpenInterestResponseInner
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event type")
-    E: Optional[StrictInt] = Field(default=None, description="Event time", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Option symbol")
-    o: Optional[StrictStr] = Field(
-        default=None, description="Open interest in contracts"
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event type",
+        json_schema_extra={"examples": ["openInterest"]},
     )
-    h: Optional[StrictStr] = Field(default=None, description="Open interest in USDT")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event time",
+        alias="E",
+        json_schema_extra={"examples": [1668759300045]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="Option symbol",
+        json_schema_extra={"examples": ["ETH-221125-2700-C"]},
+    )
+    o: Optional[StrictStr] = Field(
+        default=None,
+        description="Open interest in contracts",
+        json_schema_extra={"examples": ["1580.87"]},
+    )
+    h: Optional[StrictStr] = Field(
+        default=None,
+        description="Open interest in USDT",
+        json_schema_extra={"examples": ["1912992.178168204"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "E", "s", "o", "h"]
 

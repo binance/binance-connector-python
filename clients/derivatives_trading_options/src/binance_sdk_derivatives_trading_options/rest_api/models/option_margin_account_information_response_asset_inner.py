@@ -26,23 +26,48 @@ class OptionMarginAccountInformationResponseAssetInner(BaseModel):
     OptionMarginAccountInformationResponseAssetInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = Field(default=None, description="asset")
-    margin_balance: Optional[StrictStr] = Field(
-        default=None, description="margin Balance", alias="marginBalance"
+    asset: Optional[StrictStr] = Field(
+        default=None, description="asset", json_schema_extra={"examples": ["USDT"]}
     )
-    equity: Optional[StrictStr] = Field(default=None, description="equity")
-    available: Optional[StrictStr] = Field(default=None, description="available")
+    margin_balance: Optional[StrictStr] = Field(
+        default=None,
+        description="margin Balance",
+        alias="marginBalance",
+        json_schema_extra={"examples": ["10099.448"]},
+    )
+    equity: Optional[StrictStr] = Field(
+        default=None,
+        description="equity",
+        json_schema_extra={"examples": ["10094.44662"]},
+    )
+    available: Optional[StrictStr] = Field(
+        default=None,
+        description="available",
+        json_schema_extra={"examples": ["8725.92524"]},
+    )
     initial_margin: Optional[StrictStr] = Field(
-        default=None, description="initial Margin", alias="initialMargin"
+        default=None,
+        description="initial Margin",
+        alias="initialMargin",
+        json_schema_extra={"examples": ["1084.52138"]},
     )
     maint_margin: Optional[StrictStr] = Field(
-        default=None, description="maint Margin", alias="maintMargin"
+        default=None,
+        description="maint Margin",
+        alias="maintMargin",
+        json_schema_extra={"examples": ["151.00138"]},
     )
     unrealized_pnl: Optional[StrictStr] = Field(
-        default=None, description="unrealized PNL", alias="unrealizedPNL"
+        default=None,
+        description="unrealized PNL",
+        alias="unrealizedPNL",
+        json_schema_extra={"examples": ["-5.00138"]},
     )
     adjusted_equity: Optional[StrictStr] = Field(
-        default=None, description="adjusted Equity", alias="adjustedEquity"
+        default=None,
+        description="adjusted Equity",
+        alias="adjustedEquity",
+        json_schema_extra={"examples": ["34.13282285"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

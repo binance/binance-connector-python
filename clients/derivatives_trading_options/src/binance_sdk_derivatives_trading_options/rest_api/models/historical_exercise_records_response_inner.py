@@ -26,18 +26,34 @@ class HistoricalExerciseRecordsResponseInner(BaseModel):
     HistoricalExerciseRecordsResponseInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol",
+        json_schema_extra={"examples": ["BTC-220121-60000-P"]},
+    )
     strike_price: Optional[StrictStr] = Field(
-        default=None, description="strike price", alias="strikePrice"
+        default=None,
+        description="strike price",
+        alias="strikePrice",
+        json_schema_extra={"examples": ["60000"]},
     )
     real_strike_price: Optional[StrictStr] = Field(
-        default=None, description="real strike price", alias="realStrikePrice"
+        default=None,
+        description="real strike price",
+        alias="realStrikePrice",
+        json_schema_extra={"examples": ["38844.69652571"]},
     )
     expiry_date: Optional[StrictInt] = Field(
-        default=None, description="Exercise time", alias="expiryDate"
+        default=None,
+        description="Exercise time",
+        alias="expiryDate",
+        json_schema_extra={"examples": [1642752000000]},
     )
     strike_result: Optional[StrictStr] = Field(
-        default=None, description="strike result", alias="strikeResult"
+        default=None,
+        description="strike result",
+        alias="strikeResult",
+        json_schema_extra={"examples": ["REALISTIC_VALUE_STRICKEN"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

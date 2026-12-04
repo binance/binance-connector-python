@@ -27,25 +27,46 @@ class ExchangeInformationResponseOptionSymbolsInnerFiltersInner(BaseModel):
     """  # noqa: E501
 
     filter_type: Optional[StrictStr] = Field(
-        default=None, description="filter Type", alias="filterType"
+        default=None,
+        description="filter Type",
+        alias="filterType",
+        json_schema_extra={"examples": ["PRICE_FILTER"]},
     )
     min_price: Optional[StrictStr] = Field(
-        default=None, description="min Price", alias="minPrice"
+        default=None,
+        description="min Price",
+        alias="minPrice",
+        json_schema_extra={"examples": ["0.02"]},
     )
     max_price: Optional[StrictStr] = Field(
-        default=None, description="max Price", alias="maxPrice"
+        default=None,
+        description="max Price",
+        alias="maxPrice",
+        json_schema_extra={"examples": ["80000.01"]},
     )
     tick_size: Optional[StrictStr] = Field(
-        default=None, description="tick Size", alias="tickSize"
+        default=None,
+        description="tick Size",
+        alias="tickSize",
+        json_schema_extra={"examples": ["0.01"]},
     )
     min_qty: Optional[StrictStr] = Field(
-        default=None, description="Minimum order quantity", alias="minQty"
+        default=None,
+        description="Minimum order quantity",
+        alias="minQty",
+        json_schema_extra={"examples": ["0.01"]},
     )
     max_qty: Optional[StrictStr] = Field(
-        default=None, description="Maximum order quantity", alias="maxQty"
+        default=None,
+        description="Maximum order quantity",
+        alias="maxQty",
+        json_schema_extra={"examples": ["100"]},
     )
     step_size: Optional[StrictStr] = Field(
-        default=None, description="step Size", alias="stepSize"
+        default=None,
+        description="step Size",
+        alias="stepSize",
+        json_schema_extra={"examples": ["0.01"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

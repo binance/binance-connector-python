@@ -26,18 +26,42 @@ class RecentBlockTradesListResponseInner(BaseModel):
     RecentBlockTradesListResponseInner
     """  # noqa: E501
 
-    id: Optional[StrictInt] = Field(default=None, description="id")
+    id: Optional[StrictInt] = Field(
+        default=None,
+        description="id",
+        json_schema_extra={"examples": [1125899906901081100]},
+    )
     trade_id: Optional[StrictInt] = Field(
-        default=None, description="trade Id", alias="tradeId"
+        default=None,
+        description="trade Id",
+        alias="tradeId",
+        json_schema_extra={"examples": [389]},
     )
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol")
-    price: Optional[StrictStr] = Field(default=None, description="price")
-    qty: Optional[StrictStr] = Field(default=None, description="qty")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol",
+        json_schema_extra={"examples": ["ETH-250725-1200-P"]},
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, description="price", json_schema_extra={"examples": ["342.40"]}
+    )
+    qty: Optional[StrictStr] = Field(
+        default=None, description="qty", json_schema_extra={"examples": ["-2167.20"]}
+    )
     quote_qty: Optional[StrictStr] = Field(
-        default=None, description="quote Qty", alias="quoteQty"
+        default=None,
+        description="quote Qty",
+        alias="quoteQty",
+        json_schema_extra={"examples": ["-4.90"]},
     )
-    side: Optional[StrictInt] = Field(default=None, description="side")
-    time: Optional[StrictInt] = Field(default=None, description="time")
+    side: Optional[StrictInt] = Field(
+        default=None, description="side", json_schema_extra={"examples": [-1]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None,
+        description="time",
+        json_schema_extra={"examples": [1733950676483]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "id",

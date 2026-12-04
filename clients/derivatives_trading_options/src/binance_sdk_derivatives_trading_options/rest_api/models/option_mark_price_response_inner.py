@@ -26,31 +26,72 @@ class OptionMarkPriceResponseInner(BaseModel):
     OptionMarkPriceResponseInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="symbol")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="symbol",
+        json_schema_extra={"examples": ["BTC-200730-9000-C"]},
+    )
     mark_price: Optional[StrictStr] = Field(
-        default=None, description="Mark price", alias="markPrice"
+        default=None,
+        description="Mark price",
+        alias="markPrice",
+        json_schema_extra={"examples": ["1343.2883"]},
     )
     bid_iv: Optional[StrictStr] = Field(
-        default=None, description="Implied volatility Buy", alias="bidIV"
+        default=None,
+        description="Implied volatility Buy",
+        alias="bidIV",
+        json_schema_extra={"examples": ["1.40000077"]},
     )
     ask_iv: Optional[StrictStr] = Field(
-        default=None, description="Implied volatility Sell", alias="askIV"
+        default=None,
+        description="Implied volatility Sell",
+        alias="askIV",
+        json_schema_extra={"examples": ["1.50000153"]},
     )
     mark_iv: Optional[StrictStr] = Field(
-        default=None, description="Implied volatility mark", alias="markIV"
+        default=None,
+        description="Implied volatility mark",
+        alias="markIV",
+        json_schema_extra={"examples": ["1.45000000"]},
     )
-    delta: Optional[StrictStr] = Field(default=None, description="delta")
-    theta: Optional[StrictStr] = Field(default=None, description="theta")
-    gamma: Optional[StrictStr] = Field(default=None, description="gamma")
-    vega: Optional[StrictStr] = Field(default=None, description="vega")
+    delta: Optional[StrictStr] = Field(
+        default=None,
+        description="delta",
+        json_schema_extra={"examples": ["0.55937056"]},
+    )
+    theta: Optional[StrictStr] = Field(
+        default=None,
+        description="theta",
+        json_schema_extra={"examples": ["3739.82509871"]},
+    )
+    gamma: Optional[StrictStr] = Field(
+        default=None,
+        description="gamma",
+        json_schema_extra={"examples": ["0.00010969"]},
+    )
+    vega: Optional[StrictStr] = Field(
+        default=None,
+        description="vega",
+        json_schema_extra={"examples": ["978.58874732"]},
+    )
     high_price_limit: Optional[StrictStr] = Field(
-        default=None, description="Current highest buy price", alias="highPriceLimit"
+        default=None,
+        description="Current highest buy price",
+        alias="highPriceLimit",
+        json_schema_extra={"examples": ["1618.241"]},
     )
     low_price_limit: Optional[StrictStr] = Field(
-        default=None, description="Current lowest sell price", alias="lowPriceLimit"
+        default=None,
+        description="Current lowest sell price",
+        alias="lowPriceLimit",
+        json_schema_extra={"examples": ["1068.3356"]},
     )
     risk_free_interest: Optional[StrictStr] = Field(
-        default=None, description="risk free rate", alias="riskFreeInterest"
+        default=None,
+        description="risk free rate",
+        alias="riskFreeInterest",
+        json_schema_extra={"examples": ["0.1"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

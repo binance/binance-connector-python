@@ -27,7 +27,9 @@ class AutoCancelAllOpenOrdersResponse(BaseModel):
     """  # noqa: E501
 
     underlyings: Optional[List[StrictStr]] = Field(
-        default=None, description="underlyings"
+        default=None,
+        description="underlyings",
+        json_schema_extra={"examples": [["BTCUSDT"]]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["underlyings"]

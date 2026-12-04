@@ -26,19 +26,32 @@ class AccountFundingFlowResponseInner(BaseModel):
     AccountFundingFlowResponseInner
     """  # noqa: E501
 
-    id: Optional[StrictInt] = Field(default=None, description="id")
-    asset: Optional[StrictStr] = Field(default=None, description="Asset type")
+    id: Optional[StrictInt] = Field(
+        default=None,
+        description="id",
+        json_schema_extra={"examples": [1125899906842624000]},
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, description="Asset type", json_schema_extra={"examples": ["USDT"]}
+    )
     amount: Optional[StrictStr] = Field(
         default=None,
         description="Amount (positive numbers represent inflow, negative numbers represent outflow)",
+        json_schema_extra={"examples": ["-0.552"]},
     )
     symbol: Optional[StrictStr] = Field(
         default=None,
         description="Option symbol the record relates to. Returned only for contract-related types (e.g. `CONTRACT`, `FEE`, `EXERCISE_PNL`, `EXERCISE_FEE`); omitted for other types such as `TRANSFER`. Older records may not include this field.",
+        json_schema_extra={"examples": ["BTC-200730-9000-C"]},
     )
-    type: Optional[StrictStr] = Field(default=None, description="type (fees)")
+    type: Optional[StrictStr] = Field(
+        default=None, description="type (fees)", json_schema_extra={"examples": ["FEE"]}
+    )
     create_date: Optional[StrictInt] = Field(
-        default=None, description="Time", alias="createDate"
+        default=None,
+        description="Time",
+        alias="createDate",
+        json_schema_extra={"examples": [1592449456000]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

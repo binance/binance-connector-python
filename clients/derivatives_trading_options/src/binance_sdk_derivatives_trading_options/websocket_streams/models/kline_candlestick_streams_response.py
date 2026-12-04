@@ -29,9 +29,22 @@ class KlineCandlestickStreamsResponse(BaseModel):
     KlineCandlestickStreamsResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="event type")
-    E: Optional[StrictInt] = Field(default=None, description="event time", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Option trading symbol")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="event type",
+        json_schema_extra={"examples": ["kline"]},
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="event time",
+        alias="E",
+        json_schema_extra={"examples": [1638747660000]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="Option trading symbol",
+        json_schema_extra={"examples": ["BTC-200630-9000-P"]},
+    )
     k: Optional[KlineCandlestickStreamsResponseK] = None
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "E", "s", "k"]

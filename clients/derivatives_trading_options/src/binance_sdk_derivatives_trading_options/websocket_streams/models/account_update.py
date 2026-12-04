@@ -26,22 +26,53 @@ class AccountUpdate(BaseModel):
     AccountUpdate
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
-    T: Optional[StrictInt] = Field(
-        default=None, description="Transaction Time", alias="T"
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1762914568643]},
     )
-    eq: Optional[StrictStr] = Field(default=None, description="Account equity in USDT")
+    T: Optional[StrictInt] = Field(
+        default=None,
+        description="Transaction Time",
+        alias="T",
+        json_schema_extra={"examples": [1762914568619]},
+    )
+    eq: Optional[StrictStr] = Field(
+        default=None,
+        description="Account equity in USDT",
+        json_schema_extra={"examples": ["10000371.61462086"]},
+    )
     aeq: Optional[StrictStr] = Field(
-        default=None, description="Account adjusted equity in USDT"
+        default=None,
+        description="Account adjusted equity in USDT",
+        json_schema_extra={"examples": ["10000475.51032086"]},
     )
     b: Optional[StrictStr] = Field(
-        default=None, description="Account wallet balance in USDT"
+        default=None,
+        description="Account wallet balance in USDT",
+        json_schema_extra={"examples": ["10000475.51032086"]},
     )
-    m: Optional[StrictStr] = Field(default=None, description="Position value")
-    u: Optional[StrictStr] = Field(default=None, description="Unrealized PnL")
-    i: Optional[StrictStr] = Field(default=None, description="Initial margin in USDT")
+    m: Optional[StrictStr] = Field(
+        default=None,
+        description="Position value",
+        json_schema_extra={"examples": ["-103.89570000"]},
+    )
+    u: Optional[StrictStr] = Field(
+        default=None,
+        description="Unrealized PnL",
+        json_schema_extra={"examples": ["16.10430000"]},
+    )
+    i: Optional[StrictStr] = Field(
+        default=None,
+        description="Initial margin in USDT",
+        json_schema_extra={"examples": ["32354.38562539"]},
+    )
     M: Optional[StrictStr] = Field(
-        default=None, description="Maintenance margin in USDT", alias="M"
+        default=None,
+        description="Maintenance margin in USDT",
+        alias="M",
+        json_schema_extra={"examples": ["6089.28766956"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["E", "T", "eq", "aeq", "b", "m", "u", "i", "M"]

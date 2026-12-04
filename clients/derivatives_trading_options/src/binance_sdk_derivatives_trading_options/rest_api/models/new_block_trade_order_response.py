@@ -33,14 +33,35 @@ class NewBlockTradeOrderResponse(BaseModel):
         default=None,
         description="block Trade Settlement Key",
         alias="blockTradeSettlementKey",
+        json_schema_extra={"examples": ["3668822b8-1baa-6a2f-adb8-d3de6289b361"]},
     )
     expire_time: Optional[StrictInt] = Field(
-        default=None, description="expire Time", alias="expireTime"
+        default=None,
+        description="expire Time",
+        alias="expireTime",
+        json_schema_extra={"examples": [1730171888109]},
     )
-    liquidity: Optional[StrictStr] = Field(default=None, description="liquidity")
-    status: Optional[StrictStr] = Field(default=None, description="status")
+    liquidity: Optional[StrictStr] = Field(
+        default=None, description="liquidity", json_schema_extra={"examples": ["TAKER"]}
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, description="status", json_schema_extra={"examples": ["RECEIVED"]}
+    )
     legs: Optional[List[ExtendBlockTradeOrderResponseLegsInner]] = Field(
-        default=None, description="legs"
+        default=None,
+        description="legs",
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "symbol": "BNB-241101-700-C",
+                        "side": "BUY",
+                        "quantity": "1.2",
+                        "price": "2.8",
+                    }
+                ]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

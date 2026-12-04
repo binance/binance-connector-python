@@ -26,10 +26,27 @@ class IndexPriceStreamsResponseInner(BaseModel):
     IndexPriceStreamsResponseInner
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="event type")
-    E: Optional[StrictInt] = Field(default=None, description="time", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="underlying symbol")
-    p: Optional[StrictStr] = Field(default=None, description="index price")
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="event type",
+        json_schema_extra={"examples": ["indexPrice"]},
+    )
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="time",
+        alias="E",
+        json_schema_extra={"examples": [1763092572229]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="underlying symbol",
+        json_schema_extra={"examples": ["ETHUSDT"]},
+    )
+    p: Optional[StrictStr] = Field(
+        default=None,
+        description="index price",
+        json_schema_extra={"examples": ["3224.51976744"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["e", "E", "s", "p"]
 

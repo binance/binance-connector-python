@@ -26,8 +26,12 @@ class CancelAllOptionOrdersOnSpecificSymbolResponse(BaseModel):
     CancelAllOptionOrdersOnSpecificSymbolResponse
     """  # noqa: E501
 
-    code: Optional[StrictStr] = Field(default=None, description="code")
-    msg: Optional[StrictStr] = Field(default=None, description="msg")
+    code: Optional[StrictStr] = Field(
+        default=None, description="code", json_schema_extra={"examples": ["0"]}
+    )
+    msg: Optional[StrictStr] = Field(
+        default=None, description="msg", json_schema_extra={"examples": ["success"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg"]
 

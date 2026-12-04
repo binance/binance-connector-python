@@ -26,22 +26,62 @@ class NewSymbolInfoResponse(BaseModel):
     NewSymbolInfoResponse
     """  # noqa: E501
 
-    e: Optional[StrictStr] = Field(default=None, description="Event Type")
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
-    s: Optional[StrictStr] = Field(default=None, description="Symbol")
-    ps: Optional[StrictStr] = Field(
-        default=None, description="Underlying index of the contract"
+    e: Optional[StrictStr] = Field(
+        default=None,
+        description="Event Type",
+        json_schema_extra={"examples": ["optionSymbol"]},
     )
-    qa: Optional[StrictStr] = Field(default=None, description="Quotation asset")
-    d: Optional[StrictStr] = Field(default=None, description="Option type")
-    sp: Optional[StrictStr] = Field(default=None, description="Strike price")
-    dt: Optional[StrictInt] = Field(default=None, description="Delivery date time")
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1669356423908]},
+    )
+    s: Optional[StrictStr] = Field(
+        default=None,
+        description="Symbol",
+        json_schema_extra={"examples": ["BTC-250926-140000-C"]},
+    )
+    ps: Optional[StrictStr] = Field(
+        default=None,
+        description="Underlying index of the contract",
+        json_schema_extra={"examples": ["BTCUSDT"]},
+    )
+    qa: Optional[StrictStr] = Field(
+        default=None,
+        description="Quotation asset",
+        json_schema_extra={"examples": ["USDT"]},
+    )
+    d: Optional[StrictStr] = Field(
+        default=None,
+        description="Option type",
+        json_schema_extra={"examples": ["CALL"]},
+    )
+    sp: Optional[StrictStr] = Field(
+        default=None,
+        description="Strike price",
+        json_schema_extra={"examples": ["21000"]},
+    )
+    dt: Optional[StrictInt] = Field(
+        default=None,
+        description="Delivery date time",
+        json_schema_extra={"examples": [4133404800000]},
+    )
     u: Optional[StrictInt] = Field(
         default=None,
         description="unit, the quantity of the underlying asset represented by a single contract.",
+        json_schema_extra={"examples": [1]},
     )
-    ot: Optional[StrictInt] = Field(default=None, description="onboard date time")
-    cs: Optional[StrictStr] = Field(default=None, description="Contract status")
+    ot: Optional[StrictInt] = Field(
+        default=None,
+        description="onboard date time",
+        json_schema_extra={"examples": [1569398400000]},
+    )
+    cs: Optional[StrictStr] = Field(
+        default=None,
+        description="Contract status",
+        json_schema_extra={"examples": ["TRADING"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "e",

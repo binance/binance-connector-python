@@ -26,7 +26,9 @@ class ExchangeInformationResponseOptionAssetsInner(BaseModel):
     ExchangeInformationResponseOptionAssetsInner
     """  # noqa: E501
 
-    name: Optional[StrictStr] = Field(default=None, description="Asset name")
+    name: Optional[StrictStr] = Field(
+        default=None, description="Asset name", json_schema_extra={"examples": ["USDT"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["name"]
 

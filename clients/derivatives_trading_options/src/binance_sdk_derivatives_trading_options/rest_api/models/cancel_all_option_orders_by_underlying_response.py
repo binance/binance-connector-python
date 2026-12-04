@@ -26,8 +26,12 @@ class CancelAllOptionOrdersByUnderlyingResponse(BaseModel):
     CancelAllOptionOrdersByUnderlyingResponse
     """  # noqa: E501
 
-    code: Optional[StrictInt] = Field(default=None, description="code")
-    msg: Optional[StrictStr] = Field(default=None, description="msg")
+    code: Optional[StrictInt] = Field(
+        default=None, description="code", json_schema_extra={"examples": [0]}
+    )
+    msg: Optional[StrictStr] = Field(
+        default=None, description="msg", json_schema_extra={"examples": ["success"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "msg"]
 

@@ -26,11 +26,22 @@ class NewBlockTradeOrderLegsParameterInner(BaseModel):
     NewBlockTradeOrderLegsParameterInner
     """  # noqa: E501
 
-    symbol: StrictStr = Field(description="Option trading pair")
-    side: StrictStr = Field(description="Buy/sell direction")
-    type: StrictStr = Field(description="Order type")
-    quantity: StrictStr = Field(description="Order quantity")
-    price: Optional[StrictStr] = Field(default=None, description="Order price")
+    symbol: StrictStr = Field(
+        description="Option trading pair",
+        json_schema_extra={"examples": ["BTC-210115-35000-C"]},
+    )
+    side: StrictStr = Field(
+        description="Buy/sell direction", json_schema_extra={"examples": ["BUY"]}
+    )
+    type: StrictStr = Field(
+        description="Order type", json_schema_extra={"examples": ["LIMIT"]}
+    )
+    quantity: StrictStr = Field(
+        description="Order quantity", json_schema_extra={"examples": ["0.0002"]}
+    )
+    price: Optional[StrictStr] = Field(
+        default=None, description="Order price", json_schema_extra={"examples": ["100"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "side", "type", "quantity", "price"]
 

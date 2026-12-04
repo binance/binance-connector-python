@@ -32,11 +32,23 @@ class BalancePositionUpdate(BaseModel):
     BalancePositionUpdate
     """  # noqa: E501
 
-    E: Optional[StrictInt] = Field(default=None, description="Event Time", alias="E")
-    T: Optional[StrictInt] = Field(
-        default=None, description="Transaction Time", alias="T"
+    E: Optional[StrictInt] = Field(
+        default=None,
+        description="Event Time",
+        alias="E",
+        json_schema_extra={"examples": [1762917544216]},
     )
-    m: Optional[StrictStr] = Field(default=None, description="Event reason type")
+    T: Optional[StrictInt] = Field(
+        default=None,
+        description="Transaction Time",
+        alias="T",
+        json_schema_extra={"examples": [1762917544206]},
+    )
+    m: Optional[StrictStr] = Field(
+        default=None,
+        description="Event reason type",
+        json_schema_extra={"examples": ["ORDER"]},
+    )
     B: Optional[List[BalancePositionUpdateBInner]] = Field(
         default=None, description="Balances", alias="B"
     )
