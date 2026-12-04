@@ -26,10 +26,23 @@ class SubscribeSolStakingResponse(BaseModel):
     SubscribeSolStakingResponse
     """  # noqa: E501
 
-    success: Optional[StrictBool] = None
-    bnsol_amount: Optional[StrictStr] = Field(default=None, alias="bnsolAmount")
-    purchase_id: Optional[StrictInt] = Field(default=None, alias="purchaseId")
-    exchange_rate: Optional[StrictStr] = Field(default=None, alias="exchangeRate")
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    bnsol_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="bnsolAmount",
+        json_schema_extra={"examples": ["0.23092091"]},
+    )
+    purchase_id: Optional[StrictInt] = Field(
+        default=None, alias="purchaseId", json_schema_extra={"examples": [1234567]}
+    )
+    exchange_rate: Optional[StrictStr] = Field(
+        default=None,
+        description="SOL amount per 1 BNSOL",
+        alias="exchangeRate",
+        json_schema_extra={"examples": ["1.001212342342"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "success",

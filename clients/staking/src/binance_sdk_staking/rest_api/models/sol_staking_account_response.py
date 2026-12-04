@@ -26,10 +26,20 @@ class SolStakingAccountResponse(BaseModel):
     SolStakingAccountResponse
     """  # noqa: E501
 
-    bnsol_amount: Optional[StrictStr] = Field(default=None, alias="bnsolAmount")
-    holding_in_sol: Optional[StrictStr] = Field(default=None, alias="holdingInSOL")
+    bnsol_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="bnsolAmount",
+        json_schema_extra={"examples": ["1.10928781"]},
+    )
+    holding_in_sol: Optional[StrictStr] = Field(
+        default=None,
+        alias="holdingInSOL",
+        json_schema_extra={"examples": ["1.22330928"]},
+    )
     thirty_days_profit_in_sol: Optional[StrictStr] = Field(
-        default=None, alias="thirtyDaysProfitInSOL"
+        default=None,
+        alias="thirtyDaysProfitInSOL",
+        json_schema_extra={"examples": ["0.22330928"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

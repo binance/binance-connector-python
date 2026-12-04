@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_staking.rest_api.models.get_sol_redemption_history_response_rows_inner import (
     GetSolRedemptionHistoryResponseRowsInner,
@@ -29,8 +29,28 @@ class GetSolRedemptionHistoryResponse(BaseModel):
     GetSolRedemptionHistoryResponse
     """  # noqa: E501
 
-    rows: Optional[List[GetSolRedemptionHistoryResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[GetSolRedemptionHistoryResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "time": 1575018510000,
+                        "arrivalTime": 1575018510000,
+                        "asset": "BNSOL",
+                        "amount": "21312.23223",
+                        "distributeAsset": "SOL",
+                        "distributeAmount": "21338.0699",
+                        "exchangeRate": "1.00121234",
+                        "status": "SUCCESS",
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

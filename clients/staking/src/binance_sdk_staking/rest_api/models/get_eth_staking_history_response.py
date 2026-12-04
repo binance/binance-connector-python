@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_staking.rest_api.models.get_eth_staking_history_response_rows_inner import (
     GetEthStakingHistoryResponseRowsInner,
@@ -29,8 +29,27 @@ class GetEthStakingHistoryResponse(BaseModel):
     GetEthStakingHistoryResponse
     """  # noqa: E501
 
-    rows: Optional[List[GetEthStakingHistoryResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[GetEthStakingHistoryResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "time": 1575018510000,
+                        "asset": "ETH",
+                        "amount": "21312.23223",
+                        "distributeAsset": "WBETH",
+                        "distributeAmount": "21286.42584",
+                        "conversionRatio": "1.00121234",
+                        "status": "SUCCESS",
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

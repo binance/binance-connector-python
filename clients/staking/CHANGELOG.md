@@ -1,5 +1,34 @@
 # Changelog
 
+## 7.0.0 - 2026-12-04
+
+### Changed (4)
+
+- Updated `binance-common` library to version `4.11.0`
+
+#### REST API
+
+- Fixed `send_request()` and `send_signed_request()` raising `TypeError: 'function' object is not subscriptable`
+- Added descriptions to response fields
+  - affected methods:
+    - `get_bnsol_rate_history()` (`GET /sapi/v1/sol-staking/sol/history/rateHistory`)
+    - `get_bnsol_rewards_history()` (`GET /sapi/v1/sol-staking/sol/history/bnsolRewardsHistory`)
+    - `get_boost_rewards_history()` (`GET /sapi/v1/sol-staking/sol/history/boostRewardsHistory`)
+    - `get_eth_redemption_history()` (`GET /sapi/v1/eth-staking/eth/history/redemptionHistory`)
+    - `get_eth_staking_history()` (`GET /sapi/v1/eth-staking/eth/history/stakingHistory`)
+    - `get_on_chain_yields_locked_product_list()` (`GET /sapi/v1/onchain-yields/locked/list`)
+    - `get_on_chain_yields_locked_product_position()` (`GET /sapi/v1/onchain-yields/locked/position`)
+    - `get_on_chain_yields_locked_redemption_record()` (`GET /sapi/v1/onchain-yields/locked/history/redemptionRecord`)
+    - `get_on_chain_yields_locked_subscription_preview()` (`GET /sapi/v1/onchain-yields/locked/subscriptionPreview`)
+    - `get_on_chain_yields_locked_subscription_record()` (`GET /sapi/v1/onchain-yields/locked/history/subscriptionRecord`)
+    - `get_wbeth_rate_history()` (`GET /sapi/v1/eth-staking/eth/history/rateHistory`)
+    - `get_wbeth_rewards_history()` (`GET /sapi/v1/eth-staking/eth/history/wbethRewardsHistory`)
+    - `get_wbeth_unwrap_history()` (`GET /sapi/v1/eth-staking/wbeth/history/unwrapHistory`)
+    - `get_wbeth_wrap_history()` (`GET /sapi/v1/eth-staking/wbeth/history/wrapHistory`)
+    - `subscribe_eth_staking()` (`POST /sapi/v2/eth-staking/eth/stake`)
+    - `subscribe_sol_staking()` (`POST /sapi/v1/sol-staking/sol/stake`)
+- Added example values to the REST API model fields
+
 ## 6.10.0 - 2026-11-17
 
 ### Changed (1)

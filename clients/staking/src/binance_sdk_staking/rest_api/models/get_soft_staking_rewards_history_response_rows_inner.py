@@ -26,11 +26,21 @@ class GetSoftStakingRewardsHistoryResponseRowsInner(BaseModel):
     GetSoftStakingRewardsHistoryResponseRowsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    rewards: Optional[StrictStr] = None
-    reward_asset: Optional[StrictStr] = Field(default=None, alias="rewardAsset")
-    avg_amount: Optional[StrictStr] = Field(default=None, alias="avgAmount")
-    time: Optional[StrictInt] = None
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BNB"]}
+    )
+    rewards: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.00000557"]}
+    )
+    reward_asset: Optional[StrictStr] = Field(
+        default=None, alias="rewardAsset", json_schema_extra={"examples": ["BNB"]}
+    )
+    avg_amount: Optional[StrictStr] = Field(
+        default=None, alias="avgAmount", json_schema_extra={"examples": ["2.14"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1754007978000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "asset",

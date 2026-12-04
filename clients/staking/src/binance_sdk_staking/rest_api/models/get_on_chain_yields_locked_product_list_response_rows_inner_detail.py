@@ -26,18 +26,50 @@ class GetOnChainYieldsLockedProductListResponseRowsInnerDetail(BaseModel):
     GetOnChainYieldsLockedProductListResponseRowsInnerDetail
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    reward_asset: Optional[StrictStr] = Field(default=None, alias="rewardAsset")
-    duration: Optional[StrictInt] = None
-    renewable: Optional[StrictBool] = None
-    is_sold_out: Optional[StrictBool] = Field(default=None, alias="isSoldOut")
-    apr: Optional[StrictStr] = None
-    status: Optional[StrictStr] = None
+    asset: Optional[StrictStr] = Field(
+        default=None,
+        description="Lock up asset",
+        json_schema_extra={"examples": ["BTC"]},
+    )
+    reward_asset: Optional[StrictStr] = Field(
+        default=None,
+        description="Earn Asset",
+        alias="rewardAsset",
+        json_schema_extra={"examples": ["SOLV"]},
+    )
+    duration: Optional[StrictInt] = Field(
+        default=None,
+        description="Lock period(days)",
+        json_schema_extra={"examples": [60]},
+    )
+    renewable: Optional[StrictBool] = Field(
+        default=None,
+        description="Project supports renewal (auto-subscribe when maturity)",
+        json_schema_extra={"examples": [True]},
+    )
+    is_sold_out: Optional[StrictBool] = Field(
+        default=None, alias="isSoldOut", json_schema_extra={"examples": [True]}
+    )
+    apr: Optional[StrictStr] = Field(
+        default=None,
+        description="0.039 stands for 3.9%",
+        json_schema_extra={"examples": ["0.039"]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="PREHEATING,PURCHASING",
+        json_schema_extra={"examples": ["PREHEATING"]},
+    )
     subscription_start_time: Optional[StrictInt] = Field(
-        default=None, alias="subscriptionStartTime"
+        default=None,
+        alias="subscriptionStartTime",
+        json_schema_extra={"examples": [1646182276000]},
     )
     can_redeem_to_flex: Optional[StrictBool] = Field(
-        default=None, alias="canRedeemToFlex"
+        default=None,
+        description="Whether redemption to simple earn flexible is supported.",
+        alias="canRedeemToFlex",
+        json_schema_extra={"examples": [True]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

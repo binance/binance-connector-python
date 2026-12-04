@@ -26,12 +26,26 @@ class GetSoftStakingProductListResponseRowsInner(BaseModel):
     GetSoftStakingProductListResponseRowsInner
     """  # noqa: E501
 
-    asset: Optional[StrictStr] = None
-    min_amount: Optional[StrictStr] = Field(default=None, alias="minAmount")
-    max_cap: Optional[StrictStr] = Field(default=None, alias="maxCap")
-    apr: Optional[StrictStr] = None
-    staked_amount: Optional[StrictStr] = Field(default=None, alias="stakedAmount")
-    total_profit: Optional[StrictStr] = Field(default=None, alias="totalProfit")
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BNB"]}
+    )
+    min_amount: Optional[StrictStr] = Field(
+        default=None, alias="minAmount", json_schema_extra={"examples": ["0.5"]}
+    )
+    max_cap: Optional[StrictStr] = Field(
+        default=None, alias="maxCap", json_schema_extra={"examples": ["1000"]}
+    )
+    apr: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.0015"]}
+    )
+    staked_amount: Optional[StrictStr] = Field(
+        default=None, alias="stakedAmount", json_schema_extra={"examples": ["2.14"]}
+    )
+    total_profit: Optional[StrictStr] = Field(
+        default=None,
+        alias="totalProfit",
+        json_schema_extra={"examples": ["0.00171234"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "asset",

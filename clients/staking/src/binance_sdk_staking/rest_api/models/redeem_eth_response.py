@@ -26,11 +26,25 @@ class RedeemEthResponse(BaseModel):
     RedeemEthResponse
     """  # noqa: E501
 
-    success: Optional[StrictBool] = None
-    eth_amount: Optional[StrictStr] = Field(default=None, alias="ethAmount")
-    redeem_id: Optional[StrictInt] = Field(default=None, alias="redeemId")
-    conversion_ratio: Optional[StrictStr] = Field(default=None, alias="conversionRatio")
-    arrival_time: Optional[StrictInt] = Field(default=None, alias="arrivalTime")
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    eth_amount: Optional[StrictStr] = Field(
+        default=None, alias="ethAmount", json_schema_extra={"examples": ["0.23092091"]}
+    )
+    redeem_id: Optional[StrictInt] = Field(
+        default=None, alias="redeemId", json_schema_extra={"examples": [1234567]}
+    )
+    conversion_ratio: Optional[StrictStr] = Field(
+        default=None,
+        alias="conversionRatio",
+        json_schema_extra={"examples": ["1.00121234"]},
+    )
+    arrival_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="arrivalTime",
+        json_schema_extra={"examples": [1575018510000]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "success",

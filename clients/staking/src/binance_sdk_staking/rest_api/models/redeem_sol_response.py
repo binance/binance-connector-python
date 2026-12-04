@@ -26,11 +26,25 @@ class RedeemSolResponse(BaseModel):
     RedeemSolResponse
     """  # noqa: E501
 
-    success: Optional[StrictBool] = None
-    sol_amount: Optional[StrictStr] = Field(default=None, alias="solAmount")
-    redeem_id: Optional[StrictInt] = Field(default=None, alias="redeemId")
-    exchange_rate: Optional[StrictStr] = Field(default=None, alias="exchangeRate")
-    arrival_time: Optional[StrictInt] = Field(default=None, alias="arrivalTime")
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    sol_amount: Optional[StrictStr] = Field(
+        default=None, alias="solAmount", json_schema_extra={"examples": ["0.23092091"]}
+    )
+    redeem_id: Optional[StrictInt] = Field(
+        default=None, alias="redeemId", json_schema_extra={"examples": [1234567]}
+    )
+    exchange_rate: Optional[StrictStr] = Field(
+        default=None,
+        alias="exchangeRate",
+        json_schema_extra={"examples": ["1.00121234"]},
+    )
+    arrival_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="arrivalTime",
+        json_schema_extra={"examples": [1575018510000]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "success",

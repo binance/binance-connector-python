@@ -26,12 +26,28 @@ class GetBnsolRewardsHistoryResponseRowsInner(BaseModel):
     GetBnsolRewardsHistoryResponseRowsInner
     """  # noqa: E501
 
-    time: Optional[StrictInt] = None
-    amount_in_sol: Optional[StrictStr] = Field(default=None, alias="amountInSOL")
-    holding: Optional[StrictStr] = None
-    holding_in_sol: Optional[StrictStr] = Field(default=None, alias="holdingInSOL")
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1575018510000]}
+    )
+    amount_in_sol: Optional[StrictStr] = Field(
+        default=None,
+        description="reward amount",
+        alias="amountInSOL",
+        json_schema_extra={"examples": ["0.23223"]},
+    )
+    holding: Optional[StrictStr] = Field(
+        default=None,
+        description="BNSOL holding balance",
+        json_schema_extra={"examples": ["2.3223"]},
+    )
+    holding_in_sol: Optional[StrictStr] = Field(
+        default=None, alias="holdingInSOL", json_schema_extra={"examples": ["2.4231"]}
+    )
     annual_percentage_rate: Optional[StrictStr] = Field(
-        default=None, alias="annualPercentageRate"
+        default=None,
+        description="0.5 means 50% here",
+        alias="annualPercentageRate",
+        json_schema_extra={"examples": ["0.5"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

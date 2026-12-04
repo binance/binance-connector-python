@@ -32,7 +32,9 @@ class GetOnChainYieldsLockedProductListResponseRowsInner(BaseModel):
     GetOnChainYieldsLockedProductListResponseRowsInner
     """  # noqa: E501
 
-    project_id: Optional[StrictStr] = Field(default=None, alias="projectId")
+    project_id: Optional[StrictStr] = Field(
+        default=None, alias="projectId", json_schema_extra={"examples": ["Solv-60d"]}
+    )
     detail: Optional[GetOnChainYieldsLockedProductListResponseRowsInnerDetail] = None
     quota: Optional[GetOnChainYieldsLockedProductListResponseRowsInnerQuota] = None
     additional_properties: Dict[str, Any] = {}

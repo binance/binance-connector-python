@@ -26,9 +26,19 @@ class WrapBethResponse(BaseModel):
     WrapBethResponse
     """  # noqa: E501
 
-    success: Optional[StrictBool] = None
-    wbeth_amount: Optional[StrictStr] = Field(default=None, alias="wbethAmount")
-    exchange_rate: Optional[StrictStr] = Field(default=None, alias="exchangeRate")
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    wbeth_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="wbethAmount",
+        json_schema_extra={"examples": ["0.23092091"]},
+    )
+    exchange_rate: Optional[StrictStr] = Field(
+        default=None,
+        alias="exchangeRate",
+        json_schema_extra={"examples": ["1.001212343432"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["success", "wbethAmount", "exchangeRate"]
 

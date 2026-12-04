@@ -30,21 +30,41 @@ class GetCurrentEthStakingQuotaResponse(BaseModel):
         default=None,
         description="Show min (Daily available limit, total personal staking quota)",
         alias="leftStakingPersonalQuota",
+        json_schema_extra={"examples": ["1000"]},
     )
     left_redemption_personal_quota: Optional[StrictStr] = Field(
         default=None,
         description="Show min (Daily personal redeem quota, total redemption limit)",
         alias="leftRedemptionPersonalQuota",
+        json_schema_extra={"examples": ["1000"]},
     )
-    min_stake_amount: Optional[StrictStr] = Field(default=None, alias="minStakeAmount")
+    min_stake_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="minStakeAmount",
+        json_schema_extra={"examples": ["0.00010000"]},
+    )
     min_redeem_amount: Optional[StrictStr] = Field(
-        default=None, alias="minRedeemAmount"
+        default=None,
+        alias="minRedeemAmount",
+        json_schema_extra={"examples": ["0.00000001"]},
     )
-    redeem_period: Optional[StrictInt] = Field(default=None, alias="redeemPeriod")
-    stakeable: Optional[StrictBool] = None
-    redeemable: Optional[StrictBool] = None
-    commission_fee: Optional[StrictStr] = Field(default=None, alias="commissionFee")
-    calculating: Optional[StrictBool] = None
+    redeem_period: Optional[StrictInt] = Field(
+        default=None, alias="redeemPeriod", json_schema_extra={"examples": [20]}
+    )
+    stakeable: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    redeemable: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    commission_fee: Optional[StrictStr] = Field(
+        default=None,
+        alias="commissionFee",
+        json_schema_extra={"examples": ["0.05000000"]},
+    )
+    calculating: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [False]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "leftStakingPersonalQuota",

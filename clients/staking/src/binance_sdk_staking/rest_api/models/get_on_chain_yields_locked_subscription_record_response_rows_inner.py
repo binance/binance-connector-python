@@ -26,19 +26,58 @@ class GetOnChainYieldsLockedSubscriptionRecordResponseRowsInner(BaseModel):
     GetOnChainYieldsLockedSubscriptionRecordResponseRowsInner
     """  # noqa: E501
 
-    position_id: Optional[StrictStr] = Field(default=None, alias="positionId")
-    purchase_id: Optional[StrictStr] = Field(default=None, alias="purchaseId")
-    project_id: Optional[StrictStr] = Field(default=None, alias="projectId")
-    client_id: Optional[StrictStr] = Field(default=None, alias="clientId")
-    time: Optional[StrictInt] = None
-    asset: Optional[StrictStr] = None
-    amount: Optional[StrictStr] = None
-    lock_period: Optional[StrictStr] = Field(default=None, alias="lockPeriod")
-    type: Optional[StrictStr] = None
-    source_account: Optional[StrictStr] = Field(default=None, alias="sourceAccount")
-    amt_from_spot: Optional[StrictStr] = Field(default=None, alias="amtFromSpot")
-    amt_from_funding: Optional[StrictStr] = Field(default=None, alias="amtFromFunding")
-    status: Optional[StrictStr] = None
+    position_id: Optional[StrictStr] = Field(
+        default=None, alias="positionId", json_schema_extra={"examples": ["123123"]}
+    )
+    purchase_id: Optional[StrictStr] = Field(
+        default=None, alias="purchaseId", json_schema_extra={"examples": ["26055"]}
+    )
+    project_id: Optional[StrictStr] = Field(
+        default=None, alias="projectId", json_schema_extra={"examples": ["Solv-60d"]}
+    )
+    client_id: Optional[StrictStr] = Field(
+        default=None, alias="clientId", json_schema_extra={"examples": ["ABC"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1575018510000]}
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTC"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["21312.23223"]}
+    )
+    lock_period: Optional[StrictStr] = Field(
+        default=None, alias="lockPeriod", json_schema_extra={"examples": ["30"]}
+    )
+    type: Optional[StrictStr] = Field(
+        default=None,
+        description="NORMAL for normal staking, AUTO for auto-subscription order",
+        json_schema_extra={"examples": ["AUTO"]},
+    )
+    source_account: Optional[StrictStr] = Field(
+        default=None,
+        description="SPOT, FUNDING, SPOTANDFUNDING",
+        alias="sourceAccount",
+        json_schema_extra={"examples": ["SPOT"]},
+    )
+    amt_from_spot: Optional[StrictStr] = Field(
+        default=None,
+        description="Display if sourceAccount is SPOTANDFUNDING",
+        alias="amtFromSpot",
+        json_schema_extra={"examples": ["30"]},
+    )
+    amt_from_funding: Optional[StrictStr] = Field(
+        default=None,
+        description="Display if sourceAccount is SPOTANDFUNDING",
+        alias="amtFromFunding",
+        json_schema_extra={"examples": ["70"]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="PURCHASING/SUCCESS/FAILED",
+        json_schema_extra={"examples": ["SUCCESS"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "positionId",

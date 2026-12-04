@@ -26,8 +26,12 @@ class GetBnsolRateHistoryResponseRowsInnerBoostRewardsInner(BaseModel):
     GetBnsolRateHistoryResponseRowsInnerBoostRewardsInner
     """  # noqa: E501
 
-    boost_apr: Optional[StrictStr] = Field(default=None, alias="boostAPR")
-    rewards_asset: Optional[StrictStr] = Field(default=None, alias="rewardsAsset")
+    boost_apr: Optional[StrictStr] = Field(
+        default=None, alias="boostAPR", json_schema_extra={"examples": ["0.12000000"]}
+    )
+    rewards_asset: Optional[StrictStr] = Field(
+        default=None, alias="rewardsAsset", json_schema_extra={"examples": ["SOL"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["boostAPR", "rewardsAsset"]
 

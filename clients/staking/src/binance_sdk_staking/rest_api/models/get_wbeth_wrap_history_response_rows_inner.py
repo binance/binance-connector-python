@@ -26,13 +26,34 @@ class GetWbethWrapHistoryResponseRowsInner(BaseModel):
     GetWbethWrapHistoryResponseRowsInner
     """  # noqa: E501
 
-    time: Optional[StrictInt] = None
-    from_asset: Optional[StrictStr] = Field(default=None, alias="fromAsset")
-    from_amount: Optional[StrictStr] = Field(default=None, alias="fromAmount")
-    to_asset: Optional[StrictStr] = Field(default=None, alias="toAsset")
-    to_amount: Optional[StrictStr] = Field(default=None, alias="toAmount")
-    exchange_rate: Optional[StrictStr] = Field(default=None, alias="exchangeRate")
-    status: Optional[StrictStr] = None
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1575018510000]}
+    )
+    from_asset: Optional[StrictStr] = Field(
+        default=None, alias="fromAsset", json_schema_extra={"examples": ["BETH"]}
+    )
+    from_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="fromAmount",
+        json_schema_extra={"examples": ["21312.23223"]},
+    )
+    to_asset: Optional[StrictStr] = Field(
+        default=None, alias="toAsset", json_schema_extra={"examples": ["WBETH"]}
+    )
+    to_amount: Optional[StrictStr] = Field(
+        default=None, alias="toAmount", json_schema_extra={"examples": ["21312.23223"]}
+    )
+    exchange_rate: Optional[StrictStr] = Field(
+        default=None,
+        description="BETH amount per 1 WBETH",
+        alias="exchangeRate",
+        json_schema_extra={"examples": ["1.01243253"]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="PENDING,SUCCESS,FAILED",
+        json_schema_extra={"examples": ["SUCCESS"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "time",

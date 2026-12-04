@@ -26,11 +26,21 @@ class GetOnChainYieldsLockedRewardsHistoryResponseRowsInner(BaseModel):
     GetOnChainYieldsLockedRewardsHistoryResponseRowsInner
     """  # noqa: E501
 
-    position_id: Optional[StrictStr] = Field(default=None, alias="positionId")
-    time: Optional[StrictInt] = None
-    asset: Optional[StrictStr] = None
-    lock_period: Optional[StrictStr] = Field(default=None, alias="lockPeriod")
-    amount: Optional[StrictStr] = None
+    position_id: Optional[StrictStr] = Field(
+        default=None, alias="positionId", json_schema_extra={"examples": ["123123"]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1575018510000]}
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BNB"]}
+    )
+    lock_period: Optional[StrictStr] = Field(
+        default=None, alias="lockPeriod", json_schema_extra={"examples": ["30"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["21312.23223"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "positionId",

@@ -27,10 +27,20 @@ class GetWbethRateHistoryResponseRowsInner(BaseModel):
     """  # noqa: E501
 
     annual_percentage_rate: Optional[StrictStr] = Field(
-        default=None, alias="annualPercentageRate"
+        default=None,
+        description="BETH APR",
+        alias="annualPercentageRate",
+        json_schema_extra={"examples": ["0.00006408"]},
     )
-    exchange_rate: Optional[StrictStr] = Field(default=None, alias="exchangeRate")
-    time: Optional[StrictInt] = None
+    exchange_rate: Optional[StrictStr] = Field(
+        default=None,
+        description="BETH value per 1 WBETH",
+        alias="exchangeRate",
+        json_schema_extra={"examples": ["1.00121234"]},
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1577233578000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["annualPercentageRate", "exchangeRate", "time"]
 

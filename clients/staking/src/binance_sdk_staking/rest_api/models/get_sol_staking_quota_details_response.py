@@ -27,22 +27,50 @@ class GetSolStakingQuotaDetailsResponse(BaseModel):
     """  # noqa: E501
 
     left_staking_personal_quota: Optional[StrictStr] = Field(
-        default=None, alias="leftStakingPersonalQuota"
+        default=None,
+        alias="leftStakingPersonalQuota",
+        json_schema_extra={"examples": ["1000"]},
     )
     left_redemption_personal_quota: Optional[StrictStr] = Field(
-        default=None, alias="leftRedemptionPersonalQuota"
+        default=None,
+        alias="leftRedemptionPersonalQuota",
+        json_schema_extra={"examples": ["1000"]},
     )
-    min_stake_amount: Optional[StrictStr] = Field(default=None, alias="minStakeAmount")
+    min_stake_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="minStakeAmount",
+        json_schema_extra={"examples": ["0.01000000"]},
+    )
     min_redeem_amount: Optional[StrictStr] = Field(
-        default=None, alias="minRedeemAmount"
+        default=None,
+        alias="minRedeemAmount",
+        json_schema_extra={"examples": ["0.00000001"]},
     )
-    redeem_period: Optional[StrictInt] = Field(default=None, alias="redeemPeriod")
-    stakeable: Optional[StrictBool] = None
-    redeemable: Optional[StrictBool] = None
-    sold_out: Optional[StrictBool] = Field(default=None, alias="soldOut")
-    commission_fee: Optional[StrictStr] = Field(default=None, alias="commissionFee")
-    next_epoch_time: Optional[StrictInt] = Field(default=None, alias="nextEpochTime")
-    calculating: Optional[StrictBool] = None
+    redeem_period: Optional[StrictInt] = Field(
+        default=None, alias="redeemPeriod", json_schema_extra={"examples": [4]}
+    )
+    stakeable: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    redeemable: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    sold_out: Optional[StrictBool] = Field(
+        default=None, alias="soldOut", json_schema_extra={"examples": [False]}
+    )
+    commission_fee: Optional[StrictStr] = Field(
+        default=None,
+        alias="commissionFee",
+        json_schema_extra={"examples": ["0.25000000"]},
+    )
+    next_epoch_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="nextEpochTime",
+        json_schema_extra={"examples": [725993969475]},
+    )
+    calculating: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [False]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "leftStakingPersonalQuota",

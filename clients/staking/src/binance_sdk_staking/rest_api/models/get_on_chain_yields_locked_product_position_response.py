@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_staking.rest_api.models.get_on_chain_yields_locked_product_position_response_rows_inner import (
     GetOnChainYieldsLockedProductPositionResponseRowsInner,
@@ -29,8 +29,45 @@ class GetOnChainYieldsLockedProductPositionResponse(BaseModel):
     GetOnChainYieldsLockedProductPositionResponse
     """  # noqa: E501
 
-    rows: Optional[List[GetOnChainYieldsLockedProductPositionResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[GetOnChainYieldsLockedProductPositionResponseRowsInner]] = (
+        Field(
+            default=None,
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "positionId": "123123",
+                            "projectId": "Solv-60d",
+                            "asset": "BTC",
+                            "amount": "122.09202928",
+                            "purchaseTime": "1646182276000",
+                            "duration": "60",
+                            "accrualDays": "4",
+                            "rewardAsset": "SOLV",
+                            "APY": "0.039",
+                            "rewardAmt": "5.17181528",
+                            "nextPay": "1.29295383",
+                            "nextPayDate": "1646697600000",
+                            "payPeriod": "1",
+                            "rewardsPayDate": "1646697600000",
+                            "rewardsEndDate": "1651449600000",
+                            "deliverDate": "1651536000000",
+                            "nextSubscriptionDate": "1651536000000",
+                            "redeemingAmt": "232.2323",
+                            "redeemTo": "FLEXIBLE",
+                            "canRedeemEarly": True,
+                            "autoSubscribe": True,
+                            "type": "AUTO",
+                            "status": "HOLDING",
+                        }
+                    ]
+                ]
+            },
+        )
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

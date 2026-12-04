@@ -32,10 +32,16 @@ class EthStakingAccountResponse(BaseModel):
     EthStakingAccountResponse
     """  # noqa: E501
 
-    holding_in_eth: Optional[StrictStr] = Field(default=None, alias="holdingInETH")
+    holding_in_eth: Optional[StrictStr] = Field(
+        default=None,
+        alias="holdingInETH",
+        json_schema_extra={"examples": ["1.22330928"]},
+    )
     holdings: Optional[EthStakingAccountResponseHoldings] = None
     thirty_days_profit_in_eth: Optional[StrictStr] = Field(
-        default=None, alias="thirtyDaysProfitInETH"
+        default=None,
+        alias="thirtyDaysProfitInETH",
+        json_schema_extra={"examples": ["0.22330928"]},
     )
     profit: Optional[EthStakingAccountResponseProfit] = None
     additional_properties: Dict[str, Any] = {}

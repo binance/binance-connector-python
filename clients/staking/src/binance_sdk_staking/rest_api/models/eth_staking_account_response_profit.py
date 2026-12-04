@@ -27,9 +27,13 @@ class EthStakingAccountResponseProfit(BaseModel):
     """  # noqa: E501
 
     amount_from_wbeth: Optional[StrictStr] = Field(
-        default=None, alias="amountFromWBETH"
+        default=None,
+        alias="amountFromWBETH",
+        json_schema_extra={"examples": ["0.12330928"]},
     )
-    amount_from_beth: Optional[StrictStr] = Field(default=None, alias="amountFromBETH")
+    amount_from_beth: Optional[StrictStr] = Field(
+        default=None, alias="amountFromBETH", json_schema_extra={"examples": ["0.1"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["amountFromWBETH", "amountFromBETH"]
 

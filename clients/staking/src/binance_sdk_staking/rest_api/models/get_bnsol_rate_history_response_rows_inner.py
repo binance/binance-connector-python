@@ -30,13 +30,29 @@ class GetBnsolRateHistoryResponseRowsInner(BaseModel):
     """  # noqa: E501
 
     annual_percentage_rate: Optional[StrictStr] = Field(
-        default=None, alias="annualPercentageRate"
+        default=None,
+        description="BNSOL APR",
+        alias="annualPercentageRate",
+        json_schema_extra={"examples": ["0.00006408"]},
     )
-    exchange_rate: Optional[StrictStr] = Field(default=None, alias="exchangeRate")
+    exchange_rate: Optional[StrictStr] = Field(
+        default=None,
+        description="SOL amount per 1 BNSOL",
+        alias="exchangeRate",
+        json_schema_extra={"examples": ["1.001212343432"]},
+    )
     boost_rewards: Optional[
         List[GetBnsolRateHistoryResponseRowsInnerBoostRewardsInner]
-    ] = Field(default=None, alias="boostRewards")
-    time: Optional[StrictInt] = None
+    ] = Field(
+        default=None,
+        alias="boostRewards",
+        json_schema_extra={
+            "examples": [[{"boostAPR": "0.12000000", "rewardsAsset": "SOL"}]]
+        },
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1577233578000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "annualPercentageRate",

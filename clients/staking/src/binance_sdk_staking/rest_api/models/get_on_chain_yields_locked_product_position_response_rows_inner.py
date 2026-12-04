@@ -26,31 +26,136 @@ class GetOnChainYieldsLockedProductPositionResponseRowsInner(BaseModel):
     GetOnChainYieldsLockedProductPositionResponseRowsInner
     """  # noqa: E501
 
-    position_id: Optional[StrictStr] = Field(default=None, alias="positionId")
-    project_id: Optional[StrictStr] = Field(default=None, alias="projectId")
-    asset: Optional[StrictStr] = None
-    amount: Optional[StrictStr] = None
-    purchase_time: Optional[StrictStr] = Field(default=None, alias="purchaseTime")
-    duration: Optional[StrictStr] = None
-    accrual_days: Optional[StrictStr] = Field(default=None, alias="accrualDays")
-    reward_asset: Optional[StrictStr] = Field(default=None, alias="rewardAsset")
-    apy: Optional[StrictStr] = Field(default=None, alias="APY")
-    reward_amt: Optional[StrictStr] = Field(default=None, alias="rewardAmt")
-    next_pay: Optional[StrictStr] = Field(default=None, alias="nextPay")
-    next_pay_date: Optional[StrictStr] = Field(default=None, alias="nextPayDate")
-    pay_period: Optional[StrictStr] = Field(default=None, alias="payPeriod")
-    rewards_pay_date: Optional[StrictStr] = Field(default=None, alias="rewardsPayDate")
-    rewards_end_date: Optional[StrictStr] = Field(default=None, alias="rewardsEndDate")
-    deliver_date: Optional[StrictStr] = Field(default=None, alias="deliverDate")
-    next_subscription_date: Optional[StrictStr] = Field(
-        default=None, alias="nextSubscriptionDate"
+    position_id: Optional[StrictStr] = Field(
+        default=None,
+        description="Locked position ID",
+        alias="positionId",
+        json_schema_extra={"examples": ["123123"]},
     )
-    redeeming_amt: Optional[StrictStr] = Field(default=None, alias="redeemingAmt")
-    redeem_to: Optional[StrictStr] = Field(default=None, alias="redeemTo")
-    can_redeem_early: Optional[StrictBool] = Field(default=None, alias="canRedeemEarly")
-    auto_subscribe: Optional[StrictBool] = Field(default=None, alias="autoSubscribe")
-    type: Optional[StrictStr] = None
-    status: Optional[StrictStr] = None
+    project_id: Optional[StrictStr] = Field(
+        default=None,
+        description="Locked project ID",
+        alias="projectId",
+        json_schema_extra={"examples": ["Solv-60d"]},
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None,
+        description="Locked asset",
+        json_schema_extra={"examples": ["BTC"]},
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Locked Amount",
+        json_schema_extra={"examples": ["122.09202928"]},
+    )
+    purchase_time: Optional[StrictStr] = Field(
+        default=None,
+        description="Subscription time",
+        alias="purchaseTime",
+        json_schema_extra={"examples": ["1646182276000"]},
+    )
+    duration: Optional[StrictStr] = Field(
+        default=None,
+        description="Lock period(days)",
+        json_schema_extra={"examples": ["60"]},
+    )
+    accrual_days: Optional[StrictStr] = Field(
+        default=None,
+        description="Accrue days",
+        alias="accrualDays",
+        json_schema_extra={"examples": ["4"]},
+    )
+    reward_asset: Optional[StrictStr] = Field(
+        default=None,
+        description="Earned asset",
+        alias="rewardAsset",
+        json_schema_extra={"examples": ["SOLV"]},
+    )
+    apy: Optional[StrictStr] = Field(
+        default=None, alias="APY", json_schema_extra={"examples": ["0.039"]}
+    )
+    reward_amt: Optional[StrictStr] = Field(
+        default=None,
+        description="Earned amount",
+        alias="rewardAmt",
+        json_schema_extra={"examples": ["5.17181528"]},
+    )
+    next_pay: Optional[StrictStr] = Field(
+        default=None,
+        description="Next estimated rewards payment",
+        alias="nextPay",
+        json_schema_extra={"examples": ["1.29295383"]},
+    )
+    next_pay_date: Optional[StrictStr] = Field(
+        default=None,
+        description="Next rewards payment date",
+        alias="nextPayDate",
+        json_schema_extra={"examples": ["1646697600000"]},
+    )
+    pay_period: Optional[StrictStr] = Field(
+        default=None,
+        description="Payment cycle",
+        alias="payPeriod",
+        json_schema_extra={"examples": ["1"]},
+    )
+    rewards_pay_date: Optional[StrictStr] = Field(
+        default=None,
+        description="Rewards payment date when maturity",
+        alias="rewardsPayDate",
+        json_schema_extra={"examples": ["1646697600000"]},
+    )
+    rewards_end_date: Optional[StrictStr] = Field(
+        default=None,
+        description="Rewards accrual end date",
+        alias="rewardsEndDate",
+        json_schema_extra={"examples": ["1651449600000"]},
+    )
+    deliver_date: Optional[StrictStr] = Field(
+        default=None,
+        description="Redemption arrival time(include early redemption or natural maturity; if auto-subscribe is on, not response this one)",
+        alias="deliverDate",
+        json_schema_extra={"examples": ["1651536000000"]},
+    )
+    next_subscription_date: Optional[StrictStr] = Field(
+        default=None,
+        description="Response when auto-subscribe on",
+        alias="nextSubscriptionDate",
+        json_schema_extra={"examples": ["1651536000000"]},
+    )
+    redeeming_amt: Optional[StrictStr] = Field(
+        default=None,
+        description="Amount under redemption when auto-subsceibe is on but left quota is less than stake amount",
+        alias="redeemingAmt",
+        json_schema_extra={"examples": ["232.2323"]},
+    )
+    redeem_to: Optional[StrictStr] = Field(
+        default=None,
+        description='Redeem to simple earn Flexible product or Spot wallet, "SPOT":spot wallet',
+        alias="redeemTo",
+        json_schema_extra={"examples": ["FLEXIBLE"]},
+    )
+    can_redeem_early: Optional[StrictBool] = Field(
+        default=None,
+        description="When it is true, early redemption can be operated",
+        alias="canRedeemEarly",
+        json_schema_extra={"examples": [True]},
+    )
+    auto_subscribe: Optional[StrictBool] = Field(
+        default=None,
+        description="When it is true, auto subscribe can be operated",
+        alias="autoSubscribe",
+        json_schema_extra={"examples": [True]},
+    )
+    type: Optional[StrictStr] = Field(
+        default=None,
+        description="AUTO：auto-subscribe order； NORMAL：normal-subscribe order",
+        json_schema_extra={"examples": ["AUTO"]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="HOLDING,REDEEMING,RENEWING:auto subscribing,NEW_TRANSFERRING:Redeeming to Simple Earn flexible",
+        json_schema_extra={"examples": ["HOLDING"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "positionId",

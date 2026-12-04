@@ -26,10 +26,23 @@ class SubscribeEthStakingResponse(BaseModel):
     SubscribeEthStakingResponse
     """  # noqa: E501
 
-    success: Optional[StrictBool] = None
-    wbeth_amount: Optional[StrictStr] = Field(default=None, alias="wbethAmount")
-    purchase_id: Optional[StrictInt] = Field(default=None, alias="purchaseId")
-    conversion_ratio: Optional[StrictStr] = Field(default=None, alias="conversionRatio")
+    success: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
+    )
+    wbeth_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="wbethAmount",
+        json_schema_extra={"examples": ["0.23092091"]},
+    )
+    purchase_id: Optional[StrictInt] = Field(
+        default=None, alias="purchaseId", json_schema_extra={"examples": [1234567]}
+    )
+    conversion_ratio: Optional[StrictStr] = Field(
+        default=None,
+        description="ETH amount per 1 WBETH",
+        alias="conversionRatio",
+        json_schema_extra={"examples": ["1.001212342342"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "success",

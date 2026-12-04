@@ -26,16 +26,36 @@ class GetSolRedemptionHistoryResponseRowsInner(BaseModel):
     GetSolRedemptionHistoryResponseRowsInner
     """  # noqa: E501
 
-    time: Optional[StrictInt] = None
-    arrival_time: Optional[StrictInt] = Field(default=None, alias="arrivalTime")
-    asset: Optional[StrictStr] = None
-    amount: Optional[StrictStr] = None
-    distribute_asset: Optional[StrictStr] = Field(default=None, alias="distributeAsset")
-    distribute_amount: Optional[StrictStr] = Field(
-        default=None, alias="distributeAmount"
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1575018510000]}
     )
-    exchange_rate: Optional[StrictStr] = Field(default=None, alias="exchangeRate")
-    status: Optional[StrictStr] = None
+    arrival_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="arrivalTime",
+        json_schema_extra={"examples": [1575018510000]},
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BNSOL"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["21312.23223"]}
+    )
+    distribute_asset: Optional[StrictStr] = Field(
+        default=None, alias="distributeAsset", json_schema_extra={"examples": ["SOL"]}
+    )
+    distribute_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="distributeAmount",
+        json_schema_extra={"examples": ["21338.0699"]},
+    )
+    exchange_rate: Optional[StrictStr] = Field(
+        default=None,
+        alias="exchangeRate",
+        json_schema_extra={"examples": ["1.00121234"]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["SUCCESS"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "time",

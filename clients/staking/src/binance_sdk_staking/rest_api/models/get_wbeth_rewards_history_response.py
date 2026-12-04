@@ -30,10 +30,29 @@ class GetWbethRewardsHistoryResponse(BaseModel):
     """  # noqa: E501
 
     est_rewards_in_eth: Optional[StrictStr] = Field(
-        default=None, alias="estRewardsInETH"
+        default=None,
+        alias="estRewardsInETH",
+        json_schema_extra={"examples": ["1.23230920"]},
     )
-    rows: Optional[List[GetWbethRewardsHistoryResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[GetWbethRewardsHistoryResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "time": 1575018510000,
+                        "amountInETH": "0.23223",
+                        "holding": "2.3223",
+                        "holdingInETH": "2.4231",
+                        "annualPercentageRate": "0.5",
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["estRewardsInETH", "rows", "total"]
 

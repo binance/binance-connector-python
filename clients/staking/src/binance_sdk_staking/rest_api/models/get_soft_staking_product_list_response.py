@@ -29,12 +29,34 @@ class GetSoftStakingProductListResponse(BaseModel):
     GetSoftStakingProductListResponse
     """  # noqa: E501
 
-    status: Optional[StrictBool] = None
-    total_rewards_usdt: Optional[StrictStr] = Field(
-        default=None, alias="totalRewardsUsdt"
+    status: Optional[StrictBool] = Field(
+        default=None, json_schema_extra={"examples": [True]}
     )
-    rows: Optional[List[GetSoftStakingProductListResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    total_rewards_usdt: Optional[StrictStr] = Field(
+        default=None,
+        alias="totalRewardsUsdt",
+        json_schema_extra={"examples": ["3.09827182"]},
+    )
+    rows: Optional[List[GetSoftStakingProductListResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "asset": "BNB",
+                        "minAmount": "0.5",
+                        "maxCap": "1000",
+                        "apr": "0.0015",
+                        "stakedAmount": "2.14",
+                        "totalProfit": "0.00171234",
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [2]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["status", "totalRewardsUsdt", "rows", "total"]
 

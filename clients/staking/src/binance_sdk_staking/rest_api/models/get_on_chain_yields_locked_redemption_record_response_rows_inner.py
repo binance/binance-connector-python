@@ -26,20 +26,60 @@ class GetOnChainYieldsLockedRedemptionRecordResponseRowsInner(BaseModel):
     GetOnChainYieldsLockedRedemptionRecordResponseRowsInner
     """  # noqa: E501
 
-    position_id: Optional[StrictStr] = Field(default=None, alias="positionId")
-    redeem_id: Optional[StrictInt] = Field(default=None, alias="redeemId")
-    time: Optional[StrictInt] = None
-    asset: Optional[StrictStr] = None
-    lock_period: Optional[StrictStr] = Field(default=None, alias="lockPeriod")
-    amount: Optional[StrictStr] = None
-    original_amount: Optional[StrictStr] = Field(default=None, alias="originalAmount")
-    type: Optional[StrictStr] = None
-    deliver_date: Optional[StrictStr] = Field(default=None, alias="deliverDate")
-    loss_amount: Optional[StrictStr] = Field(default=None, alias="lossAmount")
-    is_complete: Optional[StrictBool] = Field(default=None, alias="isComplete")
-    reward_asset: Optional[StrictStr] = Field(default=None, alias="rewardAsset")
-    reward_amt: Optional[StrictStr] = Field(default=None, alias="rewardAmt")
-    status: Optional[StrictStr] = None
+    position_id: Optional[StrictStr] = Field(
+        default=None, alias="positionId", json_schema_extra={"examples": ["123123"]}
+    )
+    redeem_id: Optional[StrictInt] = Field(
+        default=None, alias="redeemId", json_schema_extra={"examples": [40607]}
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1575018510000]}
+    )
+    asset: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["BTC"]}
+    )
+    lock_period: Optional[StrictStr] = Field(
+        default=None, alias="lockPeriod", json_schema_extra={"examples": ["30"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["21312.23223"]}
+    )
+    original_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="originalAmount",
+        json_schema_extra={"examples": ["21312.23223"]},
+    )
+    type: Optional[StrictStr] = Field(
+        default=None,
+        description="NORMAL for normal maturity redemption, EARLY for early redemption, CONVERT for redeem to simple earn flexible",
+        json_schema_extra={"examples": ["NORMAL"]},
+    )
+    deliver_date: Optional[StrictStr] = Field(
+        default=None,
+        description="Redemption date",
+        alias="deliverDate",
+        json_schema_extra={"examples": ["1575018510000"]},
+    )
+    loss_amount: Optional[StrictStr] = Field(
+        default=None,
+        description="Loss of profit on early redemption",
+        alias="lossAmount",
+        json_schema_extra={"examples": ["0.00001232"]},
+    )
+    is_complete: Optional[StrictBool] = Field(
+        default=None, alias="isComplete", json_schema_extra={"examples": [True]}
+    )
+    reward_asset: Optional[StrictStr] = Field(
+        default=None, alias="rewardAsset", json_schema_extra={"examples": ["SOLV"]}
+    )
+    reward_amt: Optional[StrictStr] = Field(
+        default=None, alias="rewardAmt", json_schema_extra={"examples": ["5.17181528"]}
+    )
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="CREATED/PAID",
+        json_schema_extra={"examples": ["PAID"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "positionId",

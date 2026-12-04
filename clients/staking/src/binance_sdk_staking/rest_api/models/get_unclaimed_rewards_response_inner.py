@@ -26,8 +26,12 @@ class GetUnclaimedRewardsResponseInner(BaseModel):
     GetUnclaimedRewardsResponseInner
     """  # noqa: E501
 
-    amount: Optional[StrictStr] = None
-    rewards_asset: Optional[StrictStr] = Field(default=None, alias="rewardsAsset")
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1.00000011"]}
+    )
+    rewards_asset: Optional[StrictStr] = Field(
+        default=None, alias="rewardsAsset", json_schema_extra={"examples": ["SOL"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["amount", "rewardsAsset"]
 

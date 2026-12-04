@@ -26,11 +26,26 @@ class GetBoostRewardsHistoryResponseRowsInner(BaseModel):
     GetBoostRewardsHistoryResponseRowsInner
     """  # noqa: E501
 
-    time: Optional[StrictInt] = None
-    token: Optional[StrictStr] = None
-    amount: Optional[StrictStr] = None
-    bnsol_holding: Optional[StrictStr] = Field(default=None, alias="bnsolHolding")
-    status: Optional[StrictStr] = None
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1729520680]}
+    )
+    token: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["SOL"]}
+    )
+    amount: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["1.20291028"]}
+    )
+    bnsol_holding: Optional[StrictStr] = Field(
+        default=None,
+        description='Display if the type is "DISTRIBUTE"',
+        alias="bnsolHolding",
+        json_schema_extra={"examples": ["2.0928798"]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description='Display if the type is "CLAIM"',
+        json_schema_extra={"examples": ["SUCCESS"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "time",

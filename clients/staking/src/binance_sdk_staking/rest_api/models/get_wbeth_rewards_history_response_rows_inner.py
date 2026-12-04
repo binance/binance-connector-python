@@ -26,12 +26,27 @@ class GetWbethRewardsHistoryResponseRowsInner(BaseModel):
     GetWbethRewardsHistoryResponseRowsInner
     """  # noqa: E501
 
-    time: Optional[StrictInt] = None
-    amount_in_eth: Optional[StrictStr] = Field(default=None, alias="amountInETH")
-    holding: Optional[StrictStr] = None
-    holding_in_eth: Optional[StrictStr] = Field(default=None, alias="holdingInETH")
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1575018510000]}
+    )
+    amount_in_eth: Optional[StrictStr] = Field(
+        default=None,
+        description="Estimated rewards accrued within WBETH",
+        alias="amountInETH",
+        json_schema_extra={"examples": ["0.23223"]},
+    )
+    holding: Optional[StrictStr] = Field(
+        default=None,
+        description="WBETH holding balance",
+        json_schema_extra={"examples": ["2.3223"]},
+    )
+    holding_in_eth: Optional[StrictStr] = Field(
+        default=None, alias="holdingInETH", json_schema_extra={"examples": ["2.4231"]}
+    )
     annual_percentage_rate: Optional[StrictStr] = Field(
-        default=None, alias="annualPercentageRate"
+        default=None,
+        alias="annualPercentageRate",
+        json_schema_extra={"examples": ["0.5"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
