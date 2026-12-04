@@ -30,11 +30,23 @@ class GetFuturesLeadTradingSymbolWhitelistResponse(BaseModel):
     """  # noqa: E501
 
     code: Optional[StrictStr] = Field(
-        default=None, description='API response code. "000000" indicates success.'
+        default=None,
+        description='API response code. "000000" indicates success.',
+        json_schema_extra={"examples": ["000000"]},
     )
-    message: Optional[StrictStr] = Field(default=None, description="Response message.")
+    message: Optional[StrictStr] = Field(
+        default=None,
+        description="Response message.",
+        json_schema_extra={"examples": ["success"]},
+    )
     data: Optional[List[GetFuturesLeadTradingSymbolWhitelistResponseDataInner]] = Field(
-        default=None, description="Whitelisted symbols for futures lead trading"
+        default=None,
+        description="Whitelisted symbols for futures lead trading",
+        json_schema_extra={
+            "examples": [
+                [{"symbol": "BTCUSDT", "baseAsset": "BTC", "quoteAsset": "USDT"}]
+            ]
+        },
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["code", "message", "data"]

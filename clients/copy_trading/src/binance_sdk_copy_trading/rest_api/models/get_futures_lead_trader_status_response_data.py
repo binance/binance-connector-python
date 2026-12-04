@@ -30,9 +30,12 @@ class GetFuturesLeadTraderStatusResponseData(BaseModel):
         default=None,
         description="Whether the user is a futures lead trader",
         alias="isLeadTrader",
+        json_schema_extra={"examples": [True]},
     )
     time: Optional[StrictInt] = Field(
-        default=None, description="Server timestamp in milliseconds"
+        default=None,
+        description="Server timestamp in milliseconds",
+        json_schema_extra={"examples": [1717382310843]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["isLeadTrader", "time"]

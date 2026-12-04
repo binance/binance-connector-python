@@ -26,12 +26,22 @@ class GetFuturesLeadTradingSymbolWhitelistResponseDataInner(BaseModel):
     GetFuturesLeadTradingSymbolWhitelistResponseDataInner
     """  # noqa: E501
 
-    symbol: Optional[StrictStr] = Field(default=None, description="Trading symbol")
+    symbol: Optional[StrictStr] = Field(
+        default=None,
+        description="Trading symbol",
+        json_schema_extra={"examples": ["BTCUSDT"]},
+    )
     base_asset: Optional[StrictStr] = Field(
-        default=None, description="Base asset", alias="baseAsset"
+        default=None,
+        description="Base asset",
+        alias="baseAsset",
+        json_schema_extra={"examples": ["BTC"]},
     )
     quote_asset: Optional[StrictStr] = Field(
-        default=None, description="Quote asset", alias="quoteAsset"
+        default=None,
+        description="Quote asset",
+        alias="quoteAsset",
+        json_schema_extra={"examples": ["USDT"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["symbol", "baseAsset", "quoteAsset"]
