@@ -1922,6 +1922,31 @@ class TestWsStreamsPlaceholder(unittest.TestCase):
         result = ws_streams_placeholder(stream, params)
         self.assertEqual(result, "btcusdt@depth")
 
+    def test_evm_contract_address_is_lowercased(self):
+        stream = "came@<contractAddress>@<chainId>@kline_<interval>"
+        params = {
+            "contract_address": "0x4FA7C69A7B69F8BC48233024D546BC299D6B03BF",
+            "chain_id": "56",
+            "interval": "1m",
+        }
+        result = ws_streams_placeholder(stream, params)
+        self.assertEqual(
+            result, "came@0x4fa7c69a7b69f8bc48233024d546bc299d6b03bf@56@kline_1m"
+        )
+
+    def test_non_evm_contract_address_keeps_its_case(self):
+        stream = "came@<contractAddress>@<chainId>@kline_<interval>"
+        params = {
+            "contract_address": "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG",
+            "chain_id": "CT_501",
+            "interval": "1m",
+        }
+        result = ws_streams_placeholder(stream, params)
+        self.assertEqual(
+            result,
+            "came@G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG@CT_501@kline_1m",
+        )
+
     def test_enum_values_are_unwrapped(self):
         class IntervalEnum(Enum):
             INTERVAL_1m = "1m"
