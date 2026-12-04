@@ -26,15 +26,31 @@ class GetFlexibleLoanLtvAdjustmentHistoryResponseRowsInner(BaseModel):
     GetFlexibleLoanLtvAdjustmentHistoryResponseRowsInner
     """  # noqa: E501
 
-    loan_coin: Optional[StrictStr] = Field(default=None, alias="loanCoin")
-    collateral_coin: Optional[StrictStr] = Field(default=None, alias="collateralCoin")
-    direction: Optional[StrictStr] = None
-    collateral_amount: Optional[StrictStr] = Field(
-        default=None, alias="collateralAmount"
+    loan_coin: Optional[StrictStr] = Field(
+        default=None, alias="loanCoin", json_schema_extra={"examples": ["BUSD"]}
     )
-    pre_ltv: Optional[StrictStr] = Field(default=None, alias="preLTV")
-    after_ltv: Optional[StrictStr] = Field(default=None, alias="afterLTV")
-    adjust_time: Optional[StrictInt] = Field(default=None, alias="adjustTime")
+    collateral_coin: Optional[StrictStr] = Field(
+        default=None, alias="collateralCoin", json_schema_extra={"examples": ["BNB"]}
+    )
+    direction: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["ADDITIONAL"]}
+    )
+    collateral_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="collateralAmount",
+        json_schema_extra={"examples": ["5.235"]},
+    )
+    pre_ltv: Optional[StrictStr] = Field(
+        default=None, alias="preLTV", json_schema_extra={"examples": ["0.78"]}
+    )
+    after_ltv: Optional[StrictStr] = Field(
+        default=None, alias="afterLTV", json_schema_extra={"examples": ["0.56"]}
+    )
+    adjust_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="adjustTime",
+        json_schema_extra={"examples": [1575018510000]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "loanCoin",

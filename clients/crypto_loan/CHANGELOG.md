@@ -1,5 +1,32 @@
 # Changelog
 
+## 7.0.0 - 2026-12-04
+
+### Changed (6)
+
+- Updated `binance-common` library to version `4.11.0`
+- Modified response for `get_flexible_loan_liquidation_history()` (`GET /sapi/v2/loan/flexible/liquidation/history`):
+  - `rows`.items: property `liquidationFeeCoin` added
+  - `rows`.items: item property `liquidationFeeCoin` added
+
+- Modified response field `rows`:
+  - items: property `liquidationFeeCoin` added
+  - items: item property `liquidationFeeCoin` added
+  - affected events:
+    - `getFlexibleLoanLiquidationHistoryResponse`
+
+#### REST API
+
+- Fixed `send_request()` and `send_signed_request()` raising `TypeError: 'function' object is not subscriptable`
+- Added descriptions to response fields
+  - affected methods:
+    - `check_collateral_repay_rate()` (`GET /sapi/v2/loan/flexible/repay/rate`)
+    - `flexible_loan_borrow()` (`POST /sapi/v2/loan/flexible/borrow`)
+    - `get_flexible_loan_borrow_history()` (`GET /sapi/v2/loan/flexible/borrow/history`)
+    - `get_flexible_loan_liquidation_history()` (`GET /sapi/v2/loan/flexible/liquidation/history`)
+    - `get_flexible_loan_repayment_history()` (`GET /sapi/v2/loan/flexible/repay/history`)
+- Added example values to the REST API model fields
+
 ## 6.4.0 - 2026-11-17
 
 ### Changed (1)

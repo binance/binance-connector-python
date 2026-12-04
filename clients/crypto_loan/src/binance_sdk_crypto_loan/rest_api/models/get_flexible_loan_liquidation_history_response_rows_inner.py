@@ -26,23 +26,49 @@ class GetFlexibleLoanLiquidationHistoryResponseRowsInner(BaseModel):
     GetFlexibleLoanLiquidationHistoryResponseRowsInner
     """  # noqa: E501
 
-    loan_coin: Optional[StrictStr] = Field(default=None, alias="loanCoin")
-    liquidation_debt: Optional[StrictStr] = Field(default=None, alias="liquidationDebt")
-    collateral_coin: Optional[StrictStr] = Field(default=None, alias="collateralCoin")
+    loan_coin: Optional[StrictStr] = Field(
+        default=None, alias="loanCoin", json_schema_extra={"examples": ["BUSD"]}
+    )
+    liquidation_debt: Optional[StrictStr] = Field(
+        default=None, alias="liquidationDebt", json_schema_extra={"examples": ["10000"]}
+    )
+    collateral_coin: Optional[StrictStr] = Field(
+        default=None, alias="collateralCoin", json_schema_extra={"examples": ["BNB"]}
+    )
     liquidation_collateral_amount: Optional[StrictStr] = Field(
-        default=None, alias="liquidationCollateralAmount"
+        default=None,
+        alias="liquidationCollateralAmount",
+        json_schema_extra={"examples": ["123"]},
     )
     return_collateral_amount: Optional[StrictStr] = Field(
-        default=None, alias="returnCollateralAmount"
+        default=None,
+        alias="returnCollateralAmount",
+        json_schema_extra={"examples": ["0.2"]},
     )
-    liquidation_fee: Optional[StrictStr] = Field(default=None, alias="liquidationFee")
+    liquidation_fee: Optional[StrictStr] = Field(
+        default=None, alias="liquidationFee", json_schema_extra={"examples": ["1.2"]}
+    )
+    liquidation_fee_coin: Optional[StrictStr] = Field(
+        default=None,
+        description="Coin in which the liquidation fee is charged. USDT for liquidations from 2026-12-10 onward; the collateral coin for earlier records.",
+        alias="liquidationFeeCoin",
+        json_schema_extra={"examples": ["USDT"]},
+    )
     liquidation_starting_price: Optional[StrictStr] = Field(
-        default=None, alias="liquidationStartingPrice"
+        default=None,
+        alias="liquidationStartingPrice",
+        json_schema_extra={"examples": ["49.27565492"]},
     )
     liquidation_starting_time: Optional[StrictInt] = Field(
-        default=None, alias="liquidationStartingTime"
+        default=None,
+        alias="liquidationStartingTime",
+        json_schema_extra={"examples": [1575018510000]},
     )
-    status: Optional[StrictStr] = None
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="Liquidating",
+        json_schema_extra={"examples": ["Liquidated"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "loanCoin",
@@ -51,6 +77,7 @@ class GetFlexibleLoanLiquidationHistoryResponseRowsInner(BaseModel):
         "liquidationCollateralAmount",
         "returnCollateralAmount",
         "liquidationFee",
+        "liquidationFeeCoin",
         "liquidationStartingPrice",
         "liquidationStartingTime",
         "status",
@@ -126,6 +153,7 @@ class GetFlexibleLoanLiquidationHistoryResponseRowsInner(BaseModel):
                 "liquidationCollateralAmount": obj.get("liquidationCollateralAmount"),
                 "returnCollateralAmount": obj.get("returnCollateralAmount"),
                 "liquidationFee": obj.get("liquidationFee"),
+                "liquidationFeeCoin": obj.get("liquidationFeeCoin"),
                 "liquidationStartingPrice": obj.get("liquidationStartingPrice"),
                 "liquidationStartingTime": obj.get("liquidationStartingTime"),
                 "status": obj.get("status"),

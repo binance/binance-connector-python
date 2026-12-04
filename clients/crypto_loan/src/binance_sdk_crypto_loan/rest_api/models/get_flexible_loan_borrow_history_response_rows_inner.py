@@ -26,16 +26,32 @@ class GetFlexibleLoanBorrowHistoryResponseRowsInner(BaseModel):
     GetFlexibleLoanBorrowHistoryResponseRowsInner
     """  # noqa: E501
 
-    loan_coin: Optional[StrictStr] = Field(default=None, alias="loanCoin")
+    loan_coin: Optional[StrictStr] = Field(
+        default=None, alias="loanCoin", json_schema_extra={"examples": ["BUSD"]}
+    )
     initial_loan_amount: Optional[StrictStr] = Field(
-        default=None, alias="initialLoanAmount"
+        default=None,
+        alias="initialLoanAmount",
+        json_schema_extra={"examples": ["10000"]},
     )
-    collateral_coin: Optional[StrictStr] = Field(default=None, alias="collateralCoin")
+    collateral_coin: Optional[StrictStr] = Field(
+        default=None, alias="collateralCoin", json_schema_extra={"examples": ["BNB"]}
+    )
     initial_collateral_amount: Optional[StrictStr] = Field(
-        default=None, alias="initialCollateralAmount"
+        default=None,
+        alias="initialCollateralAmount",
+        json_schema_extra={"examples": ["49.27565492"]},
     )
-    borrow_time: Optional[StrictInt] = Field(default=None, alias="borrowTime")
-    status: Optional[StrictStr] = None
+    borrow_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="borrowTime",
+        json_schema_extra={"examples": [1575018510000]},
+    )
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="SUCCESS, FAILED, PENDING",
+        json_schema_extra={"examples": ["SUCCESS"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "loanCoin",

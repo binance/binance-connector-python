@@ -26,15 +26,21 @@ class GetFlexibleLoanAssetsDataResponseRowsInner(BaseModel):
     GetFlexibleLoanAssetsDataResponseRowsInner
     """  # noqa: E501
 
-    loan_coin: Optional[StrictStr] = Field(default=None, alias="loanCoin")
+    loan_coin: Optional[StrictStr] = Field(
+        default=None, alias="loanCoin", json_schema_extra={"examples": ["BUSD"]}
+    )
     flexible_interest_rate: Optional[StrictStr] = Field(
-        default=None, alias="flexibleInterestRate"
+        default=None,
+        alias="flexibleInterestRate",
+        json_schema_extra={"examples": ["0.00000491"]},
     )
     flexible_min_limit: Optional[StrictStr] = Field(
-        default=None, alias="flexibleMinLimit"
+        default=None, alias="flexibleMinLimit", json_schema_extra={"examples": ["100"]}
     )
     flexible_max_limit: Optional[StrictStr] = Field(
-        default=None, alias="flexibleMaxLimit"
+        default=None,
+        alias="flexibleMaxLimit",
+        json_schema_extra={"examples": ["1000000"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

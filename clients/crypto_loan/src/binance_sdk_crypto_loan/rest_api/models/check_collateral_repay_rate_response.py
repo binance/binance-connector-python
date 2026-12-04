@@ -26,9 +26,17 @@ class CheckCollateralRepayRateResponse(BaseModel):
     CheckCollateralRepayRateResponse
     """  # noqa: E501
 
-    loan_coin: Optional[StrictStr] = Field(default=None, alias="loanCoin")
-    collateral_coin: Optional[StrictStr] = Field(default=None, alias="collateralCoin")
-    rate: Optional[StrictStr] = None
+    loan_coin: Optional[StrictStr] = Field(
+        default=None, alias="loanCoin", json_schema_extra={"examples": ["BUSD"]}
+    )
+    collateral_coin: Optional[StrictStr] = Field(
+        default=None, alias="collateralCoin", json_schema_extra={"examples": ["BNB"]}
+    )
+    rate: Optional[StrictStr] = Field(
+        default=None,
+        description="rate of collateral coin/loan coin",
+        json_schema_extra={"examples": ["300.36781234"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["loanCoin", "collateralCoin", "rate"]
 

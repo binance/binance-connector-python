@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_crypto_loan.rest_api.models.get_flexible_loan_repayment_history_response_rows_inner import (
     GetFlexibleLoanRepaymentHistoryResponseRowsInner,
@@ -29,8 +29,26 @@ class GetFlexibleLoanRepaymentHistoryResponse(BaseModel):
     GetFlexibleLoanRepaymentHistoryResponse
     """  # noqa: E501
 
-    rows: Optional[List[GetFlexibleLoanRepaymentHistoryResponseRowsInner]] = None
-    total: Optional[StrictInt] = None
+    rows: Optional[List[GetFlexibleLoanRepaymentHistoryResponseRowsInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "loanCoin": "BUSD",
+                        "repayAmount": "10000",
+                        "collateralCoin": "BNB",
+                        "collateralReturn": "49.27565492",
+                        "repayStatus": "REPAID",
+                        "repayTime": 1575018510000,
+                    }
+                ]
+            ]
+        },
+    )
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["rows", "total"]
 

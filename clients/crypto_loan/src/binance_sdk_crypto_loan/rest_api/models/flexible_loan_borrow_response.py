@@ -26,13 +26,23 @@ class FlexibleLoanBorrowResponse(BaseModel):
     FlexibleLoanBorrowResponse
     """  # noqa: E501
 
-    loan_coin: Optional[StrictStr] = Field(default=None, alias="loanCoin")
-    loan_amount: Optional[StrictStr] = Field(default=None, alias="loanAmount")
-    collateral_coin: Optional[StrictStr] = Field(default=None, alias="collateralCoin")
-    collateral_amount: Optional[StrictStr] = Field(
-        default=None, alias="collateralAmount"
+    loan_coin: Optional[StrictStr] = Field(
+        default=None, alias="loanCoin", json_schema_extra={"examples": ["BUSD"]}
     )
-    status: Optional[StrictStr] = None
+    loan_amount: Optional[StrictStr] = Field(
+        default=None, alias="loanAmount", json_schema_extra={"examples": ["100.5"]}
+    )
+    collateral_coin: Optional[StrictStr] = Field(
+        default=None, alias="collateralCoin", json_schema_extra={"examples": ["BNB"]}
+    )
+    collateral_amount: Optional[StrictStr] = Field(
+        default=None, alias="collateralAmount", json_schema_extra={"examples": ["50.5"]}
+    )
+    status: Optional[StrictStr] = Field(
+        default=None,
+        description="Succeeds, Failed, Processing",
+        json_schema_extra={"examples": ["Succeeds"]},
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "loanCoin",

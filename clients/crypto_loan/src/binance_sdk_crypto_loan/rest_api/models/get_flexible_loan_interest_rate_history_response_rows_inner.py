@@ -26,11 +26,17 @@ class GetFlexibleLoanInterestRateHistoryResponseRowsInner(BaseModel):
     GetFlexibleLoanInterestRateHistoryResponseRowsInner
     """  # noqa: E501
 
-    coin: Optional[StrictStr] = None
-    annualized_interest_rate: Optional[StrictStr] = Field(
-        default=None, alias="annualizedInterestRate"
+    coin: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["USDT"]}
     )
-    time: Optional[StrictInt] = None
+    annualized_interest_rate: Optional[StrictStr] = Field(
+        default=None,
+        alias="annualizedInterestRate",
+        json_schema_extra={"examples": ["0.0647"]},
+    )
+    time: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1575018510000]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["coin", "annualizedInterestRate", "time"]
 

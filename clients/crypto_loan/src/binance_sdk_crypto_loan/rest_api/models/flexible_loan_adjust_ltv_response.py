@@ -26,15 +26,27 @@ class FlexibleLoanAdjustLtvResponse(BaseModel):
     FlexibleLoanAdjustLtvResponse
     """  # noqa: E501
 
-    loan_coin: Optional[StrictStr] = Field(default=None, alias="loanCoin")
-    collateral_coin: Optional[StrictStr] = Field(default=None, alias="collateralCoin")
-    direction: Optional[StrictStr] = None
-    adjustment_amount: Optional[StrictStr] = Field(
-        default=None, alias="adjustmentAmount"
+    loan_coin: Optional[StrictStr] = Field(
+        default=None, alias="loanCoin", json_schema_extra={"examples": ["BUSD"]}
     )
-    current_ltv: Optional[StrictStr] = Field(default=None, alias="currentLTV")
+    collateral_coin: Optional[StrictStr] = Field(
+        default=None, alias="collateralCoin", json_schema_extra={"examples": ["BNB"]}
+    )
+    direction: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["ADDITIONAL"]}
+    )
+    adjustment_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="adjustmentAmount",
+        json_schema_extra={"examples": ["5.235"]},
+    )
+    current_ltv: Optional[StrictStr] = Field(
+        default=None, alias="currentLTV", json_schema_extra={"examples": ["0.52"]}
+    )
     status: Optional[StrictStr] = Field(
-        default=None, description="Succeeds, Failed, Processing"
+        default=None,
+        description="Succeeds, Failed, Processing",
+        json_schema_extra={"examples": ["Succeeds"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

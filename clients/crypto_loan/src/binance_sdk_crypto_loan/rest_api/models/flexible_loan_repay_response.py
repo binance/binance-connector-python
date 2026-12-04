@@ -26,16 +26,31 @@ class FlexibleLoanRepayResponse(BaseModel):
     FlexibleLoanRepayResponse
     """  # noqa: E501
 
-    loan_coin: Optional[StrictStr] = Field(default=None, alias="loanCoin")
-    collateral_coin: Optional[StrictStr] = Field(default=None, alias="collateralCoin")
-    remaining_debt: Optional[StrictStr] = Field(default=None, alias="remainingDebt")
-    remaining_collateral: Optional[StrictStr] = Field(
-        default=None, alias="remainingCollateral"
+    loan_coin: Optional[StrictStr] = Field(
+        default=None, alias="loanCoin", json_schema_extra={"examples": ["BUSD"]}
     )
-    full_repayment: Optional[StrictBool] = Field(default=None, alias="fullRepayment")
-    current_ltv: Optional[StrictStr] = Field(default=None, alias="currentLTV")
+    collateral_coin: Optional[StrictStr] = Field(
+        default=None, alias="collateralCoin", json_schema_extra={"examples": ["BNB"]}
+    )
+    remaining_debt: Optional[StrictStr] = Field(
+        default=None, alias="remainingDebt", json_schema_extra={"examples": ["100.5"]}
+    )
+    remaining_collateral: Optional[StrictStr] = Field(
+        default=None,
+        alias="remainingCollateral",
+        json_schema_extra={"examples": ["5.253"]},
+    )
+    full_repayment: Optional[StrictBool] = Field(
+        default=None, alias="fullRepayment", json_schema_extra={"examples": [False]}
+    )
+    current_ltv: Optional[StrictStr] = Field(
+        default=None, alias="currentLTV", json_schema_extra={"examples": ["0.25"]}
+    )
     repay_status: Optional[StrictStr] = Field(
-        default=None, description="REPAID, REPAYING, FAILED", alias="repayStatus"
+        default=None,
+        description="REPAID, REPAYING, FAILED",
+        alias="repayStatus",
+        json_schema_extra={"examples": ["REPAID"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

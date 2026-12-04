@@ -26,11 +26,21 @@ class GetFlexibleLoanCollateralAssetsDataResponseRowsInner(BaseModel):
     GetFlexibleLoanCollateralAssetsDataResponseRowsInner
     """  # noqa: E501
 
-    collateral_coin: Optional[StrictStr] = Field(default=None, alias="collateralCoin")
-    initial_ltv: Optional[StrictStr] = Field(default=None, alias="initialLTV")
-    margin_call_ltv: Optional[StrictStr] = Field(default=None, alias="marginCallLTV")
-    liquidation_ltv: Optional[StrictStr] = Field(default=None, alias="liquidationLTV")
-    max_limit: Optional[StrictStr] = Field(default=None, alias="maxLimit")
+    collateral_coin: Optional[StrictStr] = Field(
+        default=None, alias="collateralCoin", json_schema_extra={"examples": ["BNB"]}
+    )
+    initial_ltv: Optional[StrictStr] = Field(
+        default=None, alias="initialLTV", json_schema_extra={"examples": ["0.65"]}
+    )
+    margin_call_ltv: Optional[StrictStr] = Field(
+        default=None, alias="marginCallLTV", json_schema_extra={"examples": ["0.75"]}
+    )
+    liquidation_ltv: Optional[StrictStr] = Field(
+        default=None, alias="liquidationLTV", json_schema_extra={"examples": ["0.83"]}
+    )
+    max_limit: Optional[StrictStr] = Field(
+        default=None, alias="maxLimit", json_schema_extra={"examples": ["1000000"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "collateralCoin",
