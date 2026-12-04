@@ -30,11 +30,13 @@ class CheckDualInvestmentAccountsResponse(BaseModel):
         default=None,
         description="Total BTC amount in Dual Investment",
         alias="totalAmountInBTC",
+        json_schema_extra={"examples": ["0.01067982"]},
     )
     total_amount_in_usdt: Optional[StrictStr] = Field(
         default=None,
         description="Total USDT equivalent amount in Dual Investment",
         alias="totalAmountInUSDT",
+        json_schema_extra={"examples": ["77.13289230"]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["totalAmountInBTC", "totalAmountInUSDT"]

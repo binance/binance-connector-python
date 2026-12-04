@@ -26,36 +26,71 @@ class GetDualInvestmentProductListResponseListInner(BaseModel):
     GetDualInvestmentProductListResponseListInner
     """  # noqa: E501
 
-    id: Optional[StrictStr] = None
-    invest_coin: Optional[StrictStr] = Field(default=None, alias="investCoin")
-    exercised_coin: Optional[StrictStr] = Field(default=None, alias="exercisedCoin")
-    strike_price: Optional[StrictStr] = Field(default=None, alias="strikePrice")
-    duration: Optional[StrictInt] = None
-    settle_date: Optional[StrictInt] = Field(default=None, alias="settleDate")
-    purchase_decimal: Optional[StrictInt] = Field(default=None, alias="purchaseDecimal")
+    id: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["741590"]}
+    )
+    invest_coin: Optional[StrictStr] = Field(
+        default=None, alias="investCoin", json_schema_extra={"examples": ["USDT"]}
+    )
+    exercised_coin: Optional[StrictStr] = Field(
+        default=None, alias="exercisedCoin", json_schema_extra={"examples": ["BNB"]}
+    )
+    strike_price: Optional[StrictStr] = Field(
+        default=None, alias="strikePrice", json_schema_extra={"examples": ["380"]}
+    )
+    duration: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [4]}
+    )
+    settle_date: Optional[StrictInt] = Field(
+        default=None,
+        alias="settleDate",
+        json_schema_extra={"examples": [1709020800000]},
+    )
+    purchase_decimal: Optional[StrictInt] = Field(
+        default=None, alias="purchaseDecimal", json_schema_extra={"examples": [8]}
+    )
     purchase_end_time: Optional[StrictInt] = Field(
-        default=None, alias="purchaseEndTime"
+        default=None,
+        alias="purchaseEndTime",
+        json_schema_extra={"examples": [1708934400000]},
     )
     can_purchase: Optional[StrictBool] = Field(
         default=None,
         description="Whether the product can be subscribed to currently",
         alias="canPurchase",
+        json_schema_extra={"examples": [True]},
     )
-    apr: Optional[StrictStr] = None
-    order_id: Optional[StrictInt] = Field(default=None, alias="orderId")
-    min_amount: Optional[StrictStr] = Field(default=None, alias="minAmount")
-    max_amount: Optional[StrictStr] = Field(default=None, alias="maxAmount")
-    create_timestamp: Optional[StrictInt] = Field(default=None, alias="createTimestamp")
-    option_type: Optional[StrictStr] = Field(default=None, alias="optionType")
+    apr: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.6076"]}
+    )
+    order_id: Optional[StrictInt] = Field(
+        default=None, alias="orderId", json_schema_extra={"examples": [8257205859]}
+    )
+    min_amount: Optional[StrictStr] = Field(
+        default=None, alias="minAmount", json_schema_extra={"examples": ["0.1"]}
+    )
+    max_amount: Optional[StrictStr] = Field(
+        default=None, alias="maxAmount", json_schema_extra={"examples": ["25265.7"]}
+    )
+    create_timestamp: Optional[StrictInt] = Field(
+        default=None,
+        alias="createTimestamp",
+        json_schema_extra={"examples": [1708560084000]},
+    )
+    option_type: Optional[StrictStr] = Field(
+        default=None, alias="optionType", json_schema_extra={"examples": ["PUT"]}
+    )
     is_auto_compound_enable: Optional[StrictBool] = Field(
         default=None,
         description="Whether auto-compound is enabled for this product",
         alias="isAutoCompoundEnable",
+        json_schema_extra={"examples": [True]},
     )
     auto_compound_plan_list: Optional[List[StrictStr]] = Field(
         default=None,
         description="Available auto-compound plans for this product",
         alias="autoCompoundPlanList",
+        json_schema_extra={"examples": [["STANDARD", "ADVANCE"]]},
     )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [

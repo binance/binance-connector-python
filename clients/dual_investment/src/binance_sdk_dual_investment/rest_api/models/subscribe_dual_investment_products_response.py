@@ -26,25 +26,56 @@ class SubscribeDualInvestmentProductsResponse(BaseModel):
     SubscribeDualInvestmentProductsResponse
     """  # noqa: E501
 
-    position_id: Optional[StrictInt] = Field(default=None, alias="positionId")
-    invest_coin: Optional[StrictStr] = Field(default=None, alias="investCoin")
-    exercised_coin: Optional[StrictStr] = Field(default=None, alias="exercisedCoin")
-    subscription_amount: Optional[StrictStr] = Field(
-        default=None, alias="subscriptionAmount"
+    position_id: Optional[StrictInt] = Field(
+        default=None, alias="positionId", json_schema_extra={"examples": [10208824]}
     )
-    duration: Optional[StrictInt] = None
+    invest_coin: Optional[StrictStr] = Field(
+        default=None, alias="investCoin", json_schema_extra={"examples": ["BNB"]}
+    )
+    exercised_coin: Optional[StrictStr] = Field(
+        default=None, alias="exercisedCoin", json_schema_extra={"examples": ["USDT"]}
+    )
+    subscription_amount: Optional[StrictStr] = Field(
+        default=None,
+        alias="subscriptionAmount",
+        json_schema_extra={"examples": ["0.002"]},
+    )
+    duration: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [4]}
+    )
     auto_compound_plan: Optional[StrictStr] = Field(
         default=None,
         description="STANDARD, ADVANCED, this field won't display when autocompound is set to None",
         alias="autoCompoundPlan",
+        json_schema_extra={"examples": ["STANDARD"]},
     )
-    strike_price: Optional[StrictStr] = Field(default=None, alias="strikePrice")
-    settle_date: Optional[StrictInt] = Field(default=None, alias="settleDate")
-    purchase_status: Optional[StrictStr] = Field(default=None, alias="purchaseStatus")
-    apr: Optional[StrictStr] = None
-    order_id: Optional[StrictInt] = Field(default=None, alias="orderId")
-    purchase_time: Optional[StrictInt] = Field(default=None, alias="purchaseTime")
-    option_type: Optional[StrictStr] = Field(default=None, alias="optionType")
+    strike_price: Optional[StrictStr] = Field(
+        default=None, alias="strikePrice", json_schema_extra={"examples": ["380"]}
+    )
+    settle_date: Optional[StrictInt] = Field(
+        default=None,
+        alias="settleDate",
+        json_schema_extra={"examples": [1709020800000]},
+    )
+    purchase_status: Optional[StrictStr] = Field(
+        default=None,
+        alias="purchaseStatus",
+        json_schema_extra={"examples": ["PURCHASE_SUCCESS"]},
+    )
+    apr: Optional[StrictStr] = Field(
+        default=None, json_schema_extra={"examples": ["0.7397"]}
+    )
+    order_id: Optional[StrictInt] = Field(
+        default=None, alias="orderId", json_schema_extra={"examples": [8259117597]}
+    )
+    purchase_time: Optional[StrictInt] = Field(
+        default=None,
+        alias="purchaseTime",
+        json_schema_extra={"examples": [1708677583874]},
+    )
+    option_type: Optional[StrictStr] = Field(
+        default=None, alias="optionType", json_schema_extra={"examples": ["CALL"]}
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = [
         "positionId",

@@ -15,7 +15,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
 from binance_sdk_dual_investment.rest_api.models.get_dual_investment_product_list_response_list_inner import (
     GetDualInvestmentProductListResponseListInner,
@@ -29,8 +29,37 @@ class GetDualInvestmentProductListResponse(BaseModel):
     GetDualInvestmentProductListResponse
     """  # noqa: E501
 
-    total: Optional[StrictInt] = None
-    list: Optional[List[GetDualInvestmentProductListResponseListInner]] = None
+    total: Optional[StrictInt] = Field(
+        default=None, json_schema_extra={"examples": [1]}
+    )
+    list: Optional[List[GetDualInvestmentProductListResponseListInner]] = Field(
+        default=None,
+        json_schema_extra={
+            "examples": [
+                [
+                    {
+                        "id": "741590",
+                        "investCoin": "USDT",
+                        "exercisedCoin": "BNB",
+                        "strikePrice": "380",
+                        "duration": 4,
+                        "settleDate": 1709020800000,
+                        "purchaseDecimal": 8,
+                        "purchaseEndTime": 1708934400000,
+                        "canPurchase": True,
+                        "apr": "0.6076",
+                        "orderId": 8257205859,
+                        "minAmount": "0.1",
+                        "maxAmount": "25265.7",
+                        "createTimestamp": 1708560084000,
+                        "optionType": "PUT",
+                        "isAutoCompoundEnable": True,
+                        "autoCompoundPlanList": ["STANDARD", "ADVANCE"],
+                    }
+                ]
+            ]
+        },
+    )
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["total", "list"]
 
