@@ -74,7 +74,9 @@ class TestMarginTradingRestAPI:
         assert request_kwargs["method"] == "POST"
         assert request_kwargs["url"].endswith("/test/endpoint")
         assert params["foo"] == ["bar"]
+
         assert "timestamp" in params
         assert "signature" in params
+
         assert response.status == 200
         assert response.data() == {"result": "ok"}

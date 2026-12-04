@@ -35,6 +35,9 @@ from binance_sdk_margin_trading.rest_api.models import (
     QueryCrossIsolatedMarginCapitalFlowResponse,
 )
 from binance_sdk_margin_trading.rest_api.models import (
+    QueryCrossIsolatedMarginCapitalFlowV2Response,
+)
+from binance_sdk_margin_trading.rest_api.models import (
     QueryCrossMarginAccountDetailsResponse,
 )
 from binance_sdk_margin_trading.rest_api.models import QueryCrossMarginFeeDataResponse
@@ -49,6 +52,9 @@ from binance_sdk_margin_trading.rest_api.models import (
 )
 from binance_sdk_margin_trading.rest_api.models import (
     QueryCrossIsolatedMarginCapitalFlowTypeEnum,
+)
+from binance_sdk_margin_trading.rest_api.models import (
+    QueryCrossIsolatedMarginCapitalFlowV2TypeEnum,
 )
 
 
@@ -766,6 +772,148 @@ class TestAccountApi:
 
         with pytest.raises(Exception, match="ResponseError"):
             self.client.query_cross_isolated_margin_capital_flow()
+
+    @patch("binance_common.utils.get_signature")
+    def test_query_cross_isolated_margin_capital_flow_v2_success(
+        self, mock_get_signature
+    ):
+        """Test query_cross_isolated_margin_capital_flow_v2() successfully with required parameters only."""
+
+        expected_response = [
+            {
+                "id": 123456,
+                "tranId": 123123,
+                "timestamp": 1691116657000,
+                "asset": "USDT",
+                "symbol": "BTCUSDT",
+                "type": "BORROW",
+                "amount": "101",
+                "note": "INSTITUTIONAL_LOAN_TRANSFER",
+            }
+        ]
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.query_cross_isolated_margin_capital_flow_v2()
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+
+        self.mock_session.request.assert_called_once()
+        mock_get_signature.assert_called_once()
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/sapi/v2/margin/capital-flow" in request_kwargs["url"]
+        assert request_kwargs["method"] == "GET"
+
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(QueryCrossIsolatedMarginCapitalFlowV2Response)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif (
+            is_oneof
+            or is_list
+            or hasattr(QueryCrossIsolatedMarginCapitalFlowV2Response, "from_dict")
+        ):
+            expected = QueryCrossIsolatedMarginCapitalFlowV2Response.from_dict(
+                expected_response
+            )
+        else:
+            expected = (
+                QueryCrossIsolatedMarginCapitalFlowV2Response.model_validate_json(
+                    json.dumps(expected_response)
+                )
+            )
+
+        assert response.data() == expected
+
+    @patch("binance_common.utils.get_signature")
+    def test_query_cross_isolated_margin_capital_flow_v2_success_with_optional_params(
+        self, mock_get_signature
+    ):
+        """Test query_cross_isolated_margin_capital_flow_v2() successfully with optional parameters."""
+
+        params = {
+            "asset": "USDT",
+            "symbol": "BTCUSDT",
+            "type": QueryCrossIsolatedMarginCapitalFlowV2TypeEnum["TRANSFER"].value,
+            "start_time": 1623319461670,
+            "end_time": 1641782889000,
+            "from_id": 1,
+            "limit": 500,
+            "recv_window": 5000,
+        }
+
+        expected_response = [
+            {
+                "id": 123456,
+                "tranId": 123123,
+                "timestamp": 1691116657000,
+                "asset": "USDT",
+                "symbol": "BTCUSDT",
+                "type": "BORROW",
+                "amount": "101",
+                "note": "INSTITUTIONAL_LOAN_TRANSFER",
+            }
+        ]
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.query_cross_isolated_margin_capital_flow_v2(**params)
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/sapi/v2/margin/capital-flow" in request_kwargs["url"]
+        assert request_kwargs["method"] == "GET"
+
+        self.mock_session.request.assert_called_once()
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(QueryCrossIsolatedMarginCapitalFlowV2Response)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif (
+            is_oneof
+            or is_list
+            or hasattr(QueryCrossIsolatedMarginCapitalFlowV2Response, "from_dict")
+        ):
+            expected = QueryCrossIsolatedMarginCapitalFlowV2Response.from_dict(
+                expected_response
+            )
+        else:
+            expected = (
+                QueryCrossIsolatedMarginCapitalFlowV2Response.model_validate_json(
+                    json.dumps(expected_response)
+                )
+            )
+
+        assert response.data() == expected
+
+    def test_query_cross_isolated_margin_capital_flow_v2_server_error(self):
+        """Test that query_cross_isolated_margin_capital_flow_v2() raises an error when the server returns an error."""
+
+        mock_error = Exception("ResponseError")
+        self.client.query_cross_isolated_margin_capital_flow_v2 = MagicMock(
+            side_effect=mock_error
+        )
+
+        with pytest.raises(Exception, match="ResponseError"):
+            self.client.query_cross_isolated_margin_capital_flow_v2()
 
     @patch("binance_common.utils.get_signature")
     def test_query_cross_margin_account_details_success(self, mock_get_signature):

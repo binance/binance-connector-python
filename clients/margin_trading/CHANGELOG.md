@@ -1,5 +1,21 @@
 # Changelog
 
+## 10.0.0 - 2026-12-04
+
+### Added (1)
+
+#### REST API
+
+- `query_cross_isolated_margin_capital_flow_v2()` (`GET /sapi/v2/margin/capital-flow`)
+
+### Changed (2)
+
+- Updated `binance-common` library to version `4.11.0`
+
+#### REST API
+
+- Added response schema `queryCrossIsolatedMarginCapitalFlowV2Response`
+
 ## 9.0.0 - 2026-12-02
 
 ### Changed (1)

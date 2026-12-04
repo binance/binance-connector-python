@@ -191,6 +191,9 @@ from .query_cross_isolated_margin_capital_flow_response import (
 from .query_cross_isolated_margin_capital_flow_response_inner import (
     QueryCrossIsolatedMarginCapitalFlowResponseInner as QueryCrossIsolatedMarginCapitalFlowResponseInner,
 )
+from .query_cross_isolated_margin_capital_flow_v2_response import (
+    QueryCrossIsolatedMarginCapitalFlowV2Response as QueryCrossIsolatedMarginCapitalFlowV2Response,
+)
 from .query_cross_margin_account_details_response import (
     QueryCrossMarginAccountDetailsResponse as QueryCrossMarginAccountDetailsResponse,
 )
@@ -350,6 +353,9 @@ from .start_user_data_stream_v2_response import (
 )
 from .enums import (
     QueryCrossIsolatedMarginCapitalFlowTypeEnum as QueryCrossIsolatedMarginCapitalFlowTypeEnum,
+)
+from .enums import (
+    QueryCrossIsolatedMarginCapitalFlowV2TypeEnum as QueryCrossIsolatedMarginCapitalFlowV2TypeEnum,
 )
 from .enums import (
     GetFutureHourlyInterestRateIsIsolatedEnum as GetFutureHourlyInterestRateIsIsolatedEnum,

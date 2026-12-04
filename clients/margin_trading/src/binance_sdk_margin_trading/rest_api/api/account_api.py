@@ -22,12 +22,14 @@ from ..models import EnableIsolatedMarginAccountResponse
 from ..models import GetBnbBurnStatusResponse
 from ..models import GetSummaryOfMarginAccountResponse
 from ..models import QueryCrossIsolatedMarginCapitalFlowResponse
+from ..models import QueryCrossIsolatedMarginCapitalFlowV2Response
 from ..models import QueryCrossMarginAccountDetailsResponse
 from ..models import QueryCrossMarginFeeDataResponse
 from ..models import QueryEnabledIsolatedMarginAccountLimitResponse
 from ..models import QueryIsolatedMarginAccountInfoResponse
 from ..models import QueryIsolatedMarginFeeDataResponse
 from ..models import QueryCrossIsolatedMarginCapitalFlowTypeEnum
+from ..models import QueryCrossIsolatedMarginCapitalFlowV2TypeEnum
 
 
 class AccountApi:
@@ -292,7 +294,7 @@ class AccountApi:
                 GET /sapi/v1/margin/capital-flow
                 https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-cross-isolated-margin-capital-flow
 
-                Query Cross Isolated Margin Capital Flow
+                Query Cross Isolated Margin Capital Flow. This endpoint will be deprecated at a later date (date TBD). Please migrate to `GET /sapi/v2/margin/capital-flow`.
 
         Weight(IP): 100
 
@@ -360,6 +362,96 @@ class AccountApi:
             body=request_body,
             time_unit=self._configuration.time_unit,
             response_model=QueryCrossIsolatedMarginCapitalFlowResponse,
+            is_signed=True,
+            signer=self._signer,
+        )
+
+    def query_cross_isolated_margin_capital_flow_v2(
+        self,
+        asset: Optional[str] = None,
+        symbol: Optional[str] = None,
+        type: Optional[QueryCrossIsolatedMarginCapitalFlowV2TypeEnum] = None,
+        start_time: Optional[int] = None,
+        end_time: Optional[int] = None,
+        from_id: Optional[int] = None,
+        limit: Optional[int] = None,
+        recv_window: Optional[int] = None,
+    ) -> ApiResponse[QueryCrossIsolatedMarginCapitalFlowV2Response]:
+        """
+                Query Cross Isolated Margin Capital Flow V2 (USER_DATA)
+                GET /sapi/v2/margin/capital-flow
+                https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-cross-isolated-margin-capital-flow-v2
+
+                Query Cross Isolated Margin Capital Flow. The request parameters and the response fields are the same as `GET /sapi/v1/margin/capital-flow`, and the response is sorted by `timestamp` in descending order. `v1` will be deprecated at a later date (date TBD); please migrate to `v2`.
+
+        Weight(IP): 100
+
+        Security Type: USER_DATA
+
+        Notes:
+        - Only supports querying the data of the last 90 days
+
+        - The time between startTime and endTime cannot be longer than 7 days.
+
+        - If both startTime and endTime are omitted, the most recent 7 days are
+        queried (endTime defaults to the current time, and startTime to the
+        current time minus 7 days).
+
+        - If startTime is provided without endTime, endTime defaults to
+        startTime plus 7 days.
+
+        - If endTime is provided without startTime, startTime defaults to
+        endTime minus 7 days.
+
+        - If fromId is set, the data with id > fromId within the queried time
+        range will be returned. Otherwise the latest data within that range will
+        be returned. fromId does not extend the time range; to retrieve older
+        records, move startTime and endTime backwards in windows of up to 7
+        days.
+
+        - To query isolated data, Symbol needs to be entered.
+
+        - The response is sorted by `timestamp` in descending order.
+
+                Args:
+                    asset (Optional[str] = None):
+                    symbol (Optional[str] = None): Mandatory for Isolated data
+                    type (Optional[QueryCrossIsolatedMarginCapitalFlowV2TypeEnum] = None):
+                    start_time (Optional[int] = None):
+                    end_time (Optional[int] = None):
+                    from_id (Optional[int] = None):
+                    limit (Optional[int] = None):
+                    recv_window (Optional[int] = None):
+
+                Returns:
+                    ApiResponse[QueryCrossIsolatedMarginCapitalFlowV2Response]
+
+                Raises:
+                    RequiredError: If a required parameter is missing.
+
+        """
+
+        request_body = {}
+        payload = {
+            "asset": asset,
+            "symbol": symbol,
+            "type": type,
+            "start_time": start_time,
+            "end_time": end_time,
+            "from_id": from_id,
+            "limit": limit,
+            "recv_window": recv_window,
+        }
+
+        return send_request(
+            self._session,
+            self._configuration,
+            method="GET",
+            path="/sapi/v2/margin/capital-flow",
+            payload=payload,
+            body=request_body,
+            time_unit=self._configuration.time_unit,
+            response_model=QueryCrossIsolatedMarginCapitalFlowV2Response,
             is_signed=True,
             signer=self._signer,
         )
