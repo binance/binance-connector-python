@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.1.0 - 2026-12-07
+
+### Changed (1)
+
+- Updated `binance-common` library to version `4.11.1`
+
 ## 6.0.0 - 2026-12-04
 
 ### Changed (4)
