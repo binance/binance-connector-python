@@ -1,5 +1,12 @@
 # Changelog
 
+## 11.1.0 - 2026-12-07
+
+### Changed (2)
+
+- Updated `binance-common` library to version `4.11.1`
+- User data stream events now keep their event type `e`, available in `additional_properties` and in `to_dict()`
+
 ## 11.0.0 - 2026-12-04
 
 ### Changed (4)
