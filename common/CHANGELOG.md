@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.11.1 - 2026-12-07
+
+### Changed (1)
+
+- User data stream events now keep their event type `e`, available in `additional_properties` and in `to_dict()`.
+
 ## 4.11.0 - 2026-12-04
 
 ### Added (2)

@@ -1145,7 +1145,11 @@ def parse_user_event(payload: dict, response_model_cls: Type[BaseModel]) -> Base
         return _wrap_raw_payload(payload, response_model_cls)
 
     try:
-        instance = model_cls.model_validate(payload)
+        instance = (
+            model_cls.from_dict(payload)
+            if hasattr(model_cls, "from_dict")
+            else model_cls.model_validate(payload)
+        )
         validator_field_map = get_validator_field_map(response_model_cls)
         kwargs = {"actual_instance": instance}
         if validator_field := validator_field_map.get(model_cls.__name__):

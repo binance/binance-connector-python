@@ -42,7 +42,7 @@ from Crypto.Signature import pkcs1_15, eddsa
 from datetime import datetime
 from enum import Enum
 from types import SimpleNamespace
-from typing import Annotated, ClassVar, List, Optional, Set, Union
+from typing import Annotated, Any, ClassVar, Dict, List, Optional, Set, Union
 from unittest.mock import Mock, patch
 from urllib.parse import urlencode
 
@@ -2431,6 +2431,45 @@ class UserDataStreamEventsResponse(BaseModel):
     )
 
 
+class AccountUpdate(BaseModel):
+    """Generated-style `ACCOUNT_UPDATE` event: no `e` field, extras kept by `from_dict`."""
+
+    E: Optional[StrictInt] = None
+    T: Optional[StrictInt] = None
+    additional_properties: Dict[str, Any] = {}
+    __properties: ClassVar[List[str]] = ["E", "T"]
+
+    @classmethod
+    def from_dict(cls, obj: Optional[Dict[str, Any]]) -> "Optional[AccountUpdate]":
+        if obj is None:
+            return None
+        _obj = cls.model_validate({"E": obj.get("E"), "T": obj.get("T")})
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+        return _obj
+
+    def to_dict(self) -> Dict[str, Any]:
+        _dict = self.model_dump(
+            by_alias=True, exclude={"additional_properties"}, exclude_none=True
+        )
+        _dict.update(self.additional_properties)
+        return _dict
+
+
+class GeneratedUserDataStreamEventsResponse(BaseModel):
+    """Wrapper whose event model is generated-style."""
+
+    oneof_schema_1_validator: "Optional[AccountUpdate]" = None
+    actual_instance: "Optional[Union[AccountUpdate, dict]]" = None
+    one_of_schemas: "Set[str]" = {"AccountUpdate"}
+
+    model_config = ConfigDict(
+        validate_assignment=True,
+        protected_namespaces=(),
+    )
+
+
 class TestGetValidatorFieldMap(unittest.TestCase):
 
     def test_field_map(self):
@@ -2531,6 +2570,24 @@ class TestParseUserEvent(unittest.TestCase):
 
         self.assertIsInstance(instance, UserDataStreamEventsResponse)
         self.assertEqual(instance.actual_instance["foo"], "bar")
+
+    def test_event_type_kept_when_model_does_not_declare_it(self):
+        payload = {"e": "ACCOUNT_UPDATE", "E": 1564745798939, "T": 1564745798938}
+        instance = parse_user_event(payload, GeneratedUserDataStreamEventsResponse)
+
+        event = instance.actual_instance
+        self.assertIsInstance(event, AccountUpdate)
+        self.assertIs(instance.oneof_schema_1_validator, event)
+        self.assertEqual(event.E, 1564745798939)
+        self.assertEqual(event.additional_properties, {"e": "ACCOUNT_UPDATE"})
+        self.assertEqual(event.to_dict()["e"], "ACCOUNT_UPDATE")
+
+    def test_generated_model_with_invalid_field_falls_back_to_raw_payload(self):
+        payload = {"e": "ACCOUNT_UPDATE", "E": "not-an-int"}
+        instance = parse_user_event(payload, GeneratedUserDataStreamEventsResponse)
+
+        self.assertIsInstance(instance, GeneratedUserDataStreamEventsResponse)
+        self.assertEqual(instance.actual_instance, payload)
 
 
 class TestRedactSensitiveInfo(unittest.TestCase):
