@@ -194,6 +194,9 @@ from .query_cross_isolated_margin_capital_flow_response_inner import (
 from .query_cross_isolated_margin_capital_flow_v2_response import (
     QueryCrossIsolatedMarginCapitalFlowV2Response as QueryCrossIsolatedMarginCapitalFlowV2Response,
 )
+from .query_cross_isolated_margin_capital_flow_v2_response_rows_inner import (
+    QueryCrossIsolatedMarginCapitalFlowV2ResponseRowsInner as QueryCrossIsolatedMarginCapitalFlowV2ResponseRowsInner,
+)
 from .query_cross_margin_account_details_response import (
     QueryCrossMarginAccountDetailsResponse as QueryCrossMarginAccountDetailsResponse,
 )

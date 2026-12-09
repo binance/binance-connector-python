@@ -54,7 +54,7 @@ class QueryCrossIsolatedMarginCapitalFlowResponseInner(BaseModel):
     )
     note: Optional[StrictStr] = Field(
         default=None,
-        description="note.",
+        description="Note. Only returned when applicable; absent otherwise.",
         json_schema_extra={"examples": ["INSTITUTIONAL_LOAN_TRANSFER"]},
     )
     additional_properties: Dict[str, Any] = {}

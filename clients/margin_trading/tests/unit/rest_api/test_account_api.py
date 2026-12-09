@@ -779,18 +779,21 @@ class TestAccountApi:
     ):
         """Test query_cross_isolated_margin_capital_flow_v2() successfully with required parameters only."""
 
-        expected_response = [
-            {
-                "id": 123456,
-                "tranId": 123123,
-                "timestamp": 1691116657000,
-                "asset": "USDT",
-                "symbol": "BTCUSDT",
-                "type": "BORROW",
-                "amount": "101",
-                "note": "INSTITUTIONAL_LOAN_TRANSFER",
-            }
-        ]
+        expected_response = {
+            "rows": [
+                {
+                    "id": 123456,
+                    "tranId": 123123,
+                    "timestamp": 1691116657000,
+                    "asset": "USDT",
+                    "symbol": "BTCUSDT",
+                    "type": "BORROW",
+                    "amount": "101",
+                    "note": "INSTITUTIONAL_LOAN_TRANSFER",
+                }
+            ],
+            "nextFromId": 198349527891,
+        }
         mock_get_signature.return_value = "mocked_signature"
         self.set_mock_response(expected_response)
 
@@ -851,18 +854,21 @@ class TestAccountApi:
             "recv_window": 5000,
         }
 
-        expected_response = [
-            {
-                "id": 123456,
-                "tranId": 123123,
-                "timestamp": 1691116657000,
-                "asset": "USDT",
-                "symbol": "BTCUSDT",
-                "type": "BORROW",
-                "amount": "101",
-                "note": "INSTITUTIONAL_LOAN_TRANSFER",
-            }
-        ]
+        expected_response = {
+            "rows": [
+                {
+                    "id": 123456,
+                    "tranId": 123123,
+                    "timestamp": 1691116657000,
+                    "asset": "USDT",
+                    "symbol": "BTCUSDT",
+                    "type": "BORROW",
+                    "amount": "101",
+                    "note": "INSTITUTIONAL_LOAN_TRANSFER",
+                }
+            ],
+            "nextFromId": 198349527891,
+        }
         mock_get_signature.return_value = "mocked_signature"
         self.set_mock_response(expected_response)
 

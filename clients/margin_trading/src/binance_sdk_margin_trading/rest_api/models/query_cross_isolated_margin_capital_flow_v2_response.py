@@ -15,23 +15,49 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import ConfigDict
-from typing import Any, ClassVar, Dict
-from binance_sdk_margin_trading.rest_api.models.query_cross_isolated_margin_capital_flow_response_inner import (
-    QueryCrossIsolatedMarginCapitalFlowResponseInner,
+from pydantic import BaseModel, ConfigDict, Field, StrictInt
+from typing import Any, ClassVar, Dict, List, Optional
+from binance_sdk_margin_trading.rest_api.models.query_cross_isolated_margin_capital_flow_v2_response_rows_inner import (
+    QueryCrossIsolatedMarginCapitalFlowV2ResponseRowsInner,
 )
-from typing import Optional, Set, List
+from typing import Set
 from typing_extensions import Self
 
 
-class QueryCrossIsolatedMarginCapitalFlowV2Response(
-    QueryCrossIsolatedMarginCapitalFlowResponseInner
-):
+class QueryCrossIsolatedMarginCapitalFlowV2Response(BaseModel):
     """
     QueryCrossIsolatedMarginCapitalFlowV2Response
     """  # noqa: E501
 
-    __properties: ClassVar[List[str]] = []
+    rows: Optional[List[QueryCrossIsolatedMarginCapitalFlowV2ResponseRowsInner]] = (
+        Field(
+            default=None,
+            json_schema_extra={
+                "examples": [
+                    [
+                        {
+                            "id": 123456,
+                            "tranId": 123123,
+                            "timestamp": 1691116657000,
+                            "asset": "USDT",
+                            "symbol": "BTCUSDT",
+                            "type": "BORROW",
+                            "amount": "101",
+                            "note": "INSTITUTIONAL_LOAN_TRANSFER",
+                        }
+                    ]
+                ]
+            },
+        )
+    )
+    next_from_id: Optional[StrictInt] = Field(
+        default=None,
+        description="The `id` to pass as `fromId` to fetch the next page.  It is returned when the number of rows in this page equals `limit`, i.e. the page is full. It is not returned when the page has fewer rows than `limit`.  - **Not returned**: there is no more data. Stop paging. - **Returned**: there may be more data. Request the next page with `fromId` set to this value. If the page happened to be the last one and was exactly full, the next request returns an empty `rows` array; treat that as the end.",
+        alias="nextFromId",
+        json_schema_extra={"examples": [198349527891]},
+    )
+    additional_properties: Dict[str, Any] = {}
+    __properties: ClassVar[List[str]] = ["rows", "nextFromId"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -50,7 +76,7 @@ class QueryCrossIsolatedMarginCapitalFlowV2Response(
 
     @classmethod
     def is_array(cls) -> bool:
-        return True
+        return False
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -66,17 +92,60 @@ class QueryCrossIsolatedMarginCapitalFlowV2Response(
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
-        excluded_fields: Set[str] = set([])
+        excluded_fields: Set[str] = set(
+            [
+                "additional_properties",
+            ]
+        )
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in rows (list)
+        _items = []
+        if self.rows:
+            for _item_rows in self.rows:
+                if _item_rows:
+                    _items.append(_item_rows.to_dict())
+            _dict["rows"] = _items
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         return _dict
 
     @classmethod
-    def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[list[Self]]:
-        """Create an instance of Ticker24hrResponse2 from a dict"""
-        return [cls.model_validate(item) for item in obj]
+    def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
+        """Create an instance of QueryCrossIsolatedMarginCapitalFlowV2Response from a dict"""
+        if obj is None:
+            return None
+
+        if not isinstance(obj, dict):
+            return cls.model_validate(obj)
+
+        _obj = cls.model_validate(
+            {
+                "rows": (
+                    [
+                        QueryCrossIsolatedMarginCapitalFlowV2ResponseRowsInner.from_dict(
+                            _item
+                        )
+                        for _item in obj["rows"]
+                    ]
+                    if obj.get("rows") is not None
+                    else None
+                ),
+                "nextFromId": obj.get("nextFromId"),
+            }
+        )
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
+        return _obj
