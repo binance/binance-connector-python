@@ -6,6 +6,10 @@ on:
       - master
   workflow_dispatch:
 
+# Every job starts read-only; only the publish job gets more (an OIDC token for PyPI).
+permissions:
+  contents: read
+
 jobs:
   detect-clients:
     runs-on: ubuntu-latest
@@ -13,9 +17,10 @@ jobs:
       clients: ${{ steps.detect.outputs.clients }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Detect clients to release
         id: detect
@@ -54,23 +59,41 @@ jobs:
 
           if [ -z "$BASE_SHA" ]; then
             echo "No usable diff base (event '$EVENT_NAME'): considering every client"
-            CLIENTS_JSON=$(build_all)
+            CANDIDATES=$(build_all)
           else
             CHANGED_FILES=$(git diff --name-only "$BASE_SHA" "$CURRENT_SHA")
 
             echo "Changed files:"
             echo "$CHANGED_FILES" | sed 's/^/  /'
 
-            CLIENTS_JSON=$(echo "$CHANGED_FILES" | awk -F/ '
+            CANDIDATES=$(echo "$CHANGED_FILES" | awk -F/ '
               $1 == "common"  { print "common" }
               $1 == "clients" && NF > 2 { print $2 }
             ' | jq -R -s -c 'split("\n") | map(select(. != "")) | unique')
           fi
 
+          # Release only the packages whose version changed in the last commit
+          # (the same HEAD^ comparison the release job used to make per client).
+          version_of() {
+            sed -nE 's/^version = "(.*)"/\1/p' | head -1
+          }
+          RELEASE=()
+          for client in $(echo "$CANDIDATES" | jq -r '.[]'); do
+            if [ "$client" = "common" ]; then dir="common"; else dir="clients/$client"; fi
+            old_version=$(git show "HEAD^:$dir/pyproject.toml" 2>/dev/null | version_of || true)
+            new_version=$(version_of < "$dir/pyproject.toml")
+            if [ "$old_version" != "$new_version" ]; then
+              echo "$client: $old_version -> $new_version"
+              RELEASE+=("$client")
+            fi
+          done
+
+          CLIENTS_JSON=$(printf '%s\n' "${RELEASE[@]+"${RELEASE[@]}"}" | jq -R -s -c 'split("\n") | map(select(. != ""))')
           echo "Clients to release: $CLIENTS_JSON"
           echo "clients=$CLIENTS_JSON" >> "$GITHUB_OUTPUT"
 
-  release:
+  # Builds without any secret or publish permission: nothing in this job can upload to PyPI.
+  build:
     needs: detect-clients
     if: ${{ needs.detect-clients.outputs.clients != '[]' }}
     runs-on: ubuntu-latest
@@ -80,58 +103,47 @@ jobs:
         client: ${{ fromJson(needs.detect-clients.outputs.clients) }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 2
+          persist-credentials: false
 
-      - name: Compare versions
-        id: version
+      - name: Install Poetry
+        run: pipx install poetry==2.5.2
+
+      - name: Build
+        env:
+          CLIENT: ${{ matrix.client }}
         run: |
-          if [ "${{ matrix.client }}" == "common" ]; then
-            cd common
-            old_version=$(git show HEAD^:${{ matrix.client }}/pyproject.toml | grep '^version' | head -1 | sed -E 's/version = "(.*)"/\1/')
-          else
-            cd clients/${{ matrix.client }}
-            old_version=$(git show HEAD^:clients/${{ matrix.client }}/pyproject.toml | grep '^version' | head -1 | sed -E 's/version = "(.*)"/\1/')
-          fi
+          if [ "$CLIENT" = "common" ]; then cd common; else cd "clients/$CLIENT"; fi
+          poetry build
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp dist/* "$GITHUB_WORKSPACE/out/"
 
-          new_version=$(grep '^version' pyproject.toml | head -1 | sed -E 's/version = "(.*)"/\1/')
+      - name: Upload distributions
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist-${{ matrix.client }}
+          path: out/
+          if-no-files-found: error
 
-          if [ "$old_version" = "$new_version" ]; then
-            echo "release_needed=false" >> $GITHUB_OUTPUT
-          else
-            echo "release_needed=true" >> $GITHUB_OUTPUT
-          fi
+  # Publishes with PyPI Trusted Publishing: a short-lived OIDC token, no stored API token,
+  # and PEP 740 attestations (provenance) for every file.
+  publish:
+    needs: [detect-clients, build]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    strategy:
+      max-parallel: 2
+      matrix:
+        client: ${{ fromJson(needs.detect-clients.outputs.clients) }}
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist-${{ matrix.client }}
+          path: dist/
 
-      - name: Set working directory path
-        if: steps.version.outputs.release_needed == 'true'
-        id: path
-        run: echo "dir=$([[ '${{ matrix.client }}' == 'common' ]] && echo 'common' || echo 'clients/${{ matrix.client }}')" >> $GITHUB_OUTPUT
-
-      - name: Install dependencies
-        if: steps.version.outputs.release_needed == 'true'
-        working-directory: ${{ steps.path.outputs.dir }}
-        run: |
-          curl -sSL https://install.python-poetry.org | python3 -
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
-
-      - name: Configure Poetry
-        if: steps.version.outputs.release_needed == 'true'
-        working-directory: ${{ steps.path.outputs.dir }}
-        run: |
-          poetry install
-          if [ "${{ matrix.client }}" == "common" ]; then
-            poetry config pypi-token.pypi ${{ secrets.PYPI_COMMON_TOKEN }}
-          else
-            poetry config pypi-token.pypi ${{ secrets.PYPI_CLIENTS_TOKEN }}
-          fi
-
-      - name: Build (release)
-        if: steps.version.outputs.release_needed == 'true'
-        working-directory: ${{ steps.path.outputs.dir }}
-        run: poetry build
-
-      - name: Publish to pypi
-        if: steps.version.outputs.release_needed == 'true'
-        working-directory: ${{ steps.path.outputs.dir }}
-        run: poetry publish
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
