@@ -2036,7 +2036,7 @@ class TestTradeApi:
             "type": "MARKET",
             "side": "SELL",
             "selfTradePreventionMode": "EXPIRE_MAKER",
-            "marginBuyBorrowAmount": 5,
+            "marginBuyBorrowAmount": "5",
             "marginBuyBorrowAsset": "BTC",
             "fills": [
                 {
@@ -2136,7 +2136,7 @@ class TestTradeApi:
             "type": "MARKET",
             "side": "SELL",
             "selfTradePreventionMode": "EXPIRE_MAKER",
-            "marginBuyBorrowAmount": 5,
+            "marginBuyBorrowAmount": "5",
             "marginBuyBorrowAsset": "BTC",
             "fills": [
                 {

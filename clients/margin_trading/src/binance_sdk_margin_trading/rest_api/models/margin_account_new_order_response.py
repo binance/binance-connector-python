@@ -98,11 +98,11 @@ class MarginAccountNewOrderResponse(BaseModel):
         alias="selfTradePreventionMode",
         json_schema_extra={"examples": ["EXPIRE_MAKER"]},
     )
-    margin_buy_borrow_amount: Optional[StrictInt] = Field(
+    margin_buy_borrow_amount: Optional[StrictStr] = Field(
         default=None,
         description="margin Buy Borrow Amount.",
         alias="marginBuyBorrowAmount",
-        json_schema_extra={"examples": [5]},
+        json_schema_extra={"examples": ["5"]},
     )
     margin_buy_borrow_asset: Optional[StrictStr] = Field(
         default=None,
