@@ -38,6 +38,7 @@ from .asset_dividend_record_response_rows_inner import (
     AssetDividendRecordResponseRowsInner as AssetDividendRecordResponseRowsInner,
 )
 from .broker_withdraw_response import BrokerWithdrawResponse as BrokerWithdrawResponse
+from .cancel_withdraw_response import CancelWithdrawResponse as CancelWithdrawResponse
 from .check_questionnaire_requirements_response import (
     CheckQuestionnaireRequirementsResponse as CheckQuestionnaireRequirementsResponse,
 )

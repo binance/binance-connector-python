@@ -46,7 +46,9 @@ class WithdrawHistoryResponseInner(BaseModel):
         default=None, json_schema_extra={"examples": ["USDT"]}
     )
     status: Optional[StrictInt] = Field(
-        default=None, json_schema_extra={"examples": [6]}
+        default=None,
+        description="0: Email Sent, 1: Cancelled, 2: Awaiting Approval, 3: Rejected, 4: Processing, 6: Completed, 7: Pending Top-Up",
+        json_schema_extra={"examples": [6]},
     )
     address: Optional[StrictStr] = Field(
         default=None,

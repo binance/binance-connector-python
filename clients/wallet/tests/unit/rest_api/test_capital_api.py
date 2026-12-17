@@ -21,6 +21,7 @@ from binance_common.utils import normalize_query_values, is_one_of_model, snake_
 
 from binance_sdk_wallet.rest_api.api import CapitalApi
 from binance_sdk_wallet.rest_api.models import AllCoinsInformationResponse
+from binance_sdk_wallet.rest_api.models import CancelWithdrawResponse
 from binance_sdk_wallet.rest_api.models import DepositAddressResponse
 from binance_sdk_wallet.rest_api.models import DepositHistoryResponse
 from binance_sdk_wallet.rest_api.models import (
@@ -244,6 +245,117 @@ class TestCapitalApi:
 
         with pytest.raises(Exception, match="ResponseError"):
             self.client.all_coins_information()
+
+    @patch("binance_common.utils.get_signature")
+    def test_cancel_withdraw_success(self, mock_get_signature):
+        """Test cancel_withdraw() successfully with required parameters only."""
+
+        params = {
+            "id": "b6ae22b3aa844210a7041aee7589627c",
+        }
+
+        expected_response = {"success": True}
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.cancel_withdraw(**params)
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+        parsed_params = parse_qs(request_kwargs["params"])
+        camel_case_params = {snake_to_camel(k): v for k, v in params.items()}
+        normalized = normalize_query_values(parsed_params, camel_case_params)
+
+        self.mock_session.request.assert_called_once()
+        mock_get_signature.assert_called_once()
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/sapi/v1/capital/withdraw/cancel" in request_kwargs["url"]
+        assert request_kwargs["method"] == "POST"
+        assert normalized["id"] == "b6ae22b3aa844210a7041aee7589627c"
+
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(CancelWithdrawResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif is_oneof or is_list or hasattr(CancelWithdrawResponse, "from_dict"):
+            expected = CancelWithdrawResponse.from_dict(expected_response)
+        else:
+            expected = CancelWithdrawResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    @patch("binance_common.utils.get_signature")
+    def test_cancel_withdraw_success_with_optional_params(self, mock_get_signature):
+        """Test cancel_withdraw() successfully with optional parameters."""
+
+        params = {"id": "b6ae22b3aa844210a7041aee7589627c", "recv_window": 5000}
+
+        expected_response = {"success": True}
+        mock_get_signature.return_value = "mocked_signature"
+        self.set_mock_response(expected_response)
+
+        response = self.client.cancel_withdraw(**params)
+
+        actual_call_args = self.mock_session.request.call_args
+        request_kwargs = actual_call_args.kwargs
+
+        assert "url" in request_kwargs
+        assert "signature" in parse_qs(request_kwargs["params"])
+        assert "/sapi/v1/capital/withdraw/cancel" in request_kwargs["url"]
+        assert request_kwargs["method"] == "POST"
+
+        self.mock_session.request.assert_called_once()
+        assert response is not None
+
+        is_list = isinstance(expected_response, list)
+        is_flat_list = (
+            is_list and not isinstance(expected_response[0], list) if is_list else False
+        )
+        is_oneof = is_one_of_model(CancelWithdrawResponse)
+
+        if is_list and not is_flat_list:
+            expected = expected_response
+        elif is_oneof or is_list or hasattr(CancelWithdrawResponse, "from_dict"):
+            expected = CancelWithdrawResponse.from_dict(expected_response)
+        else:
+            expected = CancelWithdrawResponse.model_validate_json(
+                json.dumps(expected_response)
+            )
+
+        assert response.data() == expected
+
+    def test_cancel_withdraw_missing_required_param_id(self):
+        """Test that cancel_withdraw() raises RequiredError when 'id' is missing."""
+        params = {
+            "id": "b6ae22b3aa844210a7041aee7589627c",
+        }
+        params["id"] = None
+
+        with pytest.raises(RequiredError, match="Missing required parameter 'id'"):
+            self.client.cancel_withdraw(**params)
+
+    def test_cancel_withdraw_server_error(self):
+        """Test that cancel_withdraw() raises an error when the server returns an error."""
+
+        params = {
+            "id": "b6ae22b3aa844210a7041aee7589627c",
+        }
+
+        mock_error = Exception("ResponseError")
+        self.client.cancel_withdraw = MagicMock(side_effect=mock_error)
+
+        with pytest.raises(Exception, match="ResponseError"):
+            self.client.cancel_withdraw(**params)
 
     @patch("binance_common.utils.get_signature")
     def test_deposit_address_success(self, mock_get_signature):

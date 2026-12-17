@@ -53,7 +53,7 @@ class WithdrawHistoryV1ResponseInner(BaseModel):
     )
     withdrawal_status: Optional[StrictInt] = Field(
         default=None,
-        description="Capital withdrawal status, only available for sAPI requests",
+        description="Capital withdrawal status, only available for sAPI requests. 0: Email Sent, 1: Cancelled, 2: Awaiting Approval, 3: Rejected, 4: Processing, 6: Completed, 7: Pending Top-Up",
         alias="withdrawalStatus",
         json_schema_extra={"examples": [6]},
     )

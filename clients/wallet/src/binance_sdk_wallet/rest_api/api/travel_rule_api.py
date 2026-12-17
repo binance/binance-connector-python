@@ -438,7 +438,7 @@ class TravelRuleApi:
                 GET /sapi/v1/localentity/country/list
                 https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/travel-rule#get-country-list
 
-                Query the active country list for travel rule questionnaires. Currently supports AU and BR entities.
+                Query the active country list for travel rule questionnaires. Currently supports AU, BR and KZ entities.
 
         Weight(IP): 1
 
@@ -844,6 +844,9 @@ class TravelRuleApi:
         - `network` may not be in the response for old withdraw.
         - Please notice the default `startTime` and `endTime` to make sure that time interval is within 0-90 days.
         - If both `startTime` and `endTime`are sent, time between `startTime`and `endTime`must be less than 90 days.
+        - `withdrawalStatus` `7` (Pending Top-Up): the withdrawal has passed review and is waiting for hot wallet funds. It
+          moves to `4` (Processing) automatically once funds are ready. To cancel it, call
+          `POST /sapi/v1/capital/withdraw/cancel` with the `id` from this response (not `trId`).
 
                 Args:
                     tr_id (Optional[str] = None): Comma(,) separated list of travel rule record Ids.
@@ -930,6 +933,9 @@ class TravelRuleApi:
         - Maximum support trId,txId number is 45.
         - WithdrawOrderId only support 1.
         - If responsible does not include withdrawalStatus, please input trId or txId retrieve the data.
+        - `withdrawalStatus` `7` (Pending Top-Up): the withdrawal has passed review and is waiting for hot wallet funds. It
+          moves to `4` (Processing) automatically once funds are ready. To cancel it, call
+          `POST /sapi/v1/capital/withdraw/cancel` with the `id` from this response (not `trId`).
 
                 Args:
                     tr_id (Optional[str] = None): Comma(,) separated list of travel rule record Ids.
